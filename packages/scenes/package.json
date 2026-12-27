@@ -2,6 +2,6 @@
   "name": "@neuromiwa/scenes",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./structures": "./src/structures.ts", "./places": "./src/places.ts" },
+  "exports": { ".": "./src/index.ts", "./structures": "./src/structures.ts", "./places": "./src/places.ts", "./fixes": "./src/fixes.ts", "./essai": "./src/neurone/essai.ts" },
   "dependencies": { "@neuromiwa/engine": "workspace:*", "@neuromiwa/sim": "workspace:*", "three": "0.188.0" }
 }

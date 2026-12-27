@@ -1,5 +1,6 @@
 // Où poser les icônes d'information : sur leur élément, du bon côté du miroir, sans se chevaucher ni couvrir la poignée. Calcul pur, en points d'écran.
 import type { Demande, Place } from '@neuromiwa/engine';
+import { placeSurImage } from '@neuromiwa/scenes/fixes';
 import { PLACES } from '@neuromiwa/scenes/places';
 
 export interface Ancre extends Demande, Place { // les deux icônes d'une comparaison portent le même nom : « id »
@@ -68,8 +69,10 @@ export function placerReperes(ancres: readonly (Ancre | null)[], zone: Zone): re
   });
 }
 
-// Sans modèle 3D, l'image fixe a le même cadrage : les comparaisons gardent leur place. Une structure n'y est pas dessinée, son icône va au centre.
+// Sans modèle 3D, l'image fixe a le même cadrage : les comparaisons gardent leur place, et une structure a la sienne sur sa propre image. Sinon, son icône va au centre.
 export function ancreSansScene(scene: string, { id, face }: Demande, largeur: number, hauteur: number): Place {
+  const surImage = face === 'cerveau' ? placeSurImage(scene, id, largeur, hauteur) : null;
+  if (surImage) return surImage;
   const { x, y } = PLACES[scene]?.[id]?.[face] ?? { x: 0, y: 0 };
   const demi = Math.min(largeur, hauteur) / 2;
   return { x: 0.5 + (x * demi) / largeur, y: 0.5 - (y * demi) / hauteur };

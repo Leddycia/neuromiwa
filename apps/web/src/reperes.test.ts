@@ -1,4 +1,5 @@
 import { LANGUES } from '@neuromiwa/content';
+import { placeSurImage } from '@neuromiwa/scenes/fixes';
 import { PLACES } from '@neuromiwa/scenes/places';
 import { STRUCTURES } from '@neuromiwa/scenes/structures';
 import { describe, expect, it } from 'vitest';
@@ -78,10 +79,14 @@ describe('place des comparaisons', () => {
       for (const { id } of monde.comparaisons) expect(STRUCTURES[scene]?.some((s) => s.id === id)).toBe(false); // un nom ne désigne qu'une chose
     }
   });
-  it('sans 3D, une comparaison garde sa place et une structure va au centre de l’image', () => {
+  it('sans 3D, une comparaison garde sa place', () => {
     const neurone = PLACES.cerveau?.neurone?.cerveau;
     if (!neurone) throw new Error('Place absente');
     expect(ancreSansScene('cerveau', { id: 'neurone', face: 'cerveau' }, 400, 800)).toEqual({ x: 0.5 + neurone.x / 2, y: 0.5 - neurone.y / 4 });
-    expect(ancreSansScene('cerveau', { id: 'thalamus-droit', face: 'cerveau' }, 400, 800)).toEqual({ x: 0.5, y: 0.5 });
+  });
+  it('sans 3D, l’icône d’une structure est posée sur elle, dans son image', () => {
+    expect(ancreSansScene('cerveau', { id: 'thalamus-droit', face: 'cerveau' }, 384, 832)).toEqual(placeSurImage('cerveau', 'thalamus-droit', 384, 832));
+    expect(ancreSansScene('cerveau', { id: 'thalamus-droit', face: 'machine' }, 384, 832)).toEqual({ x: 0.5, y: 0.5 }); // la face machine n'a pas cette image
+    expect(ancreSansScene('cerveau', { id: 'inconnue', face: 'cerveau' }, 384, 832)).toEqual({ x: 0.5, y: 0.5 });
   });
 });

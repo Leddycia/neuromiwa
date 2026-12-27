@@ -1,0 +1,286 @@
+{
+ "cerveau": {
+  "hippocampe-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5954
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.532
+   }
+  },
+  "hippocampe-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5963
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5323
+   }
+  },
+  "amygdale-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.552
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5173
+   }
+  },
+  "amygdale-droite": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5525
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5175
+   }
+  },
+  "thalamus-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5698
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5233
+   }
+  },
+  "thalamus-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5635
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5212
+   }
+  },
+  "noyau-caude-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5864
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5289
+   }
+  },
+  "noyau-caude-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5825
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5276
+   }
+  },
+  "putamen-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5838
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.528
+   }
+  },
+  "putamen-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5744
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5249
+   }
+  },
+  "pallidum-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5446
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5148
+   }
+  },
+  "pallidum-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5403
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5134
+   }
+  },
+  "noyau-accumbens-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5385
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5128
+   }
+  },
+  "noyau-accumbens-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5372
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5124
+   }
+  },
+  "ventricule-lateral-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.6286
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5434
+   }
+  },
+  "ventricule-lateral-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.6363
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5461
+   }
+  },
+  "troisieme-ventricule": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5624
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5208
+   }
+  },
+  "quatrieme-ventricule": {
+   "large": {
+    "x": 0.5,
+    "y": 0.574
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5247
+   }
+  },
+  "hemisphere-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.7167
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.6058
+   }
+  },
+  "hemisphere-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.7233
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.6089
+   }
+  },
+  "cervelet-gauche": {
+   "large": {
+    "x": 0.5,
+    "y": 0.6561
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.553
+   }
+  },
+  "cervelet-droit": {
+   "large": {
+    "x": 0.5,
+    "y": 0.6543
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5523
+   }
+  },
+  "tronc-cerebral": {
+   "large": {
+    "x": 0.5,
+    "y": 0.6424
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5482
+   }
+  }
+ },
+ "neurone": {
+  "corps-cellulaire": {
+   "large": {
+    "x": 0.5,
+    "y": 0.7189
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.6091
+   }
+  },
+  "dendrites": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "epines": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "axone": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "gaine": {
+   "large": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "etroite": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  }
+ }
+}
