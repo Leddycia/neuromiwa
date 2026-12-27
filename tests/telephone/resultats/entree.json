@@ -1,73 +1,73 @@
 {
-  "quand": "2026-12-24T00:53:31.132Z",
+  "quand": "2026-12-27T14:46:17.286Z",
   "modele": "SM-A165M",
-  "android": "16",
+  "android": "17",
   "couches": [
     {
       "ou": "Préparation, tête immobile",
-      "secondes": 0.3,
-      "i/s moyen": 40.7,
-      "pire image (ms)": 50,
-      "temps sous 30 i/s (%)": 17
+      "secondes": 0.8,
+      "i/s moyen": 20.9,
+      "pire image (ms)": 200,
+      "temps sous 30 i/s (%)": 67.6
     },
     {
       "ou": "Tête",
-      "secondes": 4,
-      "i/s moyen": 60,
-      "pire image (ms)": 17,
-      "temps sous 30 i/s (%)": 0
-    },
-    {
-      "ou": "Cuir chevelu",
       "secondes": 4,
       "i/s moyen": 59.7,
       "pire image (ms)": 33,
       "temps sous 30 i/s (%)": 0
     },
     {
+      "ou": "Cuir chevelu",
+      "secondes": 4,
+      "i/s moyen": 60,
+      "pire image (ms)": 17,
+      "temps sous 30 i/s (%)": 0
+    },
+    {
       "ou": "Os du crâne",
       "secondes": 4,
       "i/s moyen": 59.2,
-      "pire image (ms)": 33,
-      "temps sous 30 i/s (%)": 0
+      "pire image (ms)": 50,
+      "temps sous 30 i/s (%)": 1.3
     },
     {
       "ou": "Dure-mère",
       "secondes": 3,
-      "i/s moyen": 57,
+      "i/s moyen": 53.7,
       "pire image (ms)": 33,
       "temps sous 30 i/s (%)": 0
     },
     {
       "ou": "Arachnoïde et liquide",
       "secondes": 2,
-      "i/s moyen": 46.6,
+      "i/s moyen": 43.5,
       "pire image (ms)": 50,
-      "temps sous 30 i/s (%)": 2.5
+      "temps sous 30 i/s (%)": 5
     },
     {
       "ou": "Cortex",
       "secondes": 4,
-      "i/s moyen": 47.6,
+      "i/s moyen": 41.4,
       "pire image (ms)": 50,
-      "temps sous 30 i/s (%)": 2.5
+      "temps sous 30 i/s (%)": 12.6
     }
   ],
   "ondes": {
     "rendu": "WebGL 2",
     "triangles": 149100,
     "finesse": 1.25,
-    "i/s moyen": 59,
+    "i/s moyen": 52.9,
     "i/s médian": 59.9,
-    "i/s, 5 % les plus lentes": 59.5,
+    "i/s, 5 % les plus lentes": 29.9,
     "pire image (ms)": 50,
-    "temps sous 30 i/s (%)": 0.5
+    "temps sous 30 i/s (%)": 1.5
   },
   "miroir": {
     "rendu": "WebGL 2",
     "triangles": 149100,
     "finesse": 1.25,
-    "i/s moyen": 59.6,
+    "i/s moyen": 57.3,
     "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 59.5,
     "pire image (ms)": 33,
@@ -77,41 +77,41 @@
     "rendu": "WebGL 2",
     "triangles": 173187,
     "finesse": 1.25,
-    "i/s moyen": 58.4,
+    "i/s moyen": 54.4,
     "i/s médian": 59.9,
-    "i/s, 5 % les plus lentes": 59.5,
-    "pire image (ms)": 83,
-    "temps sous 30 i/s (%)": 1.7
+    "i/s, 5 % les plus lentes": 30,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 4
   },
   "impulsion": {
     "rendu": "WebGL 2",
     "triangles": 173187,
     "finesse": 1.25,
-    "i/s moyen": 60,
+    "i/s moyen": 59.9,
     "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 59.5,
-    "pire image (ms)": 17,
+    "pire image (ms)": 33,
     "temps sous 30 i/s (%)": 0
   },
   "miroirNeurone": {
     "rendu": "WebGL 2",
     "triangles": 173187,
     "finesse": 1.25,
-    "i/s moyen": 60,
+    "i/s moyen": 59.4,
     "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 59.5,
-    "pire image (ms)": 17,
+    "pire image (ms)": 33,
     "temps sous 30 i/s (%)": 0
   },
   "remontee": {
     "rendu": "WebGL 2",
     "triangles": 149100,
     "finesse": 1.25,
-    "i/s moyen": 57.2,
+    "i/s moyen": 44.8,
     "i/s médian": 59.9,
-    "i/s, 5 % les plus lentes": 59.5,
-    "pire image (ms)": 33,
-    "temps sous 30 i/s (%)": 0
+    "i/s, 5 % les plus lentes": 29.9,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 7
   },
-  "chaleur": 35.8
+  "chaleur": 38
 }

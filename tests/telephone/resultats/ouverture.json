@@ -1,0 +1,63 @@
+{
+  "quand": "2026-12-27T14:45:45.893Z",
+  "modele": "SM-A165M",
+  "android": "17",
+  "lignes": [
+    {
+      "debit": "câble USB",
+      "echelle": "synapse",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 1,
+      "reçu (Mo)": 1.19
+    },
+    {
+      "debit": "câble USB",
+      "echelle": "neurone",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 0.9,
+      "reçu (Mo)": 1.88
+    },
+    {
+      "debit": "câble USB",
+      "echelle": "synapse",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 0.9,
+      "reçu (Mo)": 1.19
+    },
+    {
+      "debit": "câble USB",
+      "echelle": "neurone",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 1.2,
+      "reçu (Mo)": 1.88
+    },
+    {
+      "debit": "4G, 9 Mbit/s",
+      "echelle": "synapse",
+      "page visible (s)": 0.3,
+      "3D prête (s)": 2.6,
+      "reçu (Mo)": 1.19
+    },
+    {
+      "debit": "4G, 9 Mbit/s",
+      "echelle": "neurone",
+      "page visible (s)": 0.3,
+      "3D prête (s)": 3.6,
+      "reçu (Mo)": 1.88
+    },
+    {
+      "debit": "4G, 9 Mbit/s",
+      "echelle": "synapse",
+      "page visible (s)": 0.3,
+      "3D prête (s)": 2.7,
+      "reçu (Mo)": 1.19
+    },
+    {
+      "debit": "4G, 9 Mbit/s",
+      "echelle": "neurone",
+      "page visible (s)": 0.3,
+      "3D prête (s)": 3.2,
+      "reçu (Mo)": 1.88
+    }
+  ]
+}

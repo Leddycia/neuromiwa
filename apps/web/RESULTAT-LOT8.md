@@ -1,6 +1,6 @@
 # Lot 8 : la synapse
 
-**26/12/2026. Réussi sur ordinateur.** Pas encore mesuré sur le vrai Galaxy A16.
+**26/12/2026. Réussi sur ordinateur.** [Mesuré sur le vrai Galaxy A16](../../tests/telephone/RESULTAT.md) le 27/12/2026 : 41,7 images par seconde au plus bas, pour un critère de 30. Quand le téléphone est très chaud, il descend entre 21 et 31.
 
 ![Du neurone à la synapse, sur ordinateur](preuves/lot8-plongee.jpg)
 ![La même visite, au format téléphone](preuves/lot8-telephone.jpg)
@@ -63,7 +63,7 @@ Le sixième point est laissé tel quel : le compteur de téléchargement garde l
 
 ## Ce qui n'est pas prouvé
 
-- **Le vrai Galaxy A16** : ni la fluidité, ni le temps d'ouverture n'y ont été mesurés.
+- **Le vrai Galaxy A16 dans la durée** : la synapse n'y a pas été mesurée téléphone froid, ni pendant dix minutes d'affilée.
 - **Le pincement** pour plonger n'a pas été essayé avec de vrais doigts.
 - Seul Chrome a été essayé.
 - Une fois, le contrôle des types est resté bloqué pendant une construction, sur ce PC presque à court de mémoire. Cause non établie, non reproduite depuis.

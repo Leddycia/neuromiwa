@@ -1,4 +1,4 @@
-# Le Galaxy A16 : réussi, du lot 2 au lot 7
+# Le Galaxy A16 : réussi du lot 2 au lot 7, à confirmer pour la synapse
 
 Mesuré le 23/12/2026 sur le vrai téléphone : SM-A165M, Android 16, Chrome 159, 4 Go de mémoire annoncés, branché en USB.
 
@@ -6,13 +6,60 @@ Mesuré le 23/12/2026 sur le vrai téléphone : SM-A165M, Android 16, Chrome 159
 
 ![Le site sur l'A16, dehors puis dans le tissu](resultats/preuve.jpg)
 
+Les captures de cette page ont été refaites le 27/12/2026 : elles montrent le site de ce jour.
+
+## Jusqu'à la synapse (lot 8)
+
+Mesuré le 27/12/2026, même téléphone, passé entre-temps à Android 17, réglage automatique : WebGL 2, finesse 1,25, 185 113 triangles. **Critère : 30 images par seconde partout.** Obtenu : 41,7 au plus bas, batterie à 37,9 °C. **Très chaud, le téléphone passe sous ce critère** (voir plus bas).
+
+![La synapse, l'impulsion et le miroir, photographiés sur l'A16](resultats/preuve-synapse.jpg)
+
+| Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
+|---|---|---|---|
+| Plongée depuis le neurone | 45,4 | 50 ms | 9 % |
+| Face à la synapse | 42,7 | 50 ms | 3,1 % |
+| Impulsion, 3 premières secondes | 41,7 | 50 ms | 1,7 % |
+| Impulsion, 8 secondes suivantes | 42,3 | 50 ms | 3,7 % |
+| Miroir ouvert | 55,1 | 33 ms | 0 % |
+| Remontée au neurone | 56,4 | 33 ms | 0 % |
+
+Temps d'ouverture, sans rien en mémoire, deux essais chacun. La 4G est imitée par Chrome : 9 Mbit/s et 85 ms d'attente.
+
+| Page ouverte directement | Reçu | Texte visible | 3D prête, par câble | 3D prête, en 4G imitée |
+|---|---|---|---|---|
+| Synapse | 1,19 Mo | 0,2 à 0,3 s | 0,9 à 1 s | 2,6 à 2,7 s |
+| Neurone | 1,88 Mo | 0,2 à 0,3 s | 0,9 à 1,2 s | 3,2 à 3,6 s |
+
+### Quand le téléphone est très chaud
+
+Après plusieurs minutes de mesures, la surface était à 45 °C environ et Android bridait le téléphone (état « sévère »). Six secondes face à la synapse, trois fois par version, en alternance :
+
+| | Ce lot | Version complète, avec les images sans 3D et la carte « femmes et hommes » |
+|---|---|---|
+| Batterie de 38,3 à 38,5 °C, finesse 1,25 | 29,7 à 30,7 | 25,8 à 29,9 |
+| Batterie à 39,7 °C, finesse baissée à 1 par le site | 20,9 à 21,1 | 20,8 à 21 |
+
+Les deux versions se tiennent de près. Une partie de la chaleur venait de l'outil : entre deux mesures, Chrome restait devant, sur un ancien onglet du site qui continuait de s'animer. L'outil revient maintenant à l'écran d'accueil.
+
+### La visite complète, refaite le même jour
+
+Batterie à 38 °C, contre 35,8 °C le 23/12/2026. En moyenne, tout reste au-dessus de 30 images par seconde, sauf la préparation : 0,8 seconde, tête immobile.
+
+| Moment | 23/12/2026 | 27/12/2026 |
+|---|---|---|
+| Arachnoïde et liquide | 46,6 | 43,5 |
+| Arrivée au cortex | 47,6 | 41,4 |
+| Cerveau avec les ondes | 59 | 52,9 |
+| Plongée vers le neurone | 58,4 | 54,4 |
+| Remontée au cerveau | 57,2 | 44,8 |
+
+La baisse peut venir de la chaleur, d'Android 17 ou des changements du site : rien ne permet encore de trancher.
+
 ## De la peau au neurone (lots 5, 6 et 7)
 
 Mesuré le 23/12/2026 au soir, même téléphone, réglage automatique : WebGL 2, finesse 1,25, 149 100 triangles pour le cerveau et 173 187 pour le neurone. **Critère : 30 images par seconde partout.** Obtenu : 46,6 au plus bas.
 
 ![Le cerveau, le miroir, le tissu, le neurone et son miroir, photographiés sur l'A16](resultats/preuve-neurone.jpg)
-
-Le bas des captures de cette page est coupé.
 
 | Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
 |---|---|---|---|
@@ -84,6 +131,8 @@ La règle d'échelle passait sur le bouton « Structures » dès que le bouton d
 
 ## Pas encore prouvé
 
+- La synapse, téléphone froid, et pendant dix minutes d'affilée.
+- La version complète, téléphone froid : elle n'a été mesurée que très chaude.
 - Pendant la seconde de préparation de la première visite, il reste deux images longues, de 0,3 à 0,5 s. La tête est immobile à ce moment-là.
 - Les dix minutes d'affilée datent d'avant l'entrée et le neurone. Le parcours complet a été mesuré sur deux minutes.
 - Sans gyroscope, tourner sur soi avec le téléphone bien droit ne bouge pas le cerveau. Seul le fait de le pencher compte.
@@ -97,8 +146,12 @@ Site construit et servi (`pnpm build`, `pnpm servir`), téléphone branché, dé
 
 - `node tests/telephone/mesurer.mjs entree` : 2 minutes environ. L'entrée couche par couche, les ondes, le miroir ouvert, puis la plongée jusqu'au neurone et le retour : à refaire à chaque nouvelle échelle.
 - `node tests/telephone/mesurer.mjs neurone` : 1 minute environ. La seconde moitié seulement, du tissu au neurone.
+- `node tests/telephone/mesurer.mjs synapse` : 1 minute environ. Du neurone à la synapse, l'impulsion, le miroir, puis le retour.
+- `node tests/telephone/mesurer.mjs ouverture` : 1 minute environ. Le temps d'ouverture des pages de la synapse et du neurone, par câble puis en 4G imitée.
 - `node tests/telephone/mesurer.mjs capteurs` : 15 secondes environ.
 - `node tests/telephone/mesurer.mjs matrice` : 3 minutes environ.
 - `node tests/telephone/mesurer.mjs duree 600` : 10 minutes.
 
-L'outil ouvre son propre onglet dans Chrome et le referme. Il ne touche pas aux autres.
+Partir d'un téléphone froid : une batterie à plus de 38 °C fausse les chiffres.
+
+L'outil ouvre son propre onglet dans Chrome, le referme, puis revient à l'écran d'accueil. Il ne touche pas aux autres onglets.
