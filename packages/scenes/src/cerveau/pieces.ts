@@ -2,7 +2,7 @@
 import {
   Box3, Color, Mesh, MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, Vector3, type Group, type Intersection, type NodeMaterial, type Object3D, type Raycaster,
 } from 'three/webgpu';
-import { float, normalView, positionViewDirection, positionWorld, uniform, vertexColor } from 'three/tsl';
+import { mix, vec3, float, normalView, positionViewDirection, positionWorld, uniform, vertexColor } from 'three/tsl';
 import type { Contexte } from '@neuromiwa/engine';
 import type { Decor } from './decor';
 import { COULEUR_ONDE, profil } from './lueur';
@@ -11,6 +11,7 @@ import LISTE from './pieces.json';
 
 const ORDRE_FANTOME = 5;
 const ECLAT_CHOISI = 0.16;
+const CLARTE_ISOLEE = 0.55;
 const FORCE_ONDE = 0.42;
 const OMBRE_ONDE = 0.72;
 const PASSAGE_S = 4.5; // une onde traverse la structure choisie, puis un repos
@@ -42,8 +43,10 @@ function peau(reglages: Reglages, decor: Decor): NodeMaterial {
   const matiere = new MeshPhysicalNodeMaterial({ fog: false, roughness: 0.44, clearcoat: 0.4, clearcoatRoughness: 0.35 });
   const plis = vertexColor().r; // les creux restent sombres : l'onde dessine les plis
   const onde = decor.ondes.force(positionWorld);
+  // Isolée, une pièce n'est plus dans l'ombre de ses voisines : sinon le tronc cérébral et le haut du cervelet restent presque noirs.
+  const isolee = uniform(0).onObjectUpdate(({ object }) => ((reglages.get(object) ?? NEUTRE).eclat > 0 ? CLARTE_ISOLEE : 0));
   // Sous l'onde, le rose s'efface : sinon le bleu vire au mauve.
-  matiere.colorNode = decor.chairDuBord(vertexColor().rgb.mul(couleurDe(reglages))).mul(onde.mul(OMBRE_ONDE).oneMinus());
+  matiere.colorNode = decor.chairDuBord(mix(vertexColor().rgb, vec3(1), isolee).mul(couleurDe(reglages))).mul(onde.mul(OMBRE_ONDE).oneMinus());
   matiere.maskNode = decor.devant;
   matiere.emissiveNode = decor.lueurDuBord.add(COULEUR_ONDE.mul(onde.mul(plis).mul(plis).mul(FORCE_ONDE)));
   return matiere;

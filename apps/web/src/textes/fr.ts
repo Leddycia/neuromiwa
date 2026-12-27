@@ -24,8 +24,11 @@ export const fr = {
     somme: 'Une entrée seule s’efface vite. Rapprochées, elles s’additionnent : dans cette simulation, trois suffisent pour franchir le seuil.',
     impulsion: 'Vos entrées se sont additionnées jusqu’au seuil. Le neurone déclenche alors une impulsion, presque toujours de la même force, puis il lui faut un court repos avant de répondre de nouveau.',
   } as Readonly<Record<string, string>>,
-  traversee: { titre: 'Introduction', avertissement: 'Vous allez entrer dans un cerveau humain.', entrer: 'Entrer', passer: 'Passer l’introduction', revoir: 'Revoir l’introduction', schematique: 'Dessin schématique', mesure: 'Forme tirée d’une IRM', source: 'Source', charge: 'Chargement du cerveau…' },
+  traversee: { titre: 'Introduction', avertissement: 'Vous allez entrer dans un cerveau humain.', entrer: 'Entrer', passer: 'Passer l’introduction', revoir: 'Revoir l’introduction', schematique: 'Dessin schématique', mesure: 'Forme tirée d’une IRM', source: 'Source', charge: 'Chargement du cerveau…', suivante: 'Couche suivante', visiter: 'Commencer la visite' },
   vues: { titre: 'Vues', droite: 'Droite', gauche: 'Gauche', avant: 'Avant', dessus: 'Dessus', dessous: 'Dessous' },
+  // Sans 3D : la courbe du neurone et l’image de la structure choisie.
+  essai: { titre: 'Tension électrique du neurone', repos: 'Repos', entrees: 'Entrées', duree: '1 ms', note: 'Courbe calculée avec les équations de Hodgkin et Huxley (1952), établies sur l’axone géant du calmar.' },
+  images: { cerveau: 'Emplacement dans le cerveau : {nom}', neurone: 'Emplacement dans le neurone : {nom}' } as Readonly<Record<string, string>>,
   langues: 'Langue',
   regle: 'Échelle',
   signaux: { cerveau: 'Signaux présentés au ralenti', neurone: 'Signaux 1 000 fois plus lents' } as Readonly<Record<string, string>>,

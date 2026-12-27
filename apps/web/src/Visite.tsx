@@ -4,18 +4,23 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import type { Langue } from '@neuromiwa/content';
 import type { Demande, Vue } from '@neuromiwa/engine';
 import { demanderInclinaison, ecouterInclinaison, NEUTRE } from '@neuromiwa/engine/inclinaison';
+import { aSonImage } from '@neuromiwa/scenes/fixes';
 import { Carte, Comparaison, Liste, Miroir, Regle, Reperes, type Repere } from '@neuromiwa/ui';
 import { adresse, lirePoint, lireScene } from './adresses';
 import { ANCRE_MIROIR, basculerMiroir, useMiroir } from './ancre';
+import { Courbe } from './Courbe';
 import { detailsDe } from './details';
 import { useEcran } from './ecran';
 import { EnTete } from './EnTete';
+import { Cadre, Image, ImageFixe } from './ImageFixe';
 import type { Mondes } from './mondes';
 import { nombre } from './nombre';
 import { PanneauReglages } from './PanneauReglages';
 import { changer, useCalme, usePenchable, usePreferences } from './preferences';
 import type { Textes } from './textes';
 import { Traversee } from './Traversee';
+import { useEntreeFixe } from './useEntreeFixe';
+import { useEssai } from './useEssai';
 import { useMoteur } from './useMoteur';
 import { useReperes } from './useReperes';
 import { useTraversee } from './useTraversee';
@@ -28,6 +33,7 @@ export interface ProprietesVisite {
   readonly preversion: boolean;
 }
 const VERS: Readonly<Record<string, string>> = { cerveau: 'neurone', neurone: 'cerveau' }; // l'échelle voisine, et le bouton qui y mène
+const A_COURBE = 'neurone'; // l'échelle dont le geste se fait aussi sans 3D
 const AVIS_MS = 9000;
 const TITRE_MS = 3000; // le temps que la caméra arrive
 const AUCUN: readonly Repere[] = [];
@@ -90,7 +96,10 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
     scene, image, calme, essais: preversion, entree: traversee === 'inconnue' ? traversee : enTraversee, surToucher: toucher, surEchec: resterIci, surSeuil: choisirScene, surFinEntree: finir,
   });
   useEffect(() => { if (traversee === 'cours') moteur?.commencer(); else if (traversee === null) moteur?.passer(); }, [moteur, traversee]);
-  const sansEntree = phase === 'panne' || phase === 'texte' || (phase === 'prete' && moteur?.aEntree === false);
+  const sansModele = phase === 'texte' || phase === 'panne';
+  const entreeFixe = useEntreeFixe(couches, sansModele && traversee === 'cours', finir);
+  const essai = useEssai(sansModele && scene === A_COURBE);
+  const sansEntree = phase === 'panne' || (phase === 'prete' && moteur?.aEntree === false); // en texte seul, elle se fait en images ; après une panne, seulement si on demande à la revoir
   useEffect(() => { if (sansEntree) abandonner(); }, [sansEntree, abandonner]);
   const venaitDEntrer = useRef(false);
   useEffect(() => { // l'entrée finie, le clavier arrive sur la visite
@@ -102,7 +111,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
     if (sceneAvant.current !== scene && document.activeElement === document.body) commandes.current?.focus({ preventScroll: true });
     sceneAvant.current = scene;
   }, [scene]);
-  const revoirEntree = (): void => { setReglagesOuverts(false); setListeOuverte(false); choisir(null); basculerMiroir(false); revoir(); relancer(); };
+  const revoirEntree = (): void => { setReglagesOuverts(false); setListeOuverte(false); choisir(null); basculerMiroir(false); revoir(); if (!sansModele) relancer(); };
   useEffect(() => { moteur?.choisir(point); }, [moteur, point]);
   useEffect(() => { moteur?.couper(part.current); }, [moteur]); // le miroir a pu bouger pendant le chargement
   const proposerInclinaison = penchable && !calme;
@@ -149,6 +158,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
   })), [fiches, langue, scene, structures]);
   const fiche = fiches.find((f) => f.id === point);
   const structure = structures.find((s) => s.id === point);
+  const texteImage = (textes.images[scene] ?? '{nom}').replace('{nom}', fiche?.nom ?? '');
   const nomPage = fiche?.nom ?? textes.scenes[scene] ?? scene;
   const prete = phase === 'prete' && moteur !== null && !enTraversee;
   const suite = point ? suites[point] : undefined;
@@ -177,7 +187,11 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
   }, [nomPage, enPassage, phase]);
   const action = textes.actions[scene]; // le geste propre à cette échelle
   const placeLibre = !parIcone || (!comparaison && !ficheLue && reperes.length === 0); // sur téléphone, elle ne couvre ni carte ni icône
-  const explication = prete && lieu && placeLibre ? textes.explications[lieu] : undefined; // ce que le visiteur vient de déclencher
+  const envoyer = (): void => { if (parIcone && point) choisir(null); essai.envoyer(); }; // sur téléphone, l'icône de la structure laisse sa place à la courbe
+  const courbePossible = sansModele && scene === A_COURBE && (!parIcone || (!miroir && !ficheLue)); // sans 3D, la réponse se lit sur la courbe : pas de geste sans elle
+  const agir = prete ? moteur.agir : courbePossible ? envoyer : undefined;
+  const declenche = prete ? lieu : essai.lieu;
+  const explication = declenche && placeLibre ? textes.explications[declenche] : undefined; // ce que le visiteur vient de déclencher
   const voisine = VERS[scene];
   const passage = voisine && connues.includes(voisine) && (action !== undefined || dedans || enPassage || !prete) ? textes.passages[scene] : undefined; // du cerveau, on plonge depuis l'intérieur
   const volets = suite ? [
@@ -189,6 +203,8 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
 
   return (
     <div className="visite" data-phase={phase} data-ecran={ecran ?? undefined} data-miroir={miroir} data-carte={Boolean(ficheLue ?? comparaison)} data-liste={listeOuverte} data-inclinable={resteAActiver} data-scene={scene} data-dedans={dedans} data-face={comparaisons.length > 0} data-traversee={traversee ?? undefined} data-moteur={moteur !== null}>
+      {entreeFixe ? <ImageFixe nom={`entree-${entreeFixe.couche.id}`} texte="" /> : sansModele && fiche && aSonImage(scene, fiche.id) ? <ImageFixe nom={`${scene}-${fiche.id}`} texte={texteImage} titre={textes.reglages.source} /> : null}
+      {fiche && aSonImage(scene, fiche.id) ? <noscript><Cadre titre={textes.reglages.source}><Image nom={`${scene}-${fiche.id}`} texte={texteImage} /></Cadre></noscript> : null}
       <div className="face-machine" aria-hidden="true" />
       <div className="toile" ref={conteneur} aria-hidden="true" onPointerDown={() => { setListeOuverte(false); }} />
       {comparaisons.length > 0 && !enTraversee ? <Miroir ouvert={miroir} calme={calme} nom={textes.miroir.poignee} valeur={textes.miroir.valeur} cerveau={textes.miroir.cerveau} machine={textes.miroir.machine} surChanger={deplacerMiroir} /> : null}
@@ -197,12 +213,13 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
         lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : lieu ?? 'attente') : phase] ?? ''} surReglages={() => { setReglagesOuverts(true); }} />
       <main className="commandes" ref={commandes} tabIndex={-1}>
         {enTraversee ? (
-          <Traversee textes={textes} enCours={traversee === 'cours'} couche={couches.find((c) => c.id === etape)} attente={phase === 'attente'} surEntrer={entrer} surPasser={finir} />
+          <Traversee textes={textes} enCours={traversee === 'cours'} couche={entreeFixe?.couche ?? couches.find((c) => c.id === etape)} attente={phase === 'attente'} suivante={entreeFixe ?? undefined} surEntrer={entrer} surPasser={finir} />
         ) : <>
         {action ? <div className="explication" aria-live="polite">{explication ? <p>{explication}</p> : null}</div> : null}
+        {essai.serie && essai.reponse && placeLibre ? <Courbe serie={essai.serie} reponse={essai.reponse} textes={textes.essai} ralenti={textes.signaux[scene]} /> : null}
         {parIcone ? echelle : null}
         <div className="rang">
-          {prete && action ? <button type="button" className="principal" onClick={moteur.agir}>{action}</button> : null}
+          {action && agir ? <button type="button" className="principal" onClick={agir}>{action}</button> : null}
           {prete && !action && moteur.peutEntrer() ? (
             <button type="button" className="principal" onClick={() => { if (point) choisir(null); moteur.choisir(null); moteur.regarder(dedans ? 'depart' : 'entree'); }}>
               {dedans ? textes.boutons.sortir : textes.boutons.entrer}
@@ -211,7 +228,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
           {voisine && passage ? (
             <a key={voisine} className="bouton" href={adresse(langue, voisine)} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); choisirScene(voisine); }}>{passage}</a>
           ) : null}
-          {phase === 'panne' || phase === 'texte' ? (
+          {sansModele ? (
             <button type="button" onClick={() => { if (phase === 'texte') changer({ image: 'legere' }); else relancer(); }}>{textes.boutons.charger3d}</button>
           ) : null}
           {comparaisons.length > 0 ? (

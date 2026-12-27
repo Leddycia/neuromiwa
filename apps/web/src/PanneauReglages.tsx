@@ -39,7 +39,7 @@ export function PanneauReglages({ langue, scene, chemin, ancre, textes, ouvert, 
       <Choix nom="image" legende={t.image} valeur={image} options={IMAGES.map((valeur) => ({ valeur, texte: t[valeur] }))} surChanger={(v) => { changer({ image: v }); }} />
       <Choix<Mouvement> nom="mouvement" legende={t.mouvement} valeur={mouvement} surChanger={(v) => { changer({ mouvement: v }); }}
         options={[{ valeur: 'appareil', texte: t.selonAppareil }, { valeur: 'reduit', texte: t.reduit }]} />
-      {surRevoir && image !== 'texte' ? <p><button type="button" onClick={surRevoir}>{textes.traversee.revoir}</button></p> : null}
+      {surRevoir ? <p><button type="button" onClick={surRevoir}>{textes.traversee.revoir}</button></p> : null}
       <h3>{t.source}</h3>
       <p>{t.credits[scene]}</p>
       {origine ? <ul className="sources">{origine.map((o) => <li key={o.lien}><a href={o.lien} target="_blank" rel="noopener noreferrer">{o.texte}</a></li>)}</ul> : null}

@@ -477,6 +477,864 @@
         "neurone artificiel, sans interface"
       ],
       "statut": "affichée avant la 3D du neurone"
+    },
+    {
+      "id": "legere-cerveau-hippocampe-gauche",
+      "fichier": "assets/legere/cerveau-hippocampe-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 63238,
+      "sha256": "d633c3af39ff6b5512268d510e79b2615f811f5a41dc8877a6b53ec231c34c53",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « hippocampe-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-hippocampe-droit",
+      "fichier": "assets/legere/cerveau-hippocampe-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 65578,
+      "sha256": "bb7463f32d607a13f87439b1f16b4239b9fe367f95caf4b746f7c9ce47c2c286",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « hippocampe-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-amygdale-gauche",
+      "fichier": "assets/legere/cerveau-amygdale-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 59344,
+      "sha256": "2312cb59d65c6e497499c0c40bb42c167e6366b637b35955017cf79b7f19d55c",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « amygdale-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-amygdale-droite",
+      "fichier": "assets/legere/cerveau-amygdale-droite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 61334,
+      "sha256": "0a5ab35467cba8c0db809494ed48bfdd0bca62f6c66a654a4c3d682017a9f643",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « amygdale-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-thalamus-gauche",
+      "fichier": "assets/legere/cerveau-thalamus-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 63220,
+      "sha256": "4386b1603384de97cf895b5fe78469581aec074bea6703d667c5bc4170774194",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « thalamus-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-thalamus-droit",
+      "fichier": "assets/legere/cerveau-thalamus-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 64980,
+      "sha256": "4cb887b4533d8340c5f3ae9093194bc655605b57a47cb17a366660359b16fc44",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « thalamus-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-caude-gauche",
+      "fichier": "assets/legere/cerveau-noyau-caude-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 60008,
+      "sha256": "d2f6f7884adc33c6f5fae644939b5491ef28f2d232c3efb81c0b6967cc234fc0",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-caude-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-caude-droit",
+      "fichier": "assets/legere/cerveau-noyau-caude-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 61692,
+      "sha256": "24376860ff2041c98dcd54598a92b812f60b803c7909b2c14845577d7c19fc75",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-caude-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-putamen-gauche",
+      "fichier": "assets/legere/cerveau-putamen-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 56964,
+      "sha256": "1359cb09043dc403c867af4c5f75b6d4a028e53fd38c0d9c02f4d1b6d7cff2f3",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « putamen-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-putamen-droit",
+      "fichier": "assets/legere/cerveau-putamen-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 59080,
+      "sha256": "d9025a1231b2f3c8c903f0e19a7abaac09487940d3f2792f45d64b8d0e9a1797",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « putamen-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-pallidum-gauche",
+      "fichier": "assets/legere/cerveau-pallidum-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 59528,
+      "sha256": "b9f9dac0650e481059a4e29852945b07ad2ca95734372fbc370884ec3fa437e9",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « pallidum-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-pallidum-droit",
+      "fichier": "assets/legere/cerveau-pallidum-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 62062,
+      "sha256": "28c22ece4545e6dc9f9ec9e2203f03b8d5e86be5ff39c377545a1a13fa2b6975",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « pallidum-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-accumbens-gauche",
+      "fichier": "assets/legere/cerveau-noyau-accumbens-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 61126,
+      "sha256": "9f6210f981bfe90029e02d801b05832189e4cdd6790c642022659f23f3764dd7",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-accumbens-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-accumbens-droit",
+      "fichier": "assets/legere/cerveau-noyau-accumbens-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 61748,
+      "sha256": "92e74f36c7ebc6628068e5d2e1318a815beadd69eb6d96e89954e1b5e16a2ae8",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-accumbens-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-ventricule-lateral-gauche",
+      "fichier": "assets/legere/cerveau-ventricule-lateral-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 60900,
+      "sha256": "076d356dbceb1e9339224e68f6b745addfb8ef68f179c5b9059ec47e011b7683",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « ventricule-lateral-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-ventricule-lateral-droit",
+      "fichier": "assets/legere/cerveau-ventricule-lateral-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 66208,
+      "sha256": "cba8d6305e626d467446f262a2f34f08b2f5daf9764e4e965ca4572e21097d50",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « ventricule-lateral-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-troisieme-ventricule",
+      "fichier": "assets/legere/cerveau-troisieme-ventricule.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 68816,
+      "sha256": "3683132d7f2153a5b3ba229fadb09de859872231d491c267f3f7be93200706ff",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « troisieme-ventricule » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-quatrieme-ventricule",
+      "fichier": "assets/legere/cerveau-quatrieme-ventricule.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 69676,
+      "sha256": "05b6673e3551fe6e0edf96ab385a3a4db44c587e9c2c08892bc80ee9de4fa1e3",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « quatrieme-ventricule » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-hemisphere-gauche",
+      "fichier": "assets/legere/cerveau-hemisphere-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27958,
+      "sha256": "68081ebbdfd9a9ed117c924e57ecdc0d1fc349e767319ace905880f5926db65e",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « hemisphere-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-hemisphere-droit",
+      "fichier": "assets/legere/cerveau-hemisphere-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26728,
+      "sha256": "4ac2a5e5e08765c0d20d1a57d4a018089859bede07f0e7d031d712c55e5f9b08",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « hemisphere-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cervelet-gauche",
+      "fichier": "assets/legere/cerveau-cervelet-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 57540,
+      "sha256": "16e2bd44f4090eb80217ce518aea2707bf060a37f17bc80357e7fa735aeb0137",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « cervelet-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cervelet-droit",
+      "fichier": "assets/legere/cerveau-cervelet-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 59916,
+      "sha256": "c453861e3d40eb684742bdd1286482c50b3cb344ca60d4289b6f7fce4701841c",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « cervelet-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-tronc-cerebral",
+      "fichier": "assets/legere/cerveau-tronc-cerebral.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 68460,
+      "sha256": "689b4c0b1b8f566d5454c7410273538627718df0b454d778f1bb065264d2217b",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « tronc-cerebral » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-corps-cellulaire",
+      "fichier": "assets/legere/neurone-corps-cellulaire.webp",
+      "derive_de": "neurone-fin",
+      "octets": 73210,
+      "sha256": "493531d4b0e084d0a754b9def971f86f92af7f3353755cda23c3083c923ecf5d",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « corps-cellulaire » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-dendrites",
+      "fichier": "assets/legere/neurone-dendrites.webp",
+      "derive_de": "neurone-fin",
+      "octets": 94448,
+      "sha256": "afe0eba3e093ebb4e2e545c2dd0357ded66bb4e2cd44aa10ac924e93e3d61343",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « dendrites » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-epines",
+      "fichier": "assets/legere/neurone-epines.webp",
+      "derive_de": "neurone-fin",
+      "octets": 82072,
+      "sha256": "5f954ca47b176c9cd5c6a46daa3f08a826241c8f8ccd8f20e36cc2e8fa3da7e1",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « epines » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-axone",
+      "fichier": "assets/legere/neurone-axone.webp",
+      "derive_de": "neurone-fin",
+      "octets": 101360,
+      "sha256": "23f2e91a772efa0d074ab79fc6a8771bf45fefd3c65f7089f05a28f054e69fde",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « axone » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-gaine",
+      "fichier": "assets/legere/neurone-gaine.webp",
+      "derive_de": "neurone-fin",
+      "octets": 93312,
+      "sha256": "408038e1efd3aa78554ffd2c193063d6360a7ad0bbc795f6d496a23665cfc36a",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « gaine » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-peau",
+      "fichier": "assets/legere/entree-peau.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 14038,
+      "sha256": "75deff3d50ddfa4a441abb2707ecadabf2b62aa5edcb0a9f30efdd7134b1b00b",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « peau » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-os",
+      "fichier": "assets/legere/entree-os.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 19740,
+      "sha256": "c266a7da00a9bc338f9f108a9bd6c0d103b7b37de378bc2240de0ab74ecd63f4",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « os » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-dure-mere",
+      "fichier": "assets/legere/entree-dure-mere.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27682,
+      "sha256": "1983e2c0154d06d035b3c6b9eabf08ed33f227bb3384a0b29aa8e0db7d357189",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « dure-mere » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-liquide",
+      "fichier": "assets/legere/entree-liquide.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 30216,
+      "sha256": "f6acc80c1fb4e3f3c274ab0800ea4ab2de6bf8226eb10674a6c0af91c47c364f",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « liquide » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-cortex",
+      "fichier": "assets/legere/entree-cortex.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26716,
+      "sha256": "4469a0117b7ebc49ba6e788300fe6511e86a8f712d4ae61bbefd3f8bc84dd14e",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « cortex » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-hippocampe-gauche-etroite",
+      "fichier": "assets/legere/cerveau-hippocampe-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27790,
+      "sha256": "25ab3bfd709ac6ca5a63800f23d5fff4b6f8a94e2b294951087597235c90de44",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « hippocampe-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-hippocampe-droit-etroite",
+      "fichier": "assets/legere/cerveau-hippocampe-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26522,
+      "sha256": "886241914ac9ea54ba6d2c353bf67d97988f816161792ae03a7e3512cf4831c4",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « hippocampe-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-amygdale-gauche-etroite",
+      "fichier": "assets/legere/cerveau-amygdale-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27468,
+      "sha256": "dfb7d9915aad5574627c7f14aba3325e77fbd34f5aea0280dc3795c6f4bf59be",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « amygdale-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-amygdale-droite-etroite",
+      "fichier": "assets/legere/cerveau-amygdale-droite-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26472,
+      "sha256": "b4c54fb499a29efe79ca29bee82428d2baeb8d096ad0d4c7b40babb96fc39c1b",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « amygdale-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-thalamus-gauche-etroite",
+      "fichier": "assets/legere/cerveau-thalamus-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28056,
+      "sha256": "7095347d19c49672c26da4281ae53b9788d5ec7f236e76b2b05f4b6a214febb9",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « thalamus-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-thalamus-droit-etroite",
+      "fichier": "assets/legere/cerveau-thalamus-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26590,
+      "sha256": "4d289c00e9d8673049d1dcad00813cebdafeabc9212f0cd2b5e8353d6c858e9a",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « thalamus-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-caude-gauche-etroite",
+      "fichier": "assets/legere/cerveau-noyau-caude-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27768,
+      "sha256": "b311f5047ce546d56dd9e0ae4ff1ce03d34d2f6cd648851b21fa3a84bf11069d",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-caude-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-caude-droit-etroite",
+      "fichier": "assets/legere/cerveau-noyau-caude-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26528,
+      "sha256": "67ccd3f62a50a10afdf5e1370eeb40d3784e5f22ee6c0220b2d7feaa0311845d",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-caude-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-putamen-gauche-etroite",
+      "fichier": "assets/legere/cerveau-putamen-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27154,
+      "sha256": "a4b1a2b5a4968de60232f006c2ea56878b3e3092c830b878dfd38665b954ab2d",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « putamen-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-putamen-droit-etroite",
+      "fichier": "assets/legere/cerveau-putamen-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 25814,
+      "sha256": "e0b88c5bdadd414b06a1f6f4ec52b987d6ca1f3da2111fdf3093b61b65bbc7cc",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « putamen-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-pallidum-gauche-etroite",
+      "fichier": "assets/legere/cerveau-pallidum-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27622,
+      "sha256": "7279ff9a8348ee06c2e58b88992c924a835d3c57a20fb52d5286b35ac54517d1",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « pallidum-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-pallidum-droit-etroite",
+      "fichier": "assets/legere/cerveau-pallidum-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26428,
+      "sha256": "3868d759279d84ed6b394f2d7fe20e434693675b030ee644b1d50ab87782f22c",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « pallidum-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-accumbens-gauche-etroite",
+      "fichier": "assets/legere/cerveau-noyau-accumbens-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27608,
+      "sha256": "a80647630b9c23c6dc677149190461e968a09cba868f6813f39f82512361680b",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-accumbens-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-noyau-accumbens-droit-etroite",
+      "fichier": "assets/legere/cerveau-noyau-accumbens-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26508,
+      "sha256": "6820169cae709d71a6b61257b57cc0c15a0c65ccde812405d785260cf2454404",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « noyau-accumbens-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-ventricule-lateral-gauche-etroite",
+      "fichier": "assets/legere/cerveau-ventricule-lateral-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27896,
+      "sha256": "8a1e7162ad78943d4b4d034e4a7c5322a4a3e782ef7f7ea45a4722dce92f7f11",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « ventricule-lateral-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-ventricule-lateral-droit-etroite",
+      "fichier": "assets/legere/cerveau-ventricule-lateral-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26932,
+      "sha256": "913b352f4ffa15072f509a7430a48d4da571bcfdb763f4a93bab4c711dfab9e5",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « ventricule-lateral-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-troisieme-ventricule-etroite",
+      "fichier": "assets/legere/cerveau-troisieme-ventricule-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28512,
+      "sha256": "3f9ba642c2bbea07447e39a484b542bd4e506fc535f875df96183ee936747f1b",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « troisieme-ventricule » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-quatrieme-ventricule-etroite",
+      "fichier": "assets/legere/cerveau-quatrieme-ventricule-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28812,
+      "sha256": "b180d34fb44be32622ffbf29598d9ed0bc7917ec82c0ee11d5efda89419a2d20",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « quatrieme-ventricule » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-hemisphere-gauche-etroite",
+      "fichier": "assets/legere/cerveau-hemisphere-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 20354,
+      "sha256": "99f2e2134d7d6616bd6ed0a283e46a5c355be650c12493d6b65c444f03f73160",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « hemisphere-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-hemisphere-droit-etroite",
+      "fichier": "assets/legere/cerveau-hemisphere-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 18220,
+      "sha256": "d9cc0ed6f5b42a93fb6697a90aa217608e2b98453059fb0e97bade96bbdf1840",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « hemisphere-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cervelet-gauche-etroite",
+      "fichier": "assets/legere/cerveau-cervelet-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 25618,
+      "sha256": "7f0f798888bc3a7b5711dcf20aa1f9d1c452584dbc86f81b708ef8b847d00f34",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « cervelet-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cervelet-droit-etroite",
+      "fichier": "assets/legere/cerveau-cervelet-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 24520,
+      "sha256": "b2419371372b5383a022bc6e5ec26dab231d0f5c8c551354adc9abae49f0247a",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « cervelet-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-tronc-cerebral-etroite",
+      "fichier": "assets/legere/cerveau-tronc-cerebral-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28642,
+      "sha256": "9d89b2916a75cde44fad017413a193cf2ae32d9e5070eb90e6ab72ed768d3d2e",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « tronc-cerebral » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-corps-cellulaire-etroite",
+      "fichier": "assets/legere/neurone-corps-cellulaire-etroite.webp",
+      "derive_de": "neurone-fin",
+      "octets": 47494,
+      "sha256": "f408fc0eeb955c351d5a0bbebebbeef423833b98c0eeefca90786aadf31c417e",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « corps-cellulaire » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-dendrites-etroite",
+      "fichier": "assets/legere/neurone-dendrites-etroite.webp",
+      "derive_de": "neurone-fin",
+      "octets": 58034,
+      "sha256": "5356371c96ec198e3d47b9febd6fb46c417e5642352682377d2b68eeb8c0d365",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « dendrites » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-epines-etroite",
+      "fichier": "assets/legere/neurone-epines-etroite.webp",
+      "derive_de": "neurone-fin",
+      "octets": 51244,
+      "sha256": "42c8a125e241c9576d34afb3ad605c53f4dbe10809aa9b31dac23a5d41f10879",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « epines » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-axone-etroite",
+      "fichier": "assets/legere/neurone-axone-etroite.webp",
+      "derive_de": "neurone-fin",
+      "octets": 63110,
+      "sha256": "cc37788b789e91c97ecb4f48f2f5ef2327085f95fa7b19ae063ebf08c39d3b36",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « axone » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-neurone-gaine-etroite",
+      "fichier": "assets/legere/neurone-gaine-etroite.webp",
+      "derive_de": "neurone-fin",
+      "octets": 59404,
+      "sha256": "8706d4a20376fdff038e9d1c207542ac4d9454a0f00813e813463715faa936f4",
+      "licence": "CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « gaine » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-peau-etroite",
+      "fichier": "assets/legere/entree-peau-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 10512,
+      "sha256": "3c3accaeb981e99aa1c4a711c4010e8f20e8002d5d58286f9be7930afd80127c",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « peau » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-os-etroite",
+      "fichier": "assets/legere/entree-os-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 13982,
+      "sha256": "27ded23b81e6500b2c40f6a7d4e0545fb4265e2eb0b4b3c12e347c13818a93dc",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « os » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-dure-mere-etroite",
+      "fichier": "assets/legere/entree-dure-mere-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 18952,
+      "sha256": "a9843f6a7a8dbcb4033cd69abd8d3eaa1d8a8faa0cede8d4c530082ff569e7cd",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « dure-mere » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-liquide-etroite",
+      "fichier": "assets/legere/entree-liquide-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 24070,
+      "sha256": "71d7167b36cd3a4c41c2f97781fe65d9cffc11394f734eaf4d162a06df361e1d",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « liquide » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-entree-cortex-etroite",
+      "fichier": "assets/legere/entree-cortex-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 17836,
+      "sha256": "57f41dcc6b9dc3423fc2c7e1abbbfc29ac23a3786012809e3cbf386dc3c5b125",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couche « cortex » de l'entrée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
     }
   ]
 }

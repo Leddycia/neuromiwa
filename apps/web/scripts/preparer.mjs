@@ -13,9 +13,11 @@ const PUBLIES = {
 };
 
 const { assets } = JSON.parse(await readFile(path.join(RACINE, 'assets/manifest.json'), 'utf8'));
+const FIXES = { 'legere-v1': assets.filter((a) => a.id.startsWith('legere-')).map((a) => a.id) }; // les images de la version sans 3D (pipeline/legere)
+const DOSSIERS = { ...PUBLIES, ...FIXES };
 const sortie = (dossier) => path.join(RACINE, 'apps/web/public/3d', dossier);
-await Promise.all(Object.keys(PUBLIES).map((dossier) => mkdir(sortie(dossier), { recursive: true })));
-const demandes = Object.entries(PUBLIES).flatMap(([dossier, ids]) => ids.map((id) => ({ dossier, id })));
+await Promise.all(Object.keys(DOSSIERS).map((dossier) => mkdir(sortie(dossier), { recursive: true })));
+const demandes = Object.entries(DOSSIERS).flatMap(([dossier, ids]) => ids.map((id) => ({ dossier, id })));
 const tailles = await Promise.all(demandes.map(async ({ dossier, id }) => {
   const fiche = assets.find((a) => a.id === id);
   if (!fiche) throw new Error(`Absent du manifeste : ${id}`);

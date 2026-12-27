@@ -19,6 +19,11 @@
 .face-machine { position: absolute; inset: 0; background: #060d1a var(--machine) center / cover no-repeat; clip-path: inset(0 0 0 var(--part, 50%)); }
 .visite { --part: 100%; }
 .visite[data-face="false"] .face-machine { display: none; }
+/* Sans 3D : l'image de la structure choisie, ou de la couche traversée. Même cadrage que l'image générale. */
+.fixe, .fixe > div { position: absolute; inset: 0; }
+.fixe > div { opacity: 0; transition: opacity .5s; }
+.fixe > [data-arrivee="true"] { opacity: 1; }
+.fixe img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .toile { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
 .visite[data-phase="prete"] .toile { opacity: 1; }
 /* L'entrée : la tête attend sur la même image que la 3D ; ensuite, rien derrière la 3D. */
@@ -41,6 +46,26 @@
 .explication p { margin: 0; font-size: .95rem; }
 @media (min-width: 641px) { .visite[data-carte="true"] .explication { max-width: calc(100% - 336px); } } /* à côté de la carte, jamais dessous */
 @media (max-height: 480px) { .explication { position: absolute; top: 64px; right: 16px; width: 250px; } .visite[data-carte="true"] .explication { right: 352px; } .explication p { font-size: .85rem; } } /* téléphone couché : le corps du neurone reste visible */
+/* La réponse du neurone, sans 3D. */
+.courbe { width: min(30rem, 100%); margin: 0; padding: 10px 14px; border: 1px solid var(--trait); border-radius: 14px; background: var(--verre); pointer-events: none; }
+.courbe figcaption { font-size: .9rem; font-weight: 650; }
+.courbe p { margin: 0; color: var(--doux); font-size: .8rem; }
+.courbe-cadre { position: relative; height: 104px; margin: 6px 0 4px; }
+.courbe-entrees { position: relative; height: 13px; margin-bottom: 6px; } /* sous la courbe : quand chaque entrée arrive */
+@media (max-width: 640px) { .courbe-cadre { height: 84px; } }
+.courbe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.courbe path { fill: none; stroke: var(--trait-vif); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.courbe .courbe-repos { stroke-dasharray: 3 5; }
+.courbe .courbe-duree { stroke: var(--doux); stroke-width: 2px; }
+.courbe .courbe-entree { stroke: var(--texte); stroke-width: 2px; }
+.courbe .courbe-trait { stroke: var(--froid); stroke-width: 2px; stroke-linejoin: round; }
+.courbe .courbe-point { stroke: var(--froid); stroke-width: 9px; stroke-linecap: round; }
+.courbe-nom { position: absolute; right: 0; color: var(--doux); font-size: .78rem; line-height: 1; }
+.courbe-nom.duree { top: 12px; }
+.courbe-nom.repos { bottom: 28%; }
+.courbe-entrees .courbe-nom { bottom: 0; }
+@media (min-width: 641px) { .visite[data-carte="true"] .courbe { max-width: calc(100% - 336px); } } /* à côté de la carte, jamais dessous */
+@media (max-height: 480px) { .courbe { width: min(22rem, calc(100% - 270px)); } .visite[data-carte="true"] .courbe { display: none; } .courbe-cadre { height: 60px; } .courbe p { display: none; } } /* téléphone couché : l'explication est à droite */
 /* Un voile sombre suit le texte, et lui seul : l'image reste claire partout ailleurs. */
 .traversee::before { content: ""; position: absolute; z-index: -1; inset: -56px -120px -56px -16px; background: linear-gradient(#0c040600, #0c0406d1 64px); mask-image: linear-gradient(to right, #000 62%, #0000); pointer-events: none; }
 .traversee { position: relative; display: grid; gap: 10px; width: min(30rem, 100%); }
@@ -90,7 +115,7 @@
   .visite[data-miroir="true"] .vues { display: none; } /* miroir ouvert : la place revient à la comparaison et à ses icônes */
 }
 @media (max-height: 480px) { .vues { display: none; } }
-@media (prefers-reduced-motion: reduce) { .toile { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .toile, .fixe > div { transition: none; } }
 /* Le temps de savoir si l'entrée a déjà été vue, on ne montre ni la tête ni le cerveau. */
 @media (scripting: enabled) {
   .visite[data-traversee="inconnue"] { background-image: none; animation: montrer-affiche 0s 3s forwards; }
@@ -108,6 +133,8 @@
   .entete, .accueil .entete { z-index: 4; } /* la langue s'y choisit : les Réglages demandent le script */
   .entete .menu { width: 230px; margin: 0; }
   .visite { position: relative; min-height: 100dvh; padding: 120px 16px 72px; }
+  .visite .fixe { position: static; width: min(440px, 100%); margin-bottom: 16px; }
+  .visite .fixe img { position: static; height: auto; border-radius: 14px; }
   .visite .commandes { position: static; flex-direction: column-reverse; padding: 0; background: none; }
   .visite[data-carte="true"] .rang { display: flex; } /* le lien vers l'autre échelle reste là */
   .visite .carte, .visite .liste { display: block; position: static; width: min(440px, 100%); max-height: none; }
