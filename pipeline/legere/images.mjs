@@ -1,4 +1,4 @@
-// Fait les images fixes de la version sans 3D (assets/legere/*.webp) : chaque structure isolée, et chaque couche de l'entrée. Les inscrit au manifeste.
+// Fait les images fixes de la version sans 3D (assets/legere/*.webp) : chaque structure isolée, chaque couche de l'entrée, et chaque étape de la transmission dans la synapse. Les inscrit au manifeste.
 // Lancer depuis la racine, après la construction du site : node pipeline/legere/images.mjs
 // Un autre site construit peut servir de modèle : SITE_ESSAIS=<dossier avec out/ et scripts/>
 import { createHash } from 'node:crypto';
@@ -19,6 +19,7 @@ const SCENES = {
 };
 // Les mêmes instants que les images fixes du mouvement réduit (packages/scenes/src/entree/trajet.ts), plus un pour le liquide.
 const COUCHES = { peau: 7.9, os: 11, 'dure-mere': 13.6, liquide: 16, cortex: 20.9 };
+const TRANSMISSION = 63.5; // la scène de la synapse en lance une seule, toutes les 7 s : celle-ci part à cet instant (packages/scenes/src/synapse/rythme.ts)
 const ETIQUETTES = { mesure: 'Mesure', reconstruit: 'Reconstruit', schematique: 'Schematique' };
 
 const lireListe = async (scene) => JSON.parse(await readFile(path.join(RACINE, `packages/scenes/src/${scene}/pieces.json`), 'utf8'));
@@ -79,6 +80,26 @@ async function photographierCouches(navigateur, format) {
   return images;
 }
 
+// La transmission, vue de face comme l'image générale de la synapse : les images se succèdent sans que rien d'autre ne bouge.
+async function photographierTransmission(navigateur, format) {
+  const page = await ouvrir(navigateur, format, { entreeVue: true });
+  await page.goto(adresse('synapse', format.finesse));
+  await page.locator('.visite[data-phase="prete"]').waitFor({ timeout: 40_000 });
+  const images = [];
+  for (const { id, age } of JSON.parse(await readFile(path.join(RACINE, 'packages/scenes/src/synapse/etapes.json'), 'utf8'))) {
+    const donnees = await page.evaluate(([s, q]) => {
+      const { neuromiwa } = window;
+      neuromiwa.regarder('depart');
+      neuromiwa.figer(60); // le trajet vers la vue de départ est fini
+      neuromiwa.figer(s);
+      return neuromiwa.toile.toDataURL('image/webp', q);
+    }, [TRANSMISSION + age, SCENES.synapse.qualite]);
+    images.push({ id: `legere-transmission-${id}${format.suffixe}`, nom: `transmission-${id}${format.suffixe}.webp`, contenu: contenuDe(donnees), scene: 'synapse', sujet: `transmission, étape « ${id} »`, etiquette: ETIQUETTES.schematique });
+  }
+  await page.close();
+  return images;
+}
+
 async function inscrire(images) {
   await mkdir(path.join(RACINE, 'assets/legere'), { recursive: true });
   const fiches = await Promise.all(images.map(async ({ id, nom, contenu, scene, sujet, etiquette }) => {
@@ -114,6 +135,7 @@ try {
       ...await photographierStructures(navigateur, format, 'neurone'),
       ...await photographierStructures(navigateur, format, 'synapse'),
       ...await photographierCouches(navigateur, format),
+      ...await photographierTransmission(navigateur, format),
     ]))).flat();
     const fiches = await inscrire(images);
     await noterPlaces(images);

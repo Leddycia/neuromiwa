@@ -111,6 +111,57 @@ test('sans 3D, chaque partie de la synapse a son image, et on remonte au neurone
   expect(erreurs).toEqual([]);
 });
 
+test('sans 3D, « Envoyer une impulsion » montre la transmission en images, puis la synapse revient au repos', async ({ page }, info) => {
+  await preferer(page, TEXTE);
+  const erreurs = await ouvrir(page, '/fr/synapse/');
+  await sansModele(page);
+  await expect(page.locator('.fixe')).toHaveCount(0); // rien ne joue avant le geste
+  const suffixe = info.project.name === 'telephone' ? '-etroite' : '';
+  await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+  await expect(page.locator('.explication')).toContainText('L’impulsion parcourt l’axone jusqu’au bouton');
+  await expect(page.locator('.explication')).toContainText('Scène très ralentie');
+  for (const etape of ['depart', 'arrivee', 'ouverture', 'traversee', 'reponse', 'retrait']) {
+    await expect.poll(() => nomImage(page), { intervals: [100], timeout: 8000 }).toBe(`transmission-${etape}${suffixe}.webp`);
+  }
+  await expect(page.locator('.explication')).toContainText('leurs molécules traversent la fente');
+  await expect(page.locator('.fixe')).toHaveCount(0, { timeout: 5000 });
+  const { octets, noms } = await pese(page);
+  expect(noms.filter((n) => /\.(glb|ktx2|bin)$/.test(n))).toEqual([]);
+  expect(octets).toBeLessThan(700_000);
+  expect(erreurs).toEqual([]);
+});
+
+test('une partie choisie : la transmission passe devant elle, puis la lui rend, sauf sur téléphone où elle prend sa place', async ({ page }, info) => {
+  await preferer(page, TEXTE);
+  await ouvrir(page, '/fr/synapse/recepteurs/');
+  await sansModele(page);
+  await expect.poll(() => nomImage(page)).toMatch(/^synapse-recepteurs/);
+  await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+  await expect.poll(() => nomImage(page), { timeout: 8000 }).toMatch(/^transmission-/);
+  if (info.project.name === 'telephone') await expect(page.locator('.fixe')).toHaveCount(0, { timeout: 15_000 });
+  else await expect.poll(() => nomImage(page), { timeout: 15_000 }).toMatch(/^synapse-recepteurs/);
+});
+
+test('sur un petit écran, l’explication de la synapse ne couvre ni la fente ni les boutons', async ({ page }) => {
+  await preferer(page, TEXTE);
+  for (const [width, height] of [[360, 640], [780, 360]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/fr/synapse/');
+    await sansModele(page);
+    await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+    await expect(page.locator('.explication')).toContainText('leurs molécules traversent la fente', { timeout: 10_000 }); // le texte le plus long
+    const place = await page.evaluate(() => {
+      const e = document.querySelector('.explication')?.getBoundingClientRect() ?? new DOMRect();
+      const croise = (r: DOMRect): boolean => r.left < e.right && r.right > e.left && r.top < e.bottom && r.bottom > e.top;
+      const image = [...document.querySelectorAll<HTMLImageElement>('.fixe img')].at(-1);
+      const hauteur = image ? image.naturalHeight * Math.max(innerWidth / image.naturalWidth, innerHeight / image.naturalHeight) : 0;
+      return { couverts: [...document.querySelectorAll('.rang > *, .outils button')].filter((b) => croise(b.getBoundingClientRect())).length, haut: e.top, fente: innerHeight - hauteur * 0.525 }; // la fente finit à 47,5 % de l'image étroite, calée en bas
+    });
+    expect(place.couverts, `${width}x${height}`).toBe(0);
+    if (height > width) expect(place.haut).toBeGreaterThan(place.fente);
+  }
+});
+
 test('après une panne de la 3D, l’introduction se revoit quand même en images', async ({ page }) => {
   await page.route('**/*.glb', (route) => route.abort());
   await page.goto('/fr/cerveau/');

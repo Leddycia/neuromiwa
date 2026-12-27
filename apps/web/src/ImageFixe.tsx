@@ -4,12 +4,24 @@ import { useState, type ReactNode } from 'react';
 
 interface Fixe { readonly nom: string; readonly texte: string } // le fichier, et ce qu'il montre ; texte vide : la page le dit déjà à côté
 const DOSSIER = '/3d/legere-v1'; // préparé par scripts/preparer.mjs
+const ETROIT = '(max-aspect-ratio: 4/5)';
+const adresse = (nom: string, etroite: boolean): string => `${DOSSIER}/${nom}${etroite ? '-etroite' : ''}.webp`;
+
+// Reçoit des images avant de les montrer, dans le format de cet écran. Une image manquante n'empêche pas les autres.
+export async function chargerImages(noms: readonly string[]): Promise<void> {
+  const { matches } = matchMedia(ETROIT);
+  await Promise.allSettled(noms.map((nom) => {
+    const image = new window.Image();
+    image.src = adresse(nom, matches);
+    return image.decode();
+  }));
+}
 
 export function Image({ nom, texte, surArrivee, surEchec }: Fixe & { readonly surArrivee?: () => void; readonly surEchec?: () => void }): ReactNode {
   return (
     <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcSet={`${DOSSIER}/${nom}-etroite.webp`} />
-      <img src={`${DOSSIER}/${nom}.webp`} alt={texte} onLoad={surArrivee} onError={surEchec} />
+      <source media={ETROIT} srcSet={adresse(nom, true)} />
+      <img src={adresse(nom, false)} alt={texte} onLoad={surArrivee} onError={surEchec} />
     </picture>
   );
 }

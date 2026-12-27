@@ -1,0 +1,8 @@
+[
+  { "id": "depart", "age": 0.7 },
+  { "id": "arrivee", "age": 1 },
+  { "id": "ouverture", "age": 1.3 },
+  { "id": "traversee", "age": 1.9 },
+  { "id": "reponse", "age": 2.3 },
+  { "id": "retrait", "age": 3.4 }
+]
