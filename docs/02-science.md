@@ -57,7 +57,7 @@ Ces chiffres corrigent deux idées reçues. « 100 milliards de neurones » est 
 
 **Ajouts du 23/12/2026** : fente synaptique de 14 à 16 nm (S29), cortex de 1,8 à 4,5 mm (S30), cuir chevelu et os d'environ 7 et 6 mm sur une seule personne (S31). Le détail et les valeurs encore non vérifiées sont dans la note sur les échelles.
 
-**Femmes et hommes.** Le cerveau des hommes est en moyenne environ 11 % plus volumineux ; à taille égale, les différences sont petites et vont dans les deux sens (S32, S33). Texte à employer et formules interdites : plan, partie G.
+**Femmes et hommes.** Le cerveau des hommes est en moyenne environ 11 % plus volumineux ; à taille égale, les différences sont petites et vont dans les deux sens (S32, S33, S114). Texte à employer et formules interdites : plan, partie G.
 
 ## Parcours prévus
 

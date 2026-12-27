@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 
-export interface Element { readonly id: string; readonly nom: string; readonly couleur: string; readonly adresse: string }
+export interface Element { readonly id: string; readonly nom: string; readonly couleur?: string; readonly adresse: string } // sans couleur : une carte sur le cerveau en général, qu'aucune pièce ne montre
 export interface ProprietesListe {
   readonly id: string;
   readonly titre: string;
@@ -29,13 +29,15 @@ export function Liste({ id, titre, fermer, elements, choix, ouverte, surChoisir,
       </div>
       <ul>
         {elements.map((e) => (
-          <li key={e.id}>
+          <li key={e.id} data-general={e.couleur ? undefined : true}>
             <a href={e.adresse} aria-current={e.id === choix ? 'true' : undefined} onClick={(clic) => {
               if (nouvelOnglet(clic)) return;
               clic.preventDefault();
               surChoisir(e.id);
             }}>
-              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill={e.couleur} /></svg>
+              {e.couleur
+                ? <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill={e.couleur} /></svg>
+                : <svg className="liste-information" viewBox="0 0 30 30" width="20" height="20" aria-hidden="true"><circle cx="15" cy="15" r="14" /><path d="M15 13.6v7.6M15 9v.2" /></svg>}
               {e.nom}
             </a>
           </li>

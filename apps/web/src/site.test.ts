@@ -48,6 +48,7 @@ describe('scènes et textes', () => {
     const mondes = mondesPour('cerveau', langue, 'preversion');
     expect(Object.keys(mondes)).toEqual(['cerveau', 'neurone']);
     expect(Object.values(mondes).map((m) => [m.comparaisons.length, m.couches.length > 0])).toEqual([[4, true], [2, false]]);
+    expect(Object.values(mondes).map((m) => m.eclairages.map((e) => e.id))).toEqual([['femmes-et-hommes'], []]);
     for (const m of Object.values(mondes)) expect(Object.keys(m.suites)).toEqual(m.fiches.map((f) => f.id));
     expect(Object.keys(mondesPour('temoin', langue, 'preversion'))).toEqual(['temoin']);
   });
