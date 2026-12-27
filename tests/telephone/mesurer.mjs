@@ -1,5 +1,5 @@
 // Mesure le site sur un vrai téléphone Android branché en USB : fluidité, chaleur, capteurs.
-// node tests/telephone/mesurer.mjs <capteurs|matrice|duree|entree|neurone> [secondes]
+// node tests/telephone/mesurer.mjs <capteurs|matrice|duree|entree|neurone|synapse|ouverture> [secondes]
 // N'ouvre et ne pilote que son propre onglet : les autres onglets du téléphone ne sont ni lus, ni touchés.
 import { execFile } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -57,7 +57,7 @@ async function ouvrirOnglet(adresse) {
   for (let i = 0; i < 40 && !await evaluer(() => location.protocol === 'http:' && document.readyState === 'complete').catch(() => false); i += 1) await attendre(250);
   const fermer = async () => { page.fermer(); await chrome.envoyer('Target.closeTarget', { targetId }); chrome.fermer(); };
   const photo = async (nom) => { const { data } = await envoyer('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); await writeFile(path.join(SORTIE, `${nom}.jpg`), Buffer.from(data, 'base64')); };
-  return { evaluer, fermer, photo, aller: (url) => envoyer('Page.navigate', { url }) };
+  return { envoyer, evaluer, fermer, photo, aller: (url) => envoyer('Page.navigate', { url }) };
 }
 
 const attendre3D = async (onglet) => {
@@ -92,7 +92,7 @@ const rond = (n, d = 1) => Number(n.toFixed(d));
 const resumer = ({ moyenne, mediane, lentes5, pire, sous30, rendu, triangles, finesse }) =>
   ({ rendu, triangles, finesse: rond(finesse, 2), 'i/s moyen': rond(moyenne), 'i/s médian': rond(mediane), 'i/s, 5 % les plus lentes': rond(lentes5), 'pire image (ms)': rond(pire, 0), 'temps sous 30 i/s (%)': rond(100 * sous30) });
 const chaleur = async () => { const t = /temperature: (\d+)/.exec(await adb('shell', 'dumpsys', 'battery')); return t ? Number(t[1]) / 10 : null; };
-const site = (options = '') => `http://localhost:${PORT_SITE}/fr/cerveau/${options}`;
+const site = (options = '', echelle = 'cerveau') => `http://localhost:${PORT_SITE}/fr/${echelle}/${options}`;
 // Sauf demande, l'entrée est déjà vue : sinon on mesurerait la tête à la place du cerveau.
 const regler = (onglet, reglages) => onglet.evaluer((r) => { localStorage.setItem('neuromiwa.preferences', JSON.stringify(r)); }, { entreeVue: true, ...reglages });
 
@@ -186,6 +186,19 @@ const cadencerEntree = async () => {
   });
 };
 
+// Passe d'une échelle à l'autre par le lien de la page, comme un visiteur, et relève chaque image du passage.
+async function suivre(onglet, chemin) {
+  await onglet.evaluer((c) => {
+    const lien = document.querySelector(`.commandes a.bouton[href="${c}"]`);
+    if (!lien) throw new Error(`Lien absent : ${c}`);
+    lien.click();
+  }, chemin);
+  const releve = await onglet.evaluer(cadencer, 5);
+  const arrivee = await onglet.evaluer(() => window.neuromiwa.infos().scene);
+  if (!chemin.includes(arrivee)) throw new Error(`Passage inachevé après 5 secondes : ${arrivee}`);
+  return resumer(releve);
+}
+
 // Du tissu au neurone : la plongée, l'impulsion, le miroir ouvert, puis le retour au cerveau.
 async function neurone(onglet, secondes, dejaOuvert = false) {
   if (!dejaOuvert) {
@@ -196,18 +209,7 @@ async function neurone(onglet, secondes, dejaOuvert = false) {
   await onglet.evaluer(() => { window.neuromiwa.regarder('entree'); });
   await attendre(12_000); // la descente dans le tissu, puis la préparation du neurone
   await onglet.photo('tissu');
-  const suivre = async (chemin) => {
-    await onglet.evaluer((c) => {
-      const lien = document.querySelector(`.commandes a.bouton[href="${c}"]`);
-      if (!lien) throw new Error(`Lien absent : ${c}`);
-      lien.click();
-    }, chemin);
-    const releve = await onglet.evaluer(cadencer, 5);
-    const arrivee = await onglet.evaluer(() => window.neuromiwa.infos().scene);
-    if (!chemin.includes(arrivee)) throw new Error(`Passage inachevé après 5 secondes : ${arrivee}`);
-    return resumer(releve);
-  };
-  const plongee = await suivre('/fr/neurone/');
+  const plongee = await suivre(onglet, '/fr/neurone/');
   await onglet.evaluer(() => { for (let i = 0; i < 3; i += 1) setTimeout(() => { window.neuromiwa.agir(); }, i * 500); });
   const impulsion = resumer(await onglet.evaluer(cadencer, secondes));
   await onglet.photo('neurone');
@@ -217,9 +219,57 @@ async function neurone(onglet, secondes, dejaOuvert = false) {
   await onglet.photo('neurone miroir');
   await onglet.evaluer(() => { location.hash = ''; });
   await attendre(1500);
-  const remontee = await suivre('/fr/cerveau/');
+  const remontee = await suivre(onglet, '/fr/cerveau/');
   console.table([{ ou: 'plongée', ...plongee }, { ou: 'neurone', ...impulsion }, { ou: 'neurone, miroir ouvert', ...miroir }, { ou: 'remontée', ...remontee }]);
   return { plongee, impulsion, miroirNeurone: miroir, remontee };
+}
+
+// Du neurone à la synapse : la plongée, l'impulsion, le miroir ouvert, puis le retour au neurone.
+async function synapse(onglet, secondes) {
+  await regler(onglet, { image: 'auto' });
+  await onglet.aller('about:blank'); await onglet.aller(site('', 'neurone'));
+  await attendre(800); await attendre3D(onglet);
+  await attendre(8000); // le temps de regarder le neurone, pendant que la synapse se prépare
+  const plongee = await suivre(onglet, '/fr/synapse/');
+  const repos = resumer(await onglet.evaluer(cadencer, secondes));
+  await onglet.photo('synapse');
+  await onglet.evaluer(() => { window.neuromiwa.agir(); });
+  const depart = resumer(await onglet.evaluer(cadencer, 3));
+  await onglet.photo('synapse impulsion');
+  const suite = resumer(await onglet.evaluer(cadencer, secondes));
+  await onglet.evaluer(() => { location.hash = '#miroir'; });
+  await attendre(2000);
+  const miroir = resumer(await onglet.evaluer(cadencer, secondes));
+  await onglet.photo('synapse miroir');
+  await onglet.evaluer(() => { location.hash = ''; });
+  await attendre(1500);
+  const remontee = await suivre(onglet, '/fr/neurone/');
+  const releves = { plongee, repos, depart, suite, miroir, remontee };
+  console.table(releves);
+  return { ...releves, chaleur: await chaleur() };
+}
+
+// Temps d'ouverture d'une page, sans rien garder en mémoire, dans ce seul onglet : par le câble USB, puis avec le débit d'une 4G ordinaire.
+const DEBITS = [['câble USB', null], ['4G, 9 Mbit/s', { offline: false, latency: 85, downloadThroughput: 9e6 / 8, uploadThroughput: 1.5e6 / 8 }]];
+async function ouverture(onglet) {
+  await regler(onglet, { image: 'auto' });
+  await onglet.envoyer('Network.enable'); await onglet.envoyer('Network.setCacheDisabled', { cacheDisabled: true });
+  await onglet.envoyer('Page.enable');
+  await onglet.envoyer('Page.addScriptToEvaluateOnNewDocument', { source: `new MutationObserver(() => {
+    if (!window.pretA && document.querySelector('.visite')?.dataset.phase === 'prete') window.pretA = performance.now();
+  }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-phase'] });` });
+  const lignes = [];
+  for (const [debit, limites] of DEBITS) {
+    if (limites) await onglet.envoyer('Network.emulateNetworkConditions', limites);
+    for (const echelle of ['synapse', 'neurone', 'synapse', 'neurone']) {
+      await onglet.aller('about:blank'); await attendre(500); await onglet.aller(site('', echelle));
+      await attendre(800); await attendre3D(onglet);
+      const vu = await onglet.evaluer(() => ({ premierAffichage: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null, pret: window.pretA ?? null, poids: performance.getEntriesByType('resource').reduce((s, e) => s + e.transferSize, 0) }));
+      lignes.push({ debit, echelle, 'page visible (s)': vu.premierAffichage && rond(vu.premierAffichage / 1000), '3D prête (s)': vu.pret && rond(vu.pret / 1000), 'reçu (Mo)': rond(vu.poids / 1e6, 2) });
+    }
+  }
+  console.table(lignes);
+  return { lignes };
 }
 
 // Une première visite complète : l'entrée, les ondes, le miroir, puis le neurone. De quoi clore les lots 5, 6 et 7.
@@ -244,7 +294,7 @@ async function entree(onglet, secondes) {
 }
 
 const [action = 'capteurs', temps] = process.argv.slice(2);
-const ACTIONS = { capteurs: (o) => capteurs(o), matrice: (o) => matrice(o, Number(temps ?? 5)), duree: (o) => duree(o, Number(temps ?? 600)), entree: (o) => entree(o, Number(temps ?? 10)), neurone: (o) => neurone(o, Number(temps ?? 10)) };
+const ACTIONS = { capteurs: (o) => capteurs(o), matrice: (o) => matrice(o, Number(temps ?? 5)), duree: (o) => duree(o, Number(temps ?? 600)), entree: (o) => entree(o, Number(temps ?? 10)), neurone: (o) => neurone(o, Number(temps ?? 10)), synapse: (o) => synapse(o, Number(temps ?? 10)), ouverture: (o) => ouverture(o) };
 if (!ACTIONS[action]) throw new Error(`Action inconnue : ${action}`);
 const appareils = (await adb('devices')).split('\n').slice(1).filter((l) => /\tdevice$/.test(l.trim()));
 if (appareils.length !== 1) throw new Error(`Il faut un seul téléphone autorisé, ${appareils.length} trouvé(s). Vérifier le débogage USB.`);
@@ -261,6 +311,7 @@ try {
   console.log(JSON.stringify(resultat, null, 1));
 } finally {
   await onglet?.fermer().catch(() => undefined);
+  await adb('shell', 'input', 'keyevent', 'KEYCODE_HOME').catch(() => undefined); // sinon Chrome montre l'onglet précédent, qui peut s'animer et chauffer le téléphone
   await adb('forward', '--remove', `tcp:${PORT_CHROME}`).catch(() => undefined);
   await adb('reverse', '--remove', `tcp:${PORT_SITE}`).catch(() => undefined);
 }

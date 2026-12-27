@@ -5,6 +5,8 @@
 ![Du tissu au neurone, sur ordinateur](preuves/lot7-plongee.jpg)
 ![La même visite, au format téléphone](preuves/lot7-telephone.jpg)
 
+Images refaites le 27/12/2026 : elles montrent le site de ce jour, pas celui de ce lot.
+
 ## Ce qui existe
 
 Depuis l'intérieur du cerveau, « Voir un neurone » fait plonger dans le tissu. Les fibres grandissent, puis se fondent dans un neurone humain. Rien ne s'arrête et la page ne se recharge pas.

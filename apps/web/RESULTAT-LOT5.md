@@ -5,6 +5,8 @@
 ![Entrée](preuves/lot5-entree.jpg)
 ![Miroir et cartes](preuves/lot5-miroir.jpg)
 
+Images refaites le 27/12/2026 : elles montrent le site de ce jour, pas celui de ce lot.
+
 ## Ce qui existe
 
 - **Une entrée qui parle du cerveau et de l'IA** : un miroir coupe l'image, le cerveau à gauche, la machine à droite. Une onde le traverse.
