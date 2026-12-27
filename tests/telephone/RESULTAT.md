@@ -12,6 +12,8 @@ Mesuré le 23/12/2026 au soir, même téléphone, réglage automatique : WebGL 2
 
 ![Le cerveau, le miroir, le tissu, le neurone et son miroir, photographiés sur l'A16](resultats/preuve-neurone.jpg)
 
+Le bas des captures de cette page est coupé.
+
 | Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
 |---|---|---|---|
 | Tête | 60 | 17 ms | 0 % |

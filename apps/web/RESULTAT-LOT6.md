@@ -5,6 +5,8 @@
 ![Les étapes de l'entrée, sur ordinateur](preuves/lot6-entree.jpg)
 ![Les mêmes, au format téléphone](preuves/lot6-telephone.jpg)
 
+Images refaites le 27/12/2026 : elles montrent le site de ce jour, pas celui de ce lot.
+
 ## Ce qui existe
 
 À la première visite du cerveau, une phrase annonce la suite : « Vous allez entrer dans un cerveau humain. » Puis, en 21 secondes :

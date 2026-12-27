@@ -5,6 +5,8 @@
 ![Téléphone](preuves/telephone.jpg)
 ![Ordinateur](preuves/ordinateur.jpg)
 
+Images refaites le 27/12/2026 : elles montrent le site de ce jour, pas celui de ce lot.
+
 ## Ce qui existe
 
 - **82 pages** : adresse de départ, accueil, une page par structure et par langue. Un lien partagé ouvre la bonne carte.
