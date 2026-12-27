@@ -1,14 +1,14 @@
 // Le décor vivant : intérieur du crâne, bulle d'ouverture dans le cortex, tissu, liquide. Le fond dit toujours où l'on est.
 import {
   AdditiveBlending, Data3DTexture, InstancedBufferAttribute, LinearFilter, RedFormat, Sprite,
-  SpriteNodeMaterial, UnsignedByteType, Vector3, Vector4, type Mesh, type Node, type UniformNode,
+  SpriteNodeMaterial, UnsignedByteType, Vector3, Vector4, type Mesh, type Node, type Texture, type UniformNode,
 } from 'three/webgpu';
 import {
   cameraPosition, equirectUV, float, fog, instancedBufferAttribute, int, mix, positionWorld, positionWorldDirection, screenUV, sin, smoothstep, texture, texture3D,
   uniform, uv, vec3,
 } from 'three/tsl';
 import type { Contexte } from '@neuromiwa/engine';
-import { chargerPanorama, lireTissu, rendrePanorama } from '../panorama';
+import { chargerPanoramas, lireTissu, rendrePanorama } from '../panorama';
 import { creerFibres, creerHasard, PORTEE_DU_REGARD } from './fibres';
 import { profil } from './lueur';
 import { creerMachine } from './machine';
@@ -19,6 +19,7 @@ export const LUMIERE_DU_DECOR = 0.55;
 const BATTEMENTS_PAR_S = 1.1;
 const GRAINS = 260;
 const LARGEUR_BORD = 0.0035;
+const ONDES = ONDES_SURFACE + 1; // la dernière est celle du toucher
 
 type Reel = Node<'float'>;
 type Vecteur = Node<'vec3'>;
@@ -48,8 +49,8 @@ function battement({ temps, vivant }: Contexte): Reel {
 
 // Les ondes lentes du cortex : un anneau irrégulier qui s'élargit en suivant les plis.
 function creerOndes({ vivant }: Contexte): Decor['ondes'] {
-  const places = Array.from({ length: ONDES_SURFACE }, () => uniform(new Vector4())); // source et rayon
-  const forces = Array.from({ length: ONDES_SURFACE }, () => uniform(0));
+  const places = Array.from({ length: ONDES }, () => uniform(new Vector4())); // source et rayon
+  const forces = Array.from({ length: ONDES }, () => uniform(0));
   return {
     force: (ou) => {
       const relief = sin(ou.x.mul(170).add(sin(ou.y.mul(130)))).add(sin(ou.z.mul(150).add(ou.y.mul(90)))).mul(0.0022);
@@ -90,10 +91,13 @@ function creerSonde({ valeurs, forme: [nx, ny, nz], pas, origine }: Carte): { im
   return { image, lire: (p) => texture3D(image, vec3(rang(p.y, 2, nz), rang(p.z.negate(), 1, ny), rang(p.x, 0, nx))).level(int(0)).r.mul(255).sub(128) };
 }
 
-export async function creerDecor(contexte: Contexte, carte: Carte): Promise<Decor> {
-  const { scene, niveau, adresse } = contexte;
+export async function chargerImages({ niveau, adresse }: Contexte): Promise<readonly Texture[]> {
   const finesse = niveau === 'mobile' ? '2k' : '4k';
-  const [cavite, tissu, circuits] = await Promise.all(['cavite', 'tissu', 'machine'].map((nom) => chargerPanorama(adresse(`${nom}-${finesse}.webp`))));
+  return chargerPanoramas(['cavite', 'tissu', 'machine'].map((nom) => adresse(`${nom}-${finesse}.webp`)));
+}
+
+export function creerDecor(contexte: Contexte, carte: Carte, [cavite, tissu, circuits]: readonly Texture[]): Decor {
+  const { scene } = contexte;
   if (!cavite || !tissu || !circuits) throw new Error('Décor incomplet');
   const coupe = uniform(1);
   const chair = screenUV.x.lessThan(coupe);

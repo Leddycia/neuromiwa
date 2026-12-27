@@ -5,12 +5,12 @@ import { attendre3D, ouvrir } from './outils';
 
 const CADENCE = 24;
 const CASES = 160;
-// D'où l'on part, ce que fait le visiteur (« # » : choisir une structure, « > » : changer d'échelle, « + » : envoyer des entrées sans arrêt), puis le temps à mesurer en secondes.
+// D'où l'on part, ce que fait le visiteur (« # » : choisir une structure, « > » : changer d'échelle, « + » : envoyer des entrées sans arrêt, « x » : toucher la machine sans arrêt), puis le temps à mesurer en secondes.
 const TRAJETS: readonly (readonly [string, string, number])[] = [
   ['depart', 'depart', 3], ['depart', 'entree', 7], ['entree', 'depart', 4.5], ['entree', '#cervelet-droit', 2], ['entree', '#hippocampe-gauche', 2],
   ['depart', 'dessus', 2], ['dessus', 'dessous', 2], ['droite', 'gauche', 2], ['depart', '#hippocampe-gauche', 2],
   ['#hippocampe-gauche', '#thalamus-droit', 2], ['#thalamus-droit', 'entree', 6], ['#hemisphere-gauche', '#', 2],
-  ['miroir', 'miroir', 3], ['miroir', 'entree', 7], ['entree', '>neurone', 7],
+  ['miroir', 'miroir', 3], ['miroir', 'entree', 7], ['miroir', 'x', 7], ['entree', '>neurone', 7],
 ];
 const TRAJETS_NEURONE: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 9], ['#corps-cellulaire', '+', 9], ['depart', '#axone', 3], ['miroir', 'miroir', 7]];
 // Le retour se mesure juste après la plongée : le cerveau est encore en mémoire, comme chez un visiteur.
@@ -23,7 +23,7 @@ const RETOUR: typeof TRAJETS = [['>neurone', '>cerveau', 6]];
 async function relever([avant, action, images, cadence, attente = 0]: [string, string, number, number, number?]): Promise<number[][]> {
   const moteur = (window as unknown as { neuromiwa: Moteur }).neuromiwa;
   if (avant === 'miroir') moteur.couper(0.5); else moteur.couper(1);
-  const aller = (nom: string): void => { const ou = nom === 'miroir' || nom === '+' ? 'depart' : nom; if (ou.startsWith('>')) moteur.aller(ou.slice(1)); else if (ou.startsWith('#')) moteur.choisir(ou.slice(1) || null); else { moteur.choisir(null); moteur.regarder(ou as Vue); } };
+  const aller = (nom: string): void => { const ou = ['miroir', '+', 'x'].includes(nom) ? 'depart' : nom; if (ou.startsWith('>')) moteur.aller(ou.slice(1)); else if (ou.startsWith('#')) moteur.choisir(ou.slice(1) || null); else { moteur.choisir(null); moteur.regarder(ou as Vue); } };
   const [largeur, hauteur, cote] = [640, 400, 40];
   const copie = Object.assign(document.createElement('canvas'), { width: largeur, height: hauteur }).getContext('2d', { willReadFrequently: true });
   if (!copie) throw new Error('Mesure impossible');
@@ -40,19 +40,27 @@ async function relever([avant, action, images, cadence, attente = 0]: [string, s
     }
     return Array.from(sommes, (s) => coder(s / cote ** 2));
   };
+  const toucher = (n: number): void => { // jamais deux fois au même endroit
+    const cadre = moteur.toile.getBoundingClientRect();
+    const place = { pointerId: 99, button: 0, clientX: cadre.left + cadre.width * (0.54 + 0.03 * (n % 4)), clientY: cadre.top + cadre.height * (0.4 + 0.05 * (n % 3)) };
+    for (const type of ['pointerdown', 'pointerup']) moteur.toile.dispatchEvent(new PointerEvent(type, place));
+  };
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   moteur.calmer(true); // le point de départ est atteint d'un coup
   aller(avant);
   moteur.calmer(calme);
   moteur.figer(0);
-  if (action !== avant && action !== '+') aller(action);
+  if (action !== avant && action !== '+' && action !== 'x') aller(action);
   const releves: number[][] = [];
   for (let i = 0; i < images; i += 1) {
     const t = i / cadence;
     if (action === '+' && i % 6 === 0) moteur.agir(); // quatre appuis par seconde
+    if (action === 'x' && i % 6 === 0) toucher(i / 6);
     moteur.figer(Math.max(0, t - attente), Math.min(t, attente));
     releves.push(mesurer());
     if (i % 8 === 0) await new Promise((r) => setTimeout(r));
+    // Sur un ordinateur chargé, l'autre échelle met plus de temps à arriver : on l'attend en temps réel, le temps mesuré ne change pas.
+    if (action.startsWith('>') && moteur.infos().scene !== action.slice(1)) await new Promise((r) => setTimeout(r, 60));
   }
   return releves;
 }

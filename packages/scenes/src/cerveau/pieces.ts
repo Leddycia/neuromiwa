@@ -4,7 +4,6 @@ import {
 } from 'three/webgpu';
 import { float, normalView, positionViewDirection, positionWorld, uniform, vertexColor } from 'three/tsl';
 import type { Contexte } from '@neuromiwa/engine';
-import { lireModele } from '../lireModele';
 import type { Decor } from './decor';
 import { COULEUR_ONDE, profil } from './lueur';
 import { PROFONDEUR_DU_TROU_MM } from './penetration';
@@ -100,10 +99,8 @@ function temoin(pieces: readonly Piece[], fantome: NodeMaterial): Mesh {
   return maille;
 }
 
-export async function chargerPieces(contexte: Contexte, decor: Decor): Promise<Pieces> {
-  const { scene, niveau, adresse } = contexte;
-  const fichier = adresse(niveau === 'mobile' ? 'cerveau-150k.glb' : 'cerveau-300k.glb');
-  const racine = await lireModele(fichier);
+export function creerPieces(contexte: Contexte, decor: Decor, racine: Group): Pieces {
+  const { scene } = contexte;
   scene.add(racine);
   racine.updateMatrixWorld(true);
   const reglages: Reglages = new Map();

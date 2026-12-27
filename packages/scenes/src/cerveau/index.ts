@@ -1,11 +1,14 @@
 // Échelle 1 : le cerveau entier, ses 23 structures, et l'entrée dans le tissu.
-import { Vector3, type Box3 } from 'three/webgpu';
+import { Vector3, type Box3, type Group } from 'three/webgpu';
 import { distancePour, telecharger, type Cadre, type Contexte, type DefinitionScene, type Face, type Fidelite, type Presence, type SceneActive, type Vue } from '@neuromiwa/engine';
 import { entree } from '../entree';
-import { creerDecor } from './decor';
-import { creerOndesSurface } from './ondes';
-import { auFond, decoderProximite, immersion, lieu, lireProximite, LIEUX, rayonOuverture, type FichierProximite } from './penetration';
-import { chargerPieces } from './pieces';
+import { DOSSIER_CERVEAU, FICHIERS_CERVEAU, MODELES } from '../fichiers';
+import { lireModele } from '../lireModele';
+import { rendrePanorama } from '../panorama';
+import { chargerImages, creerDecor, type Decor } from './decor';
+import { creerOndesSurface, creerOndeTouchee, pointTouche } from './ondes';
+import { auFond, decoderProximite, immersion, lieu, lireProximite, LIEUX, rayonOuverture, type Carte, type FichierProximite } from './penetration';
+import { creerPieces } from './pieces';
 import LISTE from './pieces.json';
 import { PLACES } from '../places';
 
@@ -21,18 +24,36 @@ const ENTREE: Cadre = { cible: new Vector3(0.010, -0.002, 0.002), sens: SENS.ent
 
 const piedDe = (boite: Box3): Vector3 => boite.getCenter(new Vector3()).setY(boite.min.y);
 
-async function lireCarte(adresse: string): Promise<FichierProximite> {
+async function lireCarte(adresse: string): Promise<Carte> {
   const fichier = await telecharger(adresse);
-  return JSON.parse(await fichier.text()) as FichierProximite; // la forme est contrôlée par decoderProximite
+  return decoderProximite(JSON.parse(await fichier.text()) as FichierProximite); // la forme est contrôlée ici
+}
+
+// Tous les fichiers partent en même temps. Le décor se fabrique pendant que le modèle, le plus lourd, finit d'arriver.
+async function preparer(contexte: Contexte): Promise<readonly [Carte, Decor, Group]> {
+  const modele = lireModele(contexte.adresse(MODELES[contexte.niveau]));
+  modele.catch(() => undefined); // si le décor manque aussi, une seule erreur suffit
+  const images = chargerImages(contexte);
+  const [carte, panoramas] = await Promise.all([lireCarte(contexte.adresse('proximite.json')), images]).catch((erreur: unknown) => {
+    images.then((pretes) => { pretes.forEach(rendrePanorama); }, () => undefined); // rien ne reste en mémoire d'un chargement manqué
+    throw erreur;
+  });
+  const decor = creerDecor(contexte, carte, panoramas);
+  try {
+    return [carte, decor, await modele];
+  } catch (erreur) {
+    decor.liberer();
+    throw erreur;
+  }
 }
 
 async function charger(contexte: Contexte): Promise<SceneActive> {
   const { camera } = contexte;
-  const carte = decoderProximite(await lireCarte(contexte.adresse('proximite.json')));
+  const [carte, decor, modele] = await preparer(contexte);
   const proximite = lireProximite(carte);
-  const decor = await creerDecor(contexte, carte);
-  const pieces = await chargerPieces(contexte, decor);
+  const pieces = creerPieces(contexte, decor, modele);
   const ondesSurface = creerOndesSurface(proximite);
+  const toucher = creerOndeTouchee();
   const demi = (id: string | null): number => pieces.boite(id).getSize(new Vector3()).length() / 2;
   const rayon = demi(null);
   const recul = (taille: number, marge = 1): number => distancePour(camera.fov, camera.aspect, taille, marge);
@@ -64,7 +85,7 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
       reglages.immersion.value = immersion(distance);
       reglages.brume.value = choix ? immersion(distance) : 1;
       fibres.visible = presence === 'tout' && distance < FIBRES_VISIBLES_MM;
-      decor.ondes.placer(ondesSurface(contexte.temps.value, camera.position));
+      decor.ondes.placer([...ondesSurface(contexte.temps.value, camera.position), toucher.lire(contexte.temps.value)]);
       pieces.situer(auFond(distance));
       return { lieu: lieu(distance), dedans: distance < 0 };
     },
@@ -77,7 +98,11 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
       decor.grains.visible = presence === 'tout';
     },
     viser: (ligne) => {
-      if (ligne.ray.at(1, new Vector3()).project(camera).x / 2 + 0.5 > decor.part()) return null; // côté machine, aucune structure
+      if (ligne.ray.at(1, new Vector3()).project(camera).x / 2 + 0.5 > decor.part()) { // côté machine, aucune structure : le réseau répond par une onde
+        const touche = pointTouche(proximite, ligne.ray.origin, ligne.ray.direction);
+        if (touche) toucher.lancer(touche);
+        return null;
+      }
       const bulle = decor.reglages.rayon.value;
       return pieces.viser(ligne, bulle, proximite(ligne.ray.at(bulle, new Vector3())));
     },
@@ -93,21 +118,17 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
   };
 }
 
-const commun = ['proximite.json'];
 export const cerveau: DefinitionScene = {
   id: 'cerveau',
   echelle: 1,
   metresParUnite: 1,
-  dossier: 'cerveau-v2',
+  dossier: DOSSIER_CERVEAU,
   points: LISTE.map((p) => p.id),
   lieux: LIEUX,
   // La forme extérieure vient de l'IRM. Les contours internes sont calculés à partir d'elle.
   fidelite: { ...Object.fromEntries(LISTE.map((p): [string, Fidelite] => [p.id, p.famille === 'externe' ? 'mesure' : 'reconstruit'])), decor: 'schematique' },
   budgets: { mobile: { octets: 2e6, triangles: 151_000 }, bureau: { octets: 4e6, triangles: 301_000 } },
-  fichiers: {
-    mobile: [...commun, 'cerveau-150k.glb', 'cavite-2k.webp', 'tissu-2k.webp', 'machine-2k.webp'],
-    bureau: [...commun, 'cerveau-300k.glb', 'cavite-4k.webp', 'tissu-4k.webp', 'machine-4k.webp'],
-  },
+  fichiers: FICHIERS_CERVEAU,
   distances: { min: 0.012, max: 0.75 },
   peutEntrer: true,
   aMiroir: true,

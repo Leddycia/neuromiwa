@@ -9,8 +9,8 @@
 @media (max-width: 389px) { .marque img { height: 30px; } } /* petit téléphone : le symbole seul, pour laisser la place aux réglages */
 .outils { display: flex; align-items: center; gap: 8px; }
 
-:root { --affiche: url('/3d/cerveau-v2/affiche.webp'); --machine: url('/3d/cerveau-v2/machine.webp'); --tete: url('/3d/cerveau-v2/tete.webp'); }
-@media (max-aspect-ratio: 4/5) { :root { --affiche: url('/3d/cerveau-v2/affiche-etroite.webp'); --machine: url('/3d/cerveau-v2/machine-etroite.webp'); --tete: url('/3d/cerveau-v2/tete-etroite.webp'); } } /* même cadrage que la 3D sur téléphone */
+:root { --affiche: url('/3d/cerveau-v2/affiche.webp'); --machine: url('/3d/miroir-v2/machine.webp'); --tete: url('/3d/cerveau-v2/tete.webp'); }
+@media (max-aspect-ratio: 4/5) { :root { --affiche: url('/3d/cerveau-v2/affiche-etroite.webp'); --machine: url('/3d/miroir-v2/machine-etroite.webp'); --tete: url('/3d/cerveau-v2/tete-etroite.webp'); } } /* même cadrage que la 3D sur téléphone */
 .visite { position: fixed; inset: 0; overflow: hidden; background: var(--fond) var(--affiche) center / cover no-repeat; }
 .visite[data-scene="temoin"] { background-image: none; }
 .visite[data-scene="neurone"] { --affiche: url('/3d/neurone-v1/affiche.webp'); --machine: url('/3d/neurone-v1/machine.webp'); }
@@ -72,6 +72,8 @@
 .accueil .rang { align-items: center; }
 .accueil main h1 { margin: 0 0 12px; font-size: clamp(1.95rem, 6.4vw, 3.3rem); line-height: 1.05; text-wrap: balance; }
 .accueil main > p { margin: 0 0 20px; max-width: 34rem; font-size: 1.1rem; }
+.introuvable main { padding-top: 96px; }
+.introuvable .code { margin: 0 0 4px; color: var(--accent); font-weight: 650; }
 .selon-langue { display: none; }
 :root[lang="fr"] .selon-langue[lang="fr"], :root[lang="ht"] .selon-langue[lang="ht"], :root[lang="en"] .selon-langue[lang="en"] { display: block; }
 

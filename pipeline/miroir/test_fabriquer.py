@@ -39,6 +39,11 @@ class FaceMachine(unittest.TestCase):
         self.assertGreater(alpha[200, 320], 120)
         self.assertEqual(int(alpha[:60].max()), 0)
 
+    def test_le_decor_n_entre_pas_dans_le_masque(self):
+        self.assertFalse(self.masque[390, 310])  # une tache du fond, de la même teinte que le cerveau
+        gauche, haut, droite, bas = self.reseau['boite']
+        self.assertTrue(350 < gauche < 390 and 170 < haut < 210 and 920 < droite < 960 and 600 < bas < 660, self.reseau['boite'])
+
     def test_le_panorama_se_referme_sans_couture_et_reste_vide_aux_poles(self):
         p = np.asarray(panorama(1024), dtype=int)
         saut = np.abs(p[:, 0] - p[:, -1]).mean()

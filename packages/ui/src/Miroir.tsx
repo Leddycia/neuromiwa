@@ -26,7 +26,7 @@ const doucement = (u: number): number => (u < 0.5 ? 4 * u ** 3 : 1 - (2 - 2 * u)
 // Le miroir : une ligne que l'on fait glisser. À gauche le cerveau, à droite la machine.
 // Sa place est écrite sur le cadre parent (--part), pour que l'image et la 3D se coupent au même endroit.
 export function Miroir({ ouvert, calme, nom, valeur, cerveau, machine, depart = FERME, surChanger, children }: ProprietesMiroir): ReactNode {
-  const cadre = useRef<HTMLDivElement>(null);
+  const cadre = useRef<HTMLElement>(null);
   const poignee = useRef<HTMLInputElement>(null);
   const part = useRef(depart);
   const image = useRef(0);
@@ -71,13 +71,13 @@ export function Miroir({ ouvert, calme, nom, valeur, cerveau, machine, depart = 
     prendre(part.current + sens * PAS_CLAVIER);
   };
   return (
-    <div className="miroir" ref={cadre} data-ouvert={ouvert} data-calme={calme}>
+    <section className="miroir" ref={cadre} aria-label={`${cerveau} / ${machine}`} data-ouvert={ouvert} data-calme={calme}>
       <div className="miroir-ligne">
         <p className="miroir-nom">{cerveau}</p>
         <p className="miroir-nom machine">{machine}</p>
         {children}
       </div>
       <input ref={poignee} type="range" min="0" max="100" step="0.1" defaultValue={depart * 100} aria-label={nom} aria-valuetext={decrire(valeur, depart)} onKeyDown={surTouche} onChange={(e) => { prendre(Number(e.target.value) / 100); }} />
-    </div>
+    </section>
   );
 }

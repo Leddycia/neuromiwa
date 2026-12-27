@@ -2,7 +2,8 @@
 // Relie la page au moteur 3D. Le code 3D n'est chargé qu'ici, après l'affichage du texte.
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import type { Moteur, Regle } from '@neuromiwa/engine';
-import { niveauInitial, type Appareil, type ChoixQualite } from '@neuromiwa/engine/qualite';
+import { niveauInitial, type ChoixQualite } from '@neuromiwa/engine/qualite';
+import { lireAppareil } from './appareil';
 
 export type Phase = 'attente' | 'prete' | 'texte' | 'panne';
 export interface Suivi { readonly phase: Phase; readonly lieu: string | null; readonly dedans: boolean; readonly regle: Regle | null; readonly moteur: Moteur | null; readonly etape: string | null }
@@ -19,12 +20,6 @@ interface Options {
 }
 
 const RIEN: Suivi = { phase: 'attente', lieu: null, dedans: false, regle: null, moteur: null, etape: null };
-interface NavigateurEtendu extends Navigator { readonly deviceMemory?: number; readonly connection?: { readonly saveData?: boolean } }
-
-function lireAppareil(): Appareil {
-  const n = navigator as NavigateurEtendu;
-  return { tactile: matchMedia('(pointer: coarse)').matches, largeur: innerWidth, memoireGo: n.deviceMemory, economie: n.connection?.saveData ?? false };
-}
 
 export function useMoteur(conteneur: RefObject<HTMLElement | null>, { scene, image, calme, essais, entree, surToucher, surEchec, surSeuil, surFinEntree }: Options): Suivi & { readonly relancer: () => void } {
   const [suivi, setSuivi] = useState<Suivi>(RIEN);

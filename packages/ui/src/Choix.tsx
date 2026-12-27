@@ -12,12 +12,14 @@ export function Choix<T extends string>({ nom, legende, valeur, options, surChan
   return (
     <fieldset className="choix">
       <legend>{legende}</legend>
-      {options.map((o) => (
-        <label key={o.valeur}>
-          <input type="radio" name={nom} value={o.valeur} checked={o.valeur === valeur} onChange={() => { surChanger(o.valeur); }} />
-          {o.texte}
-        </label>
-      ))}
+      <div className="choix-options">
+        {options.map((o) => (
+          <label key={o.valeur}>
+            <input type="radio" name={nom} value={o.valeur} checked={o.valeur === valeur} onChange={() => { surChanger(o.valeur); }} />
+            {o.texte}
+          </label>
+        ))}
+      </div>
     </fieldset>
   );
 }

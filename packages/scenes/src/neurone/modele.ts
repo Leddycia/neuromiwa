@@ -2,7 +2,6 @@
 import { Mesh, Vector3, type BufferGeometry, type Group, type Object3D } from 'three/webgpu';
 import { float, mix, positionWorld, uniform } from 'three/tsl';
 import type { Contexte } from '@neuromiwa/engine';
-import { lireModele } from '../lireModele';
 import { creerMatiere, type Milieu, type Reglage } from './matiere';
 import LISTE from './pieces.json';
 import { CHEMIN_MAX_MM, type Signaux } from './signaux';
@@ -40,8 +39,7 @@ const milieu = (sommets: readonly Sommet[], de: number, a: number): Vector3 => {
   return choisis.reduce((total, s) => total.add(s.place), new Vector3()).divideScalar(Math.max(1, choisis.length));
 };
 
-export async function chargerModele(contexte: Contexte, signaux: Signaux, milieuVivant: Milieu, fichier: string): Promise<Modele> {
-  const groupe = await lireModele(contexte.adresse(fichier));
+export function creerModele(contexte: Contexte, signaux: Signaux, milieuVivant: Milieu, groupe: Group): Modele {
   groupe.updateMatrixWorld(true);
   const [corps, epines, axone, gaine, voisin] = ['corps', 'epines', 'axone', 'gaine', 'voisin'].map((nom) => trouver(groupe, nom)) as [Mesh, Mesh, Mesh, Mesh, Mesh];
   const presences: Readonly<Record<Partie, Reglage>> = { 'corps-cellulaire': uniform(1), dendrites: uniform(1), epines: uniform(1), axone: uniform(1), gaine: uniform(1) };

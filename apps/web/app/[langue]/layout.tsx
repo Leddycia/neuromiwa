@@ -4,6 +4,7 @@ import { LANGUES } from '@neuromiwa/content/langues';
 import '@neuromiwa/ui/styles.css';
 import '../site.css';
 import { langueConnue } from '../../src/langue';
+import { partage } from '../../src/partage';
 import { ADRESSE, MODE } from '../../src/reglages';
 import { textesPour } from '../../src/textes';
 
@@ -14,9 +15,10 @@ export const generateStaticParams = (): { langue: string }[] => LANGUES.map((lan
 export const viewport: Viewport = { themeColor: '#1a0709', viewportFit: 'cover' };
 
 export async function generateMetadata({ params }: Proprietes): Promise<Metadata> {
-  const { accueil } = textesPour(langueConnue((await params).langue), MODE);
+  const langue = langueConnue((await params).langue);
+  const { accueil } = textesPour(langue, MODE);
   return {
-    metadataBase: ADRESSE, title: { default: accueil.onglet, template: '%s | Neuromiwa' }, description: accueil.description, icons: '/icone.svg',
+    metadataBase: ADRESSE, title: { default: accueil.onglet, template: '%s | Neuromiwa' }, description: accueil.description, ...partage(langue, accueil.titre),
     robots: MODE === 'en-ligne' ? undefined : { index: false, follow: false }, // un brouillon ne doit pas apparaître dans un moteur de recherche
   };
 }

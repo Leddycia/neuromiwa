@@ -1,10 +1,11 @@
 // Échelle 4 : un neurone humain, ses entrées, son impulsion. Ici, une unité vaut un millimètre.
 import { Vector3 } from 'three/webgpu';
 import { distancePour, type Cadre, type Contexte, type DefinitionScene, type Fidelite, type SceneActive } from '@neuromiwa/engine';
+import { lireModele } from '../lireModele';
 import { lisse } from '../lisse';
 import { creerDecor } from './decor';
 import { creerMachine, SORTIE } from './machine';
-import { chargerModele, type Partie } from './modele';
+import { creerModele, type Partie } from './modele';
 import LISTE from './pieces.json';
 import { creerSignaux, LIEUX } from './signaux';
 import { viserParmi } from './viser';
@@ -30,8 +31,10 @@ const estPartie = (id: string | null): id is Partie => id !== null && id in CADR
 async function charger(contexte: Contexte): Promise<SceneActive> {
   const { scene, camera, niveau, temps, vivant } = contexte;
   const signaux = creerSignaux(contexte);
+  const fichier = lireModele(contexte.adresse(FICHIERS[niveau])); // part en même temps que les images du décor
+  fichier.catch(() => undefined); // si le décor manque aussi, une seule erreur suffit
   const decor = await creerDecor(contexte, signaux.corps);
-  const modele = await chargerModele(contexte, signaux, decor.milieu, FICHIERS[niveau]).catch((erreur: unknown) => {
+  const modele = await fichier.then((groupe) => creerModele(contexte, signaux, decor.milieu, groupe)).catch((erreur: unknown) => {
     decor.liberer(); // rien ne reste en mémoire d'un chargement manqué
     signaux.liberer();
     throw erreur;

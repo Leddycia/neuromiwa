@@ -8,7 +8,7 @@ import {
 import type { Contexte } from '@neuromiwa/engine';
 import { creerHasard } from '../cerveau/fibres';
 import { COULEUR_ONDE, profil } from '../cerveau/lueur';
-import { chargerPanorama, lireTissu, rendrePanorama } from '../panorama';
+import { chargerPanoramas, lireTissu, rendrePanorama } from '../panorama';
 import { creerMatiere, type Milieu } from './matiere';
 import { CHEMIN_MAX_MM } from './signaux';
 
@@ -55,7 +55,7 @@ function creerHalo(eclat: Node<'float'>, cote: Milieu['cote']): Sprite {
 export async function creerDecor(contexte: Contexte, eclat: Node<'float'>): Promise<Decor> {
   const { scene, niveau, adresse, temps, vivant } = contexte;
   const finesse = niveau === 'mobile' ? '2k' : '4k';
-  const [tissu, circuits] = await Promise.all(['tissu', 'machine'].map((nom) => chargerPanorama(adresse(`../cerveau-v2/${nom}-${finesse}.webp`)))) as [Texture, Texture];
+  const [tissu, circuits] = await chargerPanoramas(['tissu', 'machine'].map((nom) => adresse(`../cerveau-v2/${nom}-${finesse}.webp`))) as [Texture, Texture];
   const coupe = uniform(1);
   const cote = screenUV.x.lessThan(coupe);
   const lire = lireTissu(tissu);

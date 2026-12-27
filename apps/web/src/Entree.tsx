@@ -4,13 +4,14 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObjec
 import type { Comparaison } from '@neuromiwa/content';
 import { Miroir } from '@neuromiwa/ui';
 import { ANCRE_MIROIR } from './ancre';
+import { usePreparation } from './avance';
 import { creerDessin, type Reseau } from './onde';
 import { useCalme } from './preferences';
 import type { Textes } from './textes';
 
 interface Proprietes { readonly textes: Textes; readonly comparaisons: readonly Comparaison[]; readonly visite: string }
 
-const DOSSIER = '/3d/cerveau-v2';
+const DOSSIER = '/3d/miroir-v2'; // change avec chaque nouvelle version : ces fichiers restent un an chez les visiteurs
 const FINESSE_MAX = 1.5;
 const rien = (): void => undefined;
 const ETROIT = '(max-aspect-ratio: 4/5)'; // la même limite que dans site.css
@@ -88,6 +89,7 @@ export function Entree({ textes, comparaisons, visite }: Proprietes): ReactNode 
   const calme = useCalme();
   const [rang, setRang] = useState(0);
   const { toile, suivre } = useOnde(calme);
+  const preparer = usePreparation();
   const { accueil, miroir } = textes;
   const paire = comparaisons[rang % comparaisons.length];
   if (!paire) throw new Error('Aucune comparaison pour l’entrée');
@@ -100,12 +102,12 @@ export function Entree({ textes, comparaisons, visite }: Proprietes): ReactNode 
       <div className="voile" />
       <Miroir ouvert calme={calme} depart={0.5} nom={miroir.poignee} valeur={miroir.valeur} cerveau={paire.cerveau} machine={paire.machine} surChanger={suivre}>
         <button type="button" className="verdict-miroir" aria-label={`${verdict}. ${miroir.autre}`} onClick={() => { setRang(rang + 1); }}>{verdict} <span aria-hidden="true">›</span></button>
+        <p className="lu-seulement" aria-live="polite">{rang > 0 ? `${paire.cerveau} / ${paire.machine} : ${verdict}` : ''}</p>
       </Miroir>
-      <p className="lu-seulement" aria-live="polite">{rang > 0 ? `${paire.cerveau} / ${paire.machine} : ${verdict}` : ''}</p>
       <main>
         <h1>{avant}<span className="machine">{accueil.titreMachine}</span>{apres}</h1>
         <p>{accueil.texte}</p>
-        <div className="rang">
+        <div className="rang" onPointerEnter={preparer} onFocus={preparer}>
           <a className="bouton principal" href={visite + ANCRE_MIROIR}>{accueil.traverser}</a>
           <a className="bouton" href={visite}>{accueil.commencer}</a>
         </div>

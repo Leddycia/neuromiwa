@@ -2,13 +2,13 @@
 import { Group, Mesh, SphereGeometry, Vector3, type Material, type Object3D, type Scene } from 'three/webgpu';
 import type { Contexte, DefinitionEntree, EntreeActive } from '@neuromiwa/engine';
 import { LUMIERE_DU_DECOR } from '../cerveau/decor';
+import { BUSTE } from '../fichiers';
 import { lireModele } from '../lireModele';
 import { deplier, formeDisque, formeOs, formeSouple } from './formes';
 import { creerReglages, matiereFilm, matiereOs, matierePeau, matierePoils, matiereSalle, matiereTete, matiereVoile } from './matieres';
 import { attitude } from './tour';
 import { AVANT, AXE, COTE, DEROULE, gestes, NUQUE, OS_MM, PASSAGE, prise, surface, type Gestes } from './trajet';
 
-const BUSTE = 'buste-20k.glb';
 
 // Le disque monte, bascule et sort de l'image par le haut.
 function leverDisque(disque: Object3D, centre: Vector3, { levee }: Gestes): void {

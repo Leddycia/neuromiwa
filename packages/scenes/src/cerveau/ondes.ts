@@ -12,6 +12,13 @@ const VIE_SURFACE_S = 6.5;
 const VITESSE_SURFACE = 0.017; // mètres par seconde, à l'écran
 const PAS_VERS_LA_SURFACE = 0.001;
 
+// Du côté machine, un toucher lance sa propre onde. Elle traverse le réseau, puis le miroir.
+export const VIE_TOUCHER_S = 2.4;
+const VITESSE_TOUCHER = 0.06;
+const PORTEE_TOUCHER = 0.4; // mètres : au-delà, le regard a dépassé le cerveau
+const PAS_MIN = 0.0005;
+const DEVANT_L_OEIL = 0.02;
+
 // Dans les fibres : des groupes voisins partent ensemble, puis se reposent. Jamais tous en même temps.
 export const GROUPES = 14;
 export const PERIODE_FIBRES_S = 9;
@@ -50,6 +57,36 @@ export function creerOndesSurface(proximite: Proximite): (temps: number, visiteu
       rayon: age * VITESSE_SURFACE,
       force: lisse(0, 0.9, age) * lisse(VIE_SURFACE_S, VIE_SURFACE_S - 3, age),
     }));
+  };
+}
+
+// Le premier point du cerveau sur ce regard, ou null s'il passe à côté. Depuis l'intérieur, un point juste devant l'œil.
+export function pointTouche(proximite: Proximite, depart: Point, sens: Point): Point | null {
+  const placer = (t: number): Point => ({ x: depart.x + sens.x * t, y: depart.y + sens.y * t, z: depart.z + sens.z * t });
+  if (proximite(depart) <= 0) return placer(DEVANT_L_OEIL);
+  const fin = Math.hypot(depart.x, depart.y, depart.z) + PORTEE_TOUCHER;
+  for (let t = 0; t < fin;) {
+    const reste = proximite(placer(t)) / 1000;
+    if (reste <= 0) return placer(t);
+    t += Math.max(PAS_MIN, reste * 0.7); // on avance selon la distance qui reste, sans jamais traverser la surface
+  }
+  return null;
+}
+
+// Une seule onde à la fois : des touchers répétés ne font jamais clignoter l'image. Le dernier attend son tour.
+export interface OndeTouchee { readonly lancer: (source: Point) => void; readonly lire: (temps: number) => OndeSurface }
+export function creerOndeTouchee(): OndeTouchee {
+  let onde: { readonly source: Point; readonly debut: number } | null = null;
+  let suivante: Point | null = null;
+  return {
+    lancer: (source) => { suivante = source; },
+    lire: (temps) => {
+      if (onde && (temps < onde.debut || temps - onde.debut >= VIE_TOUCHER_S)) onde = null; // le temps repart de zéro avec l'entrée
+      if (!onde && suivante) { onde = { source: suivante, debut: temps }; suivante = null; }
+      if (!onde) return { source: { x: 0, y: 0, z: 0 }, rayon: 0, force: 0 };
+      const age = temps - onde.debut;
+      return { source: onde.source, rayon: age * VITESSE_TOUCHER, force: lisse(0, 0.35, age) * lisse(VIE_TOUCHER_S, VIE_TOUCHER_S - 1.2, age) };
+    },
   };
 }
 

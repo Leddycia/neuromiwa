@@ -21,6 +21,7 @@ MANIFESTE = RACINE / 'assets/manifest.json'
 NUIT = (6, 13, 26)
 LATITUDE_MAX = 0.36  # part de la hauteur, de part et d'autre de l'équateur : aux pôles, les pistes se déformeraient
 GRAINE = 7
+CLARTE_DU_CERVEAU = 150  # rouge, sur 255 : le décor ne dépasse pas 140
 MAILLE = 24  # pas des pistes du circuit, en points d'image
 MAILLE_PANORAMA = 16
 
@@ -33,12 +34,12 @@ def plus_grande(zones):
 
 
 def masque(image):
-    """Le cerveau est la grande tache rose au milieu d'un décor rouge."""
+    """Le cerveau est la grande tache rose et claire. Le décor a parfois la même teinte, mais il reste plus sombre."""
     a = np.asarray(image.filter(ImageFilter.GaussianBlur(2)), dtype=float)
-    rose = (a[..., 0] > 72) & (a[..., 1] > 0.455 * a[..., 0])
-    m = ndimage.binary_fill_holes(plus_grande(ndimage.binary_closing(rose, iterations=6)))
-    coeur = plus_grande(ndimage.binary_erosion(m, iterations=24))  # coupe les ponts avec les vaisseaux du fond
-    return m & ndimage.binary_dilation(coeur, iterations=27)
+    rose = (a[..., 0] > CLARTE_DU_CERVEAU) & (a[..., 1] > 0.455 * a[..., 0])
+    m = ndimage.binary_fill_holes(plus_grande(ndimage.binary_closing(rose, iterations=12)))  # les plis sombres se referment
+    coeur = plus_grande(ndimage.binary_erosion(m, iterations=14))  # coupe les ponts avec les vaisseaux du fond
+    return m & ndimage.binary_dilation(coeur, iterations=17)
 
 
 def placer(gris, m, ecart, rng):
@@ -129,10 +130,10 @@ def fiche(ident, chemin, description, statut, derive_de=None):
 
 
 def inscrire(fiches):
-    """Remplace les fiches de même identifiant, garde toutes les autres."""
+    """Remplace sur place les fiches de même identifiant, garde toutes les autres, ajoute les nouvelles à la fin."""
     manifeste = json.loads(MANIFESTE.read_text(encoding='utf-8'))
-    nouveaux = {f['id'] for f in fiches}
-    assets = [a for a in manifeste['assets'] if a['id'] not in nouveaux] + fiches
+    nouvelles = {f['id']: f for f in fiches}
+    assets = [nouvelles.pop(a['id'], a) for a in manifeste['assets']] + list(nouvelles.values())
     MANIFESTE.write_text(json.dumps({**manifeste, 'assets': assets}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 

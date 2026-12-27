@@ -23,7 +23,10 @@ export function Liste({ id, titre, fermer, elements, choix, ouverte, surChoisir,
   }, [ouverte]);
   return (
     <nav id={id} ref={boite} className="liste" aria-label={titre} data-ouverte={ouverte}>
-      <button type="button" className="liste-fermer" onClick={surFermer}>{fermer}</button>
+      <div className="liste-tete">
+        <span aria-hidden="true">{titre}</span>
+        <button type="button" className="fermer" aria-label={fermer} onClick={surFermer}>×</button>
+      </div>
       <ul>
         {elements.map((e) => (
           <li key={e.id}>

@@ -56,6 +56,30 @@ test('la carte et la liste se ferment au clavier', async ({ page, isMobile }) =>
   await expect(bouton).toBeFocused();
 });
 
+test('Réglages et liste : la croix reste à l’écran, et la gauche et la droite se répondent', async ({ page }) => {
+  await ouvrir(page, '/fr/cerveau/');
+  await attendre3D(page);
+  await page.getByRole('button', { name: 'Réglages' }).click();
+  const fermer = page.getByRole('button', { name: 'Fermer', exact: true });
+  await expect(fermer).toBeInViewport({ ratio: 1 });
+  await page.locator('.panneau-corps').evaluate((e) => { e.scrollTop = e.scrollHeight; });
+  await expect(fermer).toBeInViewport({ ratio: 1 });
+  await fermer.click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Structures' }).click();
+  const place = async (nom: string): Promise<{ x: number; y: number }> => (await page.getByRole('link', { name: nom, exact: true }).boundingBox()) ?? { x: 0, y: 0 };
+  for (const nom of ['Hippocampe', 'Putamen', 'Hémisphère']) {
+    const [gauche, droite] = [await place(`${nom} gauche`), await place(`${nom} droit`)];
+    expect(Math.abs(gauche.y - droite.y)).toBeLessThan(2);
+    expect(droite.x).toBeGreaterThan(gauche.x + 100);
+  }
+  await page.getByRole('link', { name: 'Tronc cérébral' }).scrollIntoViewIfNeeded();
+  const liste = page.getByRole('button', { name: 'Fermer la liste' });
+  await expect(liste).toBeInViewport({ ratio: 1 });
+  await liste.click();
+  await expect(page.locator('#liste')).toBeHidden();
+});
+
 test('toucher le cerveau ouvre une carte, toucher le vide la ferme', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { creerGeometrie, creerHasard } from './fibres';
-import { creerOndesSurface, departDuGroupe, GROUPES, ONDES_SURFACE, parcours, PERIODE_FIBRES_S, RETARD_MAX_S, VITESSE_FIBRES } from './ondes';
+import { creerOndesSurface, creerOndeTouchee, departDuGroupe, GROUPES, ONDES_SURFACE, parcours, PERIODE_FIBRES_S, pointTouche, RETARD_MAX_S, VIE_TOUCHER_S, VITESSE_FIBRES } from './ondes';
 
 // Un cerveau simplifié : une boule de 6 cm de rayon.
 const boule = ({ x, y, z }: { x: number; y: number; z: number }): number => Math.hypot(x, y, z) * 1000 - 60;
@@ -34,6 +34,34 @@ describe('ondes à la surface', () => {
     expect(instants.map((t) => une(t, VISITEUR))).toEqual(instants.map((t) => deux(t, VISITEUR)));
     const debut = une(100, VISITEUR)[0];
     expect(une(100.5, { x: -0.3, y: 0, z: 0 })[0]?.source).toEqual(debut?.source);
+  });
+});
+
+describe('onde lancée par un toucher', () => {
+  it('part du point du cerveau que le visiteur touche', () => {
+    const touche = pointTouche(boule, { x: 0.3, y: 0.02, z: 0 }, { x: -1, y: 0, z: 0 });
+    expect(Math.abs(boule(touche ?? { x: 9, y: 9, z: 9 }))).toBeLessThan(1);
+    expect(touche?.x).toBeGreaterThan(0);
+    expect(pointTouche(boule, { x: 0.3, y: 0.2, z: 0 }, { x: -1, y: 0, z: 0 })).toBeNull();
+    expect(pointTouche(boule, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 })).toEqual({ x: 0, y: 0, z: 0.02 });
+  });
+  it('des touchers répétés donnent des ondes l’une après l’autre, en douceur', () => {
+    const { lancer, lire } = creerOndeTouchee();
+    expect(lire(0).force).toBe(0);
+    let [avant, departs] = [lire(0), 0];
+    for (let t = 0; t < 10; t += 1 / 60) {
+      if (t < 6) lancer({ x: t, y: 0, z: 0 }); // un toucher à chaque image pendant six secondes
+      const onde = lire(t);
+      expect(Math.abs(onde.force - avant.force)).toBeLessThan(0.12);
+      if (onde.source.x !== avant.source.x) { departs += 1; expect(onde.force).toBeLessThan(0.05); }
+      avant = onde;
+    }
+    expect(departs).toBeLessThanOrEqual(Math.ceil(10 / VIE_TOUCHER_S));
+    expect(departs).toBeGreaterThanOrEqual(3);
+    expect(lire(20).force).toBe(0);
+    lancer({ x: 1, y: 0, z: 0 });
+    lire(20);
+    expect(lire(1)).toEqual({ source: { x: 0, y: 0, z: 0 }, rayon: 0, force: 0 }); // le temps est reparti de zéro
   });
 });
 

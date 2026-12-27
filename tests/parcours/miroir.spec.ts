@@ -120,3 +120,40 @@ for (const chemin of ['/fr/cerveau/#miroir', '/ht/cerveau/#miroir', '/en/neurone
     expect(lus.size).toBe(chemin.includes('neurone') ? 2 : 4);
   });
 }
+
+test('toucher la machine lance une onde dans son réseau, sans ouvrir de carte', async ({ page }) => {
+  await ouvrir(page, '/fr/cerveau/#miroir');
+  await attendre3D(page);
+  await expect.poll(() => part(page)).toBeCloseTo(0.5, 1);
+  // La même image, au même instant, avec et sans le toucher : seule l'onde peut changer quelque chose.
+  const ecart = await page.evaluate(async () => {
+    const moteur = (window as unknown as { neuromiwa: Moteur }).neuromiwa;
+    const { toile } = moteur;
+    const [l, h] = [400, 250];
+    const copie = Object.assign(document.createElement('canvas'), { width: l, height: h }).getContext('2d', { willReadFrequently: true });
+    if (!copie) throw new Error('Mesure impossible');
+    const lire = (secondes: number): Uint8ClampedArray => {
+      moteur.figer(secondes);
+      copie.drawImage(toile, 0, 0, l, h);
+      return copie.getImageData(0, 0, l, h).data;
+    };
+    lire(60); // toute onde de toucher précédente est finie, la caméra est posée
+    const sans = lire(60.8);
+    lire(60);
+    lire(60);
+    const encore = lire(60.8); // le modèle a tourné d'un rien : c'est le bougé de fond, sans aucun toucher
+    lire(60);
+    const cadre = toile.getBoundingClientRect();
+    const place = { bubbles: true, pointerId: 1, button: 0, clientX: cadre.left + cadre.width * 0.58, clientY: cadre.top + cadre.height * 0.45 };
+    for (const type of ['pointerdown', 'pointerup']) toile.dispatchEvent(new PointerEvent(type, place));
+    await new Promise((r) => { setTimeout(r, 50); });
+    lire(60);
+    const avec = lire(60.8);
+    const compter = (a: Uint8ClampedArray, b: Uint8ClampedArray): number => { let n = 0; for (let i = 2; i < a.length; i += 4) if ((b[i] ?? 0) - (a[i] ?? 0) > 25) n += 1; return n; };
+    return { repos: compter(sans, encore), onde: compter(encore, avec) };
+  });
+  console.log(`points éclairés : ${ecart.onde} avec le toucher, ${ecart.repos} sans`);
+  expect(ecart.onde).toBeGreaterThan(200);
+  expect(ecart.onde).toBeGreaterThan(ecart.repos * 4);
+  await expect(page).toHaveURL(/\/fr\/cerveau\/#miroir$/);
+});

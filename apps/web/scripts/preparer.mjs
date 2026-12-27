@@ -6,8 +6,9 @@ import path from 'node:path';
 const RACINE = path.resolve(import.meta.dirname, '../../..');
 // Le nom du dossier change à chaque nouvelle version du modèle : les visiteurs ne gardent jamais un ancien fichier.
 const PUBLIES = {
+  'miroir-v2': ['affiche-machine', 'affiche-machine-etroite', 'affiche-silhouette', 'affiche-silhouette-etroite', 'affiche-reseau'],
   'cerveau-v2': ['neuromiwa-cerveau-v2-300k', 'neuromiwa-cerveau-v2-150k', 'neuromiwa-proximite', 'decor-cavite-4k', 'decor-cavite-2k', 'decor-tissu-4k', 'decor-tissu-2k', 'affiche-cerveau', 'affiche-cerveau-etroite',
-  'decor-machine-4k', 'decor-machine-2k', 'affiche-machine', 'affiche-machine-etroite', 'affiche-silhouette', 'affiche-silhouette-etroite', 'affiche-reseau', 'entree-tete', 'affiche-tete', 'affiche-tete-etroite'],
+  'decor-machine-4k', 'decor-machine-2k', 'entree-tete', 'affiche-tete', 'affiche-tete-etroite'],
   'neurone-v1': ['neurone-fin', 'neurone-leger', 'affiche-neurone', 'affiche-neurone-etroite', 'affiche-neurone-machine', 'affiche-neurone-machine-etroite'],
 };
 

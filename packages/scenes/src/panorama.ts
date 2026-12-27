@@ -29,6 +29,15 @@ export async function chargerPanorama(adresse: string): Promise<Texture> {
     throw erreur;
   }
 }
+// Toutes ou aucune : si l'une manque, les autres sont rendues et la mémoire se libère.
+export async function chargerPanoramas(adresses: readonly string[]): Promise<readonly Texture[]> {
+  const issues = await Promise.allSettled(adresses.map(chargerPanorama));
+  const manquee = issues.find((i) => i.status === 'rejected');
+  const images = issues.flatMap((i) => (i.status === 'fulfilled' ? [i.value] : []));
+  if (!manquee) return images;
+  images.forEach(rendrePanorama);
+  throw manquee.reason;
+}
 export function rendrePanorama(image: Texture): void {
   const pret = prets.get(image.name);
   if (pret && pret.usages > 1) { prets.set(image.name, { ...pret, usages: pret.usages - 1 }); return; }

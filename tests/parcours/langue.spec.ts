@@ -76,6 +76,9 @@ test('page introuvable : une seule langue, celle du visiteur', async ({ page }) 
   await page.goto('/ht/rien/');
   await expect(page.getByRole('link', { name: 'Tounen nan akèy la' })).toBeVisible();
   await expect(page.locator('.selon-langue:visible')).toHaveCount(1);
+  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole('link', { name: 'Vizite sèvo a' }).click();
+  await expect(page).toHaveURL(/\/ht\/cerveau\/$/);
 });
 
 test('sans script, l’adresse de départ mène au site et le menu marche', async ({ browser }) => {
