@@ -170,7 +170,6 @@ test('l’entrée est accessible et tient à l’écran', async ({ page }) => {
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await expect(page.locator('.signature')).toHaveText('Powered by SV\u00a0DATCORE');
   };
   await verifier();
   await bouton(page, 'Antre').click();

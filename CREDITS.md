@@ -1,6 +1,6 @@
 # Crédits et licences
 
-Neuromiwa appartient à SV DATCORE, tous droits réservés : voir [LICENSE](LICENSE). Cette page énumère les éléments qui ne lui appartiennent pas. Chacun reste sous sa propre licence, et une licence accordée par SV DATCORE ne porte pas sur eux.
+Neuromiwa appartient à Angie-Reyna Leddycia Saint-Vil, tous droits réservés : voir [LICENSE](LICENSE). Cette page énumère les éléments qui ne lui appartiennent pas. Chacun reste sous sa propre licence, et une licence accordée sur Neuromiwa ne porte pas sur eux.
 
 ## Dans le site
 
@@ -17,7 +17,7 @@ La forme vient d'une IRM réelle, celle du cerveau d'une femme de 58 ans, publi�
 
 > Edlow et al., 2019, *Scientific Data*, [doi 10.1038/s41597-019-0254-8](https://doi.org/10.1038/s41597-019-0254-8). Données : [OpenNeuro ds002179](https://openneuro.org/datasets/ds002179).
 
-Les données d'origine ne sont pas dans ce dépôt et restent sous CC0. Les modèles 3D que SV DATCORE en a tirés (découpe, nettoyage, allègement, couleurs) font partie de l'Œuvre.
+Les données d'origine ne sont pas dans ce dépôt et restent sous CC0. Les modèles 3D qui en ont été tirés pour Neuromiwa (découpe, nettoyage, allègement, couleurs) font partie de l'Œuvre.
 
 La découpe en structures utilise [SynthSeg](https://github.com/BBillot/SynthSeg) (Billot et al., *Medical Image Analysis*, 2023), sous licence Apache 2.0. Ni l'outil ni ses poids ne sont dans ce dépôt.
 
@@ -29,11 +29,11 @@ La forme vient d'un neurone pyramidal humain réel, relevé dans une tranche de 
 
 > Fichier `Fig1b_140312-1rm6_pyr`, archive Tamas, [NeuroMorpho.Org](https://neuromorpho.org/neuron_info.jsp?neuron_name=Fig1b_140312-1rm6_pyr) n° 107146 (RRID:SCR_002145). Étude : Molnár et al., 2016, *eLife*, [doi 10.7554/eLife.18167](https://doi.org/10.7554/eLife.18167). Base : Tecuatl, Ljungquist, Ascoli, 2024, *FASEB BioAdvances*, [doi 10.1096/fba.2024-00048](https://doi.org/10.1096/fba.2024-00048).
 
-SV DATCORE a adouci le tracé, reconstruit la surface et dessiné les épines, la gaine de myéline et les neurones voisins (`pipeline/neurone/`).
+Pour Neuromiwa, le tracé a été adouci et la surface reconstruite ; les épines, la gaine de myéline et les neurones voisins ont été dessinés (`pipeline/neurone/`).
 
 ## La tête de l'entrée
 
-Le buste part du corps de base de [MakeHuman](http://www.makehumancommunity.org), distribué avec [MPFB2](https://github.com/makehumancommunity/mpfb2) sous licence CC0 1.0. SV DATCORE le compose, le taille et le peint dans Blender (`pipeline/entree/`). Six visages types y sont mélangés : ce n'est le portrait de personne. Les fichiers d'origine, leur provenance et leur licence sont dans `pipeline/entree/makehuman/`.
+Le buste part du corps de base de [MakeHuman](http://www.makehumancommunity.org), distribué avec [MPFB2](https://github.com/makehumancommunity/mpfb2) sous licence CC0 1.0. Il a été composé, taillé et peint dans Blender (`pipeline/entree/`). Six visages types y sont mélangés : ce n'est le portrait de personne. Les fichiers d'origine, leur provenance et leur licence sont dans `pipeline/entree/makehuman/`.
 
 ## Sources scientifiques
 

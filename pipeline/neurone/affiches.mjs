@@ -43,7 +43,7 @@ try {
     const fichier = `assets/affiches/neurone/${nom}`;
     await writeFile(path.join(RACINE, fichier), contenu);
     return {
-      id, fichier, derive_de: 'neurone-fin', octets: contenu.length, sha256: createHash('sha256').update(contenu).digest('hex'), licence: 'CC BY 4.0 (tracé) ; SV DATCORE (image)', etiquette_fidelite: 'Schematique',
+      id, fichier, derive_de: 'neurone-fin', octets: contenu.length, sha256: createHash('sha256').update(contenu).digest('hex'), licence: 'CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)', etiquette_fidelite: 'Schematique',
       modifications: [`${sujet}, sans interface`], statut: 'affichée avant la 3D du neurone',
     };
   }));

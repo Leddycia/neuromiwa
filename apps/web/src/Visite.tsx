@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import type { Langue } from '@neuromiwa/content';
 import type { Demande, Vue } from '@neuromiwa/engine';
 import { demanderInclinaison, ecouterInclinaison, NEUTRE } from '@neuromiwa/engine/inclinaison';
-import { Carte, Comparaison, Liste, Miroir, Regle, Reperes, Signature, type Repere } from '@neuromiwa/ui';
+import { Carte, Comparaison, Liste, Miroir, Regle, Reperes, type Repere } from '@neuromiwa/ui';
 import { adresse, lirePoint, lireScene } from './adresses';
 import { ANCRE_MIROIR, basculerMiroir, useMiroir } from './ancre';
 import { detailsDe } from './details';
@@ -246,10 +246,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
         ) : null}
         </>}
       </main>
-      <footer className="pied">
-        <Signature />
-        {parIcone ? null : echelle}
-      </footer>
+      {echelle && !parIcone ? <footer className="pied">{echelle}</footer> : null}
       <PanneauReglages langue={langue} scene={scene} chemin={chemin} ancre={miroir ? ANCRE_MIROIR : ''} textes={textes} ouvert={reglagesOuverts} surFermer={() => { setReglagesOuverts(false); }} surRevoir={couches.length > 0 ? revoirEntree : undefined} />
     </div>
   );

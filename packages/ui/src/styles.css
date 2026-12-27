@@ -105,11 +105,8 @@ button:hover, .bouton:hover { border-color: var(--trait-vif); }
 .choix input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
 .regle { display: grid; gap: 2px; justify-items: end; margin: 0; color: var(--texte); font-size: .8rem; font-variant-numeric: tabular-nums; }
-.signature { margin: 0; color: var(--doux); font-size: .82rem; white-space: nowrap; }
-.signature a, .signature a:hover, .signature a:focus { color: var(--texte); text-decoration: none; }
 
 @media (max-width: 640px) {
   .carte { inset: auto 12px 12px; width: auto; max-height: 40dvh; overflow-y: auto; }
   .liste { inset: auto 12px 12px; width: auto; max-height: 62dvh; }
-  .signature { text-align: center; }
 }

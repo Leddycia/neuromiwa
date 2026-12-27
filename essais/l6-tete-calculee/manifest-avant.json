@@ -82,7 +82,7 @@
       "derive_de": "irm-edlow-500um",
       "octets": 2120808,
       "sha256": "249d9f42ac36bc2263a185e16018fc29764495b58b57abf58926c55fcc2e363e",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "espece": "humain, femme de 58 ans, cerveau conserve au formol",
       "etiquette_fidelite": "Mesure pour la forme, couleur choisie",
       "modifications": [
@@ -94,7 +94,7 @@
         "compression Meshopt"
       ],
       "statut": "essai, remplace au lot 3",
-      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+      "citation": "Angie-Reyna Leddycia Saint-Vil, d'apres Edlow et al., 2019"
     },
     {
       "id": "neuromiwa-forme-v1-150k",
@@ -102,7 +102,7 @@
       "derive_de": "irm-edlow-500um",
       "octets": 1063576,
       "sha256": "197a6edded2761a38302e0a8c908233a7c5a8c61c673ec62073b4cec80369f28",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "espece": "humain, femme de 58 ans, cerveau conserve au formol",
       "etiquette_fidelite": "Mesure pour la forme, couleur choisie",
       "modifications": [
@@ -114,7 +114,7 @@
         "compression Meshopt"
       ],
       "statut": "essai, remplace au lot 3",
-      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+      "citation": "Angie-Reyna Leddycia Saint-Vil, d'apres Edlow et al., 2019"
     },
     {
       "id": "synthseg-1.0",
@@ -139,7 +139,7 @@
         "irm-edlow-500um",
         "synthseg-1.0"
       ],
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "espece": "humain, femme de 58 ans, cerveau conserve au formol",
       "etiquette_fidelite": "Mesure pour la forme exterieure, Reconstruit pour la decoupe, couleurs choisies",
       "modifications": [
@@ -150,7 +150,7 @@
         "compression Meshopt"
       ],
       "statut": "essai, base du lot 5",
-      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+      "citation": "Angie-Reyna Leddycia Saint-Vil, d'apres Edlow et al., 2019"
     },
     {
       "id": "neuromiwa-cerveau-v2-150k",
@@ -161,7 +161,7 @@
         "irm-edlow-500um",
         "synthseg-1.0"
       ],
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "espece": "humain, femme de 58 ans, cerveau conserve au formol",
       "etiquette_fidelite": "Mesure pour la forme exterieure, Reconstruit pour la decoupe, couleurs choisies",
       "modifications": [
@@ -172,7 +172,7 @@
         "compression Meshopt"
       ],
       "statut": "essai, base du lot 5",
-      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+      "citation": "Angie-Reyna Leddycia Saint-Vil, d'apres Edlow et al., 2019"
     },
     {
       "id": "neuromiwa-proximite",
@@ -180,7 +180,7 @@
       "octets": 129986,
       "sha256": "0702a4f1677c9eb93fb2417bd9c9863c4ed6d0a4d1f9ff310e059b7ccc3a0fb4",
       "derive_de": "irm-edlow-500um",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "statut": "calcul interne : distance a la surface, pour l'ouverture du cortex"
     },
     {
@@ -189,7 +189,7 @@
       "octets": 202554,
       "sha256": "d8506583cdde704d78a772f8b5df4b6caf487cf3a434c262a287207b820a7ec7",
       "source": "pipeline/blender/decor.py",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "description": "interieur du crane : membrane et vaisseaux",
       "statut": "essai"
@@ -200,7 +200,7 @@
       "octets": 84192,
       "sha256": "069c994025fde696bcf51e87781b39e3869e432ca66561b71f4430a57883495a",
       "source": "pipeline/blender/decor.py",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "description": "interieur du crane : membrane et vaisseaux",
       "statut": "essai"
@@ -211,7 +211,7 @@
       "octets": 338668,
       "sha256": "6af458ed855396d2686c178ff407d0e33d9d7deaf6c6e73a5ac03747389ab548",
       "source": "pipeline/blender/decor.py",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "description": "interieur du tissu : faisceaux de fibres",
       "statut": "essai"
@@ -222,7 +222,7 @@
       "octets": 144358,
       "sha256": "e99b2cfb3d8fd5b91f9a665ccd3a34226a09fc8fe2c95bd45fb435d97bf4e780",
       "source": "pipeline/blender/decor.py",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "description": "interieur du tissu : faisceaux de fibres",
       "statut": "essai"
@@ -233,7 +233,7 @@
       "derive_de": "neuromiwa-cerveau-v2-300k",
       "octets": 30940,
       "sha256": "db869e0346e2b8132574a0c5ad66ee87bbaaf28211ae7fda1f25558b5cadc795",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "image fixe de la scene du cerveau, sans interface"
@@ -246,7 +246,7 @@
       "derive_de": "neuromiwa-cerveau-v2-150k",
       "octets": 23312,
       "sha256": "85031ea39be3de82b348509e12a9c26dbfea0a9ae0d589d039f4b9e876ad0e85",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "image fixe de la scene du cerveau, format telephone, sans interface"
@@ -259,7 +259,7 @@
       "derive_de": "affiche-cerveau",
       "octets": 41922,
       "sha256": "05fc66817d18d595b13ea67b06a56afdbeee73bb1fe69a4daf0e4975c11eaee6",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "réseau dessiné sur la forme du cerveau"
@@ -272,7 +272,7 @@
       "derive_de": "affiche-cerveau",
       "octets": 11108,
       "sha256": "74538899f52e40579616894fdcb8388a600bc49a0be04022d92a28bde583de60",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "contour du cerveau dans l’image"
@@ -285,7 +285,7 @@
       "derive_de": "affiche-cerveau-etroite",
       "octets": 46268,
       "sha256": "67f5879467a2cd93a5ac40c47e470a3068691cce10c721b7b0a2b9a521bcdf2b",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "réseau dessiné sur la forme du cerveau"
@@ -298,7 +298,7 @@
       "derive_de": "affiche-cerveau-etroite",
       "octets": 10338,
       "sha256": "ba45942f3a462a96b6a97db7323aa20f56be1380c88c76c90d5a604d830738dd",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "contour du cerveau dans l’image"
@@ -311,7 +311,7 @@
       "derive_de": "affiche-cerveau",
       "octets": 26518,
       "sha256": "b1d1fc52932271aad143fd9da70e1fd055c72ce69ffe913257302520af3ee85c",
-      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "points et liens du réseau de l’entrée"
@@ -323,7 +323,7 @@
       "fichier": "essais/l3-cerveau-complet/decor/machine-4k.webp",
       "octets": 152206,
       "sha256": "9d41ef58a505f198afd1739a2e449bca1f61611b51fc57fce2e3997e6d9539c9",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "pistes de circuit dessinées par calcul"
@@ -335,7 +335,7 @@
       "fichier": "essais/l3-cerveau-complet/decor/machine-2k.webp",
       "octets": 38606,
       "sha256": "22d3a7da6376b9e63647849acdc7edacc6663f3ef9be15279c7668b0ca780365",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "pistes de circuit dessinées par calcul"
@@ -347,7 +347,7 @@
       "fichier": "assets/entree/tete-18k.glb",
       "octets": 130832,
       "sha256": "8c55ca8344e1260f04a436869292299c53e34045a8e80601a6acd40c1e5f0875",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "tête sculptée par calcul (pipeline/entree), aucune personne réelle",
@@ -361,7 +361,7 @@
       "derive_de": "entree-tete",
       "octets": 10742,
       "sha256": "f2e8aba75105f05e8ecf141ae9e66065157a102d72d01ffd609c7d406e7fd5dc",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "première image de l’entrée, sans interface"
@@ -374,7 +374,7 @@
       "derive_de": "entree-tete",
       "octets": 11586,
       "sha256": "3c268ce93eadadc1a98a4e287d0ed640fbeb0bb055cb6328fd2f181f925223b5",
-      "licence": "SV DATCORE",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "première image de l’entrée, sans interface"

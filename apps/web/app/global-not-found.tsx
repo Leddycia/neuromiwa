@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { LANGUES } from '@neuromiwa/content/langues';
-import { Signature } from '@neuromiwa/ui';
 import '@neuromiwa/ui/styles.css';
 import './site.css';
 import { adresse } from '../src/adresses';
@@ -20,7 +19,6 @@ export default function Introuvable(): ReactNode {
             <h1>404</h1>
             {LANGUES.map((l) => <div key={l} lang={l} className="selon-langue"><p>{TEXTES[l].introuvable.titre}</p><a className="bouton" href={adresse(l)}>{TEXTES[l].introuvable.retour}</a></div>)}
           </main>
-          <footer className="pied"><Signature /></footer>
         </div>
       </body>
     </html>

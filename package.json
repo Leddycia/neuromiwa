@@ -2,7 +2,7 @@
   "name": "neuromiwa",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "author": "SV DATCORE (https://svdatcore.com)",
+  "author": "Angie-Reyna Leddycia Saint-Vil (https://svarl.dev)",
   "type": "module",
   "engines": { "node": ">=22.12" },
   "scripts": {

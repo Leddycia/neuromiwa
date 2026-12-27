@@ -74,7 +74,7 @@ Mesures de 5 secondes, en images par seconde moyennes.
 1. **Finesse maximale sur téléphone : 1,25** au lieu de 1,5. La différence de netteté se voit à peine, la cadence passe d'environ 47 à 59.
 2. **Modèle léger par défaut sur téléphone.** L'A16 supporte le modèle fin, mais celui-ci pèse 3,07 Mo au lieu de 1,69. Le visiteur peut le choisir dans les réglages.
 3. **WebGL 2 sur téléphone.** WebGPU n'est pas plus rapide ici et il a fait planter l'onglet avec le modèle fin.
-4. **L'inclinaison est gardée**, coupée au départ. Effet jugé bon par SV DATCORE, téléphone en main, le 23/12/2026. Le bouton « Activer le mouvement » l'allume, puis disparaît ; le réglage « Mouvement : réduit » la coupe (changé le 23/12/2026). La caméra tourne de 17° au plus dehors, de 7° au plus dans le tissu, et ne penche jamais sur le côté.
+4. **L'inclinaison est gardée**, coupée au départ. Effet jugé bon par Leddycia, téléphone en main, le 23/12/2026. Le bouton « Activer le mouvement » l'allume, puis disparaît ; le réglage « Mouvement : réduit » la coupe (changé le 23/12/2026). La caméra tourne de 17° au plus dehors, de 7° au plus dans le tissu, et ne penche jamais sur le côté.
 
 ## Corrigé en route
 

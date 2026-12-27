@@ -209,7 +209,3 @@ Le moteur choisit le niveau au départ, le baisse si l'affichage ralentit, et le
 - **VR avec `WebGPURenderer`** : non vérifié. À tester avant toute promesse de VR.
 - **TSL évolue** : version figée, mise à jour volontaire seulement.
 - **`@react-three/xr`** : licence non standard, à lire avant de l'adopter.
-
-## Signature
-
-Pied de page de toutes les pages : Powered by [SV DATCORE](https://svdatcore.com), selon la règle de l'agence (seul le nom est cliquable, insécable, non souligné, centré sur mobile).

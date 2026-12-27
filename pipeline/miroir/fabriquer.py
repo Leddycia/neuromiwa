@@ -123,7 +123,7 @@ def fiche(ident, chemin, description, statut, derive_de=None):
     return {
         'id': ident, 'fichier': chemin.relative_to(RACINE).as_posix(), **({'derive_de': derive_de} if derive_de else {}),
         'octets': len(contenu), 'sha256': hashlib.sha256(contenu).hexdigest(),
-        'licence': 'SV DATCORE (forme : CC0, Edlow et al., 2019)' if derive_de else 'SV DATCORE',
+        'licence': 'Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)' if derive_de else 'Angie-Reyna Leddycia Saint-Vil',
         'etiquette_fidelite': 'Schematique', 'modifications': [description], 'statut': statut,
     }
 

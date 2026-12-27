@@ -52,8 +52,7 @@
 .traversee .couche-note { color: var(--doux); font-size: .85rem; }
 .traversee button { min-width: 112px; }
 .vues button { padding: 0 12px; font-size: .9rem; }
-.pied { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 16px 12px; pointer-events: none; }
-.pied a { pointer-events: auto; }
+.pied { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: flex-end; padding: 0 16px 12px; pointer-events: none; }
 .visite[data-liste="true"] .regle { display: none; } /* la liste ouverte prend sa place */
 
 .versMachine { border-color: #8adcff8c; color: var(--froid); }
@@ -76,7 +75,7 @@
 .selon-langue { display: none; }
 :root[lang="fr"] .selon-langue[lang="fr"], :root[lang="ht"] .selon-langue[lang="ht"], :root[lang="en"] .selon-langue[lang="en"] { display: block; }
 
-@media (min-width: 641px) { .accueil main, .accueil .pied { padding-inline: 48px; } }
+@media (min-width: 641px) { .accueil main { padding-inline: 48px; } }
 @media (max-width: 640px) {
   .traversee::before { right: -16px; mask-image: none; }
   .vues { flex-wrap: nowrap; gap: 6px; width: 100%; }
@@ -85,10 +84,7 @@
   .accueil .rang .bouton { padding: 0 14px; }
   .comparaison p { font-size: .92rem; }
   .visite { --haut-noms: 186px; } /* sous le titre, qui prend plusieurs lignes */
-  .pied { flex-direction: column-reverse; align-items: center; gap: 4px; padding-bottom: 10px; }
   .visite[data-carte="true"] .rang, .visite[data-carte="true"] .regle { display: none; }
-  .visite[data-carte="true"] .carte { bottom: 44px; }
-  .visite .liste { bottom: 44px; }
   .visite[data-miroir="true"] .vues { display: none; } /* miroir ouvert : la place revient à la comparaison et à ses icônes */
 }
 @media (max-height: 480px) { .vues { display: none; } }

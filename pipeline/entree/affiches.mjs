@@ -33,7 +33,7 @@ try {
     const fichier = `assets/affiches/${image[1]}`;
     await writeFile(path.join(RACINE, fichier), contenu);
     fiches.push({
-      id: image[0], fichier, derive_de: 'entree-tete', octets: contenu.length, sha256: createHash('sha256').update(contenu).digest('hex'), licence: 'SV DATCORE', etiquette_fidelite: 'Schematique',
+      id: image[0], fichier, derive_de: 'entree-tete', octets: contenu.length, sha256: createHash('sha256').update(contenu).digest('hex'), licence: 'Angie-Reyna Leddycia Saint-Vil', etiquette_fidelite: 'Schematique',
       modifications: ['première image de l’entrée, sans interface'], statut: 'affichée avant la 3D de l’entrée',
     });
   }

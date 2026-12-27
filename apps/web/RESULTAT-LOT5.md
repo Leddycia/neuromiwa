@@ -37,7 +37,7 @@ Une relecture indépendante a signalé six défauts. Cinq se produisaient vraime
 
 Le sixième, une ligne décalée par le clavier, ne s'est pas reproduit dans Chrome. La protection est posée quand même.
 
-## Changé ensuite, à la demande de SV DATCORE (23/12/2026)
+## Changé ensuite, à la demande de Leddycia (23/12/2026)
 
 - **Plus de bouton d'arrêt** : le bouton pause de l'entrée et « Couper le mouvement » sont retirés. Le réglage « Mouvement : réduit » les remplace, dans « Réglages », sur l'accueil comme dans la visite.
 - **La rotation du cerveau repart** 4 secondes après un geste ou un changement de vue. Avant, le premier geste l'arrêtait pour toujours.

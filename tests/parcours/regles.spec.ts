@@ -6,21 +6,13 @@ const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/
 const sansDebordement = (page: Page): Promise<boolean> => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 for (const chemin of PAGES) {
-  test(`accessibilité, signature et mise en page : ${chemin}`, async ({ page }, infos) => {
+  test(`accessibilité et mise en page : ${chemin}`, async ({ page }) => {
     await page.goto(chemin);
     if (/cerveau|neurone|temoin/.test(chemin)) await attendre3D(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     expect(await sansDebordement(page)).toBe(true);
-    const lien = page.locator('.signature a');
-    await expect(page.locator('.signature')).toHaveText('Powered by SV\u00a0DATCORE');
-    await expect(lien).toHaveAttribute('href', 'https://svdatcore.com');
-    await lien.hover();
-    await expect(lien).toHaveCSS('text-decoration-line', 'none');
-    if (infos.project.name === 'telephone') {
-      const boite = await page.locator('.signature').boundingBox();
-      expect(Math.abs((boite?.x ?? 0) + (boite?.width ?? 0) / 2 - 192)).toBeLessThan(4);
-    }
+    await expect(page.locator('body')).not.toContainText(/powered by/i); // projet personnel, sans signature d'agence
   });
 }
 

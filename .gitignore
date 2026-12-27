@@ -22,7 +22,7 @@ apps/web/public/3d/
 essais/e1-cerveau/*
 !essais/e1-cerveau/serveur.mjs
 
-# Documents de travail internes de SV DATCORE
+# Documents de travail internes
 REPRISE.md
 docs/01-vision.md
 docs/04-outils-et-pipeline-3d.md
