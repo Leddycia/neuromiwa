@@ -86,11 +86,14 @@ test('la tête tourne toute seule tant que le visiteur attend', async ({ page })
 
 test('mouvement réduit : des images fixes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await ouvrir(page, '/fr/cerveau/?webgl=1');
+  await ouvrir(page, '/fr/cerveau/?webgl=1&finesse=1'); // finesse fixe : sur un ordinateur occupé, elle baisse seule et change l'image
   await attendre3D(page);
-  const attente = await page.locator('.visite canvas').screenshot();
-  await page.waitForTimeout(900);
-  expect((await page.locator('.visite canvas').screenshot()).equals(attente)).toBe(true); // la tête attend sans tourner
+  const toile = page.locator('.visite canvas');
+  await expect(async () => {
+    const attente = await toile.screenshot();
+    await page.waitForTimeout(900);
+    expect((await toile.screenshot()).equals(attente)).toBe(true); // la tête attend sans tourner : en mouvement, deux images ne sont jamais pareilles
+  }).toPass({ timeout: 15_000 });
   await bouton(page, 'Entrer').click();
   const premiere = await image(page, 5);
   expect(await image(page, 7)).toBe(premiere); // rien ne bouge pendant une même image

@@ -31,6 +31,14 @@ La forme vient d'un neurone pyramidal humain réel, relevé dans une tranche de 
 
 Pour Neuromiwa, le tracé a été adouci et la surface reconstruite ; les épines, la gaine de myéline et les neurones voisins ont été dessinés (`pipeline/neurone/`).
 
+## La synapse
+
+La forme vient d'une synapse humaine réelle, relevée au microscope électronique dans le cortex temporal d'une personne opérée de l'épilepsie, et publiée sous licence CC BY 4.0 :
+
+> Jeu de données [H01](https://h01-release.storage.googleapis.com/landing.html), Google et Harvard, volumes `c3` et synapses `20210729`. Étude : Shapson-Coe et al., 2024, *Science*, [doi 10.1126/science.adk4858](https://doi.org/10.1126/science.adk4858).
+
+Pour Neuromiwa, un cube de 3 micromètres en a été extrait, les surfaces adoucies et la largeur de la fente réglée d'après Yakoubi et al., 2019, *eLife*, [doi 10.7554/eLife.48373](https://doi.org/10.7554/eLife.48373) ; les vésicules, les récepteurs et les molécules ont été dessinés (`pipeline/synapse/`).
+
 ## La tête de l'entrée
 
 Le buste part du corps de base de [MakeHuman](http://www.makehumancommunity.org), distribué avec [MPFB2](https://github.com/makehumancommunity/mpfb2) sous licence CC0 1.0. Il a été composé, taillé et peint dans Blender (`pipeline/entree/`). Six visages types y sont mélangés : ce n'est le portrait de personne. Les fichiers d'origine, leur provenance et leur licence sont dans `pipeline/entree/makehuman/`.

@@ -15,6 +15,7 @@ const FORMATS = [{ suffixe: '', width: 1280, height: 800, finesse: 1 }, { suffix
 const SCENES = {
   cerveau: { instant: 64, qualite: 0.72, derive: 'neuromiwa-cerveau-v2-300k', licence: 'Angie-Reyna Leddycia Saint-Vil' },
   neurone: { instant: 64.4, qualite: 0.6, derive: 'neurone-fin', licence: 'CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)' },
+  synapse: { instant: 64, qualite: 0.7, derive: 'synapse-fin', licence: 'CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)' },
 };
 // Les mêmes instants que les images fixes du mouvement réduit (packages/scenes/src/entree/trajet.ts), plus un pour le liquide.
 const COUCHES = { peau: 7.9, os: 11, 'dure-mere': 13.6, liquide: 16, cortex: 20.9 };
@@ -111,6 +112,7 @@ try {
     const images = (await Promise.all(FORMATS.map(async (format) => [
       ...await photographierStructures(navigateur, format, 'cerveau'),
       ...await photographierStructures(navigateur, format, 'neurone'),
+      ...await photographierStructures(navigateur, format, 'synapse'),
       ...await photographierCouches(navigateur, format),
     ]))).flat();
     const fiches = await inscrire(images);

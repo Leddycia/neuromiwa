@@ -36,33 +36,36 @@ describe('scènes et textes', () => {
       expect(TEXTES[langue].scenes[s.id]).toBeTruthy();
       for (const l of s.lieux) expect(TEXTES[langue].lieux[l]).toBeTruthy();
     }
-    for (const l of ['plongee', 'remontee', 'echec']) expect(TEXTES[langue].lieux[l]).toBeTruthy();
-    for (const s of ['cerveau', 'neurone']) for (const liste of [TEXTES[langue].passages, TEXTES[langue].signaux, TEXTES[langue].reglages.credits, TEXTES[langue].reglages.illustrations]) expect(liste[s]).toBeTruthy();
+    for (const l of ['plongee-neurone', 'plongee-synapse', 'remontee-neurone', 'remontee-cerveau', 'echec']) expect(TEXTES[langue].lieux[l]).toBeTruthy();
+    for (const p of ['cerveau-neurone', 'neurone-synapse', 'synapse-neurone', 'neurone-cerveau']) expect(TEXTES[langue].passages[p]).toBeTruthy();
+    for (const s of ['cerveau', 'neurone', 'synapse']) for (const liste of [TEXTES[langue].signaux, TEXTES[langue].reglages.credits, TEXTES[langue].reglages.illustrations]) expect(liste[s]).toBeTruthy();
     const { explications } = TEXTES[langue];
-    expect(Object.keys(explications)).toEqual(['somme', 'impulsion']); // ce que l'on explique au moment où le visiteur le déclenche
+    expect(Object.keys(explications)).toEqual(['somme', 'impulsion', 'arrivee', 'liberation']); // ce que l'on explique au moment où le visiteur le déclenche
     for (const [cle, phrase] of Object.entries(explications)) { expect(SCENES.some((s) => s.lieux.includes(cle))).toBe(true); expect(phrase.split(/\s+/).length).toBeLessThanOrEqual(42); }
     expect(TEXTES[langue].reglages.credits.neurone).toMatch(/Molnár.*NeuroMorpho\.Org.*107146.*CC BY 4\.0/); // demandé par la licence du tracé
+    expect(TEXTES[langue].reglages.credits.synapse).toMatch(/H01.*Shapson.Coe.*CC BY 4\.0/); // et par celle du relevé
     expect(TEXTES[langue].carte.volume).toContain('{v}');
   });
   it.each(LANGUES)('chaque échelle a ses cartes, ses textes longs et ses comparaisons en « %s »', (langue) => {
     const mondes = mondesPour('cerveau', langue, 'preversion');
-    expect(Object.keys(mondes)).toEqual(['cerveau', 'neurone']);
-    expect(Object.values(mondes).map((m) => [m.comparaisons.length, m.couches.length > 0])).toEqual([[4, true], [2, false]]);
-    expect(Object.values(mondes).map((m) => m.eclairages.map((e) => e.id))).toEqual([['femmes-et-hommes'], []]);
+    expect(Object.keys(mondes)).toEqual(['cerveau', 'neurone', 'synapse']);
+    expect(Object.values(mondes).map((m) => [m.comparaisons.length, m.couches.length > 0])).toEqual([[4, true], [2, false], [2, false]]);
+    expect(Object.values(mondes).map((m) => m.eclairages.map((e) => e.id))).toEqual([['femmes-et-hommes'], [], []]);
     for (const m of Object.values(mondes)) expect(Object.keys(m.suites)).toEqual(m.fiches.map((f) => f.id));
     expect(Object.keys(mondesPour('temoin', langue, 'preversion'))).toEqual(['temoin']);
   });
   it('la scène témoin ne se traverse pas', () => {
-    expect(SCENES.map((s) => echellesAutour(s).map((e) => e.id))).toEqual([['temoin'], ['cerveau', 'neurone'], ['cerveau', 'neurone']]);
+    expect(SCENES.map((s) => echellesAutour(s).map((e) => e.id))).toEqual([['temoin'], ...Array.from({ length: 3 }, () => ['cerveau', 'neurone', 'synapse'])]);
   });
   it('une carte dit la mesure et l’origine de la forme', () => {
     const [axone, epines] = ['axone', 'epines'].map((id) => STRUCTURES.neurone?.find((s) => s.id === id));
     const thalamus = STRUCTURES.cerveau?.find((s) => s.id.startsWith('thalamus'));
     if (!axone || !epines || !thalamus) throw new Error('Structures absentes');
-    expect(detailsDe(axone, 'fr', TEXTES.fr)).toEqual([TEXTES.fr.carte.longueur.replace('{v}', '23,9'), TEXTES.fr.carte.releve]);
-    expect(detailsDe(epines, 'en', TEXTES.en)).toEqual([TEXTES.en.carte.schematique]);
-    expect(detailsDe(thalamus, 'ht', TEXTES.ht)).toHaveLength(2);
-    expect(detailsDe(thalamus, 'ht', TEXTES.ht)[1]).toBe(TEXTES.ht.carte.reconstruit);
+    expect(detailsDe('neurone', axone, 'fr', TEXTES.fr)).toEqual([TEXTES.fr.carte.longueur.replace('{v}', '23,9'), TEXTES.fr.carte.releve.neurone]);
+    expect(detailsDe('neurone', epines, 'en', TEXTES.en)).toEqual([TEXTES.en.carte.schematique.neurone]);
+    expect(['bouton', 'fente'].map((id) => detailsDe('synapse', { id, couleur: '#fff', fidelite: 'reconstruit' }, 'fr', TEXTES.fr))).toEqual([[TEXTES.fr.carte.releve.synapse], [TEXTES.fr.carte.releve['synapse-fente']]]); // la largeur de la fente n'est pas relevée
+    expect(detailsDe('cerveau', thalamus, 'ht', TEXTES.ht)).toHaveLength(2);
+    expect(detailsDe('cerveau', thalamus, 'ht', TEXTES.ht)[1]).toBe(TEXTES.ht.carte.reconstruit);
   });
   it.each(LANGUES)('une interface non relue en « %s » ne part pas en ligne', (langue) => {
     expect(textesPour(langue, 'preversion')).toBe(TEXTES[langue]);

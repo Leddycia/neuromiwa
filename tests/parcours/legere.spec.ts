@@ -98,6 +98,19 @@ test('sur téléphone, sans 3D, l’icône est posée sur la structure, et laiss
   await expect(page.getByRole('button', { name: 'Envoyer une entrée' })).toBeFocused();
 });
 
+test('sans 3D, chaque partie de la synapse a son image, et on remonte au neurone', async ({ page }, info) => {
+  await preferer(page, TEXTE);
+  const erreurs = await ouvrir(page, '/fr/synapse/recepteurs/');
+  await sansModele(page);
+  const suffixe = info.project.name === 'telephone' ? '-etroite' : '';
+  await expect.poll(() => nomImage(page)).toBe(`synapse-recepteurs${suffixe}.webp`);
+  await expect(page.getByRole('img', { name: /Emplacement dans la synapse : / })).toBeVisible();
+  expect((await pese(page)).noms.filter((x) => /\.(glb|ktx2|bin)$/.test(x))).toEqual([]);
+  await page.getByRole('link', { name: 'Remonter au neurone' }).click();
+  await expect(page).toHaveURL(/\/fr\/neurone\/$/);
+  expect(erreurs).toEqual([]);
+});
+
 test('après une panne de la 3D, l’introduction se revoit quand même en images', async ({ page }) => {
   await page.route('**/*.glb', (route) => route.abort());
   await page.goto('/fr/cerveau/');

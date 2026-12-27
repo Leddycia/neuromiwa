@@ -1,6 +1,6 @@
 # Bibliothèque
 
-114 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
+117 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
 
 Ce fichier est fabriqué à partir de `packages/content/sources/sources.json` : ne pas le modifier à la main. Pour le refaire : `node packages/content/scripts/bibliotheque.mjs`.
 
@@ -59,7 +59,7 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S60.** [Neuroanatomy, Brainstem](https://pubmed.ncbi.nlm.nih.gov/31335017/). Basinger, Hogg, 2023, StatPearls Publishing. Fiche pour soignants : le tronc cérébral. (étudiant, anglais, résumé lu)
 - **S106.** [Neuroanatomy, Cranial Meninges](https://pubmed.ncbi.nlm.nih.gov/30969704/). Ghannam, Al Kharazi, 2023, StatPearls Publishing. Fiche pour soignants : les trois membranes du cerveau, de la dure-mère à la pie-mère. (étudiant, anglais, résumé lu)
 
-## Articles : le cerveau (49)
+## Articles : le cerveau (52)
 
 - **S1.** [Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled‐up primate brain](https://doi.org/10.1002/cne.21974). Azevedo et al., 2009, Journal of Comparative Neurology. Compte les neurones du cerveau humain : environ 86 milliards. *Quatre cerveaux d'hommes seulement.* (étudiant, anglais, résumé lu)
 - **S2.** [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858). Shapson-Coe et al., 2024, Science. Reconstruit un millimètre cube de cortex humain : 57 000 cellules, 150 millions de synapses. *Tissu prélevé lors d'une opération de l'épilepsie.* (étudiant, anglais, résumé lu)
@@ -109,7 +109,10 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S110.** [Distinct Profiles of Myelin Distribution Along Single Axons of Pyramidal Neurons in the Neocortex](https://doi.org/10.1126/science.1249766). Tomassy et al., 2014, Science. Montre que la myéline alterne parfois avec de longs tronçons nus le long d'un même axone. *Chez la souris.* (expert, anglais, résumé lu)
 - **S112.** [Age-Based Comparison of Human Dendritic Spine Structure Using Complete Three-Dimensional Reconstructions](https://doi.org/10.1093/cercor/bhs154). Benavides-Piccione et al., 2013, Cerebral Cortex. Reconstruit en trois dimensions plus de 8 900 épines dendritiques humaines. *Deux hommes seulement, de 40 et 85 ans.* (expert, anglais, résumé lu)
 - **S113.** [Accelerating the continuous community sharing of digital neuromorphology data](https://doi.org/10.1096/fba.2024-00048). Tecuatl, Ljungquist, Ascoli, 2024, FASEB BioAdvances. Présente NeuroMorpho.Org, la collection publique de neurones reconstruits d'où vient le nôtre. (expert, anglais, résumé lu)
-- **S114.** [Neuroanatomical norms in the UK Biobank: The impact of allometric scaling, sex, and age](https://doi.org/10.1002/hbm.25572). Williams et al., 2021, Human Brain Mapping. Compare 40 028 cerveaux à taille égale : 37 % des régions sont plus grandes chez les hommes, 30 % chez les femmes. *Adultes volontaires du Royaume-Uni.* (expert, anglais, résumé lu)
+- **S114.** [Neurotransmitter release: the last millisecond in the life of a synaptic vesicle](https://doi.org/10.1016/j.neuron.2013.10.022). Südhof, 2013, Neuron. Explique comment le calcium entré dans le bouton ouvre des vésicules en moins d'une milliseconde. (expert, anglais, résumé lu)
+- **S115.** [Ultrastructure of synapses in the mammalian brain](https://doi.org/10.1101/cshperspect.a005587). Harris, Weinberg, 2012, Cold Spring Harbor Perspectives in Biology. Décrit les synapses vues au microscope électronique : vésicules, fente, épines et couche dense de protéines. *Surtout chez les rongeurs.* (expert, anglais, résumé lu)
+- **S116.** [Glutamate receptor ion channels: structure, regulation, and function](https://doi.org/10.1124/pr.109.002451). Traynelis et al., 2010, Pharmacological Reviews. Présente les récepteurs du glutamate, les canaux de la transmission excitatrice rapide. (expert, anglais, résumé lu)
+- **S117.** [Neuroanatomical norms in the UK Biobank: The impact of allometric scaling, sex, and age](https://doi.org/10.1002/hbm.25572). Williams et al., 2021, Human Brain Mapping. Compare 40 028 cerveaux à taille égale : 37 % des régions sont plus grandes chez les hommes, 30 % chez les femmes. *Adultes volontaires du Royaume-Uni.* (expert, anglais, résumé lu)
 
 ## Articles : cerveau et IA comparés (29)
 

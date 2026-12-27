@@ -5,7 +5,7 @@ import { STRUCTURES } from './structures';
 
 const manifeste = JSON.parse(readFileSync(new URL('../../../assets/manifest.json', import.meta.url), 'utf8')) as { assets: { id: string; fichier: string; octets: number }[] };
 const images = manifeste.assets.filter((a) => a.id.startsWith('legere-'));
-const SCENES = ['cerveau', 'neurone'] as const;
+const SCENES = ['cerveau', 'neurone', 'synapse'] as const;
 const toutes = SCENES.flatMap((scene) => (STRUCTURES[scene] ?? []).map(({ id }) => ({ scene, id })));
 
 describe('les images de la version sans 3D', () => {

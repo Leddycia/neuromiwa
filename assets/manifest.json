@@ -479,6 +479,103 @@
       "statut": "affichée avant la 3D du neurone"
     },
     {
+      "id": "synapse-h01-extrait",
+      "fichier": "assets-raw/synapse/extrait.npz",
+      "octets": 787505,
+      "sha256": "474ecbc411d3b95e1b362d06ff973ce94c79be5190acf373b4098fd17ae56eeb",
+      "licence": "CC BY 4.0",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "contours de deux cellules et de leurs voisines, dans un cube de 3 µm, au pas de 8 × 8 × 33 nm"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "H01 (Google et Harvard, h01-release) : volume c3 et synapses 20210729 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "synapse-fin",
+      "fichier": "assets/synapse/synapse-fin.glb",
+      "derive_de": "synapse-h01-extrait",
+      "octets": 1372964,
+      "sha256": "5c65ff84a32152f66271c135ab27d953dfe6c95d98a70eb610003dd5f9a47a72",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit (bouton, épine, fente, cellules voisines) ; Schematique (vésicules, récepteurs, molécules)",
+      "modifications": [
+        "cube de 3 µm tiré du relevé, surfaces adoucies à 12 nm, contour refait dans Blender (pipeline/synapse)",
+        "fente ramenée de 38 à 16 nm, d'après Yakoubi et al., 2019 (S29)",
+        "177 333 triangles, compression meshopt"
+      ],
+      "statut": "échelle de la synapse, ordinateur",
+      "source": "H01 (Google et Harvard, h01-release) : volume c3 et synapses 20210729 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "synapse-leger",
+      "fichier": "assets/synapse/synapse-leger.glb",
+      "derive_de": "synapse-h01-extrait",
+      "octets": 467940,
+      "sha256": "7e0e1b38728c8561d5db9a37770118ac8ed6c1a5aaff63726f845b1f486286df",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit (bouton, épine, fente, cellules voisines) ; Schematique (vésicules, récepteurs, molécules)",
+      "modifications": [
+        "cube de 3 µm tiré du relevé, surfaces adoucies à 12 nm, contour refait dans Blender (pipeline/synapse)",
+        "fente ramenée de 38 à 16 nm, d'après Yakoubi et al., 2019 (S29)",
+        "57 573 triangles, compression meshopt"
+      ],
+      "statut": "échelle de la synapse, téléphone",
+      "source": "H01 (Google et Harvard, h01-release) : volume c3 et synapses 20210729 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "affiche-synapse",
+      "fichier": "assets/affiches/synapse/affiche.webp",
+      "derive_de": "synapse-fin",
+      "octets": 31756,
+      "sha256": "1eec4a99e04da9318f9e45d9395b81a78b38d2570376258bcd188f4b140778fa",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "synapse au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
+    },
+    {
+      "id": "affiche-synapse-machine",
+      "fichier": "assets/affiches/synapse/machine.webp",
+      "derive_de": "synapse-fin",
+      "octets": 20872,
+      "sha256": "442ffc127d6314b67f6a597e3020bea42567556aabdb5a2e31b7faca8afba0c0",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "poids d'un réseau artificiel, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
+    },
+    {
+      "id": "affiche-synapse-etroite",
+      "fichier": "assets/affiches/synapse/affiche-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 30070,
+      "sha256": "fd8ead67c1589bc266d66ea0e7ee97e5924878586979d26424bb82117a0d0598",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "synapse au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
+    },
+    {
+      "id": "affiche-synapse-machine-etroite",
+      "fichier": "assets/affiches/synapse/machine-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 15850,
+      "sha256": "bb8d53674359bc6dc6081a59bb4c3679a04c8896e94c1c689af48ffd597a9221",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "poids d'un réseau artificiel, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
+    },
+    {
       "id": "legere-cerveau-hippocampe-gauche",
       "fichier": "assets/legere/cerveau-hippocampe-gauche.webp",
       "derive_de": "neuromiwa-cerveau-v2-300k",
@@ -839,6 +936,71 @@
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "structure « gaine » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-bouton",
+      "fichier": "assets/legere/synapse-bouton.webp",
+      "derive_de": "synapse-fin",
+      "octets": 31330,
+      "sha256": "4a8b45c34fb87e200eda6291e73f67022f768245519aba2e1f24f051d107c415",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « bouton » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-vesicules",
+      "fichier": "assets/legere/synapse-vesicules.webp",
+      "derive_de": "synapse-fin",
+      "octets": 29138,
+      "sha256": "d869f1cc38376f07db24998fc06c5b58ec32ae2a7a4647b94496cb12fe20a981",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « vesicules » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-fente",
+      "fichier": "assets/legere/synapse-fente.webp",
+      "derive_de": "synapse-fin",
+      "octets": 19118,
+      "sha256": "048d49c90aae8be26cce583770c2f7debb1e59a19f9f7fe5b8145268814920c7",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « fente » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-recepteurs",
+      "fichier": "assets/legere/synapse-recepteurs.webp",
+      "derive_de": "synapse-fin",
+      "octets": 18862,
+      "sha256": "c7580cd374b57b813e74a7723118cba940932abbe2970894f857c6174c74f3b6",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « recepteurs » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-epine",
+      "fichier": "assets/legere/synapse-epine.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32768,
+      "sha256": "19ef6f78a14462199579a29677c8fd67a74249a86aa8bf973ff7db293f6a2b6c",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « epine » isolée, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1268,6 +1430,71 @@
       "etiquette_fidelite": "Schematique",
       "modifications": [
         "structure « gaine » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-bouton-etroite",
+      "fichier": "assets/legere/synapse-bouton-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 20798,
+      "sha256": "ca1204515db0b6b4048ee6bf6d578d14dbaf942c6de9075cf764aa91302d5346",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « bouton » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-vesicules-etroite",
+      "fichier": "assets/legere/synapse-vesicules-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 17432,
+      "sha256": "a4e436019492427e1adf322f87d77ea6d13c711a89d04178dbae3b00b328f0d3",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « vesicules » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-fente-etroite",
+      "fichier": "assets/legere/synapse-fente-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 11540,
+      "sha256": "8a005966b7db623ce98adb1908299920134e4a08543ab86c02b02f11a1191f1f",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « fente » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-recepteurs-etroite",
+      "fichier": "assets/legere/synapse-recepteurs-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 13924,
+      "sha256": "66e39919972f9bff954ed1c23e0109a787d77f50a31ee0beb41c3aa070b294f1",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « recepteurs » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-synapse-epine-etroite",
+      "fichier": "assets/legere/synapse-epine-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 22442,
+      "sha256": "733abafad7a76db493acd6166e7623a1fd496d56c23108c84fb3f95cb4f6173c",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « epine » isolée, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },

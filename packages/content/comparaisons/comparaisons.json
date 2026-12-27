@@ -176,5 +176,39 @@
         "revisionTraduite": 1
       }
     }
+  },
+  {
+    "id": "plasticite",
+    "analogie": "A6",
+    "verdict": "hypothese-debattue",
+    "revision": 1,
+    "sources": [
+      "S10"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Plasticité",
+        "machine": "Entraînement",
+        "rapproche": "Dans les deux cas, apprendre revient à modifier la force des connexions.",
+        "casse": "Un modèle d’IA corrige ses poids par un calcul appelé rétropropagation. On débat encore pour savoir si le cerveau en utilise une forme.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Plastisite",
+        "machine": "Antrenman",
+        "rapproche": "Nan toulède ka yo, aprann se chanje fòs koneksyon yo.",
+        "casse": "Yon modèl IA korije pwa l yo ak yon kalkil ki rele retwopwopagasyon. Yo toujou ap diskite si sèvo a sèvi ak yon fòm ladan l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "cerveau": "Plasticity",
+        "machine": "Training",
+        "rapproche": "In both cases, learning means changing the strength of connections.",
+        "casse": "An AI model corrects its weights with a calculation called backpropagation. Whether the brain uses some form of it is still debated.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

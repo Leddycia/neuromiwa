@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import type { Moteur, Vue } from '@neuromiwa/engine';
 import { flashsLumiere, flashsRouges, luminance, type Couleur } from '../flashs';
 import { attendre3D, ouvrir } from './outils';
@@ -13,8 +13,10 @@ const TRAJETS: readonly (readonly [string, string, number])[] = [
   ['miroir', 'miroir', 3], ['miroir', 'entree', 7], ['miroir', 'x', 7], ['entree', '>neurone', 7],
 ];
 const TRAJETS_NEURONE: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 9], ['#corps-cellulaire', '+', 9], ['depart', '#axone', 3], ['miroir', 'miroir', 7]];
+const TRAJETS_SYNAPSE: typeof TRAJETS = [['depart', 'depart', 15], ['depart', '+', 12], ['#vesicules', '+', 9], ['depart', '#recepteurs', 3], ['miroir', 'miroir', 7], ['#epine', '+', 9]];
 // Le retour se mesure juste après la plongée : le cerveau est encore en mémoire, comme chez un visiteur.
 const RETOUR: typeof TRAJETS = [['>neurone', '>cerveau', 6]];
+const RETOUR_NEURONE: typeof TRAJETS = [['depart', '>synapse', 7], ['>synapse', '>neurone', 6]];
 
 // Rejoue un déplacement à des instants exacts et relève la couleur moyenne de chaque case de l'écran (16 × 10).
 // La moyenne porte sur tous les points de la case : réduire l'image d'un seul coup n'en garderait que quelques-uns,
@@ -91,13 +93,23 @@ for (const [nom, largeur, dangereux] of [['un clignotement franc est repéré', 
   });
 }
 
-const LOTS = [0, 1, 2].flatMap((reste) => ([['cerveau', TRAJETS], ['neurone', TRAJETS_NEURONE]] as const).map(([scene, trajets]) => ({ scene, reste, trajets: [...trajets.filter((_, i) => i % 3 === reste), ...(scene === 'cerveau' && reste === (TRAJETS.length - 1) % 3 ? RETOUR : [])] })));
+// L'échelle visée est chargée d'avance : sinon, sur un ordinateur occupé, la mesure finit avant le passage.
+async function chargerVoisines(page: Page, scene: string, trajets: readonly (readonly [string, string, number])[]): Promise<void> {
+  const voisines = new Set(trajets.flatMap(([avant, action]) => [avant, action]).filter((nom) => nom.startsWith('>') && nom !== `>${scene}`));
+  for (const vers of [...voisines].flatMap((nom) => [nom.slice(1), scene])) {
+    await page.evaluate((ou) => { (window as unknown as { neuromiwa: Moteur }).neuromiwa.aller(ou); }, vers);
+    await page.waitForFunction((ou) => { const { scene: ici, enPassage } = (window as unknown as { neuromiwa: Moteur }).neuromiwa.infos(); return ici === ou && !enPassage; }, vers, { timeout: 40_000 });
+  }
+}
+
+const LOTS = [0, 1, 2].flatMap((reste) => ([['cerveau', TRAJETS], ['neurone', TRAJETS_NEURONE], ['synapse', TRAJETS_SYNAPSE]] as const).map(([scene, trajets]) => ({ scene, reste, trajets: [...trajets.filter((_, i) => i % 3 === reste), ...(scene === 'cerveau' && reste === (TRAJETS.length - 1) % 3 ? RETOUR : []), ...(scene === 'neurone' && reste === 2 ? RETOUR_NEURONE : [])] })));
 for (const { scene, reste, trajets } of LOTS) {
   test(`jamais plus de trois flashs par seconde, sur les vues fixes et les déplacements : ${scene} (${reste + 1}/3)`, async ({ page }, infos) => {
     test.skip(infos.project.name === 'telephone', 'même animation que sur ordinateur');
     test.setTimeout(90_000);
     await ouvrir(page, `/fr/${scene}/?webgl=1`);
     await attendre3D(page);
+    await chargerVoisines(page, scene, trajets);
     for (const [avant, action, secondes] of trajets) {
       const releves = await page.evaluate(relever, [avant, action, Math.ceil(secondes * CADENCE), CADENCE] as [string, string, number, number]);
       const cases = versCases(releves);
@@ -146,7 +158,7 @@ test.describe('à la première visite', () => {
   });
 });
 
-for (const scene of ['cerveau', 'neurone']) test(`mouvement réduit : plus rien ne bouge seul (${scene})`, async ({ page }) => {
+for (const scene of ['cerveau', 'neurone', 'synapse']) test(`mouvement réduit : plus rien ne bouge seul (${scene})`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await ouvrir(page, `/fr/${scene}/?webgl=1`);
   await attendre3D(page);

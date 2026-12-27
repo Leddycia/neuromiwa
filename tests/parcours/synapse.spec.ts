@@ -1,0 +1,141 @@
+import { expect, test, type Page } from '@playwright/test';
+import type { Moteur } from '@neuromiwa/engine';
+import { attendre3D, ouvrir, ouvrirCarte, visite } from './outils';
+
+const infos = (page: Page): Promise<ReturnType<Moteur['infos']>> => page.evaluate(() => (window as unknown as { neuromiwa: Moteur }).neuromiwa.infos());
+const statut = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('status');
+// En points d'écran, depuis le haut.
+const hauteurDeLaFente = (page: Page): Promise<number> => page.evaluate(() => new Promise<number>((r) => {
+  const { neuromiwa } = window as unknown as { neuromiwa: Moteur };
+  const cesser = neuromiwa.suivre([{ id: 'fente', face: 'cerveau' }], ([place]) => { if (!place) return; cesser(); r(place.y * neuromiwa.toile.clientHeight); });
+}));
+const FACE_AU_NEURONE = 'Face à un neurone, dans le cortex';
+const FACE_A_LA_SYNAPSE = 'Face à une synapse, entre deux neurones';
+
+const IMAGE_MAX_MS = 60; // jugée seule, comme la plongée vers le neurone (« pnpm fluidite »)
+test('du neurone à la synapse sans arrêt visible, puis retour avec le navigateur @fluidite', async ({ page }, projet) => {
+  const erreurs = await ouvrir(page, '/fr/neurone/');
+  await attendre3D(page);
+  await page.waitForTimeout(3500); // le temps de regarder : la synapse se prépare
+  await page.evaluate(() => {
+    const suivi = { pire: 0, images: 0 };
+    let avant = performance.now();
+    const compter = (t: number): void => { suivi.pire = Math.max(suivi.pire, t - avant); suivi.images += 1; avant = t; requestAnimationFrame(compter); };
+    requestAnimationFrame(compter);
+    Object.assign(window, { suivi });
+  });
+  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await expect(page).toHaveURL(/\/fr\/synapse\/$/);
+  await expect(page.locator('.commandes')).toBeFocused(); // le lien a disparu : le clavier reste sur la visite
+  await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 10_000 });
+  await page.waitForTimeout(1200);
+  const { pire, images } = await page.evaluate(() => (window as unknown as { suivi: { pire: number; images: number } }).suivi);
+  console.log(`plongée vers la synapse : ${images} images, la plus longue ${pire.toFixed(0)} ms`);
+  if (projet.config.workers === 1) expect(pire).toBeLessThan(IMAGE_MAX_MS);
+  await expect(page.locator('.voile')).toHaveCount(0);
+  await expect(page).toHaveTitle('Une synapse humaine | Neuromiwa');
+  await page.goBack();
+  await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 10_000 });
+  await expect.poll(async () => (await infos(page)).scene).toBe('neurone');
+  expect(erreurs).toEqual([]);
+});
+
+test('les trois échelles se suivent, du cerveau à la synapse et retour', async ({ page }) => {
+  const erreurs = await ouvrir(page, '/fr/synapse/');
+  await attendre3D(page);
+  await expect(page.getByRole('link', { name: 'Remonter au cerveau' })).toHaveCount(0); // une échelle à la fois
+  await page.getByRole('link', { name: 'Remonter au neurone' }).click();
+  await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
+  await page.getByRole('link', { name: 'Remonter au cerveau' }).click();
+  await expect.poll(async () => { const i = await infos(page); return [i.scene, i.enPassage]; }, { timeout: 30_000 }).toEqual(['cerveau', false]);
+  await page.getByRole('link', { name: 'Voir un neurone' }).click();
+  await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
+  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 20_000 });
+  expect(erreurs).toEqual([]);
+});
+
+for (const mouvement of ['no-preference', 'reduce'] as const) {
+  test(`une impulsion ouvre les vésicules, et la page explique ce qui se passe (mouvement : ${mouvement})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: mouvement });
+    const erreurs = await ouvrir(page, '/fr/synapse/');
+    await attendre3D(page);
+    await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+    await expect(statut(page)).toHaveText('Impulsion envoyée : elle rejoint le bouton', { timeout: 10_000 });
+    await expect(page.getByText('Scène très ralentie')).toBeVisible(); // le ralenti se dit, même quand rien d'autre ne bouge
+    const explication = page.locator('.explication');
+    await expect(explication).not.toBeEmpty();
+    await expect(statut(page)).toHaveText('Les vésicules s’ouvrent, les molécules traversent', { timeout: 10_000 });
+    await expect(explication).toContainText('molécules');
+    expect((await explication.boundingBox())?.y, 'le texte ne couvre pas la fente, où passent les molécules').toBeGreaterThan(await hauteurDeLaFente(page) + 20);
+    await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 15_000 });
+    await expect(explication).toBeEmpty();
+    expect(erreurs).toEqual([]);
+  });
+}
+
+test('chaque partie se touche ou s’ouvre par son adresse, et dit si elle est relevée ou dessinée', async ({ page }) => {
+  await ouvrir(page, '/fr/synapse/bouton/');
+  await ouvrirCarte(page, 'bouton');
+  await expect(page.getByText('Forme relevée au microscope dans un cortex humain')).toBeVisible();
+  await ouvrir(page, '/fr/synapse/vesicules/');
+  await ouvrirCarte(page, 'vesicules');
+  await expect(page.getByText('Forme dessinée : sa taille, sa place et son nombre')).toBeVisible();
+  await page.getByText('En savoir plus').click();
+  await expect(page.locator('details[open] .sources a').first()).toHaveAttribute('href', /^https:/);
+  await ouvrir(page, '/fr/synapse/');
+  await attendre3D(page);
+  await page.waitForTimeout(300);
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+  await page.mouse.click(width / 2, height * 0.72); // le bas de l'image : l'épine
+  await expect(page).toHaveURL(/\/fr\/synapse\/epine\/$/);
+});
+
+test('sans 3D, la synapse se lit entièrement et ne demande aucun modèle', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', JSON.stringify({ image: 'texte', entreeVue: true })); });
+  const fichiers: string[] = [];
+  page.on('request', (r) => { fichiers.push(r.url()); });
+  await ouvrir(page, '/fr/synapse/');
+  await expect(page.getByRole('heading', { name: 'Une synapse humaine' })).toBeVisible();
+  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('link', { name: 'Fente synaptique' }).click();
+  await expect(page).toHaveURL(/\/fr\/synapse\/fente\/$/);
+  expect(fichiers.filter((f) => /\.glb/.test(f))).toEqual([]);
+});
+
+test('si la synapse ne se charge pas, la page le dit et permet de réessayer', async ({ page }) => {
+  let demandes = 0;
+  await page.route('**/synapse-*.glb', (r) => { demandes += 1; return r.abort(); });
+  await page.goto('/fr/neurone/');
+  await attendre3D(page);
+  await expect.poll(() => demandes, { timeout: 20_000 }).toBe(3); // la préparation échoue en silence, après trois tentatives
+  await expect(visite(page)).toHaveAttribute('data-phase', 'prete');
+  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await expect(statut(page)).toHaveText(/n’a pas pu se charger/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/fr\/neurone\/$/);
+  await page.unroute('**/synapse-*.glb');
+  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 20_000 });
+});
+
+test('poids : la page de la synapse tient dans le budget', async ({ page }, projet) => {
+  let octets = 0;
+  page.on('response', (r) => { void r.request().sizes().then((t) => { octets += t.responseBodySize; }).catch(() => undefined); });
+  await page.goto('/fr/synapse/');
+  await attendre3D(page);
+  await page.waitForLoadState('networkidle');
+  const { triangles } = await infos(page);
+  console.log(`${projet.project.name} : synapse ${(octets / 1e6).toFixed(2)} Mo transférés, ${triangles} triangles`);
+  expect(octets).toBeLessThanOrEqual(projet.project.name === 'telephone' ? 3e6 : 6e6);
+});
+
+test('quand l’écran tourne, la synapse garde la même place à l’image', async ({ page }) => {
+  await ouvrir(page, '/fr/synapse/');
+  await attendre3D(page);
+  const eloignement = async (): Promise<number> => (await infos(page)).eloignement;
+  await expect.poll(eloignement).toBeCloseTo(1, 1);
+  await page.setViewportSize({ width: 390, height: 830 });
+  await expect.poll(eloignement).toBeCloseTo(1, 1);
+  await page.setViewportSize({ width: 830, height: 390 });
+  await expect.poll(eloignement).toBeCloseTo(1, 1);
+});
