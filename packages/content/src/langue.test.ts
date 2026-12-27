@@ -2,10 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import approfondir from '../fiches/approfondir.json';
 import comparaisons from '../comparaisons/comparaisons.json';
+import eclairages from '../eclairages/eclairages.json';
 import couches from '../entree/couches.json';
 import structures from '../fiches/structures.json';
 
-const fiches = [...structures, ...approfondir, ...comparaisons, ...couches];
+const fiches = [...structures, ...approfondir, ...comparaisons, ...couches, ...eclairages];
 const phrases = (valeur: unknown): string[] => (typeof valeur === 'string' ? [valeur] : valeur && typeof valeur === 'object' ? Object.values(valeur).flatMap(phrases) : []);
 
 describe('langue des textes', () => {

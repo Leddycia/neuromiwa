@@ -1,0 +1,38 @@
+[
+  {
+    "id": "femmes-et-hommes",
+    "scene": "cerveau",
+    "revision": 1,
+    "sources": [
+      "S32",
+      "S33",
+      "S114",
+      "S34"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Cerveaux de femmes et d’hommes",
+        "phrase": "En moyenne, le cerveau des hommes est environ 11 % plus volumineux, mais les deux groupes se recouvrent largement.",
+        "detail": "Moyennes de grands groupes d’adultes, et non mesures de ce cerveau",
+        "savoirPlus": "À taille égale, les différences sont petites et vont dans les deux sens. Les chercheurs débattent encore de leurs causes et de leur importance. Ces moyennes ne décrivent aucune personne en particulier. Le cerveau que vous visitez est celui d’une femme de 58 ans : à lui seul, il ne représente pas toutes les femmes.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Sèvo fanm ak sèvo gason",
+        "phrase": "An mwayèn, sèvo gason yo anviwon 11 % pi gwo, men anpil sèvo nan de gwoup yo gen menm gwosè.",
+        "detail": "Mwayèn sou gwo gwoup granmoun, se pa mezi sèvo sa a",
+        "savoirPlus": "Lè yo konpare sèvo ki gen menm gwosè, diferans yo piti, epi yo ale nan toulède sans. Chèchè yo ap diskite toujou sou kòz diferans sa yo ak sou enpòtans yo. Mwayèn sa yo pa dekri okenn moun an patikilye. Sèvo w ap vizite a se sèvo yon fanm 58 an: poukont li, li pa reprezante tout fanm.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Women’s and men’s brains",
+        "phrase": "On average, men’s brains are about 11% larger, but the two groups overlap considerably.",
+        "detail": "Averages from large groups of adults, not measurements of this brain",
+        "savoirPlus": "Once overall size is taken into account, the differences are small and go in both directions. Researchers still debate their causes and their significance. These averages do not describe any particular person. The brain you are exploring belonged to a 58-year-old woman: on its own, it does not represent all women.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  }
+]

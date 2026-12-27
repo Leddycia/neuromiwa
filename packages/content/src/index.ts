@@ -9,5 +9,7 @@ export { couchesPour, lireCouches } from './couches';
 export type { Couche } from './couches';
 export { suitePour, VERDICTS_SUITE } from './approfondir';
 export type { Suite, VerdictSuite } from './approfondir';
+export { eclairagesPour, lireEclairages } from './eclairages';
+export type { Eclairage } from './eclairages';
 export { lireSources, referencesPour } from './sources';
 export type { Reference, Source } from './sources';

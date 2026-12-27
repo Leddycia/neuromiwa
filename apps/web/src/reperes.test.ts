@@ -74,8 +74,8 @@ describe('place des icônes d’information', () => {
 describe('place des comparaisons', () => {
   it.each(LANGUES)('chaque comparaison a sa place de chaque côté du miroir en « %s »', (langue) => {
     for (const [scene, monde] of Object.entries(mondesPour('cerveau', langue, 'preversion'))) {
-      expect(Object.keys(PLACES[scene] ?? {}).toSorted()).toEqual(monde.comparaisons.map((c) => c.id).toSorted());
-      for (const { id } of monde.comparaisons) expect(STRUCTURES[scene]?.some((s) => s.id === id)).toBe(false); // un nom ne désigne qu'une chose
+      expect(Object.keys(PLACES[scene] ?? {}).toSorted()).toEqual([...monde.comparaisons, ...monde.eclairages].map((c) => c.id).toSorted());
+      for (const { id } of [...monde.comparaisons, ...monde.eclairages]) expect(STRUCTURES[scene]?.some((s) => s.id === id)).toBe(false); // un nom ne désigne qu'une chose
     }
   });
   it('sans 3D, une comparaison garde sa place et une structure va au centre de l’image', () => {

@@ -1,6 +1,6 @@
 // Ce que la page sait de chaque échelle : ses cartes, ses comparaisons, son entrée. Préparé à la construction du site, sans aucune 3D.
 import {
-  cartesPour, comparaisonsPour, couchesPour, decouper, suitePour, type Carte, type Comparaison, type Couche, type Langue, type Mode, type Suite,
+  cartesPour, comparaisonsPour, couchesPour, decouper, eclairagesPour, suitePour, type Carte, type Comparaison, type Couche, type Eclairage, type Langue, type Mode, type Suite,
 } from '@neuromiwa/content';
 import { STRUCTURES, type Structure } from '@neuromiwa/scenes/structures';
 
@@ -10,6 +10,7 @@ export interface Monde {
   readonly structures: readonly Structure[];
   readonly comparaisons: readonly Comparaison[]; // vide : la scène n'a pas de face « machine »
   readonly couches: readonly Couche[]; // vide : la scène n'a pas d'entrée
+  readonly eclairages: readonly Eclairage[]; // des cartes sur le cerveau en général, sans structure
 }
 export type Mondes = Readonly<Record<string, Monde>>;
 
@@ -32,6 +33,7 @@ function mondeDe(scene: string, langue: Langue, mode: Mode): Monde {
     fiches, suites: suitesDe(fiches.map((f) => f.id), langue, mode), structures: STRUCTURES[scene] ?? [],
     comparaisons: comparaisonsPour(langue, mode).filter((c) => choisies.includes(c.id)),
     couches: scene === AVEC_ENTREE ? couchesPour(langue, mode) : [],
+    eclairages: eclairagesPour(scene, langue, mode),
   };
 }
 
