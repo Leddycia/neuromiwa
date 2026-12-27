@@ -1,0 +1,7 @@
+[
+  { "id": "bouton", "couleur": "#b9a2e0", "fidelite": "reconstruit" },
+  { "id": "vesicules", "couleur": "#f0cf9a", "fidelite": "schematique" },
+  { "id": "fente", "couleur": "#ffc65c", "fidelite": "reconstruit" },
+  { "id": "recepteurs", "couleur": "#e58fc4", "fidelite": "schematique" },
+  { "id": "epine", "couleur": "#e39a8c", "fidelite": "reconstruit" }
+]

@@ -98,7 +98,7 @@ test('changer de langue garde le miroir ouvert, et sans 3D les comparaisons rest
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-for (const chemin of ['/fr/cerveau/#miroir', '/ht/cerveau/#miroir', '/en/neurone/#miroir']) {
+for (const chemin of ['/fr/cerveau/#miroir', '/ht/cerveau/#miroir', '/en/neurone/#miroir', '/fr/synapse/#miroir']) {
   test(`« Autre comparaison » ne bouge pas d’une comparaison à l’autre, et chacune cite ses sources (${chemin})`, async ({ page }) => {
     await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', JSON.stringify({ image: 'texte', entreeVue: true })); });
     await ouvrir(page, chemin);
@@ -106,7 +106,7 @@ for (const chemin of ['/fr/cerveau/#miroir', '/ht/cerveau/#miroir', '/en/neurone
     const bouton = page.locator('.comparaison .suivante');
     const depart = await bouton.boundingBox();
     const lus = new Set<string>();
-    for (let i = 0; i < (chemin.includes('neurone') ? 2 : 4); i += 1) {
+    for (let i = 0; i < (chemin.includes('cerveau') ? 4 : 2); i += 1) {
       lus.add(await page.locator('.comparaison h2').innerText());
       expect(await bouton.boundingBox()).toEqual(depart);
       const liens = page.locator('.comparaison .sources a');
@@ -117,6 +117,6 @@ for (const chemin of ['/fr/cerveau/#miroir', '/ht/cerveau/#miroir', '/en/neurone
       await bouton.click();
       await expect.poll(() => page.locator('.comparaison').evaluate((c) => c.scrollTop)).toBe(0);
     }
-    expect(lus.size).toBe(chemin.includes('neurone') ? 2 : 4);
+    expect(lus.size).toBe(chemin.includes('cerveau') ? 4 : 2);
   });
 }

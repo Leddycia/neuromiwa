@@ -24,9 +24,11 @@ const PAS_MAX_S = 0.1; // après une pause, l'animation reprend sans saut
 const REPOS_S = 4; // après un geste ou un trajet, le cerveau laisse le temps de regarder, puis se remet à tourner
 const LIMITE_ENTREE_MS = 12_000;
 const PRET_S = 0.8; // une fois posé dans le tissu, on prépare l'échelle suivante : la plongée n'attendra pas
+const PORTEE = 4; // ce que voit la caméra, sauf si la scène demande plus loin
 const BORD = 1.06; // au plus près ou au plus loin, à six pour cent près
 const ARRIVEE_MS = 2600;
 const ATTENTE_MAX_S = 30; // une échelle qui n'arrive pas ne retient pas le visiteur
+const VERS_LA_PORTE = 3.5; // par seconde : en plongeant, le regard glisse vers l'échelle suivante
 const LOIN = 0.7; // plus près que cette part du recul de départ, il ne tourne pas seul : les plis défileraient trop vite
 
 export interface Evenements {
@@ -66,7 +68,7 @@ export interface Moteur {
   readonly toile: HTMLCanvasElement;
   readonly peutEntrer: () => boolean; // la scène affichée a un intérieur
   readonly couper: (part: number) => void; // place du miroir : 1, tout le cerveau ; 0, toute la machine
-  readonly infos: () => { readonly scene: string; readonly enPassage: boolean; readonly rendu: 'WebGPU' | 'WebGL 2'; readonly triangles: number; readonly finesse: number; readonly inclinaison: Inclinaison; readonly part: number; readonly azimut: number };
+  readonly infos: () => { readonly scene: string; readonly enPassage: boolean; readonly rendu: 'WebGPU' | 'WebGL 2'; readonly triangles: number; readonly finesse: number; readonly inclinaison: Inclinaison; readonly part: number; readonly azimut: number; readonly eloignement: number }; // éloignement : 1 à la vue générale
 }
 
 // Les lampes suivent le regard : chaque vue reste lisible.
@@ -121,9 +123,12 @@ export async function creerMoteur(definition: DefinitionScene, options: OptionsM
     await rendu.init();
     signal.throwIfAborted();
     const depart = taille();
-    const camera = new PerspectiveCamera(CHAMP_DEGRES, depart.l / depart.h, 0.001, 4);
+    const camera = new PerspectiveCamera(CHAMP_DEGRES, depart.l / depart.h, 0.001, PORTEE);
     const commun = { camera, niveau, temps: uniform(0), vivant: uniform(options.calme ? 0 : 1) } as const;
-    const decrire = ({ dossier }: DefinitionScene, scene: Scene): Contexte => ({ ...commun, scene, adresse: (fichier) => `${options.racine}/${dossier}/${fichier}` });
+    const decrire = ({ dossier }: DefinitionScene, scene: Scene): Contexte => ({ ...commun, scene, adresse: (fichier) => {
+      signal.throwIfAborted(); // le visiteur est parti ou a choisi « Texte seul » : la suite n'est plus téléchargée
+      return `${options.racine}/${dossier}/${fichier}`;
+    } });
     signal.addEventListener('abort', liberer, { once: true });
     const monter = async (choisie: DefinitionScene, espace = creerEspace()): Promise<Tableau> => {
       const active = await choisie.charger(decrire(choisie, espace.scene));
@@ -212,7 +217,11 @@ function animer(
   let recul = 0;
 
   const controles = new OrbitControls(camera, toile);
-  const limiter = (): void => { Object.assign(controles, { minDistance: definition.distances.min, maxDistance: definition.distances.max }); };
+  const limiter = (): void => {
+    Object.assign(controles, { minDistance: definition.distances.min, maxDistance: definition.distances.max });
+    camera.far = definition.portee ?? PORTEE;
+    camera.updateProjectionMatrix();
+  };
   Object.assign(controles, { enablePan: false, enableDamping: true, zoomSpeed: 1.4, autoRotateSpeed: 0.5 });
   limiter();
   const vol = creerVol(camera, controles);
@@ -224,13 +233,17 @@ function animer(
     const l = Math.max(1, conteneur.clientWidth);
     const h = Math.max(1, conteneur.clientHeight);
     const avant = distancePour(CHAMP_DEGRES, camera.aspect, 1);
+    const centre = active?.cadrer('depart', null).cible ?? new Vector3();
     camera.aspect = l / h;
     camera.updateProjectionMatrix();
-    recul = active?.cadrer('depart', null).distance ?? 0;
+    const general = active?.cadrer('depart', null);
+    recul = general?.distance ?? 0;
     rendu.setPixelRatio(options.finesseFixe ?? Math.min(devicePixelRatio, FINESSE_MAX[niveau]) * finesse);
     rendu.setSize(l, h);
     // Quand l'écran tourne, on garde la même place à l'image, sauf si le visiteur s'est approché.
-    if (controles.target.lengthSq() === 0) camera.position.multiplyScalar(distancePour(CHAMP_DEGRES, camera.aspect, 1) / avant);
+    if (controles.target.distanceTo(centre) > 1e-6) return;
+    controles.target.copy(general?.cible ?? centre); // une scène peut viser un autre point sur un écran étroit
+    camera.position.sub(centre).multiplyScalar(distancePour(CHAMP_DEGRES, camera.aspect, 1) / avant).add(controles.target);
   };
   dimensionner();
   conteneur.append(toile);
@@ -306,7 +319,10 @@ function animer(
     passage = { ...passage, age };
     if (!calme) {
       const ecart = camera.position.clone().sub(controles.target).normalize();
+      const porte = sens === 'descendre' ? courant.active.porte?.() : undefined;
+      if (porte) controles.target.lerp(porte, 1 - Math.exp(-pas * VERS_LA_PORTE));
       camera.position.copy(controles.target).addScaledVector(ecart, distance * elan(sens, age));
+      if (porte) camera.lookAt(controles.target);
     }
     courant.active.suivre();
     rendre(courant);
@@ -364,7 +380,7 @@ function animer(
     rendre(courant);
     suivi?.poser(suivi.demandes.map(({ id, face }) => projeter(active?.reperer?.(id, face) ?? null, camera))); // avant de redresser : l'icône suit aussi l'inclinaison
     redresser?.();
-    pose = etat.dedans && !vol.enCours() ? pose + pas : 0;
+    pose = (etat.pret ?? etat.dedans) && !vol.enCours() ? pose + pas : 0;
     if (pose > PRET_S) preparer(voisine('descendre'));
   };
   const auBord = (): Sens | null => {
@@ -455,7 +471,7 @@ function animer(
       vol.avancer(secondes * 1000);
       afficher(passage ? ecoule : 0);
     },
-    infos: () => ({ scene: definition.id, enPassage: passage !== null, rendu: 'isWebGPUBackend' in rendu.backend ? 'WebGPU' : 'WebGL 2', triangles: active?.triangles ?? 0, finesse: rendu.getPixelRatio(), inclinaison, part, azimut: controles.getAzimuthalAngle() }),
+    infos: () => ({ scene: definition.id, enPassage: passage !== null, rendu: 'isWebGPUBackend' in rendu.backend ? 'WebGPU' : 'WebGL 2', triangles: active?.triangles ?? 0, finesse: rendu.getPixelRatio(), inclinaison, part, azimut: controles.getAzimuthalAngle(), eloignement: recul ? controles.getDistance() / recul : 1 }),
   };
   return { moteur, installer: (tableau) => { [courant, active] = [tableau, tableau.active]; accueillir(); } };
 }

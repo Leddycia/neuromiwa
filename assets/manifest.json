@@ -477,6 +477,103 @@
         "neurone artificiel, sans interface"
       ],
       "statut": "affichée avant la 3D du neurone"
+    },
+    {
+      "id": "synapse-h01-extrait",
+      "fichier": "assets-raw/synapse/extrait.npz",
+      "octets": 787505,
+      "sha256": "474ecbc411d3b95e1b362d06ff973ce94c79be5190acf373b4098fd17ae56eeb",
+      "licence": "CC BY 4.0",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "contours de deux cellules et de leurs voisines, dans un cube de 3 µm, au pas de 8 × 8 × 33 nm"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "H01 (Google et Harvard, h01-release) : volume c3 et synapses 20210729 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "synapse-fin",
+      "fichier": "assets/synapse/synapse-fin.glb",
+      "derive_de": "synapse-h01-extrait",
+      "octets": 1372964,
+      "sha256": "5c65ff84a32152f66271c135ab27d953dfe6c95d98a70eb610003dd5f9a47a72",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit (bouton, épine, fente, cellules voisines) ; Schematique (vésicules, récepteurs, molécules)",
+      "modifications": [
+        "cube de 3 µm tiré du relevé, surfaces adoucies à 12 nm, contour refait dans Blender (pipeline/synapse)",
+        "fente ramenée de 38 à 16 nm, d'après Yakoubi et al., 2019 (S29)",
+        "177 333 triangles, compression meshopt"
+      ],
+      "statut": "échelle de la synapse, ordinateur",
+      "source": "H01 (Google et Harvard, h01-release) : volume c3 et synapses 20210729 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "synapse-leger",
+      "fichier": "assets/synapse/synapse-leger.glb",
+      "derive_de": "synapse-h01-extrait",
+      "octets": 467940,
+      "sha256": "7e0e1b38728c8561d5db9a37770118ac8ed6c1a5aaff63726f845b1f486286df",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit (bouton, épine, fente, cellules voisines) ; Schematique (vésicules, récepteurs, molécules)",
+      "modifications": [
+        "cube de 3 µm tiré du relevé, surfaces adoucies à 12 nm, contour refait dans Blender (pipeline/synapse)",
+        "fente ramenée de 38 à 16 nm, d'après Yakoubi et al., 2019 (S29)",
+        "57 573 triangles, compression meshopt"
+      ],
+      "statut": "échelle de la synapse, téléphone",
+      "source": "H01 (Google et Harvard, h01-release) : volume c3 et synapses 20210729 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "affiche-synapse",
+      "fichier": "assets/affiches/synapse/affiche.webp",
+      "derive_de": "synapse-fin",
+      "octets": 31756,
+      "sha256": "1eec4a99e04da9318f9e45d9395b81a78b38d2570376258bcd188f4b140778fa",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "synapse au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
+    },
+    {
+      "id": "affiche-synapse-machine",
+      "fichier": "assets/affiches/synapse/machine.webp",
+      "derive_de": "synapse-fin",
+      "octets": 20872,
+      "sha256": "442ffc127d6314b67f6a597e3020bea42567556aabdb5a2e31b7faca8afba0c0",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "poids d'un réseau artificiel, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
+    },
+    {
+      "id": "affiche-synapse-etroite",
+      "fichier": "assets/affiches/synapse/affiche-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 30070,
+      "sha256": "fd8ead67c1589bc266d66ea0e7ee97e5924878586979d26424bb82117a0d0598",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "synapse au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
+    },
+    {
+      "id": "affiche-synapse-machine-etroite",
+      "fichier": "assets/affiches/synapse/machine-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 15850,
+      "sha256": "bb8d53674359bc6dc6081a59bb4c3679a04c8896e94c1c689af48ffd597a9221",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "poids d'un réseau artificiel, sans interface"
+      ],
+      "statut": "affichée avant la 3D de la synapse"
     }
   ]
 }

@@ -25,6 +25,7 @@ export interface Cadre {
 export interface Etat {
   readonly lieu: string; // clé de texte, traduite par le site
   readonly dedans: boolean;
+  readonly pret?: boolean; // vrai quand on peut déjà plonger plus loin : l'échelle suivante se prépare. Sans lui, « dedans » décide
 }
 
 // Les deux côtés du miroir.
@@ -36,6 +37,7 @@ export interface SceneActive {
   readonly choisir: (point: string | null) => void;
   readonly viser: (ligne: Raycaster) => string | null;
   readonly agir?: () => void; // le geste que la scène propose : sur le neurone, envoyer une entrée
+  readonly porte?: () => Vector3; // où se trouve l'échelle suivante : on plonge vers ce point
   readonly couper?: (part: number) => void; // miroir : part de l'écran donnée au cerveau, de 1 (tout) à 0
   readonly montrer?: (presence: Exclude<Presence, 'rien'>) => void; // à la fin de l'entrée, le modèle paraît d'abord seul
   readonly reperer?: (id: string, face: Face) => Vector3 | null; // où se trouve cet élément maintenant : la page y pose son icône d'information
@@ -86,6 +88,7 @@ export interface DefinitionScene {
   readonly budgets: Readonly<Record<Niveau, Budget>>;
   readonly fichiers: Readonly<Record<Niveau, readonly string[]>>;
   readonly distances: { readonly min: number; readonly max: number };
+  readonly portee?: number; // jusqu'où la caméra voit, si la portée habituelle ne suffit pas
   readonly peutEntrer: boolean;
   readonly aMiroir: boolean; // la scène a une face « machine »
   readonly entree?: DefinitionEntree;

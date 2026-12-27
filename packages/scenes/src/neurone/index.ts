@@ -41,15 +41,16 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
   scene.add(modele.groupe, machine.forme);
   const placeDe = (partie: Partie): Vector3 => (partie === 'corps-cellulaire' ? modele.lieu(partie).setY(-SOUS_LE_NOYAU) : modele.lieu(partie));
   const recul = (rayon: number): number => distancePour(camera.fov, camera.aspect, rayon);
-  const triangles = modele.triangles + voisins * ((modele.voisin.geometry.index?.count ?? 0) / 3) + (machine.forme.geometry.getAttribute('position').count / 3);
+  const triangles = modele.triangles + voisins * ((modele.voisin.geometry.index?.count ?? 0) / 3) + machine.triangles;
   return {
     triangles,
     suivre: () => {
       signaux.suivre(temps.value, vivant.value > 0);
       // De loin, le neurone entier reste net ; de près, le tissu se referme autour de lui.
       decor.milieu.portee.value = 0.3 + 0.9 * lisse(0.4, 1.3, camera.position.length());
-      return { lieu: signaux.lieu(temps.value), dedans: false };
+      return { lieu: signaux.lieu(temps.value), dedans: false, pret: true };
     },
+    porte: () => modele.lieu('epines'), // une synapse se pose sur une épine : on plonge vers elle
     agir: () => { signaux.envoyer(temps.value); },
     choisir: modele.isoler,
     reperer: (id, face) => {
@@ -64,7 +65,7 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
       const general = { cible: new Vector3(), distance: recul(RAYON_VU) };
       return vue === 'retour' ? general : { ...general, sens: SENS };
     },
-    liberer: () => { machine.forme.removeFromParent(); machine.liberer(); modele.liberer(); decor.liberer(); signaux.liberer(); },
+    liberer: () => { machine.liberer(); modele.liberer(); decor.liberer(); signaux.liberer(); },
   };
 }
 

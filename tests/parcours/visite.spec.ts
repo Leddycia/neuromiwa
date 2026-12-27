@@ -98,7 +98,7 @@ test('sans 3D, les cartes restent lisibles, et le choix est gardé', async ({ pa
   await attendre3D(page);
 });
 
-for (const scene of ['cerveau', 'neurone']) {
+for (const [scene, voisine] of [['cerveau', 'neurone-v1'], ['neurone', 'synapse-v1'], ['synapse', 'neurone-v1']] as const) {
   test(`une connexion coupée une fois sur chaque fichier 3D passe inaperçue (${scene})`, async ({ page }) => {
     const demandes = new Map<string, number>();
     await page.route(/\/3d\/.*(\.glb|proximite\.json|(cavite|tissu|machine)-\d+k\.webp)$/, (r) => {
@@ -110,18 +110,38 @@ for (const scene of ['cerveau', 'neurone']) {
     await expect(visite(page)).toHaveAttribute('data-phase', /prete|panne/, { timeout: 40_000 });
     await expect(visite(page)).toHaveAttribute('data-phase', 'prete');
     expect(demandes.size).toBeGreaterThanOrEqual(3);
-    const siens = [...demandes].filter(([adresse]) => scene === 'neurone' || !adresse.includes('neurone-v1')); // depuis le cerveau, le neurone se prépare encore
+    const siens = [...demandes].filter(([adresse]) => !adresse.includes(voisine)); // l'échelle voisine se prépare encore
     expect(siens.map(([, fois]) => fois)).toEqual(siens.map(() => 2));
   });
 }
 
-for (const [scene, fichier] of [['cerveau', /tissu-\d+k\.webp$/], ['neurone', /neurone-\w+\.glb$/]] as const) {
+for (const [scene, fichier] of [['cerveau', /tissu-\d+k\.webp$/], ['neurone', /neurone-\w+\.glb$/], ['synapse', /synapse-\w+\.glb$/]] as const) {
   test(`un fichier 3D bloqué est redemandé (${scene})`, async ({ page }) => {
     let demandes = 0;
     await page.route(fichier, (r) => { demandes += 1; return demandes === 1 ? undefined : r.continue(); }); // la première fois, ni réponse, ni erreur
     await page.goto(`/fr/${scene}/`);
     await expect(visite(page)).toHaveAttribute('data-phase', 'prete', { timeout: 40_000 });
     expect(demandes).toBeGreaterThanOrEqual(2);
+  });
+}
+
+for (const [scene, premier] of [['cerveau', /proximite\.json$/], ['neurone', /tissu-\d+k\.webp$/], ['synapse', /tissu-\d+k\.webp$/]] as const) {
+  test(`« Texte seul » choisi pendant le chargement arrête les téléchargements (${scene})`, async ({ page }) => {
+    let laisser = (): void => undefined;
+    const choisi = new Promise<void>((fini) => { laisser = fini; });
+    await page.route(premier, async (r) => { await choisi; await r.continue(); });
+    const attendu = page.waitForRequest(premier);
+    await page.goto(`/fr/${scene}/`);
+    await attendu;
+    await page.getByRole('button', { name: 'Réglages' }).click();
+    await page.getByRole('radio', { name: 'Texte seul' }).check();
+    const demandes: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('/3d/')) demandes.push(r.url()); });
+    const recu = page.waitForResponse(premier);
+    laisser();
+    await (await recu).finished();
+    await page.waitForTimeout(1500); // le temps de demander la suite, s'il y en avait une
+    expect(demandes).toEqual([]);
   });
 }
 

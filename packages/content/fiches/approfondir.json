@@ -614,5 +614,174 @@
         "revisionTraduite": 1
       }
     }
+  },
+  {
+    "id": "bouton",
+    "revision": 1,
+    "sources": [
+      "S29",
+      "S114",
+      "S2"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S15",
+        "S17"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Quand l’impulsion arrive, du calcium entre dans le bouton. En moins d’une milliseconde, des vésicules s’ouvrent. Dans des synapses humaines de la couche 4 du cortex temporal, un bouton contient environ 1 800 vésicules, dont une vingtaine prêtes à s’ouvrir aussitôt. Ces mesures viennent de tissus prélevés pendant des opérations de l’épilepsie. Ici, la forme du bouton est réelle ; les mitochondries, qui lui fournissent de l’énergie, ne sont pas dessinées.",
+        "ia": "Un neurone artificiel n’a rien de comparable. Sa sortie est un nombre, transmis au neurone suivant après une multiplication par un poids. Le bouton, lui, change la nature du message : un signal électrique y devient un signal chimique. Cette étape prend du temps et dépend en partie du hasard.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Lè enpilsyon an rive, kalsyòm antre nan bouton an. Nan mwens pase yon milisgond, gen vezikil ki louvri. Nan sinaps moun ki nan kouch 4 kòtèks tanporal la, yon bouton gen anviwon 1 800 vezikil, epi gen yon ventèn ki pare pou louvri touswit. Mezi sa yo soti nan tisi yo te pran pandan operasyon pou epilepsi. Isit la, fòm bouton an reyèl; mitokondri yo, ki ba li enèji, pa desine.",
+        "ia": "Yon newòn atifisyèl pa gen anyen ki sanble ak sa. Sòti l se yon chif ki pase nan pwochen newòn nan apre yo miltipliye l ak yon pwa. Bouton an menm chanje kalite mesaj la: yon siyal elektrik tounen yon siyal chimik. Etap sa a pran tan epi li depann an pati de aza.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "When the impulse arrives, calcium enters the bouton. In less than a millisecond, vesicles open. In human synapses from layer 4 of the temporal cortex, a bouton holds about 1,800 vesicles, around twenty of them ready to open right away. These measurements come from tissue removed during epilepsy surgery. Here, the shape of the bouton is real; the mitochondria that supply its energy are not drawn.",
+        "ia": "An artificial neuron has nothing comparable. Its output is a number, passed to the next neuron after being multiplied by a weight. The bouton changes the nature of the message: an electrical signal becomes a chemical one. This step takes time and depends partly on chance.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "vesicules",
+    "revision": 1,
+    "sources": [
+      "S114",
+      "S109"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S15"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Une vésicule prête est déjà accolée à la membrane. Le calcium déclenche la fusion : la bulle se fond dans la paroi et son contenu se déverse dans la fente. En 2016, une équipe a compté en moyenne quatre vésicules accolées dans des synapses humaines, contre une chez le rat. Sur cette image, les vésicules sont dessinées : leur place, leur taille et leur nombre sont choisis pour rester lisibles, et la scène est très ralentie.",
+        "ia": "Dans un modèle d’IA en cours d’utilisation, un même lien appliqué à la même entrée donne toujours le même résultat. À la synapse, l’ouverture des vésicules dépend en partie du hasard : deux impulsions semblables n’ont pas toujours le même effet. Un poids n’a rien à remplir, rien à libérer et rien à reconstituer.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Yon vezikil ki pare deja kole sou manbràn nan. Kalsyòm nan deklanche fizyon an: ti boul la fonn nan manbràn nan epi sa ki ladan l vide nan espas la. An 2016, yon ekip te konte an mwayèn kat vezikil kole nan sinaps moun, kont youn nan rat. Nan imaj sa a, vezikil yo desine: plas yo, gwosè yo ak kantite yo chwazi pou yo rete fasil pou wè, epi sèn nan ralanti anpil.",
+        "ia": "Nan yon modèl IA k ap travay, menm lyen an ak menm antre a toujou bay menm rezilta a. Nan sinaps la, ouvèti vezikil yo depann an pati de aza: de enpilsyon ki sanble pa toujou gen menm efè. Yon pwa pa gen anyen pou l ranpli, anyen pou l lage, ni anyen pou l refè.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "A vesicle that is ready is already docked at the membrane. Calcium triggers the fusion: the bubble merges into the wall and its contents spill into the cleft. In 2016, a team counted an average of four docked vesicles at human synapses, compared with one in rats. In this image, the vesicles are drawn in: their position, size, and number were chosen for clarity, and the scene is greatly slowed down.",
+        "ia": "In an AI model in use, the same connection given the same input always produces the same result. At a synapse, vesicle opening depends partly on chance: two similar impulses do not always have the same effect. A weight has nothing to fill, nothing to release, and nothing to rebuild.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "fente",
+    "revision": 1,
+    "sources": [
+      "S29",
+      "S2",
+      "S17"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S17"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Dans des synapses du cortex temporal humain, la fente mesure environ 14 nanomètres sur les bords et 16 au centre. Dans le relevé affiché ici, une bande plus large et sans nom sépare les deux cellules : nous avons rapproché leurs membranes à 16 nanomètres, d’après cette mesure. Toutes les synapses n’ont pas de fente à traverser : dans les synapses électriques, des canaux relient directement les deux cellules.",
+        "ia": "Entre deux neurones artificiels, il n’y a ni espace ni molécule. La valeur est multipliée par un poids, puis additionnée aux autres. Le schéma dessine un trait entre deux points, mais ce trait n’est qu’une ligne de calcul. À la synapse, le message doit réellement traverser un milieu rempli de liquide.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Nan sinaps kòtèks tanporal moun, espas la mezire anviwon 14 nanomèt sou bò yo ak 16 nan mitan. Nan done nou montre la a, yon bann ki pi laj, ki pa gen non, separe de selil yo: nou rapwoche manbràn yo a 16 nanomèt, dapre mezi sa a. Se pa tout sinaps ki gen yon espas pou travèse: nan sinaps elektrik yo, gen kanal ki konekte de selil yo dirèkteman.",
+        "ia": "Ant de newòn atifisyèl, pa gen ni espas ni molekil. Yo miltipliye valè a ak yon pwa, epi yo adisyone l ak lòt yo. Desen an montre yon trè ant de pwen, men trè sa a se yon senp liy kalkil. Nan sinaps la, mesaj la dwe travèse tout bon yon espas ki plen likid.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "At synapses in the human temporal cortex, the cleft measures about 14 nanometers at the edges and 16 at the center. In the data shown here, a wider, unlabeled band separates the two cells: we moved their membranes to 16 nanometers apart, based on this measurement. Not every synapse has a cleft to cross: in electrical synapses, channels connect the two cells directly.",
+        "ia": "Between two artificial neurons, there is no gap and no molecule. The value is multiplied by a weight, then added to the others. Diagrams show a line between two points, but that line is just a step in a calculation. At a synapse, the message must physically cross a fluid-filled space.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "recepteurs",
+    "revision": 1,
+    "sources": [
+      "S116"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S80",
+        "S15"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Dans le cerveau, la transmission excitatrice rapide passe surtout par les récepteurs du glutamate. Quand cette molécule s’y fixe, la protéine change de forme : un passage s’ouvre et des ions traversent la membrane. Dix-huit gènes produisent les pièces de cette famille de récepteurs. Sur cette image, les récepteurs sont dessinés : leur forme, leur place et leur nombre sont simplifiés, et les molécules sont fortement grossies.",
+        "ia": "Dans un réseau artificiel, un poids positif renforce une valeur et un poids négatif la retranche. Les récepteurs jouent un rôle voisin : selon leur type, la même molécule peut exciter un neurone ou le freiner. Limite de l’analogie : un poids agit à chaque calcul, à l’identique ; un récepteur s’ouvre quelques instants, puis se referme.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Nan sèvo a, transmisyon rapid ki eksite newòn yo pase sitou nan reseptè glitamat yo. Lè molekil sa a kole sou yo, pwoteyin nan chanje fòm: yon pasaj louvri epi iyon yo travèse manbràn nan. Gen dizwit jèn ki pwodui moso fanmi reseptè sa a. Nan imaj sa a, reseptè yo desine: fòm yo, plas yo ak kantite yo senplifye, epi molekil yo parèt pi gwo anpil pase nan reyalite a.",
+        "ia": "Nan yon rezo atifisyèl, yon pwa pozitif ranfòse yon valè, epi yon pwa negatif retire ladan l. Reseptè yo jwe yon wòl ki sanble: selon kalite yo, menm molekil la ka eksite yon newòn oswa frennen l. Limit konparezon an: yon pwa aji menm jan nan chak kalkil; yon reseptè louvri yon ti moman, epi li fèmen ankò.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "In the brain, fast excitatory transmission relies mainly on glutamate receptors. When this molecule binds, the protein changes shape: a passage opens and ions cross the membrane. Eighteen genes produce the building blocks of this receptor family. In this image, the receptors are drawn in: their shape, position, and number are simplified, and the molecules are greatly enlarged.",
+        "ia": "In an artificial network, a positive weight strengthens a value and a negative weight subtracts from the total. Receptors play a similar role: depending on their type, the same molecule can excite a neuron or hold it back. Limits of the analogy: a weight acts the same way in every calculation; a receptor opens briefly, then closes.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "epine",
+    "revision": 1,
+    "sources": [
+      "S115",
+      "S15",
+      "S2"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S15"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Au contact, la membrane de l’épine est doublée d’une couche dense de protéines, qui maintient les récepteurs face au bouton. Cette épine est réelle : elle vient d’un fragment de cortex humain, coupé en tranches ultrafines, photographié au microscope électronique, puis reconstruit par calcul. Le tissu avait été prélevé pendant une opération de l’épilepsie. Chez le rat, la taille d’une synapse va de pair avec sa force.",
+        "ia": "Un poids indique combien une entrée compte. La taille d’une synapse donne une idée semblable : chez le rat, une étude distingue au moins 26 niveaux de force. Limite de l’analogie : un poids est un nombre précis, généralement fixe pendant l’utilisation ; une synapse change avec le temps, et son effet varie d’une impulsion à l’autre.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Kote kontak la ye a, manbràn pikan an double ak yon kouch pwoteyin ki sere, ki kenbe reseptè yo anfas bouton an. Pikan sa a reyèl: li soti nan yon moso kòtèks moun yo te koupe an tranch ki fen anpil, foto ak yon mikwoskòp elektwonik, epi rekonstwi ak kalkil. Yo te pran tisi a pandan yon operasyon pou epilepsi. Nan rat, gwosè yon sinaps mache ak fòs li.",
+        "ia": "Yon pwa di ki enpòtans yon antre genyen. Gwosè yon sinaps bay yon lide ki sanble: nan rat, yon etid jwenn omwen 26 nivo fòs. Limit konparezon an: yon pwa se yon chif presi ki, anjeneral, pa chanje pandan itilizasyon an; yon sinaps chanje ak tan, epi efè l varye de yon enpilsyon a yon lòt.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "At the contact, the spine’s membrane is lined with a dense layer of proteins that holds the receptors facing the bouton. This spine is real: it comes from a piece of human cortex cut into ultrathin slices, imaged with an electron microscope, and computationally reconstructed. The tissue was removed during epilepsy surgery. In rats, the size of a synapse goes hand in hand with its strength.",
+        "ia": "A weight indicates how much an input counts. The size of a synapse conveys a similar idea: in rats, one study distinguishes at least 26 levels of strength. Limits of the analogy: a weight is a precise number, usually fixed during use; a synapse changes over time, and its effect varies from one impulse to the next.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

@@ -27,7 +27,7 @@ export interface ProprietesVisite {
   readonly textes: Textes;
   readonly preversion: boolean;
 }
-const VERS: Readonly<Record<string, string>> = { cerveau: 'neurone', neurone: 'cerveau' }; // l'échelle voisine, et le bouton qui y mène
+const VERS: Readonly<Record<string, readonly string[]>> = { cerveau: ['neurone'], neurone: ['synapse', 'cerveau'], synapse: ['neurone'] }; // les échelles voisines, chacune a son bouton
 const AVIS_MS = 9000;
 const TITRE_MS = 3000; // le temps que la caméra arrive
 const AUCUN: readonly Repere[] = [];
@@ -177,15 +177,15 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
   }, [nomPage, enPassage, phase]);
   const action = textes.actions[scene]; // le geste propre à cette échelle
   const placeLibre = !parIcone || (!comparaison && !ficheLue && reperes.length === 0); // sur téléphone, elle ne couvre ni carte ni icône
-  const explication = prete && lieu && placeLibre ? textes.explications[lieu] : undefined; // ce que le visiteur vient de déclencher
-  const voisine = VERS[scene];
-  const passage = voisine && connues.includes(voisine) && (action !== undefined || dedans || enPassage || !prete) ? textes.passages[scene] : undefined; // du cerveau, on plonge depuis l'intérieur
+  const declenche = lieu ? textes.explications[lieu] : undefined; // ce que le visiteur vient de déclencher
+  const explication = prete && placeLibre ? declenche : undefined;
+  const passages = action !== undefined || dedans || enPassage || !prete ? (VERS[scene] ?? []).filter((v) => connues.includes(v)) : []; // du cerveau, on plonge depuis l'intérieur
   const volets = suite ? [
     { cle: 'plus', titre: textes.carte.savoirPlus, texte: suite.savoirPlus, chiffre: suite.chiffre, sources: suite.sources },
     { cle: 'ia', titre: textes.carte.ia, texte: suite.ia.texte, verdict: textes.miroir.verdicts[suite.ia.verdict], sources: suite.ia.sources, ouvert: miroir }, // miroir ouvert : la comparaison d'abord
   ] : [];
   // Sur téléphone, la règle se range au-dessus des boutons, quel que soit leur nombre de rangées.
-  const echelle = prete && regle && !enPassage ? <Regle pixels={regle.pixels} titre={textes.regle} note={calme ? undefined : textes.signaux[scene]} texte={`${nombre(langue, regle.valeur)} ${regle.unite}`} /> : null;
+  const echelle = prete && regle && !enPassage ? <Regle pixels={regle.pixels} titre={textes.regle} note={calme && !declenche ? undefined : textes.signaux[scene]} texte={`${nombre(langue, regle.valeur)} ${regle.unite}`} /> : null;
 
   return (
     <div className="visite" data-phase={phase} data-ecran={ecran ?? undefined} data-miroir={miroir} data-carte={Boolean(ficheLue ?? comparaison)} data-liste={listeOuverte} data-inclinable={resteAActiver} data-scene={scene} data-dedans={dedans} data-face={comparaisons.length > 0} data-traversee={traversee ?? undefined} data-moteur={moteur !== null}>
@@ -194,7 +194,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
       {comparaisons.length > 0 && !enTraversee ? <Miroir ouvert={miroir} calme={calme} nom={textes.miroir.poignee} valeur={textes.miroir.valeur} cerveau={textes.miroir.cerveau} machine={textes.miroir.machine} surChanger={deplacerMiroir} /> : null}
       {reperes.length > 0 ? <Reperes cadre={calque} reperes={reperes} information={textes.boutons.information} surOuvrir={ouvrirCarte} /> : null}
       <EnTete langue={langue} textes={textes} chemin={chemin} titre={textes.scenes[scene] ?? scene}
-        lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : lieu ?? 'attente') : phase] ?? ''} surReglages={() => { setReglagesOuverts(true); }} />
+        lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : enPassage ? `${lieu}-${scene}` : lieu ?? 'attente') : phase] ?? ''} surReglages={() => { setReglagesOuverts(true); }} />
       <main className="commandes" ref={commandes} tabIndex={-1}>
         {enTraversee ? (
           <Traversee textes={textes} enCours={traversee === 'cours'} couche={couches.find((c) => c.id === etape)} attente={phase === 'attente'} surEntrer={entrer} surPasser={finir} />
@@ -208,9 +208,9 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
               {dedans ? textes.boutons.sortir : textes.boutons.entrer}
             </button>
           ) : null}
-          {voisine && passage ? (
-            <a key={voisine} className="bouton" href={adresse(langue, voisine)} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); choisirScene(voisine); }}>{passage}</a>
-          ) : null}
+          {passages.map((v) => (
+            <a key={`${scene}-${v}`} className="bouton" href={adresse(langue, v)} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); choisirScene(v); }}>{textes.passages[`${scene}-${v}`]}</a>
+          ))}
           {phase === 'panne' || phase === 'texte' ? (
             <button type="button" onClick={() => { if (phase === 'texte') changer({ image: 'legere' }); else relancer(); }}>{textes.boutons.charger3d}</button>
           ) : null}
@@ -234,7 +234,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
         ) : null}
         {ficheLue && structure ? (
           <Carte id={ficheLue.id} nom={ficheLue.nom} phrase={ficheLue.phrase} volets={volets} titreSources={textes.carte.sources} fermer={textes.boutons.fermerCarte} surFermer={fermerCarte}
-            details={detailsDe(structure, langue, textes)} />
+            details={detailsDe(scene, structure, langue, textes)} />
         ) : null}
         {comparaison ? (
           <Comparaison id={comparaison.id} cerveau={comparaison.cerveau} machine={comparaison.machine} verdict={textes.miroir.verdicts[comparaison.verdict]}

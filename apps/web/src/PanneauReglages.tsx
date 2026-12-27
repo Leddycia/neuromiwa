@@ -16,6 +16,11 @@ const ORIGINES: Readonly<Record<string, readonly { readonly texte: string; reado
     { texte: 'Molnár et al., 2016', lien: 'https://doi.org/10.7554/eLife.18167' },
     { texte: 'CC BY 4.0', lien: 'https://creativecommons.org/licenses/by/4.0/' },
   ],
+  synapse: [
+    { texte: 'H01', lien: 'https://h01-release.storage.googleapis.com/landing.html' },
+    { texte: 'Shapson-Coe et al., 2024', lien: 'https://doi.org/10.1126/science.adk4858' },
+    { texte: 'CC BY 4.0', lien: 'https://creativecommons.org/licenses/by/4.0/' },
+  ],
 };
 
 interface Proprietes {

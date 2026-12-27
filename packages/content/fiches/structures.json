@@ -609,5 +609,142 @@
         "revisionTraduite": 1
       }
     }
+  },
+  {
+    "id": "bouton",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S29",
+      "S114"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Bouton synaptique",
+        "phrase": "Ce renflement de l’axone contient les vésicules. L’impulsion s’arrête ici : elle ne saute pas jusqu’à l’autre neurone.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Bouton sinaptik la",
+        "phrase": "Pati gonfle sa a nan aksòn nan gen vezikil yo ladan l. Enpilsyon an rete la: li pa sote al nan lòt newòn nan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Synaptic bouton",
+        "phrase": "This swelling of the axon holds the vesicles. The impulse stops here: it does not jump across to the other neuron.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "vesicules",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S114"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Vésicules",
+        "phrase": "Ces petites bulles renferment des molécules messagères. Quand l’impulsion arrive, du calcium entre dans le bouton et quelques-unes s’ouvrent, en moins d’une milliseconde.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Vezikil yo",
+        "phrase": "Ti boul sa yo gen molekil mesaje ladan yo. Lè enpilsyon an rive, kalsyòm antre, epi kèk louvri nan mwens pase yon milisgond.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Vesicles",
+        "phrase": "These tiny bubbles hold messenger molecules. When the impulse arrives, calcium enters the bouton and a few of them open, in less than a millisecond.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "fente",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S29"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Fente synaptique",
+        "phrase": "Cet espace sépare les deux neurones. Large de 14 à 16 nanomètres environ, il est traversé par les molécules, qui se lient ensuite aux récepteurs.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Espas sinaptik la",
+        "phrase": "Espas sa a separe de newòn yo. Li gen anviwon 14 a 16 nanomèt lajè. Molekil yo travèse l, epi yo kole sou reseptè yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Synaptic cleft",
+        "phrase": "This gap separates the two neurons. It is about 14 to 16 nanometers wide. The molecules cross it, then bind to the receptors.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "recepteurs",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S116",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Récepteurs",
+        "phrase": "Ces protéines reconnaissent les molécules messagères. Elles s’ouvrent alors comme des portes, et un nouveau signal électrique naît dans le second neurone.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Reseptè yo",
+        "phrase": "Pwoteyin sa yo rekonèt molekil mesaje yo. Lè sa a, yo louvri tankou pòt, epi yon nouvo siyal elektrik fèt nan dezyèm newòn nan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Receptors",
+        "phrase": "These proteins recognize the messenger molecules. They then open like gates, and a new electrical signal begins in the second neuron.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "epine",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S115"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Épine dendritique",
+        "phrase": "Cette excroissance d’une dendrite reçoit le message. Le signal gagne ensuite la dendrite, où il s’ajoute à ceux des autres synapses.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Pikan dandrit la",
+        "phrase": "Ti boul sa a sou yon dandrit resevwa mesaj la. Siyal la rive nan dandrit la, epi li adisyone ak siyal lòt sinaps yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Dendritic spine",
+        "phrase": "This small bump on a dendrite receives the message. The signal then reaches the dendrite, where it adds to those from other synapses.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]
