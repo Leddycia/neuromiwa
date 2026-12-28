@@ -4,21 +4,21 @@ import { attendre3D, changerLangue, ouvrir, ouvrirCarte, visite } from './outils
 
 test('de l’accueil à une structure, puis retour', async ({ page }) => {
   const erreurs = await ouvrir(page, '/fr/');
-  await page.getByRole('link', { name: 'Visiter le cerveau' }).click();
+  await page.getByRole('link', { name: 'Explorer le cerveau' }).click();
   await attendre3D(page);
-  await expect(page.getByRole('status')).toHaveText('Dans le crâne, face au cerveau');
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await expect(page.getByRole('status')).toHaveText('Vu de l’extérieur');
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   await page.getByRole('link', { name: 'Hippocampe gauche' }).click();
   await expect(page).toHaveURL(/\/fr\/cerveau\/hippocampe-gauche\/$/);
   await ouvrirCarte(page, 'hippocampe-gauche');
   await expect(page.getByRole('heading', { name: 'Hippocampe gauche' })).toBeFocused();
-  await expect(page.getByText('3,5 cm³ dans ce cerveau')).toBeVisible();
+  await expect(page.getByText('Volume : 3,5 cm³ dans ce cerveau')).toBeVisible();
   await expect(page.locator('details[open]')).toHaveCount(0); // la carte s'ouvre petite
   await page.getByText('En savoir plus').click();
   await expect(page.locator('details[open] .sources a').first()).toHaveAttribute('href', /^https:/);
   await page.getByText('Dans l’IA ?').click();
   await expect(page.locator('details[open]')).toHaveCount(1);
-  await expect(page.locator('details[open] .verdict')).toHaveText('Hypothèse débattue');
+  await expect(page.locator('details[open] .verdict')).toHaveText('Ressemblance encore débattue');
   await page.goBack();
   await expect(page.locator('.carte')).toHaveCount(0);
   expect(erreurs).toEqual([]);
@@ -46,7 +46,7 @@ test('la carte et la liste se ferment au clavier', async ({ page, isMobile }) =>
     await page.keyboard.press('Escape');
     await expect(page.locator('.repere')).toHaveCount(0);
   }
-  const bouton = page.getByRole('button', { name: 'Structures' });
+  const bouton = page.getByRole('button', { name: 'Liste des parties' });
   await expect(bouton).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#liste')).toBeVisible();
@@ -66,7 +66,7 @@ test('Réglages et liste : la croix reste à l’écran, et la gauche et la droi
   await expect(fermer).toBeInViewport({ ratio: 1 });
   await fermer.click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   const place = async (nom: string): Promise<{ x: number; y: number }> => (await page.getByRole('link', { name: nom, exact: true }).boundingBox()) ?? { x: 0, y: 0 };
   for (const nom of ['Hippocampe', 'Putamen', 'Hémisphère']) {
     const [gauche, droite] = [await place(`${nom} gauche`), await place(`${nom} droit`)];
@@ -96,15 +96,15 @@ test('entrer dans le cerveau, puis ressortir', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
   await page.getByRole('button', { name: 'Entrer dans le cerveau' }).click();
-  await expect(page.getByRole('status')).toHaveText('Au cœur du cerveau', { timeout: 20_000 });
+  await expect(page.getByRole('status')).toHaveText('Au centre du cerveau', { timeout: 20_000 });
   await page.getByRole('button', { name: 'Sortir du cerveau' }).click();
-  await expect(page.getByRole('status')).toHaveText('Dans le crâne, face au cerveau', { timeout: 20_000 });
+  await expect(page.getByRole('status')).toHaveText('Vu de l’extérieur', { timeout: 20_000 });
 });
 
 test('sans 3D, les cartes restent lisibles, et le choix est gardé', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/');
   await page.getByRole('button', { name: 'Réglages' }).click();
-  await page.getByRole('radio', { name: 'Texte seul' }).check();
+  await page.getByRole('radio', { name: 'Sans 3D' }).check();
   await page.getByRole('button', { name: 'Fermer', exact: true }).click();
   await expect(visite(page)).toHaveAttribute('data-phase', 'texte');
   await expect(page.locator('canvas')).toHaveCount(0);
@@ -112,13 +112,13 @@ test('sans 3D, les cartes restent lisibles, et le choix est gardé', async ({ pa
   page.on('request', (r) => { fichiers.push(r.url()); });
   await page.reload();
   await expect(visite(page)).toHaveAttribute('data-phase', 'texte');
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   await page.getByRole('link', { name: 'Tronc cérébral' }).click();
   await ouvrirCarte(page);
-  await expect(page.getByText('Il relie le cerveau à la moelle épinière')).toBeVisible();
+  await expect(page.getByText('Il relie le reste du cerveau à la moelle épinière')).toBeVisible();
   expect(fichiers.filter((f) => /\.glb|proximite|cavite|tissu/.test(f))).toEqual([]);
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Charger la 3D' }).click();
+  await page.getByRole('button', { name: 'Afficher en 3D' }).click();
   await attendre3D(page);
 });
 
@@ -150,7 +150,7 @@ for (const [scene, fichier] of [['cerveau', /tissu-\d+k\.webp$/], ['neurone', /n
 }
 
 for (const [scene, premier] of [['cerveau', /proximite\.json$/], ['neurone', /tissu-\d+k\.webp$/], ['synapse', /tissu-\d+k\.webp$/]] as const) {
-  test(`« Texte seul » choisi pendant le chargement arrête les téléchargements (${scene})`, async ({ page }) => {
+  test(`« Sans 3D » choisi pendant le chargement arrête les téléchargements (${scene})`, async ({ page }) => {
     let laisser = (): void => undefined;
     const choisi = new Promise<void>((fini) => { laisser = fini; });
     await page.route(premier, async (r) => { await choisi; await r.continue(); });
@@ -158,7 +158,7 @@ for (const [scene, premier] of [['cerveau', /proximite\.json$/], ['neurone', /ti
     await page.goto(`/fr/${scene}/`);
     await attendu;
     await page.getByRole('button', { name: 'Réglages' }).click();
-    await page.getByRole('radio', { name: 'Texte seul' }).check();
+    await page.getByRole('radio', { name: 'Sans 3D' }).check();
     const demandes: string[] = [];
     page.on('request', (r) => { if (r.url().includes('/3d/')) demandes.push(r.url()); });
     const recu = page.waitForResponse(premier);
@@ -186,7 +186,7 @@ test('si le modèle manque, la page le dit et reste utilisable', async ({ page }
   await expect(page.getByRole('heading', { name: 'Putamen gauche' })).toBeVisible();
   await page.unroute('**/*.glb');
   await page.getByRole('button', { name: 'Fermer la carte' }).click();
-  await page.getByRole('button', { name: 'Charger la 3D' }).click();
+  await page.getByRole('button', { name: 'Afficher en 3D' }).click();
   await attendre3D(page);
 });
 
@@ -214,7 +214,7 @@ test('la scène témoin passe par le même moteur', async ({ page }) => {
 test('quand le téléphone bouge, le cerveau bouge, et le réglage « Mouvement » le coupe', async ({ page }, infos) => {
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
-  const activer = page.getByRole('button', { name: 'Incliner pour explorer' });
+  const activer = page.getByRole('button', { name: 'Activer l’inclinaison' });
   if (infos.project.name === 'ordinateur') { await expect(activer).toHaveCount(0); return; }
   const incliner = (gamma: number): Promise<void> => page.evaluate((g) => { dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, beta: 50, gamma: g })); }, gamma);
   const lire = (): Promise<number> => page.evaluate(() => (window as unknown as { neuromiwa: Moteur }).neuromiwa.infos().inclinaison.x);

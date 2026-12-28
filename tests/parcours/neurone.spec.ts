@@ -6,7 +6,7 @@ const infos = (page: Page): Promise<ReturnType<Moteur['infos']>> => page.evaluat
 const statut = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('status');
 async function entrerDansLeCerveau(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Entrer dans le cerveau' }).click();
-  await expect(statut(page)).toHaveText('Au cœur du cerveau', { timeout: 20_000 });
+  await expect(statut(page)).toHaveText('Au centre du cerveau', { timeout: 20_000 });
 }
 async function regleSansBouton(page: Page): Promise<void> {
   const regle = await page.locator('.regle').boundingBox();
@@ -34,7 +34,7 @@ test('du cerveau au neurone sans arrêt visible, puis retour avec le navigateur 
   await versEchelle(page, 'neurone');
   await expect(page).toHaveURL(/\/fr\/neurone\/$/);
   await expect(page.locator('.commandes')).toBeFocused(); // le lien a disparu : le clavier reste sur la visite
-  await expect(statut(page)).toHaveText('Face à un neurone, dans le cortex', { timeout: 10_000 });
+  await expect(statut(page)).toHaveText('Une cellule nerveuse, dans le cortex', { timeout: 10_000 });
   await page.waitForTimeout(1200);
   const { pire, images } = await page.evaluate(() => (window as unknown as { suivi: { pire: number; images: number } }).suivi);
   console.log(`plongée : ${images} images, la plus longue ${pire.toFixed(0)} ms`);
@@ -58,7 +58,7 @@ test('changer d’avis pendant la plongée ramène au cerveau', async ({ page })
   await expect.poll(async () => { const i = await infos(page); return [i.scene, i.enPassage]; }, { timeout: 10_000 }).toEqual(['cerveau', false]);
   await expect(page.getByRole('button', { name: /(Entrer dans|Sortir du) (le )?cerveau/ })).toBeVisible();
   await versEchelle(page, 'neurone'); // et l'on peut replonger
-  await expect(statut(page)).toHaveText('Face à un neurone, dans le cortex', { timeout: 15_000 });
+  await expect(statut(page)).toHaveText('Une cellule nerveuse, dans le cortex', { timeout: 15_000 });
   expect(erreurs).toEqual([]);
 });
 
@@ -92,23 +92,23 @@ test('zoomer encore au plus près fait plonger, dézoomer encore fait remonter',
 test('une entrée ne suffit pas, trois entrées rapprochées déclenchent une impulsion', async ({ page }) => {
   await ouvrir(page, '/fr/neurone/');
   await attendre3D(page);
-  const envoyer = page.getByRole('button', { name: 'Envoyer une entrée' });
+  const envoyer = page.getByRole('button', { name: 'Envoyer un signal' });
   await envoyer.click();
-  await expect(statut(page)).toHaveText(/Entrée envoyée/);
-  await expect(page.locator('.explication')).toContainText('trois suffisent pour franchir le seuil');
-  await expect(statut(page)).toHaveText('Face à un neurone, dans le cortex', { timeout: 15_000 }); // rien n'est parti
+  await expect(statut(page)).toHaveText(/Signal reçu/);
+  await expect(page.locator('.explication')).toContainText('trois suffisent pour atteindre le seuil');
+  await expect(statut(page)).toHaveText('Une cellule nerveuse, dans le cortex', { timeout: 15_000 }); // rien n'est parti
   await expect(page.locator('.explication')).toBeEmpty();
   for (let i = 0; i < 3; i += 1) { await envoyer.click(); await page.waitForTimeout(500); }
-  await expect(statut(page)).toHaveText(/Seuil franchi/, { timeout: 10_000 });
-  await expect(page.locator('.explication')).toContainText('Vos entrées se sont additionnées');
+  await expect(statut(page)).toHaveText(/Seuil atteint/, { timeout: 10_000 });
+  await expect(page.locator('.explication')).toContainText('Vos signaux se sont additionnés');
 });
 
 test('en mouvement réduit, on passe d’une échelle à l’autre et l’impulsion se déclenche', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await ouvrir(page, '/fr/neurone/');
   await attendre3D(page);
-  for (let i = 0; i < 3; i += 1) { await page.getByRole('button', { name: 'Envoyer une entrée' }).click(); await page.waitForTimeout(400); }
-  await expect(statut(page)).toHaveText(/Seuil franchi/, { timeout: 10_000 });
+  for (let i = 0; i < 3; i += 1) { await page.getByRole('button', { name: 'Envoyer un signal' }).click(); await page.waitForTimeout(400); }
+  await expect(statut(page)).toHaveText(/Seuil atteint/, { timeout: 10_000 });
   await versEchelle(page, 'cerveau');
   await expect.poll(async () => (await infos(page)).scene, { timeout: 30_000 }).toBe('cerveau');
   await expect(page).toHaveURL(/\/fr\/cerveau\/$/);
@@ -126,7 +126,7 @@ test('toucher le corps cellulaire ouvre sa carte ; une adresse partagée ouvre l
   await ouvrir(page, '/en/neurone/axone/');
   await ouvrirCarte(page, 'axone');
   await expect(page.getByRole('heading', { name: 'Axon' })).toBeVisible();
-  await expect(page.getByText('23.9 mm of total length in this neuron')).toBeVisible();
+  await expect(page.getByText('Total length: 23.9 mm in this neuron')).toBeVisible();
   await page.getByText('Learn more').click();
   await expect(page.locator('details[open] .sources a').first()).toHaveAttribute('href', /^https:/);
 });
@@ -136,8 +136,8 @@ test('le miroir ouvert suit le visiteur d’une échelle à l’autre', async ({
   await attendre3D(page);
   await ouvrirCarte(page, 'neurone');
   await expect(page.locator('.comparaison')).toContainText('Neurone artificiel');
-  await page.getByRole('button', { name: /Autre comparaison/ }).click();
-  await expect(page.locator('.comparaison')).toContainText('Valeur d’activation');
+  await page.getByRole('button', { name: /Voir une autre/ }).click();
+  await expect(page.locator('.comparaison')).toContainText('Activation (un nombre)');
   await versEchelle(page, 'cerveau'); // sur téléphone, la comparaison laisse les trois boutons visibles
   await expect(page).toHaveURL(/\/fr\/cerveau\/#miroir$/);
   await expect.poll(async () => { const i = await infos(page); return [i.scene, i.part < 1]; }, { timeout: 30_000 }).toEqual(['cerveau', true]);
@@ -146,13 +146,13 @@ test('le miroir ouvert suit le visiteur d’une échelle à l’autre', async ({
 test('sans 3D ou sans script, on va quand même d’une échelle à l’autre', async ({ page, browser }) => {
   await ouvrir(page, '/fr/cerveau/');
   await page.getByRole('button', { name: 'Réglages' }).click();
-  await page.getByRole('radio', { name: 'Texte seul' }).check();
+  await page.getByRole('radio', { name: 'Sans 3D' }).check();
   const fichiers: string[] = [];
   page.on('request', (r) => { fichiers.push(r.url()); });
   await page.getByRole('button', { name: 'Fermer', exact: true }).click();
   await versEchelle(page, 'neurone');
   await expect(page.getByRole('heading', { name: 'Un neurone humain' })).toBeVisible();
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   await page.getByRole('link', { name: 'Gaine de myéline' }).click();
   await ouvrirCarte(page, 'gaine');
   await expect(page.getByText('Cette enveloppe isolante')).toBeVisible();
@@ -163,7 +163,7 @@ test('sans 3D ou sans script, on va quand même d’une échelle à l’autre', 
   await nue.getByRole('link', { name: 'Dendrites', exact: true }).click();
   await expect(nue.getByRole('heading', { name: 'Dendrites' })).toBeVisible();
   await lienEchelle(nue, 'cerveau').click();
-  await expect(nue.getByRole('heading', { name: 'Le cerveau entier' })).toBeVisible();
+  await expect(nue.getByRole('heading', { name: 'Le cerveau humain' })).toBeVisible();
   await contexte.close();
 });
 
@@ -184,7 +184,7 @@ test('si le neurone ne se charge pas, la page le dit et permet de réessayer', a
   await expect.poll(async () => { const i = await infos(page); return [i.scene, i.enPassage]; }).toEqual(['cerveau', false]);
   await page.unroute('**/neurone-*.glb');
   await versEchelle(page, 'neurone');
-  await expect(statut(page)).toHaveText('Face à un neurone, dans le cortex', { timeout: 20_000 });
+  await expect(statut(page)).toHaveText('Une cellule nerveuse, dans le cortex', { timeout: 20_000 });
 });
 
 test('poids : la page du neurone tient dans le budget', async ({ page }, projet) => {

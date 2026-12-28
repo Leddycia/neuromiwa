@@ -17,8 +17,8 @@ export const ht: Pages = {
       { titre: 'Pase soti nan sèvo a rive nan newòn nan ak sinaps la', lignes: ['Twa bouton, « {cerveau} », « {neurone} » ak « {synapse} », la pandan tout vizit la. Sou sèvo a, « {entrer} » fè w pase anndan l. Ou ka zoume tou: lè w pi pre, ou plonje nan vi ki vin apre a; lè w pi lwen, ou remonte.'] },
       { titre: 'Konnen kote ou ye', lignes: ['Chemen ki anlè paj la, pa egzanp « {accueil} › {cerveau} › Ipokanp goch », montre kote ou ye. Chak non mennen w nan paj pa l, epi bouton Retounen navigatè a mache tou.'] },
       { titre: 'Li enfòmasyon yo', lignes: ['Touche yon pati nan modèl la, oswa chwazi l dapre non li ak « {structures} ». Sou telefòn, ikòn enfòmasyon an louvri kat li apre sa.'] },
-      { titre: 'Konpare sèvo a ak IA', lignes: ['« {miroir} » mete machin nan bò kote sèvo a. Glise manch lan pou w wè plis nan youn oswa nan lòt. « {fermerMiroir} » kite sèvo a poukont li.'] },
-      { titre: 'Si 3D a lan oswa li pa parèt', lignes: ['Nan « {reglages} », chwazi imaj « {legere} », oswa « {texte} » pou w li tout bagay san 3D. Ou ka chanje lang lan epi redui mouvman an tou.'] },
+      { titre: 'Konpare sèvo a ak IA', lignes: ['« {miroir} » mete yon imaj IA a bò kote sèvo a. Glise manch lan pou w wè plis nan youn oswa nan lòt. « {fermerMiroir} » kite sèvo a poukont li.'] },
+      { titre: 'Si 3D a lan oswa li pa parèt', lignes: ['Nan « {reglages} », chwazi afichaj « {legere} », oswa « {texte} » pou w li tout bagay san 3D. Ou ka chanje lang lan epi redui animasyon yo tou.'] },
     ],
   },
   plan: { description: 'Tout paj Neuromiwa yo, soti nan tout sèvo a rive nan sinaps la.' },
@@ -74,7 +74,7 @@ export const ht: Pages = {
       {
         titre: 'Sa ki kenbe',
         liste: [
-          'neuromiwa.preferences: imaj 3D ak mouvman ou chwazi, enklinezon telefòn nan, epi si w deja wè entwodiksyon an ak gid la.',
+          'neuromiwa.preferences: afichaj ak animasyon ou chwazi, enklinezon telefòn nan, epi si w deja wè entwodiksyon an ak gid la.',
           'neuromiwa.langue: lang ou chwazi nan meni an.',
         ],
       },
@@ -92,9 +92,9 @@ export const ht: Pages = {
       {
         titre: 'Sa ki deja la',
         liste: [
-          'Ou ka li tout tèks yo san 3D, ak imaj « {texte} » nan reglaj yo.',
+          'Ou ka li tout tèks yo san 3D, ak afichaj « {texte} » nan reglaj yo.',
           'Tout bouton, lis ak reglaj yo mache ak klavye.',
-          'Ou ka redui mouvman an nan reglaj yo. Sit la swiv chwa ki fèt sou aparèy ou tou.',
+          'Ou ka redui animasyon yo nan reglaj yo. Sit la swiv chwa ki fèt sou aparèy ou tou.',
           'Kontwòl otomatik verifye kontras yo, non bouton yo ak estrikti prensipal paj yo, dapre règ WCAG 2.2, nivo AA.',
         ],
       },

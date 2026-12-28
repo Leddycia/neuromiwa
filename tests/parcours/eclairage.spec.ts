@@ -9,7 +9,7 @@ const TITRE = 'Cerveaux de femmes et d’hommes';
 test('de la liste à la carte, ses sources, puis retour au cerveau', async ({ page, isMobile }) => {
   const erreurs = await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   await page.getByRole('link', { name: TITRE }).click();
   await expect(page).toHaveURL(new RegExp(`${CHEMIN}$`));
   await expect(page.locator('.repere')).toHaveCount(isMobile ? 1 : 0); // sur téléphone, la carte attend derrière son icône
@@ -31,7 +31,7 @@ test('d’une structure à cette carte, le cerveau entier revient', async ({ pag
   const regle = (): Promise<string | null> => page.locator('.regle svg').getAttribute('width'); // la longueur du trait suit la distance de la caméra
   await page.waitForTimeout(1700); // fin du déplacement de la caméra
   const surStructure = await regle();
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   await page.getByRole('link', { name: TITRE }).click();
   await ouvrirCarte(page, 'femmes-et-hommes');
   await expect.poll(regle).not.toBe(surStructure); // la caméra a quitté l'hippocampe
@@ -65,7 +65,7 @@ test('miroir ouvert, la carte prend la place de la comparaison, puis la rend', a
 test('sans 3D ou sans script, la carte se lit en entier', async ({ page, browser }) => {
   await ouvrir(page, CHEMIN);
   await page.getByRole('button', { name: 'Réglages' }).click();
-  await page.getByRole('radio', { name: 'Texte seul' }).check();
+  await page.getByRole('radio', { name: 'Sans 3D' }).check();
   await page.getByRole('button', { name: 'Fermer', exact: true }).click();
   await expect(visite(page)).toHaveAttribute('data-phase', 'texte');
   await ouvrirCarte(page, 'femmes-et-hommes');

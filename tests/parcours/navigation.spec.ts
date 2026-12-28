@@ -171,7 +171,7 @@ for (const moment of ['avant', 'cours'] as const) {
     if (moment === 'cours') { await page.getByRole('button', { name: 'Entrer', exact: true }).click(); await page.waitForTimeout(2500); }
     await versEchelle(page, 'neurone');
     await expect(page).toHaveURL(/\/fr\/neurone\/$/);
-    await expect(page.getByRole('status').first()).toHaveText('Face à un neurone, dans le cortex', { timeout: 30_000 });
+    await expect(page.getByRole('status').first()).toHaveText('Une cellule nerveuse, dans le cortex', { timeout: 30_000 });
     await expect(page.locator('.traversee')).toHaveCount(0);
     await versEchelle(page, 'cerveau');
     await expect(page.locator('.versStructures')).toBeVisible();

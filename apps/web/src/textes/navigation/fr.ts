@@ -16,7 +16,7 @@ export const fr = {
       tourner: { doigt: 'Faites glisser un doigt sur l’image pour tourner autour du modèle.', souris: 'Faites glisser la souris sur l’image, bouton enfoncé, pour tourner autour du modèle.' },
       approcher: { doigt: 'Écartez deux doigts pour vous approcher, rapprochez-les pour reculer.', souris: 'Tournez la molette pour vous approcher ou reculer.' },
       partie: { doigt: 'Touchez une partie du modèle, ou choisissez-la avec « {structures} ».', souris: 'Cliquez sur une partie du modèle, ou choisissez-la avec « {structures} », pour lire sa carte.' },
-      comparer: { doigt: 'Touchez « {miroir} » : la machine apparaît à côté du cerveau. Le même bouton la referme.', souris: 'Cliquez sur « {miroir} » : la machine apparaît à côté du cerveau. Le même bouton la referme.' },
+      comparer: { doigt: 'Touchez « {miroir} » : une image de l’IA apparaît à côté du cerveau. Le même bouton la referme.', souris: 'Cliquez sur « {miroir} » : une image de l’IA apparaît à côté du cerveau. Le même bouton la referme.' },
       explorer: { doigt: 'Passez du cerveau au neurone, puis à la synapse, avec ces trois boutons.', souris: 'Passez du cerveau au neurone, puis à la synapse, avec ces trois boutons.' },
       fin: { doigt: 'Vous connaissez l’essentiel. « {aide} » reste en haut de chaque page.', souris: 'Vous connaissez l’essentiel. « {aide} » reste en haut de chaque page.' },
     },

@@ -15,7 +15,7 @@ test('l’accueil prépare la visite, qui ne retélécharge pas le cerveau', asy
   const attendue = page.waitForResponse((r) => /machine-\dk\.webp$/.test(r.url()), { timeout: 30_000 }); // le dernier fichier
   await (await attendue).finished();
   expect(vues.filter((a) => MODELE.test(a))).toHaveLength(1);
-  await page.getByRole('link', { name: 'Visiter le cerveau' }).click();
+  await page.getByRole('link', { name: 'Explorer le cerveau' }).click();
   await attendre3D(page);
   const recus = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => ({ nom: r.name, octets: (r as PerformanceResourceTiming).transferSize })));
   const prets = recus.filter(({ nom }) => /\.glb$|-\dk\.webp$|proximite/.test(nom));
@@ -24,11 +24,11 @@ test('l’accueil prépare la visite, qui ne retélécharge pas le cerveau', asy
   expect(erreurs).toEqual([]);
 });
 
-test('en « Texte seul », l’accueil ne prépare rien', async ({ page }) => {
+test('en « Sans 3D », l’accueil ne prépare rien', async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', '{"image":"texte"}'); });
   const vues = demandes(page);
   await ouvrir(page, '/fr/');
-  await page.getByRole('link', { name: 'Visiter le cerveau' }).hover();
+  await page.getByRole('link', { name: 'Explorer le cerveau' }).hover();
   await page.waitForTimeout(4500);
   expect(vues.filter((a) => /\.glb$|-\dk\.webp$|proximite|code-3d/.test(a))).toEqual([]);
 });

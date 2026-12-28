@@ -102,7 +102,7 @@ test('la 3D coupée pendant le guide : il reprend à une étape possible', async
   await attendre3D(page);
   await expect(visite(page)).toHaveAttribute('data-guide', 'tourner');
   await page.locator('.outils button').click();
-  await page.getByRole('radio', { name: 'Texte seul' }).check();
+  await page.getByRole('radio', { name: 'Sans 3D' }).check();
   await page.keyboard.press('Escape');
   await expect(visite(page)).toHaveAttribute('data-guide', 'partie');
   await expect(boite(page)).toContainText('Étape 1 sur 3');

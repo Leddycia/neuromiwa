@@ -17,7 +17,7 @@ export const ht: Navigation = {
       tourner: { doigt: 'Glise yon dwèt sou imaj la pou w vire toutotou modèl la.', souris: 'Peze bouton sourit la epi glise l sou imaj la pou w vire toutotou modèl la.' },
       approcher: { doigt: 'Ekate de dwèt pou w pwoche, rapwoche yo pou w rekile.', souris: 'Vire woulèt sourit la pou w pwoche oswa rekile.' },
       partie: { doigt: 'Touche yon pati nan modèl la, oswa chwazi l ak « {structures} ».', souris: 'Klike sou yon pati nan modèl la, oswa chwazi l ak « {structures} », pou w li kat li.' },
-      comparer: { doigt: 'Touche « {miroir} »: machin nan parèt bò kote sèvo a. Menm bouton an fèmen l.', souris: 'Klike sou « {miroir} »: machin nan parèt bò kote sèvo a. Menm bouton an fèmen l.' },
+      comparer: { doigt: 'Touche « {miroir} »: yon imaj IA a parèt bò kote sèvo a. Menm bouton an fèmen l.', souris: 'Klike sou « {miroir} »: yon imaj IA a parèt bò kote sèvo a. Menm bouton an fèmen l.' },
       explorer: { doigt: 'Pase soti nan sèvo a rive nan newòn nan, epi nan sinaps la, ak twa bouton sa yo.', souris: 'Pase soti nan sèvo a rive nan newòn nan, epi nan sinaps la, ak twa bouton sa yo.' },
       fin: { doigt: 'Ou konnen sa ki pi enpòtan. « {aide} » toujou anlè chak paj.', souris: 'Ou konnen sa ki pi enpòtan. « {aide} » toujou anlè chak paj.' },
     },

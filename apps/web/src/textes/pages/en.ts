@@ -17,8 +17,8 @@ export const en: Pages = {
       { titre: 'Go from the brain to the neuron and the synapse', lignes: ['Three buttons, “{cerveau}”, “{neurone}” and “{synapse}”, stay with you throughout the tour. On the brain, “{entrer}” takes you inside. You can also zoom: all the way in, you dive to the next view; all the way out, you go back up.'] },
       { titre: 'Know where you are', lignes: ['The path at the top of the page, such as “{accueil} › {cerveau} › Left hippocampus”, shows your location. Each name takes you to its page, and your browser’s Back button works too.'] },
       { titre: 'Read the information', lignes: ['Tap or click a part of the model, or pick it by name from “{structures}”. On a phone, its information icon then opens its card.'] },
-      { titre: 'Compare the brain with AI', lignes: ['“{miroir}” places the machine next to the brain. Drag the handle to see more of one or the other. “{fermerMiroir}” brings back the brain alone.'] },
-      { titre: 'If the 3D view is slow or does not appear', lignes: ['In “{reglages}”, choose the “{legere}” image, or “{texte}” to read everything without 3D. You can also change the language and reduce motion there.'] },
+      { titre: 'Compare the brain with AI', lignes: ['“{miroir}” places an image of the AI next to the brain. Drag the handle to see more of one or the other. “{fermerMiroir}” brings back the brain alone.'] },
+      { titre: 'If the 3D view is slow or does not appear', lignes: ['In “{reglages}”, choose the “{legere}” display, or “{texte}” to read everything without 3D. You can also change the language and reduce animations there.'] },
     ],
   },
   plan: { description: 'Every page of Neuromiwa, from the whole brain to the synapse.' },
@@ -74,7 +74,7 @@ export const en: Pages = {
       {
         titre: 'What is kept',
         liste: [
-          'neuromiwa.preferences: your choice of 3D image and motion, phone tilting, and whether you have already seen the introduction and the guide.',
+          'neuromiwa.preferences: your choice of display and animations, phone tilting, and whether you have already seen the introduction and the guide.',
           'neuromiwa.langue: the language chosen in the menu.',
         ],
       },
@@ -92,9 +92,9 @@ export const en: Pages = {
       {
         titre: 'What is in place',
         liste: [
-          'All the text can be read without 3D, using the “{texte}” image in the settings.',
+          'All the text can be read without 3D, using the “{texte}” display in the settings.',
           'Every button, list and setting works with a keyboard.',
-          'Motion can be reduced in the settings. The site also follows the choice made on your device.',
+          'Animations can be reduced in the settings. The site also follows the choice made on your device.',
           'Automated checks cover contrast, button names and the structure of the main pages, based on WCAG 2.2, level AA.',
         ],
       },

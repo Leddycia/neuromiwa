@@ -17,7 +17,7 @@ export const en: Navigation = {
       tourner: { doigt: 'Drag one finger across the image to turn around the model.', souris: 'Hold the mouse button and drag across the image to turn around the model.' },
       approcher: { doigt: 'Spread two fingers to move closer, pinch them to move back.', souris: 'Scroll the mouse wheel to move closer or back.' },
       partie: { doigt: 'Tap a part of the model, or pick it from “{structures}”.', souris: 'Click a part of the model, or pick it from “{structures}”, to read its card.' },
-      comparer: { doigt: 'Tap “{miroir}”: the machine appears next to the brain. The same button closes it.', souris: 'Click “{miroir}”: the machine appears next to the brain. The same button closes it.' },
+      comparer: { doigt: 'Tap “{miroir}”: an image of the AI appears next to the brain. The same button closes it.', souris: 'Click “{miroir}”: an image of the AI appears next to the brain. The same button closes it.' },
       explorer: { doigt: 'Go from the brain to the neuron, then to the synapse, with these three buttons.', souris: 'Go from the brain to the neuron, then to the synapse, with these three buttons.' },
       fin: { doigt: 'You know the essentials. “{aide}” stays at the top of every page.', souris: 'You know the essentials. “{aide}” stays at the top of every page.' },
     },

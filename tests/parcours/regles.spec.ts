@@ -19,7 +19,7 @@ for (const chemin of PAGES) {
 test('réglages et liste ouverts restent accessibles', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   const liste = await new AxeBuilder({ page }).analyze();
   expect(liste.violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press('Escape');

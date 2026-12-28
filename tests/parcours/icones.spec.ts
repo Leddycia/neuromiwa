@@ -92,7 +92,7 @@ test.describe('sur téléphone', () => {
     await page.getByRole('button', { name: 'Fermer la carte' }).click();
     await expect(page).toHaveURL(/hippocampe-gauche\/$/); // elle reste choisie
     await expect(page.locator('.repere')).toBeFocused();
-    await page.getByRole('button', { name: 'Structures' }).click();
+    await page.getByRole('button', { name: 'Liste des parties' }).click();
     await page.getByRole('link', { name: 'Thalamus droit' }).click();
     await expect(page.getByRole('button', { name: 'Informations : Thalamus droit' })).toBeVisible();
     await expect(cartes(page)).toHaveCount(0);
@@ -115,7 +115,7 @@ test.describe('sur téléphone', () => {
       await page.waitForTimeout(500);
       return (await centre(page, '.repere')).y;
     };
-    const [dessus, avant] = [await hauteur('Dessus'), await hauteur('Avant')];
+    const [dessus, avant] = [await hauteur('De dessus'), await hauteur('De face')];
     expect(avant - dessus).toBeGreaterThan(8); // posée au pied de la structure : de face, il est plus bas que son centre ; de dessus, il est derrière lui
   });
 
@@ -142,7 +142,7 @@ test.describe('sur téléphone', () => {
     await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', JSON.stringify({ image: 'texte', entreeVue: true })); });
     await ouvrir(page, '/fr/cerveau/#miroir');
     await expect(icones(page)).toHaveCount(8);
-    await page.getByRole('slider', { name: 'Déplacer le miroir' }).focus();
+    await page.getByRole('slider', { name: 'Faire glisser' }).focus();
     await page.keyboard.press('Home');
     await expect(icones(page)).toHaveCount(4); // plus que la machine
     await ouvrirCarte(page, 'synapse', 'machine');

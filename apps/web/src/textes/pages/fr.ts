@@ -17,8 +17,8 @@ export const fr: Pages = {
       { titre: 'Passer du cerveau au neurone et à la synapse', lignes: ['Trois boutons, « {cerveau} », « {neurone} » et « {synapse} », accompagnent toute la visite. Sur le cerveau, « {entrer} » vous fait passer à l’intérieur. Vous pouvez aussi zoomer : au plus près, vous plongez vers la vue suivante ; au plus loin, vous remontez.'] },
       { titre: 'Savoir où vous êtes', lignes: ['Le chemin en haut de la page, par exemple « {accueil} › {cerveau} › Hippocampe gauche », indique votre place. Chaque nom ramène à sa page, et le bouton Retour du navigateur fonctionne aussi.'] },
       { titre: 'Lire les informations', lignes: ['Touchez une partie du modèle, ou choisissez-la par son nom avec « {structures} ». Sur téléphone, son icône d’information ouvre ensuite sa carte.'] },
-      { titre: 'Comparer le cerveau à l’IA', lignes: ['« {miroir} » place la machine à côté du cerveau. Faites glisser la poignée pour voir plus de l’un ou de l’autre. « {fermerMiroir} » ramène au cerveau seul.'] },
-      { titre: 'Si la 3D est lente ou ne s’affiche pas', lignes: ['Dans « {reglages} », choisissez l’image « {legere} », ou « {texte} » pour tout lire sans 3D. Vous pouvez y changer la langue et réduire le mouvement.'] },
+      { titre: 'Comparer le cerveau à l’IA', lignes: ['« {miroir} » place une image de l’IA à côté du cerveau. Faites glisser la poignée pour voir plus de l’un ou de l’autre. « {fermerMiroir} » ramène au cerveau seul.'] },
+      { titre: 'Si la 3D est lente ou ne s’affiche pas', lignes: ['Dans « {reglages} », choisissez l’affichage « {legere} », ou « {texte} » pour tout lire sans 3D. Vous pouvez y changer la langue et réduire les animations.'] },
     ],
   },
   plan: { description: 'Toutes les pages de Neuromiwa, du cerveau entier à la synapse.' },
@@ -74,7 +74,7 @@ export const fr: Pages = {
       {
         titre: 'Ce qui est gardé',
         liste: [
-          'neuromiwa.preferences : l’image 3D et le mouvement choisis, l’inclinaison du téléphone, et si vous avez déjà vu l’introduction et le guide.',
+          'neuromiwa.preferences : l’affichage et les animations choisis, l’inclinaison du téléphone, et si vous avez déjà vu l’introduction et le guide.',
           'neuromiwa.langue : la langue choisie dans le menu.',
         ],
       },
@@ -92,9 +92,9 @@ export const fr: Pages = {
       {
         titre: 'Ce qui est en place',
         liste: [
-          'Tous les textes se lisent sans 3D, avec l’image « {texte} » des réglages.',
+          'Tous les textes se lisent sans 3D, avec l’affichage « {texte} » des réglages.',
           'Tous les boutons, les listes et les réglages s’utilisent au clavier.',
-          'Le mouvement se réduit dans les réglages. Le site suit aussi le choix fait sur votre appareil.',
+          'Les animations se réduisent dans les réglages. Le site suit aussi le choix fait sur votre appareil.',
           'Des contrôles automatiques vérifient les contrastes, les noms des boutons et la structure des principales pages, d’après les règles WCAG 2.2, niveau AA.',
         ],
       },

@@ -3,7 +3,7 @@
     "id": "neurone",
     "analogie": "A2",
     "verdict": "ressemblance-partielle",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S3",
       "S22"
@@ -12,25 +12,25 @@
       "fr": {
         "cerveau": "Neurone",
         "machine": "Neurone artificiel",
-        "rapproche": "Tous deux reçoivent des entrées, les combinent et produisent une sortie.",
-        "casse": "Un neurone biologique combine aussi ses entrées dans le temps, puis émet des impulsions électriques. Le neurone artificiel est un simple calcul.",
+        "rapproche": "Tous deux reçoivent plusieurs informations, les combinent et transmettent un résultat.",
+        "casse": "Un neurone est une cellule vivante : il additionne les signaux au fil du temps, puis envoie des impulsions électriques. Un neurone artificiel est un petit calcul.",
         "statut": "brouillon"
       },
       "ht": {
         "cerveau": "Newòn",
         "machine": "Newòn atifisyèl",
-        "rapproche": "Toulède resevwa enfòmasyon, yo konbine yo, epi yo bay yon rezilta.",
-        "casse": "Yon vrè newòn konbine yo nan tan tou, epi li voye enpilsyon. Newòn atifisyèl la se yon ti kalkil.",
+        "rapproche": "Toulède resevwa plizyè enfòmasyon, yo konbine yo, epi yo voye yon rezilta.",
+        "casse": "Yon newòn se yon selil vivan: li adisyone siyal yo pandan tan ap pase, epi li voye enpilsyon elektrik. Newòn atifisyèl la se yon ti kalkil.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "cerveau": "Neuron",
         "machine": "Artificial neuron",
-        "rapproche": "Both receive inputs, combine them, and produce an output.",
-        "casse": "A biological neuron also combines its inputs over time, then fires electrical impulses. An artificial neuron is a simple calculation.",
+        "rapproche": "Both receive several pieces of information, combine them, and pass on a result.",
+        "casse": "A neuron is a living cell: it adds up signals over time, then fires electrical impulses. An artificial neuron is a small calculation.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
@@ -38,7 +38,7 @@
     "id": "synapse",
     "analogie": "A3",
     "verdict": "ressemblance-partielle",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S15",
       "S17"
@@ -46,26 +46,26 @@
     "textes": {
       "fr": {
         "cerveau": "Synapse",
-        "machine": "Poids",
-        "rapproche": "Tous deux déterminent l’influence d’une entrée.",
-        "casse": "Une synapse chimique transmet les signaux en partie au hasard et change avec le temps. Un poids est un nombre, généralement fixe pendant l’utilisation.",
+        "machine": "Poids (un nombre)",
+        "rapproche": "Tous deux règlent l’influence d’un neurone sur le suivant.",
+        "casse": "L’effet d’une synapse chimique varie avec le temps et dépend en partie du hasard. Un poids est un nombre, généralement fixe quand on utilise l’IA.",
         "statut": "brouillon"
       },
       "ht": {
         "cerveau": "Sinaps",
-        "machine": "Pwa",
-        "rapproche": "Toulède regle ki enfliyans yon enfòmasyon genyen.",
-        "casse": "Sinaps chimik la transmèt yon pati pa aza, epi li chanje ak tan. Pwa a se yon chif ki, anjeneral, pa chanje pandan itilizasyon an.",
+        "machine": "Pwa (yon chif)",
+        "rapproche": "Toulède regle ki enfliyans yon newòn genyen sou pwochen an.",
+        "casse": "Efè yon sinaps chimik chanje ak tan, epi li depann an pati de aza. Yon pwa se yon chif ki, anjeneral, pa chanje pandan itilizasyon an.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "cerveau": "Synapse",
-        "machine": "Weight",
-        "rapproche": "Both determine how much influence an input has.",
-        "casse": "A chemical synapse transmits signals partly at random and changes over time. A weight is a number, usually fixed while the model is in use.",
+        "machine": "Weight (a number)",
+        "rapproche": "Both set how much one neuron influences the next.",
+        "casse": "The effect of a chemical synapse changes over time and depends partly on chance. A weight is a number, usually fixed while the AI is in use.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
@@ -73,7 +73,7 @@
     "id": "dopamine",
     "analogie": "A1",
     "verdict": "meme-principe",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S4",
       "S5",
@@ -86,24 +86,24 @@
         "cerveau": "Dopamine",
         "machine": "Erreur de prédiction",
         "rapproche": "Des neurones à dopamine signalent l’écart entre la récompense prévue et la récompense reçue. Certains programmes apprennent à partir d’un écart semblable.",
-        "casse": "Ce signal, observé surtout chez l’animal, reste débattu. La dopamine joue aussi d’autres rôles.",
+        "casse": "Cette interprétation, tirée surtout d’études sur l’animal, reste débattue. La dopamine joue aussi d’autres rôles.",
         "statut": "brouillon"
       },
       "ht": {
         "cerveau": "Dopamin",
         "machine": "Erè prediksyon",
         "rapproche": "Newòn dopamin yo siyale diferans ant rekonpans nou te prevwa a ak sa nou resevwa a. Gen pwogram ki aprann konsa tou.",
-        "casse": "Yo obsève sa sitou nan bèt, epi yo toujou ap diskite l. Dopamin gen lòt wòl tou.",
+        "casse": "Lekti sa a soti sitou nan etid sou bèt, epi yo toujou ap diskite l. Dopamin gen lòt wòl tou.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "cerveau": "Dopamine",
         "machine": "Prediction error",
         "rapproche": "Some dopamine neurons signal the gap between the expected reward and the reward received. Some programs learn from a similar gap.",
-        "casse": "This signal, observed mainly in animals, is still debated. Dopamine also plays other roles.",
+        "casse": "This interpretation, drawn mainly from animal studies, is still debated. Dopamine also plays other roles.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
@@ -111,33 +111,33 @@
     "id": "attention",
     "analogie": "A8",
     "verdict": "faux-ami",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S12"
     ],
     "textes": {
       "fr": {
         "cerveau": "Attention",
-        "machine": "« Attention »",
-        "rapproche": "Un même mot, et une idée commune : accorder plus d’importance à certaines informations.",
-        "casse": "L’attention humaine répartit des ressources limitées. Celle des modèles de langage est un calcul de moyenne pondérée.",
+        "machine": "Attention de l’IA",
+        "rapproche": "Un même mot et une idée commune : donner plus d’importance à certaines informations.",
+        "casse": "Chez l’être humain, l’attention a des capacités limitées. Dans un modèle de langage, l’attention est un calcul : certains mots y comptent plus que d’autres.",
         "statut": "brouillon"
       },
       "ht": {
         "cerveau": "Atansyon",
-        "machine": "« Atansyon »",
-        "rapproche": "Se menm mo a, ak menm lide a : bay kèk enfòmasyon plis enpòtans.",
-        "casse": "Atansyon moun pataje resous ki limite. Atansyon modèl langaj yo se yon mwayèn pondere.",
+        "machine": "Atansyon IA a",
+        "rapproche": "Se menm mo a, ak yon lide ki sanble: bay kèk enfòmasyon plis enpòtans.",
+        "casse": "Atansyon moun gen limit. Nan yon modèl langaj, atansyon se yon kalkil: gen mo ki konte plis pase lòt.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "cerveau": "Attention",
-        "machine": "“Attention”",
+        "machine": "AI attention",
         "rapproche": "The same word and a shared idea: giving more importance to some information.",
-        "casse": "Human attention allocates limited resources. In language models, attention is a weighted average.",
+        "casse": "Human attention has a limited capacity. In a language model, attention is a calculation: some words count more than others.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
@@ -145,7 +145,7 @@
     "id": "impulsion",
     "analogie": "A13",
     "verdict": "ressemblance-partielle",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S16",
       "S67",
@@ -153,27 +153,27 @@
     ],
     "textes": {
       "fr": {
-        "cerveau": "Impulsion",
-        "machine": "Valeur d’activation",
+        "cerveau": "Impulsion électrique",
+        "machine": "Activation (un nombre)",
         "rapproche": "Toutes deux transmettent un résultat aux neurones suivants.",
-        "casse": "L’impulsion est un événement bref, presque toujours de même force, dont l’instant peut compter. L’activation est un simple nombre, recalculé à chaque passage.",
+        "casse": "Une impulsion est un signal bref, presque toujours de même force, dont le moment peut compter. Une activation est un simple nombre, recalculé pour chaque nouvelle donnée.",
         "statut": "brouillon"
       },
       "ht": {
-        "cerveau": "Enpilsyon",
-        "machine": "Valè aktivasyon",
+        "cerveau": "Enpilsyon elektrik",
+        "machine": "Aktivasyon (yon chif)",
         "rapproche": "Toulède pase yon rezilta bay pwochen newòn yo.",
-        "casse": "Enpilsyon an se yon evènman kout, prèske toujou menm fòs, epi moman l ka konte. Aktivasyon an se yon senp chif yo rekalkile chak fwa.",
+        "casse": "Yon enpilsyon se yon siyal kout, prèske toujou menm fòs, epi moman li rive a ka konte. Aktivasyon an se yon senp chif yo rekalkile chak fwa.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
-        "cerveau": "Impulse",
-        "machine": "Activation value",
+        "cerveau": "Nerve impulse",
+        "machine": "Activation (a number)",
         "rapproche": "Both pass a result on to the next neurons.",
-        "casse": "An impulse is a brief event, almost always the same strength, and its timing can matter. An activation is just a number, recalculated on every pass.",
+        "casse": "An impulse is a brief signal, almost always the same strength, and its timing can matter. An activation is just a number, recalculated for each new input.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
@@ -181,33 +181,33 @@
     "id": "plasticite",
     "analogie": "A6",
     "verdict": "hypothese-debattue",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S10"
     ],
     "textes": {
       "fr": {
-        "cerveau": "Plasticité",
-        "machine": "Entraînement",
-        "rapproche": "Dans les deux cas, apprendre revient à modifier la force des connexions.",
-        "casse": "Un modèle d’IA corrige ses poids par un calcul appelé rétropropagation. On débat encore pour savoir si le cerveau en utilise une forme.",
+        "cerveau": "Plasticité du cerveau",
+        "machine": "Entraînement de l’IA",
+        "rapproche": "Dans les deux cas, apprendre modifie la force de certaines connexions.",
+        "casse": "L’IA part de son erreur et corrige chaque connexion par un calcul, la rétropropagation. Le cerveau fait-il quelque chose de semblable ? On en débat encore.",
         "statut": "brouillon"
       },
       "ht": {
-        "cerveau": "Plastisite",
-        "machine": "Antrenman",
-        "rapproche": "Nan toulède ka yo, aprann se chanje fòs koneksyon yo.",
-        "casse": "Yon modèl IA korije pwa l yo ak yon kalkil ki rele retwopwopagasyon. Yo toujou ap diskite si sèvo a sèvi ak yon fòm ladan l.",
+        "cerveau": "Plastisite sèvo a",
+        "machine": "Antrenman IA a",
+        "rapproche": "Nan toulède ka yo, aprann chanje fòs kèk koneksyon.",
+        "casse": "IA a korije chak koneksyon dapre erè li, ak yon kalkil ki rele retwopwopagasyon. Èske sèvo a fè yon bagay konsa? Yo toujou ap diskite sa.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
-        "cerveau": "Plasticity",
-        "machine": "Training",
-        "rapproche": "In both cases, learning means changing the strength of connections.",
-        "casse": "An AI model corrects its weights with a calculation called backpropagation. Whether the brain uses some form of it is still debated.",
+        "cerveau": "Brain plasticity",
+        "machine": "AI training",
+        "rapproche": "In both cases, learning changes the strength of some connections.",
+        "casse": "AI starts from its error and corrects each connection with a calculation called backpropagation. Does the brain do something similar? That is still debated.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   }
