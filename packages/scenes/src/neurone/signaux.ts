@@ -18,7 +18,7 @@ export interface Signaux {
 }
 
 export const CHEMIN_MAX_MM = 2; // valeur 1 dans le modèle
-export const TIGES = 16;
+const TIGES = 16;
 const PLACES = 6; // entrées visibles en même temps
 const [BAS_MV, HAUT_MV] = [-80, 50];
 const RETARD_MIN_MS = 0.12; // la case la plus récente touche la plus ancienne : on ne lit jamais entre les deux

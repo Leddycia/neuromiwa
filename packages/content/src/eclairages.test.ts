@@ -37,7 +37,7 @@ describe('les éclairages', () => {
   });
 });
 
-// Règles du plan de construction, partie G : ce que le site n'écrit jamais sur les femmes et les hommes.
+// Ce que le site n'écrit jamais sur les femmes et les hommes.
 describe('femmes et hommes', () => {
   const fiche = lireEclairages().find((e) => e.id === 'femmes-et-hommes');
   const INTERDITS = /intelligen|entèlijan|aptitud|talent|doué|gifted|dimorph|inné|innate|cerveau (féminin|masculin)|(female|male) brain\b|rose|pink|aucune différence|no difference|dans une case|one category|nan yon kategori/i;

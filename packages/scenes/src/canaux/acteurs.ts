@@ -19,7 +19,7 @@ export interface Etats {
 }
 interface Outils { readonly contexte: Contexte; readonly etats: Etats; readonly plan: Plan; readonly milieu: Milieu }
 
-export const COULEURS_IONS: Readonly<Record<Ion, string>> = { sodium: '#ffc98f', potassium: '#cdb6ff', calcium: '#8fe6b4' };
+const COULEURS_IONS: Readonly<Record<Ion, string>> = { sodium: '#ffc98f', potassium: '#cdb6ff', calcium: '#8fe6b4' };
 const COULEUR_GLUTAMATE = '#ffd45c';
 const COULEURS_ATOMES: Readonly<Record<string, string>> = { C: '#c9c3cf', O: '#ff6a5c', N: '#6f9dff' };
 const RAYONS_ATOMES: Readonly<Record<string, number>> = { C: 0.0127, O: 0.0114, N: 0.0116 }; // trois quarts du rayon habituel : les liaisons restent lisibles

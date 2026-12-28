@@ -3,7 +3,7 @@ const GLISSE_MAX_PX = 6;
 const DUREE_MAX_MS = 400;
 
 export interface Appui { readonly x: number; readonly y: number; readonly t: number }
-export const estBref = (debut: Appui, fin: Appui): boolean =>
+const estBref = (debut: Appui, fin: Appui): boolean =>
   Math.hypot(fin.x - debut.x, fin.y - debut.y) <= GLISSE_MAX_PX && fin.t - debut.t <= DUREE_MAX_MS;
 
 // Rend au moteur des coordonnées entre -1 et 1. La fonction rendue retire les écouteurs.

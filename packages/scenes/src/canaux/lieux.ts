@@ -15,7 +15,7 @@ export const ATOMES = FILTRE.atomes.map(([x, y, z, element]) => ({ place: new Ve
 export const SITES: readonly number[] = FILTRE.ions; // hauteur des quatre places des ions, du dedans vers le dehors
 export const POCHES: readonly { readonly ecart: number; readonly hauteur: number }[] = FILTRE.poches.map(([ecart = 0, hauteur = 0]) => ({ ecart, hauteur })); // où se fixe le glutamate
 export const ESPACE_FILTRE = (SITES[2] ?? 0) - (SITES[0] ?? 0); // les ions s'y suivent une place sur deux
-export const ROULEMENT = 0.35; // s : entre deux ions, dans le filtre à potassium
+const ROULEMENT = 0.35; // s : entre deux ions, dans le filtre à potassium
 
 export interface Passage {
   readonly approche: number; // s : du liquide à l'entrée du passage étroit

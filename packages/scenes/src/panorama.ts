@@ -15,7 +15,7 @@ async function lireImage(adresse: string): Promise<Texture> {
 // Deux échelles qui montrent le même tissu partagent la même image : une seule copie dans la mémoire du téléphone.
 interface Pret { readonly image: Promise<Texture>; readonly usages: number }
 const prets = new Map<string, Pret>();
-export async function chargerPanorama(adresse: string): Promise<Texture> {
+async function chargerPanorama(adresse: string): Promise<Texture> {
   const cle = new URL(adresse, document.baseURI).href;
   const pret = prets.get(cle);
   const image = pret?.image ?? lireImage(cle);

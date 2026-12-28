@@ -16,7 +16,7 @@ export interface Signaux {
   readonly lieu: (instant: number) => typeof LIEUX[number];
 }
 
-export const CHEMIN_MAX_UM = 4; // valeur 1 dans le modèle
+const CHEMIN_MAX_UM = 4; // valeur 1 dans le modèle
 const VITESSE_AXONE = ARRIVEE_UM / ARRIVEE; // µm par seconde d'écran
 const VITESSE_EPINE = 1.1;
 const PORTEE_EPINE = 1.3; // la réponse s'affaiblit en s'éloignant du contact

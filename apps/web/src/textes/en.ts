@@ -20,7 +20,7 @@ export const en: Textes = {
     vide: 'Empty scene, for testing', attente: 'Loading the 3D view…', texte: 'Version without 3D', panne: 'The 3D view could not be loaded. All the text is still available.',
   },
   boutons: { information: 'Information', entrer: 'Enter the brain', sortir: 'Leave the brain', structures: 'List of parts', fermerListe: 'Close the list', fermerCarte: 'Close the card', reglages: 'Settings', fermer: 'Close', charger3d: 'View in 3D', incliner: 'Turn on phone tilt', miroir: 'Compare with AI', fermerMiroir: 'Close the comparison' },
-  passages: { 'cerveau-neurone': 'See a neuron', 'neurone-synapse': 'See a synapse', 'neurone-cerveau': 'Back to the brain', 'synapse-neurone': 'Back to the neuron' },
+  passages: { 'cerveau-neurone': 'See a neuron', 'neurone-synapse': 'See a synapse' },
   actions: { neurone: 'Send a signal', synapse: 'Send an impulse', canaux: 'Send an impulse' },
   explications: {
     somme: 'A single signal fades quickly. Signals that arrive close together add up: in this simulation, three are enough to reach the threshold, the level at which the neuron responds.',

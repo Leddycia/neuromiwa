@@ -2,7 +2,7 @@
 import { Vector3, type Texture } from 'three/webgpu';
 import { equirectUV, positionWorldDirection, screenUV, texture, uniform } from 'three/tsl';
 import type { Contexte } from '@neuromiwa/engine';
-import { chargerPanorama, lireTissu, rendrePanorama } from '../panorama';
+import { chargerPanoramas, lireTissu, rendrePanorama } from '../panorama';
 import type { Milieu } from './matiere';
 
 const OMBRE_DU_FOND = 0.4;
@@ -15,7 +15,7 @@ export interface Decor {
 
 export async function creerDecor({ scene, niveau, adresse }: Contexte): Promise<Decor> {
   const finesse = niveau === 'mobile' ? '2k' : '4k';
-  const [tissu, circuits] = await Promise.all(['tissu', 'machine'].map((nom) => chargerPanorama(adresse(`../cerveau-v2/${nom}-${finesse}.webp`)))) as [Texture, Texture];
+  const [tissu, circuits] = await chargerPanoramas(['tissu', 'machine'].map((nom) => adresse(`../cerveau-v2/${nom}-${finesse}.webp`))) as [Texture, Texture];
   const coupe = uniform(1);
   const lire = lireTissu(tissu);
   const milieu: Milieu = { fond: (direction) => lire(direction).mul(OMBRE_DU_FOND), cote: screenUV.x.lessThan(coupe), regard: uniform(new Vector3(0, 0, -1)) };

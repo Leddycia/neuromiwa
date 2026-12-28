@@ -20,7 +20,7 @@ export const ht: Textes = {
     vide: 'Sèn vid, pou tès', attente: '3D a ap chaje…', texte: 'Vèsyon san 3D', panne: '3D a pa chaje. Tèks yo toujou disponib.',
   },
   boutons: { information: 'Enfòmasyon', entrer: 'Antre nan sèvo a', sortir: 'Soti nan sèvo a', structures: 'Lis pati yo', fermerListe: 'Fèmen lis la', fermerCarte: 'Fèmen kat la', reglages: 'Reglaj', fermer: 'Fèmen', charger3d: 'Montre an 3D', incliner: 'Limen mouvman telefòn nan', miroir: 'Konpare ak IA', fermerMiroir: 'Fèmen konparezon an' },
-  passages: { 'cerveau-neurone': 'Wè yon newòn', 'neurone-synapse': 'Wè yon sinaps', 'neurone-cerveau': 'Tounen nan sèvo a', 'synapse-neurone': 'Tounen nan newòn nan' },
+  passages: { 'cerveau-neurone': 'Wè yon newòn', 'neurone-synapse': 'Wè yon sinaps' },
   actions: { neurone: 'Voye yon siyal', synapse: 'Voye yon enpilsyon', canaux: 'Voye yon enpilsyon' },
   explications: {
     somme: 'Yon sèl siyal efase vit. Lè siyal yo rapwoche, yo adisyone: nan similasyon sa a, twa siyal sifi pou rive nan limit la, nivo kote newòn nan reponn.',

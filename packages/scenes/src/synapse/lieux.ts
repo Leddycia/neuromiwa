@@ -5,7 +5,7 @@ import LIEUX from './lieux.json';
 import { VOIES } from './rythme';
 
 type Triplet = readonly number[];
-export const vecteur = ([x = 0, y = 0, z = 0]: Triplet): Vector3 => new Vector3(x, y, z);
+const vecteur = ([x = 0, y = 0, z = 0]: Triplet): Vector3 => new Vector3(x, y, z);
 export const RAYON_VESICULE = LIEUX.rayon;
 export const ARRIMEES = LIEUX.arrimees;
 export const ARRIVEE_UM = LIEUX.arrivee; // chemin de l'impulsion, du bout de l'axone jusqu'au contact
@@ -15,7 +15,7 @@ export const RECEPTEURS = LIEUX.recepteurs.map(vecteur);
 export const DEBOUT = LIEUX.debout.map(vecteur); // de l'épine vers la fente
 export const FENTE = LIEUX.fente.map(vecteur);
 const LARGEUR = LIEUX.largeur; // de la fente
-export const TETE = 0.008; // les récepteurs dépassent de l'épine
+const TETE = 0.008; // les récepteurs dépassent de l'épine
 
 export const voieDe = (vesicule: number): number => (vesicule < ARRIMEES ? vesicule % VOIES : -1);
 

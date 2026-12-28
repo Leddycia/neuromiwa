@@ -38,7 +38,7 @@ describe('scènes et textes', () => {
       for (const l of s.lieux) expect(TEXTES[langue].lieux[l]).toBeTruthy();
     }
     for (const l of ['plongee-neurone', 'plongee-synapse', 'plongee-canaux', 'remontee-synapse', 'remontee-neurone', 'remontee-cerveau', 'echec']) expect(TEXTES[langue].lieux[l]).toBeTruthy();
-    for (const p of ['cerveau-neurone', 'neurone-synapse', 'synapse-neurone', 'neurone-cerveau']) expect(TEXTES[langue].passages[p]).toBeTruthy();
+    for (const p of ['cerveau-neurone', 'neurone-synapse']) expect(TEXTES[langue].passages[p]).toBeTruthy();
     for (const s of ['cerveau', 'neurone', 'synapse', 'canaux']) for (const liste of [TEXTES[langue].signaux, TEXTES[langue].reglages.credits, TEXTES[langue].reglages.illustrations]) expect(liste[s]).toBeTruthy();
     const { explications } = TEXTES[langue];
     expect(Object.keys(explications)).toEqual(['somme', 'impulsion', 'arrivee', 'liberation', 'sodium', 'potassium', 'nmda']); // ce que l'on explique au moment où le visiteur le déclenche

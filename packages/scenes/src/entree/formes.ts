@@ -14,7 +14,7 @@ function orienter(places: readonly Vector3[], normales: readonly Vector3[], [a, 
   return pb.clone().sub(pa).cross(pc.clone().sub(pa)).dot(n) < 0 ? [a, c, b] : [a, b, c];
 }
 
-export function grille(rangs: number, poser: Poser): BufferGeometry {
+function grille(rangs: number, poser: Poser): BufferGeometry {
   const sommets = Array.from({ length: (rangs + 1) * (TOURS + 1) }, (_, i) => {
     const [rang, tour] = [Math.floor(i / (TOURS + 1)) / rangs, i % (TOURS + 1) / TOURS * 2 * Math.PI];
     return { ...poser(rang, tour), rang, tour };

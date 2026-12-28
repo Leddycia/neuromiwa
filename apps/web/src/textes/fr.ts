@@ -21,7 +21,7 @@ export const fr = {
     vide: 'Scène vide, pour les essais', attente: 'Chargement de la 3D…', texte: 'Version sans 3D', panne: 'La 3D n’a pas pu être chargée. Les textes restent disponibles.',
   } as Readonly<Record<string, string>>,
   boutons: { information: 'Informations', entrer: 'Entrer dans le cerveau', sortir: 'Sortir du cerveau', structures: 'Liste des parties', fermerListe: 'Fermer la liste', fermerCarte: 'Fermer la carte', reglages: 'Réglages', fermer: 'Fermer', charger3d: 'Afficher en 3D', incliner: 'Activer l’inclinaison', miroir: 'Comparer à l’IA', fermerMiroir: 'Fermer la comparaison' },
-  passages: { 'cerveau-neurone': 'Voir un neurone', 'neurone-synapse': 'Voir une synapse', 'neurone-cerveau': 'Revenir au cerveau', 'synapse-neurone': 'Revenir au neurone' } as Readonly<Record<string, string>>,
+  passages: { 'cerveau-neurone': 'Voir un neurone', 'neurone-synapse': 'Voir une synapse' } as Readonly<Record<string, string>>,
   actions: { neurone: 'Envoyer un signal', synapse: 'Envoyer une impulsion', canaux: 'Envoyer une impulsion' } as Readonly<Record<string, string>>,
   // Affichée quand le visiteur vient d’agir, puis quand la cellule répond. Trois : la valeur de la simulation (packages/sim).
   explications: {

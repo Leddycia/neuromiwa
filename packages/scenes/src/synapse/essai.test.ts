@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { avancer, ETAPES, ETAPE_MS, enCours, envoyer, imageDe, lieuDe, nomsDe, oublierFinie, reposDe } from './essai';
-import type { Envoi } from '../suite';
-import { DEPART, FORCES } from './force';
+import { ETAPES, ETAPE_MS, JEUX, lieuDe, nomsDe, reposDe } from './essai';
+import { imageDuJeu, type Envoi } from '../suite';
+import { DEPART, FORCES, type Force } from './force';
 import { ARRIVEE, FIN, LIEUX, REPONSE } from './rythme';
 
 const manifeste = JSON.parse(readFileSync(new URL('../../../../assets/manifest.json', import.meta.url), 'utf8')) as { assets: { id: string; octets: number }[] };
 const NOMS = nomsDe(DEPART);
+const { avancer, enCours, envoyer, oublierFinie } = JEUX[DEPART];
+const imageDe = (envoi: Envoi | null, force: Force): string | null => imageDuJeu(JEUX[force], envoi);
 const derouler = (depart: Envoi, fois: number): Envoi => Array.from({ length: fois }).reduce<Envoi>((e) => avancer(e), depart);
 
 describe('la transmission en images', () => {
