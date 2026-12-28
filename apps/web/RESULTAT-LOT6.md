@@ -30,7 +30,7 @@ La tête est faite avec Blender dans `pipeline/entree`, à partir du corps de ba
 
 ## La tête qui tourne
 
-La première tête, lisse et immobile, a été remplacée le 23/12/2026. Elle est gardée dans `essais/l6-tete-calculee`.
+La première tête, lisse et immobile, a été remplacée le 23/12/2026.
 
 - **Un vrai buste** : visage, oreilles, cou, épaules, cils, sourcils et cheveux ras. Son crâne suit exactement l'ouverture du site : 0,001 mm d'écart au plus avant allègement.
 - **Un tour en 24 secondes**, sans fin, tant que le visiteur attend. La tête tourne un peu par rapport aux épaules, s'incline à peine, et les épaules respirent.

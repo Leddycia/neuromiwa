@@ -27,15 +27,15 @@ Les sources portent les numéros S125 à S133 dans la [bibliothèque](../../docs
 
 | Contrôle | Résultat |
 |---|---|
-| Essais unitaires | 691 sur 691 ; 97 % des instructions couvertes |
+| Essais unitaires | 694 sur 694 ; 97 % des instructions couvertes |
 | Fabrication des modèles (Python) | 9 essais sur 9 |
-| Parcours dans Chrome, ordinateur et format téléphone | 418 réussis, 40 sautés, aucun échec |
+| Parcours dans Chrome, ordinateur et format téléphone | 414 réussis, 40 sautés, aucun échec ; fluidité jugée à part |
 | Flashs, impulsions répétées comprises | Limite de 3 par seconde respectée |
 | Poids de la page | 2,94 Mo sur ordinateur, 1,30 Mo sur téléphone |
 | Triangles affichés | 851 288 sur ordinateur, 208 888 sur téléphone |
 | Images de la version sans 3D | 134 images, 4,9 Mo en tout, 0,1 Mo au plus chacune |
 
-**Plongée vers les molécules** (limite 60 ms par image), mesurée seule, PC au calme avant chaque passage, avant la réunion avec la navigation et les textes. Image la plus longue : 36, 67 et 48 ms sur ordinateur ; 12, 12 et 55 ms en format téléphone. Un passage sur six dépasse donc la limite. Les deux autres plongées, mesurées en alternance avec le site du lot 9, ne sont pas plus lentes : de 12 à 61 ms avec ce lot, de 12 à 103 ms sans lui. Quand d'autres programmes occupent le processeur, les deux versions dépassent la limite.
+**Plongée vers les molécules** (limite 60 ms par image), mesurée seule, PC au calme, sur la version réunie. Image la plus longue, sur trois passages : 18, 49 et 49 ms sur ordinateur ; 18, 20 et 19 ms en format téléphone. Avant la réunion, un passage sur six dépassait la limite (67 ms). Les deux autres plongées, mesurées une fois dans la même série : 33 ms au plus sur ordinateur, 18 ms en format téléphone. Quand d'autres programmes occupent le processeur, la limite est dépassée.
 
 ## Trouvé en contrôlant
 
@@ -49,6 +49,8 @@ Les sources portent les numéros S125 à S133 dans la [bibliothèque](../../docs
 | Sans 3D, sur un écran court, l'explication couvrait les canaux | L'image est calée en bas, et les icônes suivent ce calage, pour la synapse aussi. Vérifié par un essai |
 | Les électrons du transistor étaient sur sa face cachée | Ils sont sur les deux faces |
 | Les atomes du filtre pâlissaient quand on choisissait le canal à potassium | Ils restent nets. Trouvé par une relecture indépendante du code |
+| Au clavier, changer de vue avec une partie choisie menait sur le bouton de la liste, pas sur la visite | Le clavier arrive sur la visite, une fois la page affichée. Vérifié par un essai |
+| La carte du miroir proposait d'en « voir une autre (1 sur 1) » alors que cette vue n'en a qu'une | Le bouton n'apparaît que s'il y a une autre comparaison. Vérifié par un essai |
 
 ## Ce qui reste
 

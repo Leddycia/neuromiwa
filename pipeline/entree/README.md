@@ -39,6 +39,4 @@ node pipeline\entree\affiches.mjs
 
 Tests : `python -m unittest test_buste`, depuis ce dossier.
 
-La première version, une tête lisse décrite par calcul, est gardée dans `essais/l6-tete-calculee`.
-
 **Lot** : 6

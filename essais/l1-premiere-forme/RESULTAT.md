@@ -32,6 +32,6 @@ L'image va dans `assets-raw/edlow-2019/` : origine et empreinte dans `assets/man
 2. `../blender/surface.py`, dans Blender : fabrique la surface complète, 2,5 millions de triangles (10 s).
 3. `../optimize/alleger.mjs <surface.glb> <dossier> cerveau 300000 150000` : allège, compresse, contrôle (12 s).
 
-**Voir le modèle** : `node essais/e1-cerveau/serveur.mjs essais/l1-premiere-forme`, puis http://localhost:4173. Ajouter `?webgl=1` pour forcer WebGL 2 et `?modele=150k` pour la version légère.
+**Voir le modèle** : une fois, depuis `essais/l1-premiere-forme`, `pnpm install --ignore-workspace --lockfile-dir . --ignore-scripts`. Ensuite, depuis la racine, `node essais/e1-cerveau/serveur.mjs essais/l1-premiere-forme`, puis http://localhost:4173. Ajouter `?webgl=1` pour forcer WebGL 2 et `?modele=150k` pour la version légère.
 
 **Tests** : 14 en Python, dont un complet de l'IRM au fichier 3D, et 5 pour l'allègement.

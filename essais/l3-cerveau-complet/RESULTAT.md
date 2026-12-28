@@ -71,4 +71,4 @@ Depuis `pipeline/cerveau`, avec le Python du projet (`.venv`), après l'étape 1
 3. `../optimize/alleger.mjs <pieces.glb> <dossier> cerveau 300000 150000 --minimum=2400` : allège et contrôle chaque pièce.
 4. `../blender/decor.py`, dans Blender : fabrique les deux décors, `cavite` et `tissu`.
 
-**Voir le modèle** : `node essais/e1-cerveau/serveur.mjs essais/l3-cerveau-complet 4174`, puis http://localhost:4174. Options : `?modele=150k`, `?webgl=1`, `?calme=1` (mouvement réduit).
+**Voir le modèle** : une fois, depuis `essais/l3-cerveau-complet`, `pnpm install --ignore-workspace --lockfile-dir . --ignore-scripts`. Ensuite, depuis la racine, `node essais/e1-cerveau/serveur.mjs essais/l3-cerveau-complet 4174`, puis http://localhost:4174. Options : `?modele=150k`, `?webgl=1`, `?calme=1` (mouvement réduit).
