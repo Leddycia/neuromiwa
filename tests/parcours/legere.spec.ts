@@ -23,15 +23,15 @@ test('sans 3D, trois entrées rapprochées déclenchent l’impulsion, et la cou
   const erreurs = await ouvrir(page, '/fr/neurone/');
   await sansModele(page);
   await expect(page.locator('.courbe')).toHaveCount(0); // rien n'est montré avant le geste
-  const envoyer = page.getByRole('button', { name: 'Envoyer une entrée' });
+  const envoyer = page.getByRole('button', { name: 'Envoyer un signal' });
   await envoyer.click();
-  await expect(page.locator('.explication')).toContainText('Une entrée seule s’efface vite');
+  await expect(page.locator('.explication')).toContainText('Un signal seul s’efface vite');
   await expect(page.locator('.courbe')).toBeVisible();
   await expect(page.locator('.courbe-entree')).toHaveCount(1);
   await envoyer.click();
   await envoyer.click();
   await expect(page.locator('.courbe-entree')).toHaveCount(3);
-  await expect(page.locator('.explication')).toContainText('Vos entrées se sont additionnées', { timeout: 8000 });
+  await expect(page.locator('.explication')).toContainText('Vos signaux se sont additionnés', { timeout: 8000 });
   // La courbe avance, puis s'arrête au bout de son cadre.
   await expect.poll(() => page.locator('#courbe-vue rect').getAttribute('width').then(Number), { timeout: 14_000 }).toBe(100);
   const sommet = await page.locator('.courbe-trait').evaluate((t: SVGPathElement) => t.getBBox().y);
@@ -43,17 +43,17 @@ test('une entrée seule ne suffit pas, et la courbe reste basse', async ({ page 
   await preferer(page, TEXTE);
   await ouvrir(page, '/fr/neurone/');
   await sansModele(page);
-  await page.getByRole('button', { name: 'Envoyer une entrée' }).click();
+  await page.getByRole('button', { name: 'Envoyer un signal' }).click();
   expect(await page.locator('.courbe-trait').evaluate((t: SVGPathElement) => t.getBBox().y)).toBeGreaterThan(50);
   await page.waitForTimeout(4000);
-  await expect(page.locator('.explication')).toContainText('Une entrée seule s’efface vite');
+  await expect(page.locator('.explication')).toContainText('Un signal seul s’efface vite');
 });
 
 test('si la 3D ne se charge pas, le geste et les images restent là', async ({ page }) => {
   await page.route('**/*.glb', (route) => route.abort());
   await page.goto('/fr/neurone/');
   await sansModele(page, 'panne');
-  await page.getByRole('button', { name: 'Envoyer une entrée' }).click();
+  await page.getByRole('button', { name: 'Envoyer un signal' }).click();
   await expect(page.locator('.courbe')).toBeVisible();
   await page.goto('/fr/cerveau/thalamus-gauche/');
   await sansModele(page, 'panne');
@@ -71,7 +71,7 @@ test('sans 3D, la structure choisie est montrée dans son image, avec sa carte',
   await expect(page.locator('.carte')).toBeVisible();
   await page.keyboard.press('Escape');
   // Une autre structure : son image remplace la première.
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   await page.locator('#liste').getByRole('link', { name: 'Cervelet, côté droit' }).click();
   await expect.poll(() => nomImage(page)).toBe(`cerveau-cervelet-droit${suffixe}.webp`);
   await expect(page.getByRole('img', { name: /Cervelet, côté droit/ })).toHaveCount(1);
@@ -91,11 +91,11 @@ test('sur téléphone, sans 3D, l’icône est posée sur la structure, et laiss
   const boite = await icone.boundingBox();
   expect(boite?.y).toBeGreaterThan(150);
   expect((boite?.y ?? 0) + (boite?.height ?? 0)).toBeLessThan(700);
-  await page.getByRole('button', { name: 'Envoyer une entrée' }).click();
+  await page.getByRole('button', { name: 'Envoyer un signal' }).click();
   await expect(page.locator('.courbe')).toBeVisible();
   await expect(icone).toHaveCount(0);
   await expect(page).toHaveURL(/\/fr\/neurone\/$/);
-  await expect(page.getByRole('button', { name: 'Envoyer une entrée' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Envoyer un signal' })).toBeFocused();
 });
 
 test('sans 3D, chaque partie de la synapse a son image, et on remonte au neurone', async ({ page }, info) => {
@@ -106,7 +106,7 @@ test('sans 3D, chaque partie de la synapse a son image, et on remonte au neurone
   await expect.poll(() => nomImage(page)).toBe(`synapse-recepteurs${suffixe}.webp`);
   await expect(page.getByRole('img', { name: /Emplacement dans la synapse : / })).toBeVisible();
   expect((await pese(page)).noms.filter((x) => /\.(glb|ktx2|bin)$/.test(x))).toEqual([]);
-  await page.getByRole('link', { name: 'Remonter au neurone' }).click();
+  await page.getByRole('link', { name: 'Revenir au neurone' }).click();
   await expect(page).toHaveURL(/\/fr\/neurone\/$/);
   expect(erreurs).toEqual([]);
 });
@@ -118,12 +118,12 @@ test('sans 3D, « Envoyer une impulsion » montre la transmission en images, pui
   await expect(page.locator('.fixe')).toHaveCount(0); // rien ne joue avant le geste
   const suffixe = info.project.name === 'telephone' ? '-etroite' : '';
   await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
-  await expect(page.locator('.explication')).toContainText('L’impulsion parcourt l’axone jusqu’au bouton');
-  await expect(page.locator('.explication')).toContainText('Scène très ralentie');
+  await expect(page.locator('.explication')).toContainText('L’impulsion électrique suit l’axone du premier neurone');
+  await expect(page.locator('.explication')).toContainText('Mouvements très ralentis');
   for (const etape of ['depart', 'arrivee', 'ouverture', 'traversee', 'reponse', 'retrait']) {
     await expect.poll(() => nomImage(page), { intervals: [100], timeout: 8000 }).toBe(`transmission-${etape}${suffixe}.webp`);
   }
-  await expect(page.locator('.explication')).toContainText('leurs molécules traversent la fente');
+  await expect(page.locator('.explication')).toContainText('s’ouvrent et libèrent des molécules');
   await expect(page.locator('.fixe')).toHaveCount(0, { timeout: 5000 });
   const { octets, noms } = await pese(page);
   expect(noms.filter((n) => /\.(glb|ktx2|bin)$/.test(n))).toEqual([]);
@@ -149,7 +149,7 @@ test('sur un petit écran, l’explication de la synapse ne couvre ni la fente n
     await page.goto('/fr/synapse/');
     await sansModele(page);
     await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
-    await expect(page.locator('.explication')).toContainText('leurs molécules traversent la fente', { timeout: 10_000 }); // le texte le plus long
+    await expect(page.locator('.explication')).toContainText('s’ouvrent et libèrent des molécules', { timeout: 10_000 }); // le texte le plus long
     const place = await page.evaluate(() => {
       const e = document.querySelector('.explication')?.getBoundingClientRect() ?? new DOMRect();
       const croise = (r: DOMRect): boolean => r.left < e.right && r.right > e.left && r.top < e.bottom && r.bottom > e.top;
@@ -174,18 +174,18 @@ test('après une panne de la 3D, l’introduction se revoit quand même en image
   await expect.poll(() => nomImage(page)).toMatch(/^entree-os/);
   await page.keyboard.press('Escape');
   await expect(page.locator('.traversee')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Charger la 3D' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Afficher en 3D' })).toBeVisible();
 });
 
 test('demander la 3D pendant la courbe la charge, et le geste continue avec elle', async ({ page }) => {
   await preferer(page, TEXTE);
   const erreurs = await ouvrir(page, '/fr/neurone/');
   await sansModele(page);
-  await page.getByRole('button', { name: 'Envoyer une entrée' }).click();
-  await page.getByRole('button', { name: 'Charger la 3D' }).click();
+  await page.getByRole('button', { name: 'Envoyer un signal' }).click();
+  await page.getByRole('button', { name: 'Afficher en 3D' }).click();
   await attendre3D(page);
   await expect(page.locator('.courbe')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Envoyer une entrée' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Envoyer un signal' })).toBeVisible();
   expect(erreurs).toEqual([]);
 });
 
@@ -195,7 +195,7 @@ test('l’introduction se revoit en images, une couche à la fois', async ({ pag
   await sansModele(page);
   await page.locator('.outils button').click();
   await page.getByRole('button', { name: 'Revoir l’introduction' }).click();
-  await expect(page.getByText('Vous allez entrer dans un cerveau humain.')).toBeVisible();
+  await expect(page.getByText('Vous allez traverser la tête, de la peau jusqu’au cerveau.')).toBeVisible();
   await page.getByRole('button', { name: 'Entrer', exact: true }).click();
   const suivante = page.getByRole('button', { name: 'Couche suivante' });
   await expect(suivante).toBeFocused(); // le clavier est déjà au bon endroit
@@ -208,9 +208,9 @@ test('l’introduction se revoit en images, une couche à la fois', async ({ pag
   await expect.poll(() => nomImage(page)).toMatch(/^entree-cortex/);
   expect(new Set(vus).size).toBe(4);
   await expect(page.getByRole('button', { name: 'Passer l’introduction' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Commencer la visite' }).click();
+  await page.getByRole('button', { name: 'Explorer le cerveau' }).click();
   await expect(page.locator('.traversee')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Structures' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Liste des parties' })).toBeVisible();
   await expect(page.locator('.fixe')).toHaveCount(0);
   const { octets, noms } = await pese(page);
   expect(noms.filter((n) => n.endsWith('.glb'))).toEqual([]);
@@ -233,7 +233,7 @@ test('en économie de données, la première visite commence par l’introductio
   await expect(page.locator('.traversee')).toHaveCount(0);
 });
 
-test('« Texte seul » choisi avant la première visite mène droit au cerveau', async ({ page }) => {
+test('« Sans 3D » choisi avant la première visite mène droit au cerveau', async ({ page }) => {
   await preferer(page, { image: 'texte' });
   await ouvrir(page, '/fr/cerveau/');
   await sansModele(page);

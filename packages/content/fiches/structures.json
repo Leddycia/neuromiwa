@@ -191,7 +191,7 @@
   {
     "id": "pallidum",
     "niveau": "decouverte",
-    "revision": 3,
+    "revision": 4,
     "sources": [
       "S45",
       "S47",
@@ -203,7 +203,7 @@
           "gauche": "Pallidum gauche",
           "droite": "Pallidum droit"
         },
-        "phrase": "C’est l’une des sorties des noyaux gris centraux, un groupe de structures profondes qui aide à régler nos mouvements.",
+        "phrase": "Il aide à régler nos mouvements. Il fait partie des noyaux gris centraux, un groupe de structures situées au fond du cerveau.",
         "statut": "brouillon"
       },
       "ht": {
@@ -211,18 +211,18 @@
           "gauche": "Palidòm goch",
           "droite": "Palidòm dwat"
         },
-        "phrase": "Se youn nan sòti yon gwoup nwayo ki ede règle mouvman nou yo.",
+        "phrase": "Li ede règle mouvman nou yo. Li fè pati nwayo baz yo, yon gwoup estrikti ki nan fon sèvo a.",
         "statut": "brouillon",
-        "revisionTraduite": 3
+        "revisionTraduite": 4
       },
       "en": {
         "nom": {
           "gauche": "Left pallidum",
           "droite": "Right pallidum"
         },
-        "phrase": "It is one of the outputs of the basal ganglia, a group of deep brain structures that helps regulate our movements.",
+        "phrase": "It helps regulate our movements. It is part of the basal ganglia, a group of structures deep in the brain.",
         "statut": "brouillon",
-        "revisionTraduite": 3
+        "revisionTraduite": 4
       }
     }
   },
@@ -362,7 +362,7 @@
   {
     "id": "hemisphere",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S80"
     ],
@@ -373,8 +373,8 @@
           "droite": "Hémisphère droit"
         },
         "phrase": {
-          "gauche": "La moitié gauche du cerveau. Elle commande surtout le côté droit du corps.",
-          "droite": "La moitié droite du cerveau. Elle commande surtout le côté gauche du corps."
+          "gauche": "La moitié gauche du cerveau, sans le cervelet ni le tronc cérébral. Elle commande surtout le côté droit du corps.",
+          "droite": "La moitié droite du cerveau, sans le cervelet ni le tronc cérébral. Elle commande surtout le côté gauche du corps."
         },
         "statut": "brouillon"
       },
@@ -384,11 +384,11 @@
           "droite": "Emisfè dwat"
         },
         "phrase": {
-          "gauche": "Mwatye goch sèvo a. Se sitou bò dwat kò a li kòmande.",
-          "droite": "Mwatye dwat sèvo a. Se sitou bò goch kò a li kòmande."
+          "gauche": "Mwatye goch sèvo a, san konte sèvlè a ak twon serebral la. Se sitou bò dwat kò a li kòmande.",
+          "droite": "Mwatye dwat sèvo a, san konte sèvlè a ak twon serebral la. Se sitou bò goch kò a li kòmande."
         },
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": {
@@ -396,11 +396,11 @@
           "droite": "Right hemisphere"
         },
         "phrase": {
-          "gauche": "The left half of the brain. It mainly controls the right side of the body.",
-          "droite": "The right half of the brain. It mainly controls the left side of the body."
+          "gauche": "The left half of the brain, not counting the cerebellum or the brainstem. It mainly controls the right side of the body.",
+          "droite": "The right half of the brain, not counting the cerebellum or the brainstem. It mainly controls the left side of the body."
         },
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
@@ -445,7 +445,7 @@
   {
     "id": "tronc-cerebral",
     "niveau": "decouverte",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S60",
       "S80"
@@ -453,27 +453,27 @@
     "textes": {
       "fr": {
         "nom": "Tronc cérébral",
-        "phrase": "Il relie le cerveau à la moelle épinière et participe au contrôle de la respiration, du rythme cardiaque et de l’éveil.",
+        "phrase": "Il relie le reste du cerveau à la moelle épinière et participe au contrôle de la respiration, du rythme cardiaque et de l’éveil.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Twon serebral",
-        "phrase": "Li konekte sèvo a ak mwèl epinyè a. Li patisipe nan kontwòl respirasyon, kè a ak eta reveye a.",
+        "phrase": "Li konekte rès sèvo a ak mwèl epinyè a. Li patisipe nan kontwòl respirasyon, kè a ak eta reveye a.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "nom": "Brainstem",
-        "phrase": "It connects the brain to the spinal cord and helps control breathing, heart rate, and wakefulness.",
+        "phrase": "It connects the rest of the brain to the spinal cord and helps control breathing, heart rate, and wakefulness.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
   {
     "id": "corps-cellulaire",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S80",
       "S108"
@@ -481,20 +481,20 @@
     "textes": {
       "fr": {
         "nom": "Corps cellulaire",
-        "phrase": "Il contient le noyau et réunit les signaux venus des dendrites. S’ils suffisent, une impulsion part dans l’axone.",
+        "phrase": "Il contient le noyau et additionne les signaux reçus. S’ils atteignent le seuil, une impulsion électrique part dans l’axone.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Kò selil la",
-        "phrase": "Li gen nwayo a ladan l epi li rasanble siyal dandrit yo. Si yo sifi, yon enpilsyon pati nan aksòn nan.",
+        "phrase": "Li gen nwayo a ladan l epi li adisyone siyal ki rive yo. Si yo rive nan limit la, yon enpilsyon pati nan aksòn nan.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Cell body",
-        "phrase": "It contains the nucleus and gathers signals from the dendrites. If they are strong enough, an impulse travels down the axon.",
+        "phrase": "It contains the nucleus and adds up the incoming signals. If they reach the threshold, an electrical impulse travels down the axon.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
@@ -529,34 +529,34 @@
   {
     "id": "epines",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S112"
     ],
     "textes": {
       "fr": {
         "nom": "Épines dendritiques",
-        "phrase": "Ces petites excroissances des dendrites reçoivent la plupart des contacts qui stimulent le neurone.",
+        "phrase": "Sur un neurone comme celui-ci, ces petites excroissances des dendrites reçoivent la plupart des contacts qui le poussent à répondre.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Pikan dandrit yo",
-        "phrase": "Ti boul sa yo sou dandrit yo resevwa pifò kontak ki estimile newòn nan.",
+        "phrase": "Sou yon newòn konsa, ti boul sa yo sou dandrit yo resevwa pifò kontak ki pouse l reponn.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Dendritic spines",
-        "phrase": "These tiny bumps on the dendrites receive most of the contacts that excite the neuron.",
+        "phrase": "On a neuron like this one, these tiny bumps on the dendrites receive most of the contacts that push it to respond.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "axone",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S28",
       "S108",
@@ -565,20 +565,20 @@
     "textes": {
       "fr": {
         "nom": "Axone",
-        "phrase": "Ce prolongement conduit l’impulsion vers d’autres cellules. Dans des axones humains du cortex, elle parcourt environ 0,85 mètre par seconde.",
+        "phrase": "Ce long prolongement conduit l’impulsion électrique vers d’autres cellules. Dans des axones humains du cortex, elle parcourt environ 0,85 mètre par seconde.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Aksòn",
-        "phrase": "Pwolonjman sa a mennen enpilsyon an nan lòt selil. Nan aksòn kòtèks moun, li fè anviwon 0,85 mèt pa segonn.",
+        "phrase": "Long pwolonjman sa a mennen enpilsyon elektrik la nan lòt selil. Nan aksòn kòtèks moun, li fè anviwon 0,85 mèt pa segonn.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Axon",
-        "phrase": "This extension carries the impulse to other cells. In human cortical axons, it travels at about 0.85 meters per second.",
+        "phrase": "This long extension carries the electrical impulse to other cells. In human cortical axons, it travels at about 0.85 meters per second.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
@@ -613,7 +613,7 @@
   {
     "id": "bouton",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S29",
       "S114"
@@ -621,81 +621,81 @@
     "textes": {
       "fr": {
         "nom": "Bouton synaptique",
-        "phrase": "Ce renflement de l’axone contient les vésicules. L’impulsion s’arrête ici : elle ne saute pas jusqu’à l’autre neurone.",
+        "phrase": "Ce renflement de l’axone contient les vésicules, de petites bulles de molécules. L’impulsion s’arrête ici : elle ne saute pas jusqu’à l’autre neurone.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Bouton sinaptik la",
-        "phrase": "Pati gonfle sa a nan aksòn nan gen vezikil yo ladan l. Enpilsyon an rete la: li pa sote al nan lòt newòn nan.",
+        "phrase": "Pati gonfle sa a nan aksòn nan gen vezikil yo, ti boul molekil. Enpilsyon an rete la: li pa sote al nan lòt newòn nan.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Synaptic bouton",
-        "phrase": "This swelling of the axon holds the vesicles. The impulse stops here: it does not jump across to the other neuron.",
+        "phrase": "This swelling of the axon holds the vesicles, tiny bubbles of molecules. The impulse stops here: it does not jump across to the other neuron.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "vesicules",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S114"
     ],
     "textes": {
       "fr": {
         "nom": "Vésicules",
-        "phrase": "Ces petites bulles renferment des molécules messagères. Quand l’impulsion arrive, du calcium entre dans le bouton et quelques-unes s’ouvrent, en moins d’une milliseconde.",
+        "phrase": "Ces petites bulles contiennent des molécules messagères. Quand l’impulsion arrive, quelques bulles, parfois aucune, s’ouvrent et libèrent leur contenu.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Vezikil yo",
-        "phrase": "Ti boul sa yo gen molekil mesaje ladan yo. Lè enpilsyon an rive, kalsyòm antre, epi kèk louvri nan mwens pase yon milisgond.",
+        "phrase": "Ti boul sa yo gen molekil mesaje ladan yo. Lè enpilsyon an rive, kèk boul, pafwa okenn, louvri epi yo lage sa ki ladan yo.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Vesicles",
-        "phrase": "These tiny bubbles hold messenger molecules. When the impulse arrives, calcium enters the bouton and a few of them open, in less than a millisecond.",
+        "phrase": "These tiny bubbles contain messenger molecules. When the impulse arrives, a few of the bubbles, sometimes none, open and release their contents.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "fente",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S29"
     ],
     "textes": {
       "fr": {
         "nom": "Fente synaptique",
-        "phrase": "Cet espace sépare les deux neurones. Large de 14 à 16 nanomètres environ, il est traversé par les molécules, qui se lient ensuite aux récepteurs.",
+        "phrase": "Cet étroit espace sépare les deux neurones. Dans le cortex humain étudié, il mesure 14 à 16 nanomètres. Les molécules messagères le traversent jusqu’aux récepteurs.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Espas sinaptik la",
-        "phrase": "Espas sa a separe de newòn yo. Li gen anviwon 14 a 16 nanomèt lajè. Molekil yo travèse l, epi yo kole sou reseptè yo.",
+        "phrase": "Espas sa a separe de newòn yo. Nan kòtèks moun yo etidye a, li mezire 14 a 16 nanomèt. Molekil mesaje yo travèse l.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Synaptic cleft",
-        "phrase": "This gap separates the two neurons. It is about 14 to 16 nanometers wide. The molecules cross it, then bind to the receptors.",
+        "phrase": "This gap separates the two neurons. In the human cortex studied, it is 14 to 16 nanometers wide. Messenger molecules cross it to the receptors.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "recepteurs",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S116",
       "S80"
@@ -703,47 +703,47 @@
     "textes": {
       "fr": {
         "nom": "Récepteurs",
-        "phrase": "Ces protéines reconnaissent les molécules messagères. Elles s’ouvrent alors comme des portes, et un nouveau signal électrique naît dans le second neurone.",
+        "phrase": "Ces protéines reconnaissent les molécules messagères. Ici, elles s’ouvrent alors comme des portes, et un petit signal électrique naît dans le second neurone.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Reseptè yo",
-        "phrase": "Pwoteyin sa yo rekonèt molekil mesaje yo. Lè sa a, yo louvri tankou pòt, epi yon nouvo siyal elektrik fèt nan dezyèm newòn nan.",
+        "phrase": "Pwoteyin sa yo rekonèt molekil mesaje yo. Isit la, yo louvri tankou pòt, epi yon ti siyal elektrik fèt nan dezyèm newòn nan.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Receptors",
-        "phrase": "These proteins recognize the messenger molecules. They then open like gates, and a new electrical signal begins in the second neuron.",
+        "phrase": "These proteins recognize the messenger molecules. Here, they then open like gates, and a small electrical signal begins in the second neuron.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "epine",
     "niveau": "decouverte",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S115"
     ],
     "textes": {
       "fr": {
         "nom": "Épine dendritique",
-        "phrase": "Cette excroissance d’une dendrite reçoit le message. Le signal gagne ensuite la dendrite, où il s’ajoute à ceux des autres synapses.",
+        "phrase": "Cette excroissance du second neurone reçoit le message. Le signal gagne ensuite la dendrite, une de ses branches, où il s’ajoute à ceux d’autres synapses.",
         "statut": "brouillon"
       },
       "ht": {
         "nom": "Pikan dandrit la",
-        "phrase": "Ti boul sa a sou yon dandrit resevwa mesaj la. Siyal la rive nan dandrit la, epi li adisyone ak siyal lòt sinaps yo.",
+        "phrase": "Ti boul sa a sou dezyèm newòn nan resevwa mesaj la. Siyal la rive nan dandrit la, epi li adisyone ak siyal lòt sinaps yo.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "nom": "Dendritic spine",
-        "phrase": "This small bump on a dendrite receives the message. The signal then reaches the dendrite, where it adds to those from other synapses.",
+        "phrase": "This bump on the second neuron receives the message. The signal then reaches the dendrite, one of its branches, where other signals join it.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   }

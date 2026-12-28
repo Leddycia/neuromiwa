@@ -3,7 +3,7 @@ import type { Moteur } from '@neuromiwa/engine';
 import { attendre3D, changerLangue, ouvrir, ouvrirCarte } from './outils';
 
 const part = (page: Page): Promise<number> => page.evaluate(() => (window as unknown as { neuromiwa: Moteur }).neuromiwa.infos().part);
-const poignee = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('slider', { name: 'Déplacer le miroir' });
+const poignee = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('slider', { name: 'Faire glisser' });
 // La ligne dessinée par la page et la coupe de l'image 3D doivent tomber au même endroit.
 const ecartALaLigne = async (page: Page): Promise<number> => {
   const ligne = await page.locator('.miroir-ligne').boundingBox();
@@ -15,11 +15,11 @@ test('l’entrée parle du cerveau et de l’IA, puis mène au miroir', async ({
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/cerveau et l’IA/);
   await expect(page.locator('.miroir-nom').last()).toHaveText('Neurone artificiel');
   await page.getByRole('button', { name: 'Voir une autre comparaison' }).click();
-  await expect(page.locator('.miroir-nom').last()).toHaveText('Poids');
+  await expect(page.locator('.miroir-nom').last()).toHaveText('Poids (un nombre)');
   await poignee(page).focus();
   await page.keyboard.press('ArrowRight');
   await expect(poignee(page)).toHaveValue('55');
-  await page.getByRole('link', { name: 'Traverser le miroir' }).click();
+  await page.getByRole('link', { name: 'Comparer à l’IA' }).click();
   await expect(page).toHaveURL(/\/fr\/cerveau\/#miroir$/);
   await ouvrirCarte(page, 'neurone');
   await expect(page.getByRole('heading', { name: 'Neurone / Neurone artificiel' })).toBeVisible();
@@ -52,7 +52,7 @@ test('ouvrir, comparer, fermer : l’adresse et le clavier suivent', async ({ pa
   await expect(page.locator('.comparaison h2')).toBeFocused();
   await expect(page.locator('.comparaison .verdict')).toHaveText('Ressemblance partielle');
   await expect(page.getByText('Différences')).toBeVisible();
-  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Autre comparaison' }).click();
+  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Voir une autre' }).click();
   await expect(page.locator('.comparaison .verdict')).toHaveText('Ressemblance trompeuse');
   await page.keyboard.press('Escape');
   await expect(page.locator('.comparaison')).toHaveCount(0);

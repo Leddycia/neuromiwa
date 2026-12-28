@@ -137,7 +137,7 @@
   },
   {
     "id": "putamen",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S44",
       "S47"
@@ -151,20 +151,20 @@
     "textes": {
       "fr": {
         "savoirPlus": "Un geste longtemps répété finit par devenir automatique. Dans une étude d’IRM fonctionnelle, une zone située à l’arrière du putamen réagissait de plus en plus au fil de l’entraînement, à mesure qu’une action réfléchie devenait une habitude. Le putamen appartient aux noyaux gris centraux, un réseau que perturbe la maladie de Parkinson.",
-        "ia": "Certains programmes apprennent des réflexes : dans telle situation, exécuter telle action. D’autres simulent les conséquences avant d’agir. Des chercheurs ont émis l’hypothèse que le cerveau dispose des deux systèmes et s’appuie sur le plus fiable. Limite de l’analogie : il s’agit d’une théorie fondée sur un modèle mathématique, et non d’une observation directe.",
+        "ia": "Certains programmes apprennent des habitudes : dans telle situation, faire telle action. D’autres simulent les conséquences avant d’agir. Des chercheurs ont émis l’hypothèse que le cerveau dispose des deux systèmes et s’appuie sur le plus fiable. Limite de l’analogie : il s’agit d’une théorie fondée sur un modèle mathématique, et non d’une observation directe.",
         "statut": "brouillon"
       },
       "ht": {
         "savoirPlus": "Yon jès nou repete pandan lontan fini pa vin otomatik. Nan yon etid IRM, yon zòn nan dèyè pitamèn nan te reyaji pi plis pandan antrènman an t ap vanse, alòske patisipan yo t ap soti nan yon aksyon reflechi rive nan yon abitid. Pitamèn nan fè pati nwayo baz yo, yon rezo maladi Parkinson deranje.",
-        "ia": "Kèk pwogram aprann reflèks: nan tèl sitiyasyon, fè tèl aksyon. Gen lòt ki imajine konsekans yo anvan yo aji. Gen chèchè ki pwopoze sèvo a gen toulède sistèm yo, epi li swiv sa ki pi fyab la. Limit konparezon an: se yon teyori ki chita sou yon modèl matematik, se pa yon obsèvasyon dirèk.",
+        "ia": "Kèk pwogram aprann abitid: nan tèl sitiyasyon, fè tèl aksyon. Gen lòt ki imajine konsekans yo anvan yo aji. Gen chèchè ki pwopoze sèvo a gen toulède sistèm yo, epi li swiv sa ki pi fyab la. Limit konparezon an: se yon teyori ki chita sou yon modèl matematik, se pa yon obsèvasyon dirèk.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "savoirPlus": "With enough repetition, an action becomes automatic. In a functional MRI study, an area at the back of the putamen responded more and more strongly as training progressed and a deliberate action turned into a habit. The putamen is part of the basal ganglia, a network disrupted by Parkinson’s disease.",
-        "ia": "Some programs learn reflexes: in a given situation, take a given action. Others simulate the consequences before acting. Researchers have proposed that the brain has both systems and uses whichever is more reliable. Limits of the analogy: this is a theory based on a mathematical model, not a direct observation.",
+        "ia": "Some programs learn habits: in a given situation, take a given action. Others simulate the consequences before acting. Researchers have proposed that the brain has both systems and uses whichever is more reliable. Limits of the analogy: this is a theory based on a mathematical model, not a direct observation.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
@@ -341,7 +341,7 @@
   },
   {
     "id": "hemisphere",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S1",
       "S80",
@@ -359,28 +359,28 @@
       "fr": {
         "savoirPlus": "La plupart des fibres qui commandent les mouvements volontaires changent de côté en descendant vers la moelle épinière. C’est pourquoi chaque hémisphère commande surtout le côté opposé du corps. Existe-t-il des personnes « cerveau gauche » ou « cerveau droit » ? Une étude d’imagerie n’en a trouvé aucune trace : certaines fonctions dépendent davantage d’un côté, mais cela ne définit pas des types de personnes.",
         "chiffre": "Cortex et substance blanche : 82 % de la masse du cerveau, 19 % de ses neurones",
-        "ia": "À l’arrière des hémisphères, le cortex visuel analyse les images. Des réseaux de neurones artificiels entraînés à reconnaître des objets prédisent une partie de son activité. En 2026, une équipe a réduit d’un facteur 5 000 un modèle de 60 millions de paramètres, avec une précision comparable, à partir de données de macaques. Limite de l’analogie : une bonne prédiction ne prouve pas que le mécanisme est le même.",
+        "ia": "À l’arrière des hémisphères, le cortex visuel analyse les images. Des réseaux de neurones artificiels entraînés à reconnaître des objets prédisent une partie de son activité. En 2026, une équipe a rendu 5 000 fois plus petit un modèle de 60 millions de réglages, avec une précision comparable, à partir de données de macaques. Limite de l’analogie : une bonne prédiction ne prouve pas que le mécanisme est le même.",
         "statut": "brouillon"
       },
       "ht": {
         "savoirPlus": "Pifò fib ki kòmande mouvman volontè yo travèse sou lòt bò a pandan y ap desann nan mwèl epinyè a. Se poutèt sa chak mwatye kòmande sitou bò opoze a. E moun ki « sèvo goch » oswa « sèvo dwat » yo? Yon etid imajri pa jwenn tras yo: kèk fonksyon panche sou yon bò, pa moun nan tout antye.",
         "chiffre": "Kòtèks ak matyè blanch li: 82 % mas sèvo a, 19 % newòn li yo",
-        "ia": "Nan dèyè emisfè yo, kòtèks vizyèl la analize imaj la. Rezo atifisyèl ki antrene pou rekonèt objè predi yon pati nan aktivite l. An 2026, yon ekip te fè yon modèl 60 milyon paramèt vin 5 000 fwa pi piti, ak yon presizyon konparab, sou done makak. Limit konparezon an: predi byen pa pwouve mekanis la se menm.",
+        "ia": "Nan dèyè emisfè yo, kòtèks vizyèl la analize imaj la. Rezo atifisyèl ki antrene pou rekonèt objè predi yon pati nan aktivite l. An 2026, yon ekip te fè yon modèl 60 milyon reglaj vin 5 000 fwa pi piti, ak yon presizyon konparab, sou done makak. Limit konparezon an: predi byen pa pwouve mekanis la se menm.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "savoirPlus": "Most of the fibers that control voluntary movement cross to the other side on their way down to the spinal cord. That is why each hemisphere mainly controls the opposite side of the body. Are some people “left-brained” or “right-brained”? An imaging study found no evidence of this: some functions rely more on one side, but that does not define types of people.",
         "chiffre": "Cortex and its white matter: 82% of the brain’s mass, 19% of its neurons",
-        "ia": "At the back of the hemispheres, the visual cortex analyzes images. Artificial neural networks trained to recognize objects predict part of its activity. In 2026, a team shrank a 60-million-parameter model by a factor of 5,000, with comparable accuracy, using data from macaques. Limits of the analogy: good predictions do not prove that the mechanism is the same.",
+        "ia": "At the back of the hemispheres, the visual cortex analyzes images. Artificial neural networks trained to recognize objects predict part of its activity. In 2026, a team made a model with 60 million settings 5,000 times smaller, with comparable accuracy, using data from macaques. Limits of the analogy: good predictions do not prove that the mechanism is the same.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
   {
     "id": "cervelet",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S56",
       "S57",
@@ -398,22 +398,22 @@
       "fr": {
         "savoirPlus": "Le cervelet représente environ un dixième de la masse du cerveau, mais contient près de 80 % de ses neurones. Il ne sert pas qu’à bouger : sa plus grande partie est reliée à des régions du cortex associées à la pensée plutôt qu’au mouvement. Les spécialistes ne s’accordent pas encore sur son rôle précis.",
         "chiffre": "Environ 69 milliards des 86 milliards de neurones du cerveau",
-        "ia": "Vers 1970, des chercheurs ont émis l’hypothèse que le cervelet apprend les gestes grâce à un signal de correction. Un réseau de neurones artificiels apprend lui aussi de ses erreurs. Limite de l’analogie : plus de cinquante ans après, on débat encore de ce que transmet ce signal, et le cerveau ne semble pas employer exactement la même méthode d’apprentissage.",
+        "ia": "Vers 1970, des chercheurs ont émis l’hypothèse que le cervelet apprend les gestes grâce à un signal de correction. Pendant son entraînement, un réseau de neurones artificiels apprend lui aussi de ses erreurs. Limite de l’analogie : plus de cinquante ans après, on débat encore de ce que transmet ce signal, et le cerveau ne semble pas employer exactement la même méthode d’apprentissage.",
         "statut": "brouillon"
       },
       "ht": {
         "savoirPlus": "Li peze anviwon yon dizyèm sèvo a, men li gen prèske 80 % newòn li yo. Epi li pa sèvi sèlman pou fè mouvman: pi gwo pati sèvlè a konekte ak zòn kòtèks la ki lye ak panse, pa ak mouvman. Espesyalis yo poko dakò sou wòl presi li.",
         "chiffre": "Anviwon 69 milya newòn, sou 86 milya nan sèvo a",
-        "ia": "Vè 1970, gen chèchè ki te pwopoze sèvlè a aprann jès gras ak yon siyal ki korije l. Yon rezo atifisyèl aprann nan erè li yo tou. Limit konparezon an: senkant an apre, yo toujou ap diskite sou sa siyal sa a transmèt, epi sèvo a pa sanble itilize metòd rezo atifisyèl la jan l ye a.",
+        "ia": "Vè 1970, gen chèchè ki te pwopoze sèvlè a aprann jès gras ak yon siyal ki korije l. Pandan antrènman l, yon rezo atifisyèl aprann nan erè li yo tou. Limit konparezon an: senkant an apre, yo toujou ap diskite sou sa siyal sa a transmèt, epi sèvo a pa sanble itilize metòd rezo atifisyèl la jan l ye a.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
         "savoirPlus": "The cerebellum accounts for about a tenth of the brain’s mass but contains nearly 80% of its neurons. It does more than control movement: most of it is connected to regions of the cortex involved in thinking rather than movement. Specialists do not yet agree on its precise role.",
         "chiffre": "About 69 billion of the brain’s 86 billion neurons",
-        "ia": "Around 1970, researchers proposed that the cerebellum learns movements with the help of a corrective signal. An artificial neural network also learns from its errors. Limits of the analogy: more than fifty years later, what this signal conveys is still debated, and the brain does not appear to use exactly the same learning method.",
+        "ia": "Around 1970, researchers proposed that the cerebellum learns movements with the help of a corrective signal. During training, an artificial neural network also learns from its errors. Limits of the analogy: more than fifty years later, what this signal conveys is still debated, and the brain does not appear to use exactly the same learning method.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
@@ -450,7 +450,7 @@
   },
   {
     "id": "corps-cellulaire",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S80",
       "S108"
@@ -465,27 +465,27 @@
     },
     "textes": {
       "fr": {
-        "savoirPlus": "Chaque entrée modifie un peu la tension électrique de la membrane. Des entrées rapprochées s’additionnent ; trop espacées, elles s’effacent. Au-delà d’un seuil, une impulsion brève part, toujours presque aussi forte. Ici, elle est calculée avec les équations publiées en 1952 par Alan Hodgkin et Andrew Huxley, établies sur l’axone géant du calmar. Un neurone du cortex possède d’autres canaux : l’image montre le principe, et non une mesure.",
-        "ia": "Un neurone artificiel multiplie chaque entrée par un poids, additionne le tout, puis calcule une valeur de sortie. Les deux partagent donc l’idée de somme. Limite de l’analogie : le neurone biologique additionne aussi dans le temps et répond par des impulsions. Pour imiter le modèle détaillé d’un seul neurone, une équipe a utilisé un réseau de 5 à 8 couches ; une autre y parvient avec un modèle bien plus compact.",
+        "savoirPlus": "Chaque signal reçu modifie un peu la tension électrique de la membrane. Des signaux rapprochés s’additionnent ; trop espacés, ils s’effacent. Au-delà d’un seuil, une impulsion brève part, toujours presque aussi forte. Ici, elle est calculée avec les équations publiées en 1952 par Alan Hodgkin et Andrew Huxley, établies sur l’axone géant du calmar. Un neurone du cortex possède d’autres canaux : l’image montre le principe, et non une mesure.",
+        "ia": "Un neurone artificiel multiplie chaque nombre reçu par un poids, additionne le tout, puis calcule une valeur de sortie. Les deux partagent donc l’idée de somme. Limite de l’analogie : le neurone biologique additionne aussi dans le temps et répond par des impulsions. Pour imiter le modèle détaillé d’un seul neurone, une équipe a utilisé un réseau de 5 à 8 couches ; une autre y parvient avec un modèle bien plus compact.",
         "statut": "brouillon"
       },
       "ht": {
         "savoirPlus": "Chak siyal ki antre chanje tansyon elektrik manbràn nan yon ti kras. Lè yo rapwoche, yo adisyone; lè yo twò lwen youn ak lòt, yo efase. Depi yo depase yon limit, yon ti enpilsyon pati, prèske toujou menm fòs. Isit la, nou kalkile l ak ekwasyon Alan Hodgkin ak Andrew Huxley te pibliye an 1952, sou gwo aksòn kalma a. Yon newòn kòtèks gen lòt kanal: imaj la montre prensip la, se pa yon mezi.",
-        "ia": "Yon newòn atifisyèl miltipliye chak antre ak yon pwa, li adisyone tout, epi li kalkile yon valè. Toulède pataje lide adisyon an. Limit konparezon an: newòn byolojik la adisyone nan tan tou, epi li reponn ak enpilsyon. Pou imite modèl detaye yon sèl newòn, yon ekip te sèvi ak yon rezo 5 a 8 kouch; yon lòt rive fè l ak yon modèl ki pi piti anpil.",
+        "ia": "Yon newòn atifisyèl miltipliye chak chif li resevwa ak yon pwa, li adisyone tout, epi li kalkile yon valè. Toulède pataje lide adisyon an. Limit konparezon an: newòn byolojik la adisyone nan tan tou, epi li reponn ak enpilsyon. Pou imite modèl detaye yon sèl newòn, yon ekip te sèvi ak yon rezo 5 a 8 kouch; yon lòt rive fè l ak yon modèl ki pi piti anpil.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
-        "savoirPlus": "Each input slightly changes the voltage across the membrane. Inputs that arrive close together add up; inputs that are too far apart fade away. Past a threshold, a brief impulse fires, always at nearly the same strength. Here, it is calculated with the equations Alan Hodgkin and Andrew Huxley published in 1952, based on the squid giant axon. A cortical neuron has other channels: the image shows the principle, not a measurement.",
-        "ia": "An artificial neuron multiplies each input by a weight, adds everything up, and then calculates an output value. So both share the idea of a sum. Limits of the analogy: a biological neuron also adds up inputs over time and responds with impulses. To imitate a detailed model of a single neuron, one team used a network of 5 to 8 layers; another managed it with a far more compact model.",
+        "savoirPlus": "Each incoming signal slightly changes the voltage across the membrane. Signals that arrive close together add up; signals that are too far apart fade away. Past a threshold, a brief impulse fires, always at nearly the same strength. Here, it is calculated with the equations Alan Hodgkin and Andrew Huxley published in 1952, based on the squid giant axon. A cortical neuron has other channels: the image shows the principle, not a measurement.",
+        "ia": "An artificial neuron multiplies each number it receives by a weight, adds everything up, and then calculates an output value. So both share the idea of a sum. Limits of the analogy: a biological neuron also adds up signals over time and responds with impulses. To imitate a detailed model of a single neuron, one team used a network of 5 to 8 layers; another managed it with a far more compact model.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "dendrites",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S80",
       "S111"
@@ -498,27 +498,27 @@
     },
     "textes": {
       "fr": {
-        "savoirPlus": "Les dendrites ne sont pas de simples fils. En 2020, une équipe a enregistré, sur du tissu conservé hors du corps, des dendrites humaines des couches 2 et 3 du cortex, celles dont provient ce neurone. Elle y a découvert des impulsions portées par le calcium, maximales pour une stimulation juste au seuil et plus faibles au-delà. Ces dendrites peuvent ainsi effectuer un tri que l’on croyait réservé à un réseau de plusieurs couches.",
-        "ia": "Un neurone artificiel simple n’a pas de dendrites : toutes ses entrées arrivent au même point. Certains tris, comme le « ou exclusif », lui sont impossibles et demandent plusieurs couches. Les dendrites humaines suggèrent qu’un seul neurone biologique pourrait s’en charger. Limite de l’analogie : ce résultat vient de tissus étudiés hors du corps ; il ne dit pas comment le cerveau s’en sert.",
+        "savoirPlus": "Les dendrites ne sont pas de simples fils. En 2020, une équipe a enregistré, sur du tissu conservé hors du corps, des dendrites humaines des couches 2 et 3 du cortex, celles dont provient ce neurone. Elle y a découvert des impulsions portées par le calcium, maximales pour une stimulation juste au seuil et plus faibles au-delà. Ces dendrites peuvent ainsi effectuer un calcul que l’on croyait réservé à un réseau de plusieurs couches.",
+        "ia": "Un neurone artificiel simple n’a pas de dendrites : toutes ses entrées arrivent au même point. Certaines décisions lui sont impossibles, comme répondre oui à une condition ou à l’autre, mais pas aux deux : il faut plusieurs couches de neurones. Les dendrites humaines suggèrent qu’un seul neurone biologique pourrait y parvenir. Limite de l’analogie : ce résultat vient de tissus étudiés hors du corps ; il ne dit pas comment le cerveau s’en sert.",
         "statut": "brouillon"
       },
       "ht": {
-        "savoirPlus": "Dandrit yo pa senp fil. An 2020, yon ekip te anrejistre dandrit moun, nan tisi ki te andeyò kò a, nan kouch 2 ak 3 kòtèks la, kote newòn sa a soti. Yo te jwenn enpilsyon kalsyòm ki pi fò lè estimilasyon an fèk rive nan limit la, epi ki pi fèb lè l depase l. Konsa, dandrit sa yo ka fè yon triyaj moun te kwè sèl yon rezo plizyè kouch te ka fè.",
-        "ia": "Yon newòn atifisyèl senp pa gen dandrit: tout antre yo rive nan menm pwen an. Gen triyaj li pa ka fè, tankou « ou esklizif », ki mande plizyè kouch. Dandrit moun yo fè panse yon sèl newòn byolojik ta ka fè sa. Limit konparezon an: rezilta sa a soti nan tisi yo etidye andeyò kò a; li pa di kijan sèvo a sèvi ak sa.",
+        "savoirPlus": "Dandrit yo pa senp fil. An 2020, yon ekip te anrejistre dandrit moun, nan tisi ki te andeyò kò a, nan kouch 2 ak 3 kòtèks la, kote newòn sa a soti. Yo te jwenn enpilsyon kalsyòm ki pi fò lè estimilasyon an fèk rive nan limit la, epi ki pi fèb lè l depase l. Konsa, dandrit sa yo ka fè yon kalkil moun te kwè sèl yon rezo plizyè kouch te ka fè.",
+        "ia": "Yon newòn atifisyèl senp pa gen dandrit: tout antre yo rive nan menm pwen an. Gen desizyon li pa ka pran, tankou di wi pou youn oswa pou lòt, men pa pou toulède: sa mande plizyè kouch. Dandrit moun yo fè panse yon sèl newòn byolojik ta ka fè sa. Limit konparezon an: rezilta sa a soti nan tisi yo etidye andeyò kò a; li pa di kijan sèvo a sèvi ak sa.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
-        "savoirPlus": "Dendrites are not simple wires. In 2020, a team recorded human dendrites in tissue kept outside the body, from layers 2 and 3 of the cortex, where this neuron comes from. They discovered calcium-driven impulses that peak when stimulation just reaches the threshold and weaken beyond it. This lets the dendrites perform a kind of sorting that was thought to require a network with several layers.",
-        "ia": "A simple artificial neuron has no dendrites: all its inputs arrive at the same point. Some kinds of sorting, such as “exclusive or,” are impossible for it and require several layers. Human dendrites suggest that a single biological neuron could handle them. Limits of the analogy: this result comes from tissue studied outside the body; it does not tell us how the brain uses it.",
+        "savoirPlus": "Dendrites are not simple wires. In 2020, a team recorded human dendrites in tissue kept outside the body, from layers 2 and 3 of the cortex, where this neuron comes from. They discovered calcium-driven impulses that peak when stimulation just reaches the threshold and weaken beyond it. This lets the dendrites perform a calculation that was thought to require a network with several layers.",
+        "ia": "A simple artificial neuron has no dendrites: all its inputs arrive at the same point. Some decisions are impossible for it, such as answering yes to one condition or the other, but not to both: they take several layers of neurons. Human dendrites suggest that a single biological neuron could manage it. Limits of the analogy: this result comes from tissue studied outside the body; it does not tell us how the brain uses it.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "epines",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S112"
     ],
@@ -532,20 +532,20 @@
     "textes": {
       "fr": {
         "savoirPlus": "Dans le cortex, la plupart des synapses excitatrices se forment sur les épines. En 2013, une équipe a reconstruit en trois dimensions plus de 8 900 épines humaines, chez deux hommes de 40 et 85 ans. Elles étaient nettement moins denses chez le plus âgé ; deux personnes ne suffisent pas pour en tirer une règle. Sur cette image, les épines sont dessinées : leur place, leur taille et leur nombre sont fictifs.",
-        "ia": "Dans un réseau artificiel, un poids règle l’influence de chaque entrée. La forme d’une épine pourrait jouer un rôle voisin : des travaux récents la relient à la force du contact. Limite de l’analogie : une épine est une structure vivante, qui peut changer ou disparaître ; un poids est un nombre, généralement fixe pendant l’utilisation.",
+        "ia": "Dans un réseau artificiel, un poids est un nombre qui règle l’influence de chaque information reçue. La forme d’une épine pourrait jouer un rôle voisin : des travaux récents la relient à la force du contact. Limite de l’analogie : une épine est une structure vivante, qui peut changer ou disparaître ; un poids reste généralement fixe pendant l’utilisation.",
         "statut": "brouillon"
       },
       "ht": {
         "savoirPlus": "Nan kòtèks la, pifò sinaps ki eksite newòn yo fòme sou pikan yo. An 2013, yon ekip te rekonstwi plis pase 8 900 pikan moun an twa dimansyon, sou de gason ki te gen 40 ak 85 an. Te gen mwens pikan sou pi gran an; de moun pa sifi pou fè yon règ. Nan imaj sa a, pikan yo desine: plas yo, gwosè yo ak kantite yo pa reyèl.",
-        "ia": "Nan yon rezo atifisyèl, yon pwa regle enfliyans chak antre. Fòm yon pikan ta ka jwe yon wòl ki sanble: gen travay ki konekte l ak fòs kontak la. Limit konparezon an: yon pikan se yon estrikti vivan ki ka chanje oswa disparèt; yon pwa se yon chif ki, anjeneral, pa chanje pandan itilizasyon an.",
+        "ia": "Nan yon rezo atifisyèl, yon pwa se yon chif ki regle enfliyans chak enfòmasyon li resevwa. Fòm yon pikan ta ka jwe yon wòl ki sanble: gen travay ki konekte l ak fòs kontak la. Limit konparezon an: yon pikan se yon estrikti vivan ki ka chanje oswa disparèt; yon pwa, anjeneral, pa chanje pandan itilizasyon an.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "savoirPlus": "In the cortex, most excitatory synapses form on spines. In 2013, a team reconstructed more than 8,900 human spines in three dimensions, from two men aged 40 and 85. The spines were clearly less dense in the older man; two people are not enough to draw a general rule. In this image, the spines are drawn in: their position, size, and number are not real data.",
-        "ia": "In an artificial network, a weight sets the influence of each input. The shape of a spine could play a similar role: research links it to the strength of the contact. Limits of the analogy: a spine is a living structure that can change or disappear; a weight is a number that usually stays fixed during use.",
+        "ia": "In an artificial network, a weight is a number that sets the influence of each piece of information received. The shape of a spine could play a similar role: research links it to the strength of the contact. Limits of the analogy: a spine is a living structure that can change or disappear; a weight usually stays fixed during use.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
@@ -652,7 +652,7 @@
   },
   {
     "id": "vesicules",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S114",
       "S109"
@@ -666,26 +666,26 @@
     "textes": {
       "fr": {
         "savoirPlus": "Une vésicule prête est déjà accolée à la membrane. Le calcium déclenche la fusion : la bulle se fond dans la paroi et son contenu se déverse dans la fente. En 2016, une équipe a compté en moyenne quatre vésicules accolées dans des synapses humaines, contre une chez le rat. Sur cette image, les vésicules sont dessinées : leur place, leur taille et leur nombre sont choisis pour rester lisibles, et la scène est très ralentie.",
-        "ia": "Dans un modèle d’IA en cours d’utilisation, un même lien appliqué à la même entrée donne toujours le même résultat. À la synapse, l’ouverture des vésicules dépend en partie du hasard : deux impulsions semblables n’ont pas toujours le même effet. Un poids n’a rien à remplir, rien à libérer et rien à reconstituer.",
+        "ia": "Dans un modèle d’IA en cours d’utilisation, un même poids appliqué à la même valeur donne toujours le même résultat. À la synapse, l’ouverture des vésicules dépend en partie du hasard : deux impulsions semblables n’ont pas toujours le même effet. Un poids n’a rien à remplir, rien à libérer et rien à reconstituer.",
         "statut": "brouillon"
       },
       "ht": {
         "savoirPlus": "Yon vezikil ki pare deja kole sou manbràn nan. Kalsyòm nan deklanche fizyon an: ti boul la fonn nan manbràn nan epi sa ki ladan l vide nan espas la. An 2016, yon ekip te konte an mwayèn kat vezikil kole nan sinaps moun, kont youn nan rat. Nan imaj sa a, vezikil yo desine: plas yo, gwosè yo ak kantite yo chwazi pou yo rete fasil pou wè, epi sèn nan ralanti anpil.",
-        "ia": "Nan yon modèl IA k ap travay, menm lyen an ak menm antre a toujou bay menm rezilta a. Nan sinaps la, ouvèti vezikil yo depann an pati de aza: de enpilsyon ki sanble pa toujou gen menm efè. Yon pwa pa gen anyen pou l ranpli, anyen pou l lage, ni anyen pou l refè.",
+        "ia": "Nan yon modèl IA k ap travay, menm pwa a ak menm valè a toujou bay menm rezilta a. Nan sinaps la, ouvèti vezikil yo depann an pati de aza: de enpilsyon ki sanble pa toujou gen menm efè. Yon pwa pa gen anyen pou l ranpli, anyen pou l lage, ni anyen pou l refè.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "savoirPlus": "A vesicle that is ready is already docked at the membrane. Calcium triggers the fusion: the bubble merges into the wall and its contents spill into the cleft. In 2016, a team counted an average of four docked vesicles at human synapses, compared with one in rats. In this image, the vesicles are drawn in: their position, size, and number were chosen for clarity, and the scene is greatly slowed down.",
-        "ia": "In an AI model in use, the same connection given the same input always produces the same result. At a synapse, vesicle opening depends partly on chance: two similar impulses do not always have the same effect. A weight has nothing to fill, nothing to release, and nothing to rebuild.",
+        "ia": "In an AI model in use, the same weight applied to the same value always produces the same result. At a synapse, vesicle opening depends partly on chance: two similar impulses do not always have the same effect. A weight has nothing to fill, nothing to release, and nothing to rebuild.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
   {
     "id": "fente",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S29",
       "S2",
@@ -699,21 +699,21 @@
     },
     "textes": {
       "fr": {
-        "savoirPlus": "Dans des synapses du cortex temporal humain, la fente mesure environ 14 nanomètres sur les bords et 16 au centre. Dans le relevé affiché ici, une bande plus large et sans nom sépare les deux cellules : nous avons rapproché leurs membranes à 16 nanomètres, d’après cette mesure. Toutes les synapses n’ont pas de fente à traverser : dans les synapses électriques, des canaux relient directement les deux cellules.",
+        "savoirPlus": "Dans des synapses du cortex temporal humain, la fente mesure environ 14 nanomètres, ou millionièmes de millimètre, sur les bords et 16 au centre. Dans le relevé affiché ici, une bande plus large et sans nom sépare les deux cellules : nous avons rapproché leurs membranes à 16 nanomètres, d’après cette mesure. Toutes les synapses n’ont pas de fente à traverser : dans les synapses électriques, des canaux relient directement les deux cellules.",
         "ia": "Entre deux neurones artificiels, il n’y a ni espace ni molécule. La valeur est multipliée par un poids, puis additionnée aux autres. Le schéma dessine un trait entre deux points, mais ce trait n’est qu’une ligne de calcul. À la synapse, le message doit réellement traverser un milieu rempli de liquide.",
         "statut": "brouillon"
       },
       "ht": {
-        "savoirPlus": "Nan sinaps kòtèks tanporal moun, espas la mezire anviwon 14 nanomèt sou bò yo ak 16 nan mitan. Nan done nou montre la a, yon bann ki pi laj, ki pa gen non, separe de selil yo: nou rapwoche manbràn yo a 16 nanomèt, dapre mezi sa a. Se pa tout sinaps ki gen yon espas pou travèse: nan sinaps elektrik yo, gen kanal ki konekte de selil yo dirèkteman.",
+        "savoirPlus": "Nan sinaps kòtèks tanporal moun, espas la mezire anviwon 14 nanomèt (milyonyèm milimèt) sou bò yo ak 16 nan mitan. Nan done nou montre la a, yon bann ki pi laj, ki pa gen non, separe de selil yo: nou rapwoche manbràn yo a 16 nanomèt, dapre mezi sa a. Se pa tout sinaps ki gen yon espas pou travèse: nan sinaps elektrik yo, gen kanal ki konekte de selil yo dirèkteman.",
         "ia": "Ant de newòn atifisyèl, pa gen ni espas ni molekil. Yo miltipliye valè a ak yon pwa, epi yo adisyone l ak lòt yo. Desen an montre yon trè ant de pwen, men trè sa a se yon senp liy kalkil. Nan sinaps la, mesaj la dwe travèse tout bon yon espas ki plen likid.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
-        "savoirPlus": "At synapses in the human temporal cortex, the cleft measures about 14 nanometers at the edges and 16 at the center. In the data shown here, a wider, unlabeled band separates the two cells: we moved their membranes to 16 nanometers apart, based on this measurement. Not every synapse has a cleft to cross: in electrical synapses, channels connect the two cells directly.",
+        "savoirPlus": "At synapses in the human temporal cortex, the cleft measures about 14 nanometers (millionths of a millimeter) at the edges and 16 at the center. In the data shown here, a wider, unlabeled band separates the two cells: we moved their membranes to 16 nanometers apart, based on this measurement. Not every synapse has a cleft to cross: in electrical synapses, channels connect the two cells directly.",
         "ia": "Between two artificial neurons, there is no gap and no molecule. The value is multiplied by a weight, then added to the others. Diagrams show a line between two points, but that line is just a step in a calculation. At a synapse, the message must physically cross a fluid-filled space.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   },
@@ -752,7 +752,7 @@
   },
   {
     "id": "epine",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S115",
       "S15",
@@ -767,20 +767,20 @@
     "textes": {
       "fr": {
         "savoirPlus": "Au contact, la membrane de l’épine est doublée d’une couche dense de protéines, qui maintient les récepteurs face au bouton. Cette épine est réelle : elle vient d’un fragment de cortex humain, coupé en tranches ultrafines, photographié au microscope électronique, puis reconstruit par calcul. Le tissu avait été prélevé pendant une opération de l’épilepsie. Chez le rat, la taille d’une synapse va de pair avec sa force.",
-        "ia": "Un poids indique combien une entrée compte. La taille d’une synapse donne une idée semblable : chez le rat, une étude distingue au moins 26 niveaux de force. Limite de l’analogie : un poids est un nombre précis, généralement fixe pendant l’utilisation ; une synapse change avec le temps, et son effet varie d’une impulsion à l’autre.",
+        "ia": "Un poids indique combien une information reçue compte. La taille d’une synapse donne une idée semblable : chez le rat, une étude distingue au moins 26 niveaux de force. Limite de l’analogie : un poids est un nombre précis, généralement fixe pendant l’utilisation ; une synapse change avec le temps, et son effet varie d’une impulsion à l’autre.",
         "statut": "brouillon"
       },
       "ht": {
         "savoirPlus": "Kote kontak la ye a, manbràn pikan an double ak yon kouch pwoteyin ki sere, ki kenbe reseptè yo anfas bouton an. Pikan sa a reyèl: li soti nan yon moso kòtèks moun yo te koupe an tranch ki fen anpil, foto ak yon mikwoskòp elektwonik, epi rekonstwi ak kalkil. Yo te pran tisi a pandan yon operasyon pou epilepsi. Nan rat, gwosè yon sinaps mache ak fòs li.",
-        "ia": "Yon pwa di ki enpòtans yon antre genyen. Gwosè yon sinaps bay yon lide ki sanble: nan rat, yon etid jwenn omwen 26 nivo fòs. Limit konparezon an: yon pwa se yon chif presi ki, anjeneral, pa chanje pandan itilizasyon an; yon sinaps chanje ak tan, epi efè l varye de yon enpilsyon a yon lòt.",
+        "ia": "Yon pwa di ki enpòtans yon enfòmasyon genyen. Gwosè yon sinaps bay yon lide ki sanble: nan rat, yon etid jwenn omwen 26 nivo fòs. Limit konparezon an: yon pwa se yon chif presi ki, anjeneral, pa chanje pandan itilizasyon an; yon sinaps chanje ak tan, epi efè l varye de yon enpilsyon a yon lòt.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
         "savoirPlus": "At the contact, the spine’s membrane is lined with a dense layer of proteins that holds the receptors facing the bouton. This spine is real: it comes from a piece of human cortex cut into ultrathin slices, imaged with an electron microscope, and computationally reconstructed. The tissue was removed during epilepsy surgery. In rats, the size of a synapse goes hand in hand with its strength.",
-        "ia": "A weight indicates how much an input counts. The size of a synapse conveys a similar idea: in rats, one study distinguishes at least 26 levels of strength. Limits of the analogy: a weight is a precise number, usually fixed during use; a synapse changes over time, and its effect varies from one impulse to the next.",
+        "ia": "A weight indicates how much a piece of information counts. The size of a synapse conveys a similar idea: in rats, one study distinguishes at least 26 levels of strength. Limits of the analogy: a weight is a precise number, usually fixed during use; a synapse changes over time, and its effect varies from one impulse to the next.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   }

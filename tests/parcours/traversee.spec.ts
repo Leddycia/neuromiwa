@@ -7,7 +7,7 @@ test.use({ storageState: { cookies: [], origins: [] } }); // un visiteur qui n'e
 
 const bouton = (page: Page, nom: string): ReturnType<Page['getByRole']> => page.getByRole('button', { name: nom, exact: true });
 const etat = (page: Page, valeur: string): Promise<void> => expect(visite(page)).toHaveAttribute('data-traversee', valeur);
-const finie = async (page: Page): Promise<void> => { await expect(page.locator('.traversee')).toHaveCount(0); await expect(bouton(page, 'Structures')).toBeVisible(); };
+const finie = async (page: Page): Promise<void> => { await expect(page.locator('.traversee')).toHaveCount(0); await expect(bouton(page, 'Liste des parties')).toBeVisible(); };
 const vue = (page: Page): Promise<boolean> => page.evaluate(() => (localStorage.getItem('neuromiwa.preferences') ?? '').includes('"entreeVue":true'));
 const figer = (page: Page, t: number): Promise<void> => page.evaluate((s) => { (window as unknown as { neuromiwa: Moteur }).neuromiwa.figer(s); }, t);
 // Lue aussitôt dessinée : le navigateur vide la toile après chaque affichage.
@@ -18,7 +18,7 @@ test('« Passer » marche dès la première image, avant tout fichier 3D, et l�
   const attendre = new Promise<void>((r) => { laisser = r; });
   await page.route('**/3d/**/*.glb', async (route) => { await attendre; await route.continue(); });
   await ouvrir(page, '/fr/cerveau/');
-  await expect(page.getByText('Vous allez entrer dans un cerveau humain.')).toBeVisible();
+  await expect(page.getByText('Vous allez traverser la tête, de la peau jusqu’au cerveau.')).toBeVisible();
   await expect(bouton(page, 'Entrer')).toBeVisible();
   await bouton(page, 'Passer l’introduction').click();
   await finie(page);
@@ -39,7 +39,7 @@ test('les couches se suivent, avec leur épaisseur, leur source et leur étiquet
   await expect(bouton(page, 'Passer l’introduction')).toBeFocused();
   for (const [t, nom, chiffre, note] of [
     [6, 'Cuir chevelu', 'Environ 7 mm', 'Dessin schématique. Source : Strangman'], [10, 'Os du crâne', 'Environ 6 mm', 'Alexander'], [13, 'Dure-mère', 'Environ 0,2 mm', 'Hartmann'],
-    [16, 'Arachnoïde et liquide', '', 'Dessin schématique'], [19, 'Cortex', '', 'Forme tirée d’une IRM'],
+    [16, 'Membrane fine et liquide', '', 'Dessin schématique'], [19, 'Cortex', '', 'Forme réelle, tirée d’une IRM'],
   ] as const) {
     await figer(page, t);
     await expect(page.locator('.couche-nom')).toHaveText(new RegExp(`^${nom}\\s*${chiffre}$`.replaceAll(' ', '\\s')));
@@ -134,7 +134,7 @@ test('si l’entrée reste bloquée en route, la visite commence sans elle', asy
 test('si le script ne vient pas, l’image et la liste paraissent quand même', async ({ page }) => {
   await page.route('**/_next/**/*.js', (route) => route.abort());
   await page.goto('/fr/cerveau/');
-  await expect(bouton(page, 'Structures')).toBeVisible({ timeout: 8_000 });
+  await expect(bouton(page, 'Liste des parties')).toBeVisible({ timeout: 8_000 });
   expect(await visite(page).evaluate((e) => getComputedStyle(e).backgroundImage)).toContain('affiche');
 });
 
@@ -145,7 +145,7 @@ test('si le cerveau ne se charge pas, l’entrée s’arrête et on peut réessa
   await expect(visite(page)).toHaveAttribute('data-phase', 'panne', { timeout: 30_000 });
   await finie(page);
   await page.unrouteAll();
-  await bouton(page, 'Charger la 3D').click();
+  await bouton(page, 'Afficher en 3D').click();
   await attendre3D(page);
   await expect(bouton(page, 'Entrer dans le cerveau')).toBeVisible();
 });

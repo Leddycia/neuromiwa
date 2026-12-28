@@ -43,7 +43,7 @@ test('après un geste ou une vue, le cerveau se remet à tourner', async ({ page
   await attendre3D(page);
   await page.mouse.click(fond(page).x, fond(page).y);
   await expect.poll(() => vitesse(page), { timeout: 15_000 }).toBeGreaterThan(TOURNE);
-  await page.getByRole('button', { name: 'Droite' }).click();
+  await page.getByRole('button', { name: 'Côté droit' }).click();
   await expect.poll(() => vitesse(page), { timeout: 15_000 }).toBeLessThan(0.1); // arrivé, il laisse le temps de regarder
   await expect.poll(() => vitesse(page), { timeout: 15_000 }).toBeGreaterThan(TOURNE);
 });

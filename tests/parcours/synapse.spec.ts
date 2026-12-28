@@ -9,8 +9,8 @@ const hauteurDeLaFente = (page: Page): Promise<number> => page.evaluate(() => ne
   const { neuromiwa } = window as unknown as { neuromiwa: Moteur };
   const cesser = neuromiwa.suivre([{ id: 'fente', face: 'cerveau' }], ([place]) => { if (!place) return; cesser(); r(place.y * neuromiwa.toile.clientHeight); });
 }));
-const FACE_AU_NEURONE = 'Face à un neurone, dans le cortex';
-const FACE_A_LA_SYNAPSE = 'Face à une synapse, entre deux neurones';
+const FACE_AU_NEURONE = 'Une cellule nerveuse, dans le cortex';
+const FACE_A_LA_SYNAPSE = 'L’endroit où deux neurones communiquent';
 
 const IMAGE_MAX_MS = 60; // jugée seule, comme la plongée vers le neurone (« pnpm fluidite »)
 test('du neurone à la synapse sans arrêt visible, puis retour avec le navigateur @fluidite', async ({ page }, projet) => {
@@ -43,10 +43,10 @@ test('du neurone à la synapse sans arrêt visible, puis retour avec le navigate
 test('les trois échelles se suivent, du cerveau à la synapse et retour', async ({ page }) => {
   const erreurs = await ouvrir(page, '/fr/synapse/');
   await attendre3D(page);
-  await expect(page.getByRole('link', { name: 'Remonter au cerveau' })).toHaveCount(0); // une échelle à la fois
-  await page.getByRole('link', { name: 'Remonter au neurone' }).click();
+  await expect(page.getByRole('link', { name: 'Revenir au cerveau' })).toHaveCount(0); // une échelle à la fois
+  await page.getByRole('link', { name: 'Revenir au neurone' }).click();
   await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
-  await page.getByRole('link', { name: 'Remonter au cerveau' }).click();
+  await page.getByRole('link', { name: 'Revenir au cerveau' }).click();
   await expect.poll(async () => { const i = await infos(page); return [i.scene, i.enPassage]; }, { timeout: 30_000 }).toEqual(['cerveau', false]);
   await page.getByRole('link', { name: 'Voir un neurone' }).click();
   await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
@@ -61,11 +61,11 @@ for (const mouvement of ['no-preference', 'reduce'] as const) {
     const erreurs = await ouvrir(page, '/fr/synapse/');
     await attendre3D(page);
     await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
-    await expect(statut(page)).toHaveText('Impulsion envoyée : elle rejoint le bouton', { timeout: 10_000 });
-    await expect(page.getByText('Scène très ralentie')).toBeVisible(); // le ralenti se dit, même quand rien d'autre ne bouge
+    await expect(statut(page)).toHaveText('Impulsion envoyée : elle rejoint la synapse', { timeout: 10_000 });
+    await expect(page.getByText('Mouvements très ralentis')).toBeVisible(); // le ralenti se dit, même quand rien d'autre ne bouge
     const explication = page.locator('.explication');
     await expect(explication).not.toBeEmpty();
-    await expect(statut(page)).toHaveText('Les vésicules s’ouvrent, les molécules traversent', { timeout: 10_000 });
+    await expect(statut(page)).toHaveText('Des molécules passent vers l’autre neurone', { timeout: 10_000 });
     await expect(explication).toContainText('molécules');
     expect((await explication.boundingBox())?.y, 'le texte ne couvre pas la fente, où passent les molécules').toBeGreaterThan(await hauteurDeLaFente(page) + 20);
     await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 15_000 });
@@ -77,10 +77,10 @@ for (const mouvement of ['no-preference', 'reduce'] as const) {
 test('chaque partie se touche ou s’ouvre par son adresse, et dit si elle est relevée ou dessinée', async ({ page }) => {
   await ouvrir(page, '/fr/synapse/bouton/');
   await ouvrirCarte(page, 'bouton');
-  await expect(page.getByText('Forme relevée au microscope dans un cortex humain')).toBeVisible();
+  await expect(page.getByText('Forme réelle, vue au microscope dans un cortex humain')).toBeVisible();
   await ouvrir(page, '/fr/synapse/vesicules/');
   await ouvrirCarte(page, 'vesicules');
-  await expect(page.getByText('Forme dessinée : sa taille, sa place et son nombre')).toBeVisible();
+  await expect(page.getByText('Dessin explicatif : taille, place et nombre')).toBeVisible();
   await page.getByText('En savoir plus').click();
   await expect(page.locator('details[open] .sources a').first()).toHaveAttribute('href', /^https:/);
   await ouvrir(page, '/fr/synapse/');
@@ -97,7 +97,7 @@ test('sans 3D, la synapse se lit entièrement et ne demande aucun modèle', asyn
   page.on('request', (r) => { fichiers.push(r.url()); });
   await ouvrir(page, '/fr/synapse/');
   await expect(page.getByRole('heading', { name: 'Une synapse humaine' })).toBeVisible();
-  await page.getByRole('button', { name: 'Structures' }).click();
+  await page.getByRole('button', { name: 'Liste des parties' }).click();
   await page.getByRole('link', { name: 'Fente synaptique' }).click();
   await expect(page).toHaveURL(/\/fr\/synapse\/fente\/$/);
   expect(fichiers.filter((f) => /\.glb/.test(f))).toEqual([]);

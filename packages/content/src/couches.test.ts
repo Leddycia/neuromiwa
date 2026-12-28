@@ -17,7 +17,7 @@ describe('les couches de l’entrée', () => {
   });
   it('refuse la mise en ligne d’un brouillon ou d’une traduction en retard', () => {
     expect(() => couchesPour('fr', 'en-ligne')).toThrow(/refusée/);
-    const relues = lireCouches().map((c) => ({ ...c, revision: 2, textes: { ...c.textes, ht: { ...c.textes.ht, statut: 'relu' as const, relecture: { nom: 'Une Personne', specialite: 'neurosciences', date: '2026-12-23' } } } }));
+    const relues = lireCouches().map((c) => ({ ...c, revision: c.revision + 1, textes: { ...c.textes, ht: { ...c.textes.ht, statut: 'relu' as const, relecture: { nom: 'Une Personne', specialite: 'neurosciences', date: '2026-12-23' } } } }));
     expect(() => couchesPour('ht', 'en-ligne', lireCouches(relues))).toThrow(/refusée/);
   });
   it.each([

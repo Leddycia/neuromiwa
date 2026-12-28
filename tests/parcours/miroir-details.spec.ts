@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ouvrir, ouvrirCarte } from './outils';
 
-const poignee = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('slider', { name: 'Déplacer le miroir' });
+const poignee = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('slider', { name: 'Faire glisser' });
 const preferer = async (page: Page, choix: object): Promise<void> => { await page.addInitScript((c) => { localStorage.setItem('neuromiwa.preferences', JSON.stringify(c)); }, choix); };
 // Nombre de points allumés entre deux colonnes de la toile, en part de la largeur.
 const allumes = (page: Page, [de, a]: readonly [number, number]): Promise<number> => page.locator('.onde').evaluate((c, bornes) => {
@@ -50,12 +50,12 @@ test('entrée : la ligne reste en place quand le clavier arrive sur un bouton du
 
 test('le lecteur d’écran entend la comparaison et la place du miroir', async ({ page }) => {
   await ouvrir(page, '/fr/');
-  await expect(poignee(page)).toHaveAttribute('aria-valuetext', 'Cerveau 50\u202f%, machine 50\u202f%');
+  await expect(poignee(page)).toHaveAttribute('aria-valuetext', 'Cerveau 50\u202f%, IA 50\u202f%');
   await page.getByRole('button', { name: 'Voir une autre comparaison' }).click();
-  await expect(page.locator('[aria-live="polite"]')).toHaveText('Synapse / Poids : Ressemblance partielle');
+  await expect(page.locator('[aria-live="polite"]')).toHaveText('Synapse / Poids (un nombre) : Ressemblance partielle');
   await poignee(page).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(poignee(page)).toHaveAttribute('aria-valuetext', 'Cerveau 55\u202f%, machine 45\u202f%');
+  await expect(poignee(page)).toHaveAttribute('aria-valuetext', 'Cerveau 55\u202f%, IA 45\u202f%');
 });
 
 test('le clavier n’est jamais perdu quand une carte ou le miroir se ferme', async ({ page, isMobile }) => {
@@ -67,13 +67,13 @@ test('le clavier n’est jamais perdu quand une carte ou le miroir se ferme', as
   if (isMobile) { // la carte se ferme sur son icône, puis la structure, puis le miroir
     await expect(page.locator('.repere[data-id="hippocampe-gauche"][data-face="cerveau"]')).toBeFocused();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: 'Structures' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Liste des parties' })).toBeFocused();
   } else await expect(page.locator('#comparaison-nom')).toBeFocused();
   await page.keyboard.press('Escape');
   const bouton = page.getByRole('button', { name: 'Comparer à l’IA' });
   if (isMobile) { // aucune carte n'était ouverte : le clavier n'a pas bougé
     await expect(bouton).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Structures' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Liste des parties' })).toBeFocused();
     await bouton.focus();
   }
   await expect(bouton).toBeFocused();
