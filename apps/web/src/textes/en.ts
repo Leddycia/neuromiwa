@@ -27,6 +27,15 @@ export const en: Textes = {
     arrivee: 'The electrical impulse follows the first neuron’s axon to the synapse, then stops: it does not jump from one neuron to the next. Molecules take over.',
     liberation: 'A few tiny bubbles, called vesicles, open and release molecules. These trigger a small electrical signal in the other neuron, much weaker than the impulse. In reality, sometimes no bubble opens.',
   },
+  force: {
+    titre: 'Synapse strength', court: 'Strength', poids: 'Weight: {v}',
+    noms: { faible: 'Weak', moyenne: 'Medium', forte: 'Strong' },
+    textes: {
+      faible: 'Weak synapse: the spine carries few receptors. The same impulse creates a weaker signal there. In the brain, activity can also weaken a synapse.',
+      moyenne: 'Medium synapse: this is the starting setting. The number of receptors is chosen for the picture; it was not measured on this synapse.',
+      forte: 'Strong synapse: the spine carries more receptors. The same impulse creates a stronger signal there. In the brain, activity can strengthen a synapse.',
+    },
+  },
   traversee: { titre: 'Introduction', avertissement: 'You are about to travel through the head, from the skin to the brain.', entrer: 'Enter', passer: 'Skip the introduction', revoir: 'Replay the introduction', schematique: 'Schematic drawing', mesure: 'Real shape, from an MRI scan', source: 'Source', charge: 'Loading the brain…', suivante: 'Next layer', visiter: 'Explore the brain' },
   vues: { titre: 'Viewing angle', droite: 'Right side', gauche: 'Left side', avant: 'Front', dessus: 'Top', dessous: 'Bottom' },
   essai: { titre: 'Voltage of the neuron', repos: 'Rest', entrees: 'Signals received', duree: '1 ms', note: 'This curve is calculated, not measured in this neuron. It follows the equations published by Hodgkin and Huxley in 1952, based on the squid giant axon.' },

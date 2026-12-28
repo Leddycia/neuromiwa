@@ -59,6 +59,8 @@ Ces chiffres corrigent deux idées reçues. « 100 milliards de neurones » est 
 
 **Ajouts du 26/12/2026, la synapse.** Les vésicules s'ouvrent en moins d'une milliseconde après l'entrée du calcium (S114). Les récepteurs du glutamate sont des canaux que la molécule ouvre (S116). Taille des vésicules et des récepteurs : seulement chez les rongeurs dans les sources lues (S115), donc aucun chiffre affiché. À l'écran, les molécules sont fortement grossies et la scène très ralentie : le site le dit.
 
+**Ajouts du 28/12/2026, la force d'une synapse.** Le visiteur choisit une synapse faible, moyenne ou forte. Ce qui est établi : le nombre et l'efficacité des récepteurs AMPA règlent la force d'une synapse, dans les deux sens (S123) ; une petite épine fortement stimulée grossit et répond davantage (S124, résumé lu, tissu de rongeur). Ce qui est choisi pour l'image : le nombre de récepteurs (13, 26 ou 44), l'éclat de la réponse et le poids affiché côté machine (0,2, 0,5 ou 0,8). Le site le dit au réglage moyen, et n'écrit jamais qu'une synapse égale un poids.
+
 **Femmes et hommes.** Le cerveau des hommes est en moyenne environ 11 % plus volumineux ; à taille égale, les différences sont petites et vont dans les deux sens (S32, S33, S117). Texte à employer et formules interdites : plan, partie G.
 
 ## Parcours prévus

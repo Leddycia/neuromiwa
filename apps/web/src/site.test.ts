@@ -1,4 +1,5 @@
 import { cartesPour, LANGUES } from '@neuromiwa/content';
+import { FORCES } from '@neuromiwa/scenes/force';
 import { STRUCTURES } from '@neuromiwa/scenes/structures';
 import { describe, expect, it } from 'vitest';
 import { adresse, lirePoint, lireScene, traduire } from './adresses';
@@ -45,6 +46,14 @@ describe('scènes et textes', () => {
     expect(TEXTES[langue].reglages.credits.neurone).toMatch(/Molnár.*NeuroMorpho\.Org.*107146.*CC BY 4\.0/); // demandé par la licence du tracé
     expect(TEXTES[langue].reglages.credits.synapse).toMatch(/H01.*Shapson.Coe.*CC BY 4\.0/); // et par celle du relevé
     expect(TEXTES[langue].carte.volume).toContain('{v}');
+  });
+  it.each(LANGUES)('la force de la synapse a ses mots en « %s », courts, sans promettre une mesure', (langue) => {
+    const { titre, court, poids, noms, textes } = TEXTES[langue].force;
+    for (const liste of [noms, textes]) expect(Object.keys(liste)).toEqual(FORCES);
+    expect(poids).toContain('{v}');
+    expect(`${titre}${court}${poids}`).not.toContain('='); // une synapse n'est pas un poids
+    for (const phrase of Object.values(textes)) expect(phrase.split(/\s+/).length).toBeLessThanOrEqual(34); // sur téléphone, l'explication s'arrête sous la fente
+    expect(textes.moyenne).toMatch(/mesuré|mezire|measured/); // le nombre de récepteurs est choisi pour l'image
   });
   it.each(LANGUES)('chaque échelle a ses cartes, ses textes longs et ses comparaisons en « %s »', (langue) => {
     const mondes = mondesPour('cerveau', langue, 'preversion');

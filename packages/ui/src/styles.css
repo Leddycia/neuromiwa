@@ -119,6 +119,32 @@ button:hover, .bouton:hover { border-color: var(--trait-vif); }
 .choix label:has(:checked) { border-color: var(--accent); background: #ffb0721f; }
 .choix input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
+/* Un réglage à crans, sur la ligne des boutons. */
+.crans { display: flex; align-items: center; gap: 10px; min-width: 0; height: 44px; margin: 0; padding: 0 0 0 16px; border: 1px solid var(--trait); border-radius: 999px; background: var(--verre); overflow: hidden; }
+.crans:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.crans-titre { display: flex; gap: 10px; margin: 0; white-space: nowrap; }
+.crans-court { display: none; }
+.crans-note { order: 1; color: var(--froid); font-variant-numeric: tabular-nums; }
+.crans-options { display: flex; align-self: stretch; }
+.crans label { display: flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 12px; border-left: 1px solid var(--trait); color: var(--doux); cursor: pointer; }
+.crans label:last-child { padding-right: 16px; }
+.crans label:hover { color: var(--texte); }
+.crans label:has(:checked) { background: #ffb0722e; color: var(--accent); font-weight: 650; }
+.crans-barres { display: none; align-items: flex-end; gap: 3px; height: 14px; }
+.crans-barres i { width: 5px; height: 5px; border-radius: 1px; background: currentColor; opacity: .3; }
+.crans-barres i:nth-child(2) { height: 9px; }
+.crans-barres i:nth-child(3) { height: 14px; }
+.crans-barres [data-pleine="true"] { opacity: 1; }
+@media (max-width: 640px) { /* à droite du bouton principal : le titre au-dessus des barres, et tout le carré se touche */
+  .crans { position: relative; flex: 1 1 108px; max-width: 152px; padding: 0; border-radius: 16px; }
+  .crans-titre { position: absolute; inset: 4px 8px auto; justify-content: space-between; gap: 4px; font-size: .72rem; line-height: 1.2; pointer-events: none; }
+  .crans-long, .crans-texte { display: none; }
+  .crans-court { display: inline; }
+  .crans-options { flex: 1; }
+  .crans label, .crans label:last-child { flex: 1; align-items: flex-end; min-width: 0; padding: 0 0 7px; }
+  .crans-barres { display: flex; }
+}
+
 .regle { display: grid; gap: 2px; justify-items: end; margin: 0; color: var(--texte); font-size: .8rem; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 640px) {

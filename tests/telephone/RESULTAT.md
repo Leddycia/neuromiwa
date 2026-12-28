@@ -41,6 +41,21 @@ Après plusieurs minutes de mesures, la surface était à 45 °C environ et Andr
 
 Les deux versions se tiennent de près. Une partie de la chaleur venait de l'outil : entre deux mesures, Chrome restait devant, sur un ancien onglet du site qui continuait de s'animer. L'outil revient maintenant à l'écran d'accueil.
 
+### La version complète, le même jour
+
+Un seul passage, téléphone chaud : surface à 42 °C au départ, batterie à 38,9 °C, bridage « modéré ». Obtenu : 42 images par seconde au plus bas, comme ce lot seul.
+
+| Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
+|---|---|---|---|
+| Plongée depuis le neurone | 46,8 | 50 ms | 4 % |
+| Face à la synapse | 43 | 50 ms | 7,5 % |
+| Impulsion, 3 premières secondes | 42 | 50 ms | 6,7 % |
+| Impulsion, 10 secondes suivantes | 42,5 | 50 ms | 7 % |
+| Miroir ouvert | 54 | 34 ms | 0 % |
+| Remontée au neurone | 54 | 50 ms | 5 % |
+
+Sans 3D, « Envoyer une impulsion » tient 59,8 images par seconde, même avec un bridage « sévère ». L'explication ne couvre ni la fente ni les boutons.
+
 ### La visite complète, refaite le même jour
 
 Batterie à 38 °C, contre 35,8 °C le 23/12/2026. En moyenne, tout reste au-dessus de 30 images par seconde, sauf la préparation : 0,8 seconde, tête immobile.
@@ -132,7 +147,7 @@ La règle d'échelle passait sur le bouton « Structures » dès que le bouton d
 ## Pas encore prouvé
 
 - La synapse, téléphone froid, et pendant dix minutes d'affilée.
-- La version complète, téléphone froid : elle n'a été mesurée que très chaude.
+- La version complète : sa visite entière et son temps d'ouverture, et la synapse téléphone froid. Le débogage USB s'est coupé 30 minutes après son activation, avant la fin des mesures.
 - Pendant la seconde de préparation de la première visite, il reste deux images longues, de 0,3 à 0,5 s. La tête est immobile à ce moment-là.
 - Les dix minutes d'affilée datent d'avant l'entrée et le neurone. Le parcours complet a été mesuré sur deux minutes.
 - Sans gyroscope, tourner sur soi avec le téléphone bien droit ne bouge pas le cerveau. Seul le fait de le pencher compte.

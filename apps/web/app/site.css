@@ -24,9 +24,15 @@
 .echelles a, .echelles span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: var(--texte); text-decoration: none; }
 .echelles a:hover { background: #ffffff1c; }
 .echelles [aria-current] { background: #ffb07229; color: var(--accent); font-weight: 650; }
-@media (min-width: 1001px) and (min-height: 481px) {
+@media (min-width: 1001px), (min-width: 740px) and (max-height: 480px) {
   .echelles { left: 50%; bottom: auto; top: 14px; transform: translateX(-50%); }
   .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 176px); } /* jamais sous les trois boutons du centre */
+}
+@media (min-width: 740px) and (max-height: 480px) { /* téléphone couché : les boutons descendent, le modèle reste visible, et l’échelle garde son coin */
+  .visite .commandes { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .visite:not([data-scene="synapse"]) .rang { max-width: calc(100% - 180px); } /* la synapse a déjà deux lignes : la force reste à côté du geste */
+  .visite { --haut-noms: 66px; } /* sous la barre, loin de la poignée */
+  .visite .entete { background: radial-gradient(ellipse 60vw 100% at 0 0, #1a0709e6, #1a0709a6 55%, #1a070900); } /* sous le titre seulement : les noms des deux côtés restent clairs */
 }
 /* Le guide montre le bouton dont il parle. */
 .guide { display: grid; gap: 8px; width: min(30rem, 100%); padding: 12px 14px; border: 1px solid var(--accent); border-radius: 16px; background: var(--plein); }
@@ -167,7 +173,7 @@
 .erreur main { align-content: center; }
 .erreur .rang { margin-top: 20px; }
 .erreur .rang > * { margin: 0; }
-@media (max-width: 1000px), (max-height: 480px) {
+@media (max-width: 739px), (max-width: 1000px) and (min-height: 481px) {
   .infos .echelles { position: fixed; }
   .infos .echelles::before { content: ""; position: fixed; z-index: -1; inset: auto 0 0; height: calc(72px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--fond) 75%, transparent); pointer-events: none; } /* le texte qui défile s'efface derrière la barre */
   .infos { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
@@ -195,7 +201,7 @@
 }
 @media (max-height: 480px) and (pointer: coarse) { .vues { display: none; } } /* au doigt, on tourne le modèle ; au clavier, ces boutons restent la seule façon de le faire */
 @media (max-height: 480px) { .guide { position: absolute; right: 16px; top: 66px; width: min(21rem, 48vw); gap: 4px; padding: 8px 12px; } } /* écran bas : à côté du modèle, pas dessus */
-@media (min-width: 641px) and (max-width: 1000px), (min-width: 641px) and (max-height: 480px) { .visite .liste { max-height: calc(100dvh - 140px); } } /* au-dessus des trois boutons du bas */
+@media (min-width: 641px) and (max-width: 739px), (min-width: 641px) and (max-width: 1000px) and (min-height: 481px) { .visite .liste { max-height: calc(100dvh - 140px); } } /* au-dessus des trois boutons du bas */
 @media (prefers-reduced-motion: reduce) { .toile, .fixe > div { transition: none; } }
 /* Le temps de savoir si l'entrée a déjà été vue, on ne montre ni la tête ni le cerveau. */
 @media (scripting: enabled) {

@@ -27,6 +27,15 @@ export const ht: Textes = {
     arrivee: 'Enpilsyon elektrik la swiv aksòn premye newòn nan jiska sinaps la, epi li rete la: li pa sote soti nan yon newòn al nan yon lòt. Se molekil ki pran larelèv.',
     liberation: 'Kèk ti boul, vezikil yo, louvri epi yo lage molekil. Molekil sa yo fè yon ti siyal elektrik fèt nan lòt newòn nan, pi fèb anpil pase enpilsyon an. An reyalite, pafwa okenn boul pa louvri.',
   },
+  force: {
+    titre: 'Fòs sinaps la', court: 'Fòs', poids: 'Pwa : {v}',
+    noms: { faible: 'Fèb', moyenne: 'Mwayen', forte: 'Fò' },
+    textes: {
+      faible: 'Sinaps fèb: pikan an pa gen anpil reseptè. Menm enpilsyon an fè yon siyal ki pi fèb fèt ladan l. Nan sèvo a, aktivite a ka febli yon sinaps tou.',
+      moyenne: 'Sinaps mwayen: se reglaj ki la okòmansman an. Kantite reseptè yo chwazi pou imaj la; yo pa mezire l sou sinaps sa a.',
+      forte: 'Sinaps fò: pikan an gen plis reseptè. Menm enpilsyon an fè yon siyal ki pi fò fèt ladan l. Nan sèvo a, aktivite a ka ranfòse yon sinaps.',
+    },
+  },
   traversee: { titre: 'Entwodiksyon', avertissement: 'Ou pral travèse tèt la, depi po a jiska sèvo a.', entrer: 'Antre', passer: 'Sote entwodiksyon an', revoir: 'Revwa entwodiksyon an', schematique: 'Desen chematik', mesure: 'Vrè fòm, ki soti nan yon IRM', source: 'Sous', charge: 'Sèvo a ap chaje…', suivante: 'Pwochen kouch', visiter: 'Vizite sèvo a' },
   vues: { titre: 'Kote pou gade', droite: 'Bò dwat', gauche: 'Bò goch', avant: 'Devan', dessus: 'Anwo', dessous: 'Anba' },
   essai: { titre: 'Tansyon elektrik newòn nan', repos: 'Repo', entrees: 'Siyal ki rive', duree: '1 ms', note: 'Koub sa a kalkile, li pa mezire sou newòn sa a. Li swiv ekwasyon Hodgkin ak Huxley te pibliye an 1952, ki soti nan aksòn jeyan kalma a.' },

@@ -4,6 +4,7 @@ import { float, instancedBufferAttribute, max, mix, normalLocal, positionGeometr
 import type { Contexte } from '@neuromiwa/engine';
 import { creerHasard } from '../cerveau/fibres';
 import { COULEUR_ONDE } from '../cerveau/lueur';
+import { rangsDe } from './force';
 import { DEBOUT, OUVERTURES, placerMolecules, RECEPTEURS, redresser, retardsDe, VESICULES, voieDe } from './lieux';
 import { derriereLaCoupe, eclairer, type Milieu, type Reglage } from './matiere';
 import { ARRIVEE, JAMAIS, OUVERTURE, RETOUR, RETRAIT, TRAVERSEE, VOIES } from './rythme';
@@ -21,6 +22,8 @@ const COULEUR_VESICULE = vec3(0.92, 0.6, 0.3);
 const COULEUR_RECEPTEUR = vec3(0.86, 0.26, 0.58);
 const DEVANT = 0.03; // µm : une petite pièce entière peut dépasser un peu de la coupe
 const PROFONDEUR = 0.11; // µm : d'où vient la vésicule qui prend la place
+
+export const RANGS = rangsDe(RECEPTEURS); // qui paraît d'abord quand la synapse devient plus forte
 
 const compter = (g: BufferGeometry): number => (g.index?.count ?? g.getAttribute('position').count) / 3;
 const instances = <T extends 'float' | 'vec3' | 'vec4'>(valeurs: readonly number[], taille: number): Node<T> => instancedBufferAttribute<T>(new InstancedBufferAttribute(Float32Array.from(valeurs), taille));
@@ -98,7 +101,7 @@ function creerMolecules(parVesicule: number, { temps, vivant }: Contexte, signau
   return copier(new IcosahedronGeometry(RAYON_MOLECULE, 1), matiere, molecules.length);
 }
 
-function creerRecepteurs(forme: BufferGeometry, parVesicule: number, signaux: Signaux, presence: Reglage, milieu: Milieu): Mesh {
+function creerRecepteurs(forme: BufferGeometry, parVesicule: number, signaux: Signaux, presents: Reel, presence: Reglage, milieu: Milieu): Mesh {
   const molecules = placerMolecules(parVesicule);
   const lieu = instances<'vec3'>(RECEPTEURS.flatMap((v) => v.toArray()), 3);
   const tour = instances<'vec4'>(DEBOUT.flatMap((v) => redresser(v).toArray()), 4);
@@ -108,20 +111,22 @@ function creerRecepteurs(forme: BufferGeometry, parVesicule: number, signaux: Si
     const depuis = a.sub(ARRIVEE + OUVERTURE * 0.45 + TRAVERSEE * 0.8).sub([retards.x, retards.y, retards.z][i] ?? retards.x);
     return max(total, smoothstep(0, 0.3, depuis).mul(smoothstep(1.1, 2.4, depuis).oneMinus()));
   }, float(0)));
+  const rang = instances<'float'>(RANGS, 1);
+  const present = smoothstep(rang.sub(1), rang, presents); // il grandit quand la synapse devient assez forte pour lui
   const corps = vec3(positionLocal.x.mul(ouvert.mul(0.24).add(1)), positionLocal.y, positionLocal.z.mul(ouvert.mul(0.24).add(1)));
   const matiere = new MeshBasicNodeMaterial({ fog: false });
-  matiere.positionNode = tourner(corps, tour).mul(smoothstep(-DEVANT * 0.5, 0, derriereLaCoupe(lieu, milieu))).add(lieu);
+  matiere.positionNode = tourner(corps, tour).mul(present).mul(smoothstep(-DEVANT * 0.5, 0, derriereLaCoupe(lieu, milieu))).add(lieu);
   matiere.colorNode = eclairer(COULEUR_RECEPTEUR, varying(transformNormalToView(tourner(normalLocal, tour))).normalize(), COULEUR_ONDE.mul(ouvert).mul(0.5), presence, milieu);
   matiere.maskNode = milieu.cote;
   return copier(forme, matiere, RECEPTEURS.length);
 }
 
-export function creerActeurs(contexte: Contexte, vesicule: Mesh, recepteur: Mesh, signaux: Signaux, presences: Presences, milieu: Milieu): Acteurs {
+export function creerActeurs(contexte: Contexte, vesicule: Mesh, recepteur: Mesh, signaux: Signaux, presents: Reel, presences: Presences, milieu: Milieu): Acteurs {
   const nombres = NOMBRES[contexte.niveau];
   const mailles = [
     creerVesicules(enMicrons(vesicule), nombres.vesicules, contexte, signaux, presences.vesicules, milieu),
     creerMolecules(nombres.molecules, contexte, signaux, presences.fente, milieu),
-    creerRecepteurs(enMicrons(recepteur), nombres.molecules, signaux, presences.recepteurs, milieu),
+    creerRecepteurs(enMicrons(recepteur), nombres.molecules, signaux, presents, presences.recepteurs, milieu),
   ];
   return {
     mailles,

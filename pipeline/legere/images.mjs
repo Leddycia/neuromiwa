@@ -20,6 +20,8 @@ const SCENES = {
 // Les mêmes instants que les images fixes du mouvement réduit (packages/scenes/src/entree/trajet.ts), plus un pour le liquide.
 const COUCHES = { peau: 7.9, os: 11, 'dure-mere': 13.6, liquide: 16, cortex: 20.9 };
 const TRANSMISSION = 63.5; // la scène de la synapse en lance une seule, toutes les 7 s : celle-ci part à cet instant (packages/scenes/src/synapse/rythme.ts)
+const REPOS = -0.3; // juste avant ce départ, la précédente est finie : la synapse est au repos
+const FORCES = { faible: '-faible', moyenne: '', forte: '-forte' }; // les réglages du visiteur (packages/scenes/src/synapse/force.ts) ; celui de départ garde le nom simple
 const ETIQUETTES = { mesure: 'Mesure', reconstruit: 'Reconstruit', schematique: 'Schematique' };
 
 const lireListe = async (scene) => JSON.parse(await readFile(path.join(RACINE, `packages/scenes/src/${scene}/pieces.json`), 'utf8'));
@@ -81,20 +83,24 @@ async function photographierCouches(navigateur, format) {
 }
 
 // La transmission, vue de face comme l'image générale de la synapse : les images se succèdent sans que rien d'autre ne bouge.
+// Une série par force. Au repos, le réglage de départ n'a pas besoin d'image : l'image générale le montre.
 async function photographierTransmission(navigateur, format) {
   const page = await ouvrir(navigateur, format, { entreeVue: true });
   await page.goto(adresse('synapse', format.finesse));
   await page.locator('.visite[data-phase="prete"]').waitFor({ timeout: 40_000 });
   const images = [];
-  for (const { id, age } of JSON.parse(await readFile(path.join(RACINE, 'packages/scenes/src/synapse/etapes.json'), 'utf8'))) {
-    const donnees = await page.evaluate(([s, q]) => {
+  const etapes = JSON.parse(await readFile(path.join(RACINE, 'packages/scenes/src/synapse/etapes.json'), 'utf8'));
+  const vues = Object.entries(FORCES).flatMap(([force, suite]) => [...(suite ? [{ id: 'repos', age: REPOS }] : []), ...etapes].map(({ id, age }) => ({ force, etape: id, nom: `transmission-${id}${suite}${format.suffixe}`, age })));
+  for (const { force, etape, nom, age } of vues) {
+    const donnees = await page.evaluate(([s, q, f]) => {
       const { neuromiwa } = window;
+      neuromiwa.regler(f);
       neuromiwa.regarder('depart');
-      neuromiwa.figer(60); // le trajet vers la vue de départ est fini
+      neuromiwa.figer(60); // le trajet vers la vue de départ est fini, et la force est atteinte
       neuromiwa.figer(s);
       return neuromiwa.toile.toDataURL('image/webp', q);
-    }, [TRANSMISSION + age, SCENES.synapse.qualite]);
-    images.push({ id: `legere-transmission-${id}${format.suffixe}`, nom: `transmission-${id}${format.suffixe}.webp`, contenu: contenuDe(donnees), scene: 'synapse', sujet: `transmission, étape « ${id} »`, etiquette: ETIQUETTES.schematique });
+    }, [TRANSMISSION + age, SCENES.synapse.qualite, force]);
+    images.push({ id: `legere-${nom}`, nom: `${nom}.webp`, contenu: contenuDe(donnees), scene: 'synapse', sujet: `transmission, étape « ${etape} », synapse ${force}`, etiquette: ETIQUETTES.schematique });
   }
   await page.close();
   return images;

@@ -527,8 +527,8 @@
       "id": "affiche-synapse",
       "fichier": "assets/affiches/synapse/affiche.webp",
       "derive_de": "synapse-fin",
-      "octets": 31756,
-      "sha256": "1eec4a99e04da9318f9e45d9395b81a78b38d2570376258bcd188f4b140778fa",
+      "octets": 31580,
+      "sha256": "b84a5aa112819cabd5e2f93d401e79941ed423506d8b535d725055ebb1bd6ea4",
       "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -540,8 +540,8 @@
       "id": "affiche-synapse-machine",
       "fichier": "assets/affiches/synapse/machine.webp",
       "derive_de": "synapse-fin",
-      "octets": 20872,
-      "sha256": "442ffc127d6314b67f6a597e3020bea42567556aabdb5a2e31b7faca8afba0c0",
+      "octets": 20922,
+      "sha256": "78835f20b424eea35680401afbc42c85a702211c390f4fd135d81b61047a7b4c",
       "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -553,8 +553,8 @@
       "id": "affiche-synapse-etroite",
       "fichier": "assets/affiches/synapse/affiche-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 30070,
-      "sha256": "fd8ead67c1589bc266d66ea0e7ee97e5924878586979d26424bb82117a0d0598",
+      "octets": 29908,
+      "sha256": "8243e0f6714444860542b393a687f13e1199796d94cf9daaa614e7ed80fc1871",
       "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -566,8 +566,8 @@
       "id": "affiche-synapse-machine-etroite",
       "fichier": "assets/affiches/synapse/machine-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 15850,
-      "sha256": "bb8d53674359bc6dc6081a59bb4c3679a04c8896e94c1c689af48ffd597a9221",
+      "octets": 16006,
+      "sha256": "d97d2f8fa238222fcba45e8731de7b28e1b13e078d0bed935f9eabd00de2c165",
       "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -943,8 +943,8 @@
       "id": "legere-synapse-bouton",
       "fichier": "assets/legere/synapse-bouton.webp",
       "derive_de": "synapse-fin",
-      "octets": 31330,
-      "sha256": "4a8b45c34fb87e200eda6291e73f67022f768245519aba2e1f24f051d107c415",
+      "octets": 31322,
+      "sha256": "981d9ff614ea1597d05f348121b07c13085ed567943a07989e53fa44c675c595",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Reconstruit",
       "modifications": [
@@ -956,8 +956,8 @@
       "id": "legere-synapse-vesicules",
       "fichier": "assets/legere/synapse-vesicules.webp",
       "derive_de": "synapse-fin",
-      "octets": 29138,
-      "sha256": "d869f1cc38376f07db24998fc06c5b58ec32ae2a7a4647b94496cb12fe20a981",
+      "octets": 29004,
+      "sha256": "90c754ca222c1a6bc7ada48732d21ca37966ddb493c5a4d1eea59df85bfcd07d",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -969,8 +969,8 @@
       "id": "legere-synapse-fente",
       "fichier": "assets/legere/synapse-fente.webp",
       "derive_de": "synapse-fin",
-      "octets": 19118,
-      "sha256": "048d49c90aae8be26cce583770c2f7debb1e59a19f9f7fe5b8145268814920c7",
+      "octets": 18804,
+      "sha256": "c79ea52cab5470d4d35bdd8de6830ba493c81f09b519073d060e2a48fc8e2380",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Reconstruit",
       "modifications": [
@@ -982,8 +982,8 @@
       "id": "legere-synapse-recepteurs",
       "fichier": "assets/legere/synapse-recepteurs.webp",
       "derive_de": "synapse-fin",
-      "octets": 18862,
-      "sha256": "c7580cd374b57b813e74a7723118cba940932abbe2970894f857c6174c74f3b6",
+      "octets": 18476,
+      "sha256": "88eae8acaf56bc498d4b2ecebaa43ab14dca06cac8c67b3a2bdb7f7cb118d3d7",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -995,8 +995,8 @@
       "id": "legere-synapse-epine",
       "fichier": "assets/legere/synapse-epine.webp",
       "derive_de": "synapse-fin",
-      "octets": 32768,
-      "sha256": "19ef6f78a14462199579a29677c8fd67a74249a86aa8bf973ff7db293f6a2b6c",
+      "octets": 32680,
+      "sha256": "16a688f742c8e5b87a45de484900c9852bc2f422f554d9d89d0709c25df1f750",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Reconstruit",
       "modifications": [
@@ -1070,15 +1070,106 @@
       "statut": "affichée dans la version sans 3D"
     },
     {
-      "id": "legere-transmission-depart",
-      "fichier": "assets/legere/transmission-depart.webp",
+      "id": "legere-transmission-repos-faible",
+      "fichier": "assets/legere/transmission-repos-faible.webp",
       "derive_de": "synapse-fin",
-      "octets": 32964,
-      "sha256": "75f60f1eed9a725e707aa4711209b566771cf625b9b6861e1d1f196aa0306312",
+      "octets": 32332,
+      "sha256": "dced6385385e4895911923df8c11b375e94190837942f5e48b5397767dd9e4d5",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « depart », image fixe sans interface"
+        "transmission, étape « repos », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-depart-faible",
+      "fichier": "assets/legere/transmission-depart-faible.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32802,
+      "sha256": "052ba160369d52435416e8836de12039b7ea2cda2abf4ddce1ae4e0d31012975",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « depart », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-arrivee-faible",
+      "fichier": "assets/legere/transmission-arrivee-faible.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32678,
+      "sha256": "0cc825d5dc8717374e3199aacdcf42e763a59f5024de4970f1835d0beb869e81",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « arrivee », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-ouverture-faible",
+      "fichier": "assets/legere/transmission-ouverture-faible.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32436,
+      "sha256": "358edd499c8ac00da2ff7c6b17754ae6ef5cf4a0ed35b777b885adfe3173023a",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « ouverture », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-traversee-faible",
+      "fichier": "assets/legere/transmission-traversee-faible.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32298,
+      "sha256": "1b16e98e3899d2c806b2a0ed9a5998f9a7b4061bf8e3ff7b534a2bb3d1f6d94a",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « traversee », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-reponse-faible",
+      "fichier": "assets/legere/transmission-reponse-faible.webp",
+      "derive_de": "synapse-fin",
+      "octets": 31880,
+      "sha256": "5b9257fd7cb6dd1034185b60b793111b2460028578212beb916b01fde27e8ba3",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « reponse », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-retrait-faible",
+      "fichier": "assets/legere/transmission-retrait-faible.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32242,
+      "sha256": "5c7bd4f13518655af4d2cd37f98532974ea5dd1fefcdc5d3d0bcb517b0883dfd",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « retrait », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-depart",
+      "fichier": "assets/legere/transmission-depart.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32922,
+      "sha256": "1d54e087423b8070a03832910b10cb0b957b15acc47f2f071123998130a653b2",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « depart », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1086,12 +1177,12 @@
       "id": "legere-transmission-arrivee",
       "fichier": "assets/legere/transmission-arrivee.webp",
       "derive_de": "synapse-fin",
-      "octets": 32812,
-      "sha256": "f6c750553ebe58f75a0ad074566835ce1eb1616300ca8af52283e07d605dd8fc",
+      "octets": 32696,
+      "sha256": "6bbb6fefd551664392f91bf76c4e8d5eb26c860eecd54e6b923c34ab4ec4f6d7",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « arrivee », image fixe sans interface"
+        "transmission, étape « arrivee », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1099,12 +1190,12 @@
       "id": "legere-transmission-ouverture",
       "fichier": "assets/legere/transmission-ouverture.webp",
       "derive_de": "synapse-fin",
-      "octets": 32600,
-      "sha256": "f24b0b8e60c5ee02f982f5c0a09b8026b96f271136aaf36f70cff3e61d3b413b",
+      "octets": 32446,
+      "sha256": "dd1b70c74b7e827a334aa769e37dde9bf67a460d685f3fc77db862237d6855a1",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « ouverture », image fixe sans interface"
+        "transmission, étape « ouverture », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1112,12 +1203,12 @@
       "id": "legere-transmission-traversee",
       "fichier": "assets/legere/transmission-traversee.webp",
       "derive_de": "synapse-fin",
-      "octets": 32310,
-      "sha256": "deebfe6daed3decf74a898be0e0cfd06806a68e9f2c370e86823e0d85ef9f1c5",
+      "octets": 32070,
+      "sha256": "d21f1cb6c6a9802783a0a5c8bce56343cf443abb1eff9deeaf527422b37c0628",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « traversee », image fixe sans interface"
+        "transmission, étape « traversee », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1125,12 +1216,12 @@
       "id": "legere-transmission-reponse",
       "fichier": "assets/legere/transmission-reponse.webp",
       "derive_de": "synapse-fin",
-      "octets": 31560,
-      "sha256": "d7d08b3f2c26d97498c43aa426ea0007e6a86379e9397041f945bbf49220fa09",
+      "octets": 31522,
+      "sha256": "efa516a3a883c1755ec68316eaaea7fae6e051d2c2b8bde7796c1cb780b0b81c",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « reponse », image fixe sans interface"
+        "transmission, étape « reponse », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1138,12 +1229,103 @@
       "id": "legere-transmission-retrait",
       "fichier": "assets/legere/transmission-retrait.webp",
       "derive_de": "synapse-fin",
-      "octets": 32092,
-      "sha256": "8bdf84c226ad62e5d6032018a23902e6b5f04592b73755debf2dbae1e46e2d08",
+      "octets": 32148,
+      "sha256": "adff9839e9063d2ea3479c7ab1d80d1858a18dd2bc342038f32df9a9437c2af8",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « retrait », image fixe sans interface"
+        "transmission, étape « retrait », synapse moyenne, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-repos-forte",
+      "fichier": "assets/legere/transmission-repos-forte.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32428,
+      "sha256": "4b20fd060180a5f3b109d42db00e6211c0c4ebd345ac3465ec6ef9f980c27e3a",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « repos », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-depart-forte",
+      "fichier": "assets/legere/transmission-depart-forte.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32924,
+      "sha256": "6935cb02b4b375251c30632ea64f12b491547a7261ac41c99ea43a9bb651067c",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « depart », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-arrivee-forte",
+      "fichier": "assets/legere/transmission-arrivee-forte.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32874,
+      "sha256": "52b17e68046fb2dff58e5745606ea7f0ce354ae03f6a9a534d4bdd696b07a1fe",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « arrivee », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-ouverture-forte",
+      "fichier": "assets/legere/transmission-ouverture-forte.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32598,
+      "sha256": "14ec458fac02379a21b06d5d586b1acfd7f767632833506b9bd2c2920413289d",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « ouverture », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-traversee-forte",
+      "fichier": "assets/legere/transmission-traversee-forte.webp",
+      "derive_de": "synapse-fin",
+      "octets": 32132,
+      "sha256": "9a5f53cc4711ca9edf9080649db161d3ac5fa9a5a38258df1e70f525a2773492",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « traversee », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-reponse-forte",
+      "fichier": "assets/legere/transmission-reponse-forte.webp",
+      "derive_de": "synapse-fin",
+      "octets": 31200,
+      "sha256": "bcbfb5db9711474efab8efa77f0c2f1d7f4498719fe86914f0df2e3297e88e13",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « reponse », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-retrait-forte",
+      "fichier": "assets/legere/transmission-retrait-forte.webp",
+      "derive_de": "synapse-fin",
+      "octets": 31870,
+      "sha256": "9278290563664cb4b550b1fbdc7acb8f109a2d14e90186d3e31c6c400be3c3a8",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « retrait », synapse forte, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1515,8 +1697,8 @@
       "id": "legere-synapse-bouton-etroite",
       "fichier": "assets/legere/synapse-bouton-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 20798,
-      "sha256": "ca1204515db0b6b4048ee6bf6d578d14dbaf942c6de9075cf764aa91302d5346",
+      "octets": 20790,
+      "sha256": "815b9dbbb516ade78177eb88db14abec0b0439147baccae501b71d99cbd532be",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Reconstruit",
       "modifications": [
@@ -1528,8 +1710,8 @@
       "id": "legere-synapse-vesicules-etroite",
       "fichier": "assets/legere/synapse-vesicules-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 17432,
-      "sha256": "a4e436019492427e1adf322f87d77ea6d13c711a89d04178dbae3b00b328f0d3",
+      "octets": 17356,
+      "sha256": "fc352cfeec436b38920f5b883c65c362e899deb0fd0583bc5c0b17e0a851a018",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -1541,8 +1723,8 @@
       "id": "legere-synapse-fente-etroite",
       "fichier": "assets/legere/synapse-fente-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 11540,
-      "sha256": "8a005966b7db623ce98adb1908299920134e4a08543ab86c02b02f11a1191f1f",
+      "octets": 11388,
+      "sha256": "273792b2717b5ca971f3f08113c8ea4aa9f9299ba995e6a3151a5e584aa44f25",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Reconstruit",
       "modifications": [
@@ -1554,8 +1736,8 @@
       "id": "legere-synapse-recepteurs-etroite",
       "fichier": "assets/legere/synapse-recepteurs-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 13924,
-      "sha256": "66e39919972f9bff954ed1c23e0109a787d77f50a31ee0beb41c3aa070b294f1",
+      "octets": 13702,
+      "sha256": "460e34e6bed1b73c311ec614ac25ac3d9867c5da4b786fb2b7718151927db5e2",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
@@ -1567,8 +1749,8 @@
       "id": "legere-synapse-epine-etroite",
       "fichier": "assets/legere/synapse-epine-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 22442,
-      "sha256": "733abafad7a76db493acd6166e7623a1fd496d56c23108c84fb3f95cb4f6173c",
+      "octets": 22396,
+      "sha256": "57244e4c7a07f8389ae21cd4472c66963aae25edfb8d032b390b5d4683390b77",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Reconstruit",
       "modifications": [
@@ -1642,15 +1824,106 @@
       "statut": "affichée dans la version sans 3D"
     },
     {
-      "id": "legere-transmission-depart-etroite",
-      "fichier": "assets/legere/transmission-depart-etroite.webp",
+      "id": "legere-transmission-repos-faible-etroite",
+      "fichier": "assets/legere/transmission-repos-faible-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 22090,
-      "sha256": "1f7081eefa4f236942a180ec0d94316074fdb210dfbf33ab20b355fd8e319bdf",
+      "octets": 21702,
+      "sha256": "a9f27237bba24287a979298ed8e27e22b1a00c4d644e88acb6b3c6d645f4ba54",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « depart », image fixe sans interface"
+        "transmission, étape « repos », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-depart-faible-etroite",
+      "fichier": "assets/legere/transmission-depart-faible-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 22070,
+      "sha256": "80dab01766e0edaef1222e9d990476c02127ef0ef4cec397a7f74208c563d25d",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « depart », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-arrivee-faible-etroite",
+      "fichier": "assets/legere/transmission-arrivee-faible-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21896,
+      "sha256": "86344a806600293960d255cc2ce2f3fcca9448c618a3888e9fae526470cb7d8e",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « arrivee », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-ouverture-faible-etroite",
+      "fichier": "assets/legere/transmission-ouverture-faible-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21874,
+      "sha256": "925cd197ccf0f08628ccc854af7800f0d83764484ec062c88263c74ba499a7f3",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « ouverture », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-traversee-faible-etroite",
+      "fichier": "assets/legere/transmission-traversee-faible-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21736,
+      "sha256": "056b908016ae2abd8addb7125fe7ce2883d4bb932a9c2adc68ce974c4357f7b0",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « traversee », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-reponse-faible-etroite",
+      "fichier": "assets/legere/transmission-reponse-faible-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21480,
+      "sha256": "6345b914ff419d962b3f19cfb347c3de07bac6f93a2b4aecc85c53ff6025e472",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « reponse », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-retrait-faible-etroite",
+      "fichier": "assets/legere/transmission-retrait-faible-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21588,
+      "sha256": "6ecc96daf84808603837dbb6d379cf73ef402560daae77bea6828e42294aef2f",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « retrait », synapse faible, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-depart-etroite",
+      "fichier": "assets/legere/transmission-depart-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 22210,
+      "sha256": "86703b4cca223021009b2baf1b46f731be4fe65e93685c823c462ff2040c9a50",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « depart », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1658,12 +1931,12 @@
       "id": "legere-transmission-arrivee-etroite",
       "fichier": "assets/legere/transmission-arrivee-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 22056,
-      "sha256": "81db0f8cbbe2ca2f965a3359e1630b5658bb61212fe9481abb6331fd59b04839",
+      "octets": 22092,
+      "sha256": "9919526274a9613b17f2e06cdb80e0f9e9e963cc9ab826b614a7c4d9679f8317",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « arrivee », image fixe sans interface"
+        "transmission, étape « arrivee », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1671,12 +1944,12 @@
       "id": "legere-transmission-ouverture-etroite",
       "fichier": "assets/legere/transmission-ouverture-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 21924,
-      "sha256": "954d1f3603ff92d74be054e20dbc43048145d65c8aeea7340c05fb3028fdd821",
+      "octets": 21892,
+      "sha256": "971b5766365c10be7b517387399005fc269c4cc0b323dca990620579bf649742",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « ouverture », image fixe sans interface"
+        "transmission, étape « ouverture », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1684,12 +1957,12 @@
       "id": "legere-transmission-traversee-etroite",
       "fichier": "assets/legere/transmission-traversee-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 21786,
-      "sha256": "3100307040591e7065afd01bbd19037d17d3bf808bc163cea5057d9bce0ff82b",
+      "octets": 21666,
+      "sha256": "83916197cf74feb282612b575b3a3b9f427edde239f6c8cf23410b46fd627d20",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « traversee », image fixe sans interface"
+        "transmission, étape « traversee », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1697,12 +1970,12 @@
       "id": "legere-transmission-reponse-etroite",
       "fichier": "assets/legere/transmission-reponse-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 21534,
-      "sha256": "7525f6e87cdb24a523fafc94395521a923e76953635190a364db067736e2b01c",
+      "octets": 21504,
+      "sha256": "3b828d1f0faac13e8adb3d8b0ebca788556d5a411b3b104abda5563d16bcbbb0",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « reponse », image fixe sans interface"
+        "transmission, étape « reponse », synapse moyenne, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },
@@ -1710,12 +1983,103 @@
       "id": "legere-transmission-retrait-etroite",
       "fichier": "assets/legere/transmission-retrait-etroite.webp",
       "derive_de": "synapse-fin",
-      "octets": 21538,
-      "sha256": "7206a8ac9dca8372d61f8796f3a78d017e6369498d951f15e14aa8b977003360",
+      "octets": 21454,
+      "sha256": "445d19f729f546741bbdd2b0032cffb5f3d0557e486cc2d3a862b2d78fb2f4c8",
       "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
       "etiquette_fidelite": "Schematique",
       "modifications": [
-        "transmission, étape « retrait », image fixe sans interface"
+        "transmission, étape « retrait », synapse moyenne, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-repos-forte-etroite",
+      "fichier": "assets/legere/transmission-repos-forte-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21950,
+      "sha256": "04fbc591c41c17b62d69bc181bfe00906f2245beac1928cced9b166b3b403987",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « repos », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-depart-forte-etroite",
+      "fichier": "assets/legere/transmission-depart-forte-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 22108,
+      "sha256": "46ef6275ce63ef73ab23f0e2c38d3a2a96013124c685ac70a28d4e5ef9e09a0a",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « depart », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-arrivee-forte-etroite",
+      "fichier": "assets/legere/transmission-arrivee-forte-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 22186,
+      "sha256": "27cd71883d5a2be189d5bff2a3a53985069f5249fb232acc4f21e3398c755e28",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « arrivee », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-ouverture-forte-etroite",
+      "fichier": "assets/legere/transmission-ouverture-forte-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21994,
+      "sha256": "2d7417f069b1989b9b8ca0f2a53e3667aab3caffc914a56ace7c456d7480bc8b",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « ouverture », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-traversee-forte-etroite",
+      "fichier": "assets/legere/transmission-traversee-forte-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21764,
+      "sha256": "53b6332818f2211c24ecd02a5365b665d6d818298b89bec42c7517109664eca7",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « traversee », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-reponse-forte-etroite",
+      "fichier": "assets/legere/transmission-reponse-forte-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21638,
+      "sha256": "78dbf158caaae7678de9df43d5b998bf9b91045fe21a0169d449778ff0881659",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « reponse », synapse forte, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-transmission-retrait-forte-etroite",
+      "fichier": "assets/legere/transmission-retrait-forte-etroite.webp",
+      "derive_de": "synapse-fin",
+      "octets": 21348,
+      "sha256": "c52a4400183de44a10efb7b3d3310b75c691b593f1c2bb52a78235979180f8c7",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transmission, étape « retrait », synapse forte, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     }

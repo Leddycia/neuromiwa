@@ -1,5 +1,6 @@
 export { Carte } from './Carte';
 export { Choix } from './Choix';
+export { Crans } from './Crans';
 export { Liste } from './Liste';
 export type { Element } from './Liste';
 export { MenuLangues } from './MenuLangues';

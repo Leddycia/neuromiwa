@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { Moteur } from '@neuromiwa/engine';
 import { attendre3D, ouvrir, ouvrirCarte, versEchelle, visite } from './outils';
 
@@ -73,6 +73,37 @@ for (const mouvement of ['no-preference', 'reduce'] as const) {
   });
 }
 
+test('la force de la synapse se règle sur la ligne du geste, s’explique, et règle aussi le poids', async ({ page }) => {
+  const erreurs = await ouvrir(page, '/fr/synapse/');
+  await attendre3D(page);
+  const [reglage, explication] = [page.getByRole('group', { name: /^Force de la synapse/ }), page.locator('.explication')];
+  const [faible, moyenne, forte] = ['Faible', 'Moyenne', 'Forte'].map((name) => reglage.getByRole('radio', { name })) as [Locator, Locator, Locator];
+  await expect(moyenne).toBeChecked();
+  const haut = async (l: Locator): Promise<number> => (await l.boundingBox())?.y ?? NaN;
+  expect(await haut(reglage), 'une ligne de plus ferait monter l’explication sur la fente').toBeCloseTo(await haut(page.getByRole('button', { name: 'Envoyer une impulsion' })), 0);
+  await reglage.locator('label').last().click(); // on touche le carré, comme un visiteur
+  await expect(forte).toBeChecked();
+  await expect(explication).toContainText('davantage de récepteurs');
+  expect(await haut(explication), 'le texte ne couvre pas la fente').toBeGreaterThan(await hauteurDeLaFente(page) + 20);
+  await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+  await expect(explication).toContainText('suit l’axone du premier neurone', { timeout: 10_000 }); // le dernier geste a la parole
+  await page.getByRole('button', { name: 'Comparer à l’IA' }).click();
+  await expect(page.getByRole('group', { name: 'Force de la synapse. Poids : 0,8' })).toBeVisible();
+  await forte.focus();
+  await page.keyboard.press('ArrowRight'); // au clavier, on revient au premier
+  await expect(faible).toBeChecked();
+  await expect(page.getByText('Poids : 0,2').last()).toBeVisible();
+  await page.locator('.versMachine').click(); // referme le miroir
+  await versEchelle(page, 'neurone');
+  await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
+  await expect(reglage).toHaveCount(0);
+  await versEchelle(page, 'synapse');
+  await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 20_000 });
+  await expect(faible).toBeChecked(); // elle est gardée d'une échelle à l'autre
+  await expect(explication).toBeEmpty();
+  expect(erreurs).toEqual([]);
+});
+
 test('chaque partie se touche ou s’ouvre par son adresse, et dit si elle est relevée ou dessinée', async ({ page }) => {
   await ouvrir(page, '/fr/synapse/bouton/');
   await ouvrirCarte(page, 'bouton');
@@ -137,4 +168,18 @@ test('quand l’écran tourne, la synapse garde la même place à l’image', as
   await expect.poll(eloignement).toBeCloseTo(1, 1);
   await page.setViewportSize({ width: 830, height: 390 });
   await expect.poll(eloignement).toBeCloseTo(1, 1);
+});
+
+test('téléphone couché : les boutons laissent voir la fente, et rien ne passe sous la barre des trois vues', async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 360 });
+  await ouvrir(page, '/fr/synapse/');
+  await attendre3D(page);
+  const cadre = async (l: Locator): Promise<{ x: number; y: number; width: number; height: number }> => { const c = await l.boundingBox(); if (!c) throw new Error('Élément absent'); return c; };
+  const geste = await cadre(page.getByRole('button', { name: 'Envoyer une impulsion' }));
+  expect(await hauteurDeLaFente(page)).toBeLessThan(geste.y);
+  expect((await cadre(page.getByRole('group', { name: /^Force de la synapse/ }))).y).toBeCloseTo(geste.y, 0);
+  const [barre, chemin, outils, titre] = [await cadre(page.locator('.echelles')), await cadre(page.locator('.fil')), await cadre(page.locator('.outils')), await cadre(page.getByRole('heading', { level: 1 }))];
+  expect(chemin.x + chemin.width).toBeLessThanOrEqual(barre.x);
+  expect(barre.x + barre.width).toBeLessThanOrEqual(outils.x);
+  expect(titre.y >= barre.y + barre.height || titre.x + titre.width <= barre.x).toBe(true);
 });

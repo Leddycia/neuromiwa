@@ -29,6 +29,16 @@ export const fr = {
     arrivee: 'L’impulsion électrique suit l’axone du premier neurone jusqu’à la synapse, puis s’arrête : elle ne saute pas d’un neurone à l’autre. Des molécules prennent le relais.',
     liberation: 'Quelques petites bulles, les vésicules, s’ouvrent et libèrent des molécules. Celles‑ci font naître dans l’autre neurone un petit signal électrique, bien plus faible que l’impulsion. En réalité, il arrive qu’aucune bulle ne s’ouvre.',
   } as Readonly<Record<string, string>>,
+  // Le réglage de la synapse. « poids » : ce que le même geste change du côté de l’IA.
+  force: {
+    titre: 'Force de la synapse', court: 'Force', poids: 'Poids : {v}',
+    noms: { faible: 'Faible', moyenne: 'Moyenne', forte: 'Forte' },
+    textes: {
+      faible: 'Synapse faible : l’épine porte peu de récepteurs. La même impulsion y fait naître un signal plus faible. Dans le cerveau, l’activité peut aussi affaiblir une synapse.',
+      moyenne: 'Synapse moyenne : c’est le réglage de départ. Le nombre de récepteurs est choisi pour l’image ; il n’a pas été mesuré sur cette synapse.',
+      forte: 'Synapse forte : l’épine porte davantage de récepteurs. La même impulsion y fait naître un signal plus fort. Dans le cerveau, l’activité peut renforcer une synapse.',
+    },
+  },
   traversee: { titre: 'Introduction', avertissement: 'Vous allez traverser la tête, de la peau jusqu’au cerveau.', entrer: 'Entrer', passer: 'Passer l’introduction', revoir: 'Revoir l’introduction', schematique: 'Dessin schématique', mesure: 'Forme réelle, tirée d’une IRM', source: 'Source', charge: 'Chargement du cerveau…', suivante: 'Couche suivante', visiter: 'Explorer le cerveau' },
   vues: { titre: 'Angle de vue', droite: 'Côté droit', gauche: 'Côté gauche', avant: 'De face', dessus: 'De dessus', dessous: 'De dessous' },
   // Sans 3D : la courbe du neurone et l’image de la structure choisie.

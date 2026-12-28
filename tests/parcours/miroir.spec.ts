@@ -99,7 +99,7 @@ test('changer de langue garde le miroir ouvert, et sans 3D les comparaisons rest
 });
 
 for (const chemin of ['/fr/cerveau/#miroir', '/ht/cerveau/#miroir', '/en/neurone/#miroir', '/fr/synapse/#miroir']) {
-  test(`« Autre comparaison » ne bouge pas d’une comparaison à l’autre, et chacune cite ses sources (${chemin})`, async ({ page }) => {
+  test(`« Voir une autre » ne bouge pas d’une comparaison à l’autre, et chacune cite ses sources (${chemin})`, async ({ page }) => {
     await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', JSON.stringify({ image: 'texte', entreeVue: true })); });
     await ouvrir(page, chemin);
     await ouvrirCarte(page);
