@@ -105,6 +105,7 @@ test('le miroir compare le canal à un transistor', async ({ page }) => {
   await ouvrirCarte(page, 'transistor', 'machine');
   await expect(page.locator('.comparaison')).toContainText('Transistor');
   await expect(page.locator('.comparaison')).toContainText('Ressemblance partielle');
+  await expect(page.locator('.comparaison .suivante'), 'une seule comparaison ici : aucun bouton pour en voir une autre').toHaveCount(0);
 });
 
 test('sans 3D, l’ouverture des canaux se voit en images, et chaque partie a la sienne', async ({ page }, info) => {

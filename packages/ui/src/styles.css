@@ -45,7 +45,8 @@ button:hover, .bouton:hover { border-color: var(--trait-vif); }
 /* En haut de la carte, et toujours visible : le bouton reste sous le doigt d'une comparaison à l'autre. */
 .comparaison-barre { order: -1; position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; margin: 0 -16px 10px; padding: 8px 6px 8px 16px; border-bottom: 1px solid var(--trait); background: var(--plein); }
 .comparaison-barre .suivante { flex: 1; padding: 0 10px; }
-.comparaison-barre .carte-fermer { position: static; flex: none; }
+.comparaison-barre .carte-fermer { position: static; flex: none; margin-left: auto; }
+.carte.comparaison:not(:has(.comparaison-barre)) { padding-top: 16px; } /* une seule comparaison, sans bouton : le titre garde sa marge */
 @media (max-width: 640px) { .comparaison p b { display: inline; } .carte.comparaison { height: 42dvh; max-height: none; } } /* une hauteur fixe : sur téléphone, la carte est posée en bas */
 
 .miroir { --haut: 46%; position: absolute; inset: 0; z-index: 1; overflow: clip; pointer-events: none; } /* « clip » : ne défile jamais, même quand le clavier vise un bouton du bord */

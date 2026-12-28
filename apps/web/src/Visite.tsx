@@ -299,8 +299,8 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
             points={[{ titre: textes.miroir.rapproche, texte: comparaison.rapproche }, { titre: textes.miroir.casse, texte: comparaison.casse }]}
             titreSources={textes.carte.sources} sources={comparaison.sources}
             note={textes.miroir.illustration}
-            suivante={textes.miroir.suivante.replace('{n}', String(rang % comparaisons.length + 1)).replace('{total}', String(comparaisons.length))} fermer={textes.boutons.fermerCarte}
-            surSuivante={() => { setRang(rang + 1); }} surFermer={parIcone ? fermerCarte : undefined} />
+            suivante={comparaisons.length > 1 ? { texte: textes.miroir.suivante.replace('{n}', String(rang % comparaisons.length + 1)).replace('{total}', String(comparaisons.length)), avancer: () => { setRang(rang + 1); } } : undefined}
+            fermer={textes.boutons.fermerCarte} surFermer={parIcone ? fermerCarte : undefined} />
         ) : null}
         </>}
       </main>
