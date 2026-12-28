@@ -14,7 +14,7 @@ export interface ProprietesComparaison {
   readonly suivante: string;
   readonly fermer: string;
   readonly surSuivante: () => void;
-  readonly surFermer: () => void;
+  readonly surFermer?: (() => void) | undefined; // absent : le bouton du miroir la referme, une seconde croix ferait double emploi
 }
 
 // La petite carte du Miroir : deux noms, un verdict, ce qui rapproche et ce qui sépare.
@@ -32,7 +32,7 @@ export function Comparaison({ id, cerveau, machine, verdict, points, titreSource
       {/* À l'écran, cette barre est en haut de la carte et y reste : le bouton ne bouge pas, quelle que soit la longueur du texte. */}
       <div className="comparaison-barre">
         <button type="button" className="suivante" onClick={surSuivante}>{suivante}</button>
-        <button type="button" className="carte-fermer" aria-label={fermer} onClick={surFermer}>×</button>
+        {surFermer ? <button type="button" className="carte-fermer" aria-label={fermer} onClick={surFermer}>×</button> : null}
       </div>
       <p className="verdict">{verdict}</p>
       {points.map((p) => <p key={p.titre}><b>{p.titre}</b> {p.texte}</p>)}

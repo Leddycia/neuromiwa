@@ -76,7 +76,7 @@ describe('scènes et textes', () => {
 });
 
 describe('préférences du visiteur', () => {
-  it.each([null, '', 'abc', 'null', '{"image":"pirate","mouvement":3}'])('%s revient au réglage de départ', (brut) => { expect(decoder(brut)).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false }); });
+  it.each([null, '', 'abc', 'null', '{"image":"pirate","mouvement":3}'])('%s revient au réglage de départ', (brut) => { expect(decoder(brut)).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false }); });
   it('garde l’inclinaison choisie', () => { expect(decoder('{"inclinaison":true}').inclinaison).toBe(true); });
-  it('garde un réglage valide', () => { expect(decoder('{"image":"legere","mouvement":"reduit"}')).toEqual({ image: 'legere', mouvement: 'reduit', inclinaison: false, entreeVue: false }); });
+  it('garde un réglage valide', () => { expect(decoder('{"image":"legere","mouvement":"reduit"}')).toEqual({ image: 'legere', mouvement: 'reduit', inclinaison: false, entreeVue: false, guideVu: false }); });
 });

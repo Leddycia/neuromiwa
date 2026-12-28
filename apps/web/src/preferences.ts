@@ -2,12 +2,13 @@
 // Réglages du visiteur, gardés dans son navigateur seulement.
 import { useSyncExternalStore } from 'react';
 import type { ChoixQualite } from '@neuromiwa/engine/qualite';
+import { CLE_LANGUE } from './detection';
 
 export type Mouvement = 'appareil' | 'reduit';
-export interface Preferences { readonly image: ChoixQualite; readonly mouvement: Mouvement; readonly inclinaison: boolean; readonly entreeVue: boolean }
+export interface Preferences { readonly image: ChoixQualite; readonly mouvement: Mouvement; readonly inclinaison: boolean; readonly entreeVue: boolean; readonly guideVu: boolean }
 
 const CLE = 'neuromiwa.preferences';
-const DEFAUT: Preferences = { image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false };
+const DEFAUT: Preferences = { image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false };
 const IMAGES: readonly string[] = ['auto', 'legere', 'fine', 'texte'];
 
 // Une valeur inconnue ou abîmée revient au réglage de départ.
@@ -20,6 +21,7 @@ export function decoder(brut: string | null): Preferences {
       mouvement: lu?.mouvement === 'reduit' ? 'reduit' : 'appareil',
       inclinaison: lu?.inclinaison === true,
       entreeVue: lu?.entreeVue === true,
+      guideVu: typeof lu?.guideVu === 'boolean' ? lu.guideVu : lu?.entreeVue === true, // qui connaissait déjà le site avant le guide n'est pas un nouveau venu
     };
   } catch { return DEFAUT; } // contenu illisible : le visiteur retrouve les réglages de départ
 }
@@ -38,6 +40,22 @@ export function changer(nouveau: Partial<Preferences>): void {
   try { localStorage.setItem(CLE, JSON.stringify(memoire)); } catch { /* idem : le choix vaut pour cette visite */ }
   abonnes.forEach((f) => { f(); });
 }
+// Tout ce que le site garde sur cet appareil : les réglages et la langue. Faux si le navigateur refuse.
+export function effacer(): boolean {
+  try { [CLE, CLE_LANGUE].forEach((cle) => { localStorage.removeItem(cle); }); } catch { return false; }
+  memoire = DEFAUT;
+  abonnes.forEach((f) => { f(); });
+  return true;
+}
+// Réglages changés ou effacés dans un autre onglet, ou page retrouvée par « Retour » : ce qui est gardé fait foi, pas l'ancienne mémoire.
+export function relire(): void {
+  memoire = null;
+  abonnes.forEach((f) => { f(); });
+}
+if (typeof window !== 'undefined') {
+  addEventListener('storage', relire);
+  addEventListener('pageshow', (e) => { if (e.persisted) relire(); });
+}
 const suivre = (f: () => void): (() => void) => { abonnes.add(f); return () => { abonnes.delete(f); }; };
 export const usePreferences = (): Preferences => useSyncExternalStore(suivre, lire, () => DEFAUT);
 
@@ -54,4 +72,5 @@ export function useCalme(): boolean {
 
 // L'inclinaison n'est proposée que sur un appareil tactile qui connaît ces mesures.
 const sansSuite = (): (() => void) => () => undefined;
+export const useTactile = (): boolean => useSyncExternalStore(sansSuite, () => matchMedia('(pointer: coarse)').matches, () => false);
 export const usePenchable = (): boolean => useSyncExternalStore(sansSuite, () => matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window, () => false);

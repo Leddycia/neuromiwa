@@ -1,15 +1,16 @@
 'use client';
 // L'entrée du site : le cerveau et la machine de part et d'autre du miroir. Sans script, l'image et le texte suffisent.
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import type { Comparaison } from '@neuromiwa/content';
+import type { Comparaison, Langue } from '@neuromiwa/content';
 import { Miroir } from '@neuromiwa/ui';
+import { adresse } from './adresses';
 import { ANCRE_MIROIR } from './ancre';
 import { usePreparation } from './avance';
 import { creerDessin, type Reseau } from './onde';
 import { useCalme } from './preferences';
 import type { Textes } from './textes';
 
-interface Proprietes { readonly textes: Textes; readonly comparaisons: readonly Comparaison[]; readonly visite: string }
+interface Proprietes { readonly langue: Langue; readonly textes: Textes; readonly comparaisons: readonly Comparaison[] }
 
 const DOSSIER = '/3d/miroir-v2'; // change avec chaque nouvelle version : ces fichiers restent un an chez les visiteurs
 const FINESSE_MAX = 1.5;
@@ -85,7 +86,7 @@ function useOnde(calme: boolean): { readonly toile: RefObject<HTMLCanvasElement 
   return { toile, suivre };
 }
 
-export function Entree({ textes, comparaisons, visite }: Proprietes): ReactNode {
+export function Entree({ langue, textes, comparaisons }: Proprietes): ReactNode {
   const calme = useCalme();
   const [rang, setRang] = useState(0);
   const { toile, suivre } = useOnde(calme);
@@ -108,8 +109,10 @@ export function Entree({ textes, comparaisons, visite }: Proprietes): ReactNode 
         <h1>{avant}<span className="machine">{accueil.titreMachine}</span>{apres}</h1>
         <p>{accueil.texte}</p>
         <div className="rang" onPointerEnter={preparer} onFocus={preparer}>
-          <a className="bouton principal" href={visite + ANCRE_MIROIR}>{accueil.traverser}</a>
-          <a className="bouton" href={visite}>{accueil.commencer}</a>
+          <a className="bouton principal" href={adresse(langue, 'cerveau') + ANCRE_MIROIR}>{accueil.traverser}</a>
+          <a className="bouton" href={adresse(langue, 'cerveau')}>{accueil.commencer}</a>
+          <a className="bouton" href={adresse(langue, 'neurone')}>{textes.passages['cerveau-neurone']}</a>
+          <a className="bouton" href={adresse(langue, 'synapse')}>{textes.passages['neurone-synapse']}</a>
         </div>
         <p className="limite">{miroir.illustration}</p>
       </main>

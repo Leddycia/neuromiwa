@@ -62,7 +62,7 @@ test('Réglages et liste : la croix reste à l’écran, et la gauche et la droi
   await page.getByRole('button', { name: 'Réglages' }).click();
   const fermer = page.getByRole('button', { name: 'Fermer', exact: true });
   await expect(fermer).toBeInViewport({ ratio: 1 });
-  await page.locator('.panneau-corps').evaluate((e) => { e.scrollTop = e.scrollHeight; });
+  await page.locator('.panneau[open] .panneau-corps').evaluate((e) => { e.scrollTop = e.scrollHeight; });
   await expect(fermer).toBeInViewport({ ratio: 1 });
   await fermer.click();
   await expect(page.getByRole('dialog')).toHaveCount(0);

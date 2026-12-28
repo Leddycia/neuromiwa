@@ -186,10 +186,10 @@ const cadencerEntree = async () => {
   });
 };
 
-// Passe d'une échelle à l'autre par le lien de la page, comme un visiteur, et relève chaque image du passage.
+// Passe d'une échelle à l'autre par la barre des trois vues, comme un visiteur, et relève chaque image du passage.
 async function suivre(onglet, chemin) {
   await onglet.evaluer((c) => {
-    const lien = document.querySelector(`.commandes a.bouton[href="${c}"]`);
+    const lien = document.querySelector(`.echelles a[href="${c}"]`);
     if (!lien) throw new Error(`Lien absent : ${c}`);
     lien.click();
   }, chemin);

@@ -8,7 +8,7 @@ const PUBLIC = path.resolve(import.meta.dirname, '../public');
 const site = process.argv[2] ?? 'http://localhost:4180';
 const ICONE_PX = 180;
 // Rien à toucher sur une image : seuls restent le logo, le titre et les deux faces.
-const EPURE = `.outils, .rang, .limite, main > p, .miroir input, .verdict-miroir, .miroir-nom { display: none !important; }
+const EPURE = `.outils, .bas, .rang, .limite, main > p, .miroir input, .verdict-miroir, .miroir-nom { display: none !important; }
   .accueil main { padding: 0 48px 44px !important; max-width: 60rem !important; } .accueil main h1 { margin: 0 !important; font-size: 64px !important; }
   .entete { padding: 36px 48px !important; } .marque img { height: 44px !important; }`;
 

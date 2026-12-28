@@ -26,7 +26,7 @@ function mesurer(cadre: HTMLElement): typeof VIDE {
   return {
     largeur: width, hauteur: height, ligne: null, poignee: height * POIGNEE,
     haut: Math.max(bord('.entete [role="status"]', 'bottom', 0), bord('.miroir[data-ouvert="true"] .miroir-nom', 'bottom', 0)),
-    bas: Math.min(bord('.commandes .rang', 'top', height), bord('.regle', 'top', height)),
+    bas: Math.min(...['.commandes .rang', '.regle', '.guide', '.invitation'].map((choix) => bord(choix, 'top', height))),
   };
 }
 

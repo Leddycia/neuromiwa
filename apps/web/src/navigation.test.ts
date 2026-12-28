@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { LANGUES } from '@neuromiwa/content/langues';
+import { nomsDesBoutons } from './Contenu';
+import { ECHELLES, filInformation, filVisite, PAGES_EN_PIED, PAGES_INFORMATION, remplir } from './navigation';
+import { TEXTES } from './textes';
+import { NAVIGATION } from './textes/navigation';
+import { PAGES, type Ligne, type Section } from './textes/pages';
+
+const sections = (langue: typeof LANGUES[number]): readonly Section[] => PAGES_INFORMATION.flatMap((p) => (p === 'plan' ? [] : PAGES[langue][p].sections));
+const lignes = (s: Section): readonly Ligne[] => [...(s.lignes ?? []), ...(s.liste ?? [])];
+const morceaux = (langue: typeof LANGUES[number]): readonly (string | { readonly texte: string; readonly lien: string })[] => sections(langue).flatMap(lignes).flat();
+const textes = (langue: typeof LANGUES[number]): readonly string[] => [
+  ...sections(langue).flatMap((s) => (s.titre ? [s.titre] : [])),
+  ...morceaux(langue).map((m) => (typeof m === 'string' ? m : m.texte)),
+  ...PAGES_INFORMATION.map((p) => PAGES[langue][p].description),
+  ...Object.values(NAVIGATION[langue].guide.etapes).flatMap((e) => [e.doigt, e.souris]),
+];
+
+describe('chemin depuis l’accueil', () => {
+  const nav = NAVIGATION.fr;
+  it('l’échelle affichée est la dernière étape, sans lien', () => {
+    expect(filVisite('fr', nav, { id: 'neurone', nom: 'Neurone' }, undefined)).toEqual([{ nom: nav.accueil, adresse: '/fr/' }, { nom: 'Neurone' }]);
+  });
+  it('une partie choisie s’ajoute, et son échelle devient un lien', () => {
+    expect(filVisite('ht', NAVIGATION.ht, { id: 'neurone', nom: 'Newòn' }, 'Aksòn')).toEqual([{ nom: 'Akèy', adresse: '/ht/' }, { nom: 'Newòn', adresse: '/ht/neurone/' }, { nom: 'Aksòn' }]);
+  });
+  it('chaque page d’information part de l’accueil', () => {
+    for (const p of PAGES_INFORMATION) expect(filInformation('en', NAVIGATION.en, p)).toEqual([{ nom: 'Home', adresse: '/en/' }, { nom: NAVIGATION.en.pages[p] }]);
+  });
+});
+
+describe('remplir un texte', () => {
+  it('met la valeur à sa place, et refuse un nom inconnu', () => {
+    expect(remplir('Étape {n} sur {total}', { n: 2, total: 5 })).toBe('Étape 2 sur 5');
+    expect(() => remplir('{absent}', {})).toThrow('absent');
+  });
+});
+
+describe('textes des pages', () => {
+  it('l’aide n’est pas répétée en pied de page : elle est déjà en haut', () => { expect(PAGES_EN_PIED).toEqual(PAGES_INFORMATION.filter((p) => p !== 'aide')); });
+  it.each(LANGUES)('%s : chaque bouton cité existe et porte un nom', (langue) => {
+    const noms = nomsDesBoutons(TEXTES[langue], NAVIGATION[langue]);
+    expect(Object.values(noms).filter((nom) => nom === '')).toEqual([]);
+    for (const t of textes(langue)) expect(remplir(t, noms)).not.toMatch(/[{}]/);
+  });
+  it.each(LANGUES)('%s : les trois échelles sont nommées', (langue) => {
+    for (const e of ECHELLES) expect([NAVIGATION[langue].echelles[e], NAVIGATION[langue].niveaux[e]].every(Boolean)).toBe(true);
+  });
+  it.each(LANGUES)('%s : chaque lien a une adresse sûre', (langue) => {
+    for (const m of morceaux(langue)) if (typeof m !== 'string') expect(m.lien).toMatch(/^https:/);
+  });
+  it('les trois langues ont les mêmes sections et les mêmes liens, dans le même ordre', () => {
+    const forme = (langue: typeof LANGUES[number]): unknown => sections(langue).map((s) => [Boolean(s.titre), lignes(s).map((l) => (typeof l === 'string' ? 0 : l.filter((m) => typeof m !== 'string').length))]);
+    expect(forme('ht')).toEqual(forme('fr'));
+    expect(forme('en')).toEqual(forme('fr'));
+  });
+  it('le français garde ses espaces insécables et ses apostrophes courbes', () => {
+    for (const t of textes('fr')) { expect(t).not.toMatch(/ [:;?!»]|« /); expect(t).not.toContain('\''); }
+  });
+  it.each(LANGUES)('%s : aucune description ne dépasse ce qu’un moteur de recherche affiche', (langue) => {
+    for (const p of PAGES_INFORMATION) expect(PAGES[langue][p].description.length).toBeLessThanOrEqual(160);
+  });
+});

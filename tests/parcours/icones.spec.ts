@@ -17,7 +17,7 @@ const mesurer = (page: Page): Promise<Mesure> => page.evaluate(() => {
   return {
     largeur: innerWidth,
     ligne: document.querySelector('.miroir-ligne')?.getBoundingClientRect().left ?? 0,
-    obstacles: tous('.commandes button, .commandes a.bouton, .regle, .outils button, .miroir-nom').map(boite),
+    obstacles: tous('.commandes button, .commandes a.bouton, .regle, .outils > *, .echelles, .miroir-nom').map(boite),
     poses: tous('.repere').map((e) => {
       const [svg, nom] = [e.querySelector('svg'), e.querySelector('.repere-nom')];
       if (!svg || !nom) throw new Error('Icône incomplète');

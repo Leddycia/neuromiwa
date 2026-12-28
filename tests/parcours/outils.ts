@@ -31,3 +31,6 @@ export async function changerLangue(page: Page, nom: string): Promise<void> {
   await page.locator('.menu summary').click();
   await page.getByRole('link', { name: nom, exact: true }).click();
 }
+// D'une vue à l'autre, par les trois boutons « Cerveau, Neurone, Synapse », présents partout.
+export const lienEchelle = (page: Page, scene: string): ReturnType<Page['locator']> => page.locator(`.echelles a[href$="/${scene}/"]`);
+export const versEchelle = (page: Page, scene: string): Promise<void> => lienEchelle(page, scene).click();

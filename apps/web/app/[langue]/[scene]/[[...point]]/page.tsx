@@ -7,6 +7,8 @@ import { autresLangues, langueConnue } from '../../../../src/langue';
 import { cartesDe, mondesPour } from '../../../../src/mondes';
 import { MODE } from '../../../../src/reglages';
 import { textesPour } from '../../../../src/textes';
+import { NAVIGATION } from '../../../../src/textes/navigation';
+import { PAGES } from '../../../../src/textes/pages';
 import { Visite } from '../../../../src/Visite';
 
 interface Parametres { langue: string; scene: string; point?: string[] }
@@ -30,5 +32,5 @@ export async function generateMetadata({ params }: Proprietes): Promise<Metadata
 export default async function Page({ params }: Proprietes): Promise<ReactNode> {
   const { langue: brute, scene } = await params;
   const langue = langueConnue(brute);
-  return <Visite langue={langue} depart={scene} mondes={mondesPour(scene, langue, MODE)} textes={textesPour(langue, MODE)} preversion={MODE === 'preversion'} />;
+  return <Visite langue={langue} depart={scene} mondes={mondesPour(scene, langue, MODE)} textes={textesPour(langue, MODE)} nav={NAVIGATION[langue]} aide={PAGES[langue].aide} preversion={MODE === 'preversion'} />;
 }

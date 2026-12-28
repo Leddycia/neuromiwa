@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { Moteur } from '@neuromiwa/engine';
-import { attendre3D, ouvrir, ouvrirCarte, visite } from './outils';
+import { attendre3D, ouvrir, ouvrirCarte, versEchelle, visite } from './outils';
 
 const infos = (page: Page): Promise<ReturnType<Moteur['infos']>> => page.evaluate(() => (window as unknown as { neuromiwa: Moteur }).neuromiwa.infos());
 const statut = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('status');
@@ -24,7 +24,7 @@ test('du neurone à la synapse sans arrêt visible, puis retour avec le navigate
     requestAnimationFrame(compter);
     Object.assign(window, { suivi });
   });
-  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await versEchelle(page, 'synapse');
   await expect(page).toHaveURL(/\/fr\/synapse\/$/);
   await expect(page.locator('.commandes')).toBeFocused(); // le lien a disparu : le clavier reste sur la visite
   await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 10_000 });
@@ -43,14 +43,13 @@ test('du neurone à la synapse sans arrêt visible, puis retour avec le navigate
 test('les trois échelles se suivent, du cerveau à la synapse et retour', async ({ page }) => {
   const erreurs = await ouvrir(page, '/fr/synapse/');
   await attendre3D(page);
-  await expect(page.getByRole('link', { name: 'Remonter au cerveau' })).toHaveCount(0); // une échelle à la fois
-  await page.getByRole('link', { name: 'Remonter au neurone' }).click();
+  await versEchelle(page, 'neurone');
   await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
-  await page.getByRole('link', { name: 'Remonter au cerveau' }).click();
+  await versEchelle(page, 'cerveau');
   await expect.poll(async () => { const i = await infos(page); return [i.scene, i.enPassage]; }, { timeout: 30_000 }).toEqual(['cerveau', false]);
-  await page.getByRole('link', { name: 'Voir un neurone' }).click();
+  await versEchelle(page, 'neurone');
   await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
-  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await versEchelle(page, 'synapse');
   await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 20_000 });
   expect(erreurs).toEqual([]);
 });
@@ -110,11 +109,11 @@ test('si la synapse ne se charge pas, la page le dit et permet de réessayer', a
   await attendre3D(page);
   await expect.poll(() => demandes, { timeout: 20_000 }).toBe(3); // la préparation échoue en silence, après trois tentatives
   await expect(visite(page)).toHaveAttribute('data-phase', 'prete');
-  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await versEchelle(page, 'synapse');
   await expect(statut(page)).toHaveText(/n’a pas pu se charger/, { timeout: 15_000 });
   await expect(page).toHaveURL(/\/fr\/neurone\/$/);
   await page.unroute('**/synapse-*.glb');
-  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await versEchelle(page, 'synapse');
   await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 20_000 });
 });
 

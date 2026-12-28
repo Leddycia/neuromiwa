@@ -1,7 +1,7 @@
 // La version sans 3D : le même contenu, les mêmes gestes, avec des images et une courbe à la place du modèle.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { attendre3D, ouvrir, ouvrirCarte, visite } from './outils';
+import { attendre3D, ouvrir, ouvrirCarte, versEchelle, visite } from './outils';
 
 const TEXTE = { image: 'texte', entreeVue: true };
 const preferer = async (page: Page, choix: object): Promise<void> => {
@@ -106,7 +106,7 @@ test('sans 3D, chaque partie de la synapse a son image, et on remonte au neurone
   await expect.poll(() => nomImage(page)).toBe(`synapse-recepteurs${suffixe}.webp`);
   await expect(page.getByRole('img', { name: /Emplacement dans la synapse : / })).toBeVisible();
   expect((await pese(page)).noms.filter((x) => /\.(glb|ktx2|bin)$/.test(x))).toEqual([]);
-  await page.getByRole('link', { name: 'Remonter au neurone' }).click();
+  await versEchelle(page, 'neurone');
   await expect(page).toHaveURL(/\/fr\/neurone\/$/);
   expect(erreurs).toEqual([]);
 });
@@ -155,7 +155,7 @@ test('sur un petit écran, l’explication de la synapse ne couvre ni la fente n
       const croise = (r: DOMRect): boolean => r.left < e.right && r.right > e.left && r.top < e.bottom && r.bottom > e.top;
       const image = [...document.querySelectorAll<HTMLImageElement>('.fixe img')].at(-1);
       const hauteur = image ? image.naturalHeight * Math.max(innerWidth / image.naturalWidth, innerHeight / image.naturalHeight) : 0;
-      return { couverts: [...document.querySelectorAll('.rang > *, .outils button')].filter((b) => croise(b.getBoundingClientRect())).length, haut: e.top, fente: innerHeight - hauteur * 0.525 }; // la fente finit à 47,5 % de l'image étroite, calée en bas
+      return { couverts: [...document.querySelectorAll('.rang > *, .outils > *, .echelles, .fil')].filter((b) => croise(b.getBoundingClientRect())).length, haut: e.top, fente: innerHeight - hauteur * 0.525 }; // la fente finit à 47,5 % de l'image étroite, calée en bas
     });
     expect(place.couverts, `${width}x${height}`).toBe(0);
     if (height > width) expect(place.haut).toBeGreaterThan(place.fente);

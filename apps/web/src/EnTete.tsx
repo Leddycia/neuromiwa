@@ -1,34 +1,43 @@
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import type { Langue } from '@neuromiwa/content/langues';
 import { adresse } from './adresses';
 import { ChoixLangue } from './ChoixLangue';
+import { FilAriane } from './FilAriane';
+import type { Miette } from './navigation';
 import type { Textes } from './textes';
+import type { Navigation } from './textes/navigation';
 
 interface Proprietes {
   readonly langue: Langue;
   readonly textes: Textes;
+  readonly nav: Navigation;
   readonly chemin: string;
+  readonly miettes?: readonly Miette[] | undefined; // absentes : l'accueil
+  readonly surMonter?: (() => void) | undefined;
   readonly titre?: string;
   readonly lieu?: string;
-  readonly surReglages?: () => void;
+  readonly surAide?: (e: MouseEvent) => void; // absent : le lien ouvre la page d'aide
+  readonly surReglages: () => void;
 }
 
-export function EnTete({ langue, textes, chemin, titre, lieu, surReglages }: Proprietes): ReactNode {
+// Le même en-tête partout : le logo, le chemin, puis l'aide et les réglages, toujours dans cet ordre.
+export function EnTete({ langue, textes, nav, chemin, miettes, surMonter, titre, lieu, surAide, surReglages }: Proprietes): ReactNode {
+  const aide = adresse(langue, 'aide');
   return (
     <header className="entete">
-      <div>
-        <a className="marque" href={adresse(langue)}>
-          <picture>
-            <source media="(max-width: 389px)" srcSet="/symbole.svg" width={30} height={30} />
-            <img src="/logo.svg" alt="Neuromiwa" width={158} height={26} />
-          </picture>
-        </a>
-        {titre ? <h1>{titre}</h1> : null}
-        {lieu === undefined ? null : <p role="status">{lieu}</p>}
-      </div>
+      <a className="marque" href={adresse(langue)}>
+        <picture>
+          <source media="(max-width: 389px)" srcSet="/symbole.svg" width={30} height={30} />
+          <img src="/logo.svg" alt="Neuromiwa" width={158} height={26} />
+        </picture>
+      </a>
+      {miettes ? <FilAriane nom={nav.fil} miettes={miettes} surMonter={surMonter} /> : null}
+      {titre ? <h1>{titre}</h1> : null}
+      {lieu === undefined ? null : <p role="status">{lieu}</p>}
       <div className="outils">
         <noscript><ChoixLangue langue={langue} titre={textes.langues} chemin={chemin} /></noscript>{/* avec le script, la langue est dans les Réglages */}
-        {surReglages ? <button type="button" onClick={surReglages}>{textes.boutons.reglages}</button> : null}
+        {chemin === aide ? null : <a className="bouton" href={aide} onClick={surAide}>{nav.pages.aide}</a>}
+        <button type="button" onClick={surReglages}>{textes.boutons.reglages}</button>
       </div>
     </header>
   );
