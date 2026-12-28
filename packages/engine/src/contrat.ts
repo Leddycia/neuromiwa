@@ -37,6 +37,7 @@ export interface SceneActive {
   readonly choisir: (point: string | null) => void;
   readonly viser: (ligne: Raycaster) => string | null;
   readonly agir?: () => void; // le geste que la scène propose : sur le neurone, envoyer une entrée
+  readonly regler?: (reglage: string) => void; // ce que le visiteur peut régler dans la scène : dans la synapse, sa force
   readonly porte?: () => Vector3; // où se trouve l'échelle suivante : on plonge vers ce point
   readonly couper?: (part: number) => void; // miroir : part de l'écran donnée au cerveau, de 1 (tout) à 0
   readonly montrer?: (presence: Exclude<Presence, 'rien'>) => void; // à la fin de l'entrée, le modèle paraît d'abord seul

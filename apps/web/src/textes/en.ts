@@ -25,7 +25,16 @@ export const en: Textes = {
     somme: 'A single input fades quickly. Inputs that arrive close together add up: in this simulation, three are enough to cross the threshold.',
     impulsion: 'Your inputs added up until they reached the threshold. The neuron then fires an impulse, always at nearly the same strength, and needs a brief rest before it can respond again.',
     arrivee: 'The impulse travels down the axon to the bouton, then stops: it does not jump from one neuron to the next.',
-    liberation: 'A few vesicles open and their molecules cross the cleft. The receptors then open, and a weaker signal begins in the spine. In reality, an impulse does not always have this effect.',
+    liberation: 'A few vesicles open and their molecules cross the cleft. The receptors then open, and a signal weaker than the impulse begins in the spine. In reality, an impulse does not always have this effect.',
+  },
+  force: {
+    titre: 'Synapse strength', court: 'Strength', poids: 'Weight: {v}',
+    noms: { faible: 'Weak', moyenne: 'Medium', forte: 'Strong' },
+    textes: {
+      faible: 'Weak synapse: the spine carries few receptors. The same impulse creates a weaker signal there. In the brain, activity can also weaken a synapse.',
+      moyenne: 'Medium synapse: this is the starting setting. The number of receptors is chosen for the picture; it was not measured on this synapse.',
+      forte: 'Strong synapse: the spine carries more receptors. The same impulse creates a stronger signal there. In the brain, activity can strengthen a synapse.',
+    },
   },
   traversee: { titre: 'Intro', avertissement: 'You are about to step inside a human brain.', entrer: 'Enter', passer: 'Skip intro', revoir: 'Replay intro', schematique: 'Schematic drawing', mesure: 'Shape derived from an MRI scan', source: 'Source', charge: 'Loading the brain…', suivante: 'Next layer', visiter: 'Start exploring' },
   vues: { titre: 'Views', droite: 'Right', gauche: 'Left', avant: 'Front', dessus: 'Top', dessous: 'Bottom' },

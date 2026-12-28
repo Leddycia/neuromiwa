@@ -1,6 +1,6 @@
 # Bibliothèque
 
-117 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
+124 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
 
 Ce fichier est fabriqué à partir de `packages/content/sources/sources.json` : ne pas le modifier à la main. Pour le refaire : `node packages/content/scripts/bibliotheque.mjs`.
 
@@ -59,7 +59,7 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S60.** [Neuroanatomy, Brainstem](https://pubmed.ncbi.nlm.nih.gov/31335017/). Basinger, Hogg, 2023, StatPearls Publishing. Fiche pour soignants : le tronc cérébral. (étudiant, anglais, résumé lu)
 - **S106.** [Neuroanatomy, Cranial Meninges](https://pubmed.ncbi.nlm.nih.gov/30969704/). Ghannam, Al Kharazi, 2023, StatPearls Publishing. Fiche pour soignants : les trois membranes du cerveau, de la dure-mère à la pie-mère. (étudiant, anglais, résumé lu)
 
-## Articles : le cerveau (52)
+## Articles : le cerveau (59)
 
 - **S1.** [Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled‐up primate brain](https://doi.org/10.1002/cne.21974). Azevedo et al., 2009, Journal of Comparative Neurology. Compte les neurones du cerveau humain : environ 86 milliards. *Quatre cerveaux d'hommes seulement.* (étudiant, anglais, résumé lu)
 - **S2.** [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858). Shapson-Coe et al., 2024, Science. Reconstruit un millimètre cube de cortex humain : 57 000 cellules, 150 millions de synapses. *Tissu prélevé lors d'une opération de l'épilepsie.* (étudiant, anglais, résumé lu)
@@ -113,6 +113,13 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S115.** [Ultrastructure of synapses in the mammalian brain](https://doi.org/10.1101/cshperspect.a005587). Harris, Weinberg, 2012, Cold Spring Harbor Perspectives in Biology. Décrit les synapses vues au microscope électronique : vésicules, fente, épines et couche dense de protéines. *Surtout chez les rongeurs.* (expert, anglais, résumé lu)
 - **S116.** [Glutamate receptor ion channels: structure, regulation, and function](https://doi.org/10.1124/pr.109.002451). Traynelis et al., 2010, Pharmacological Reviews. Présente les récepteurs du glutamate, les canaux de la transmission excitatrice rapide. (expert, anglais, résumé lu)
 - **S117.** [Neuroanatomical norms in the UK Biobank: The impact of allometric scaling, sex, and age](https://doi.org/10.1002/hbm.25572). Williams et al., 2021, Human Brain Mapping. Compare 40 028 cerveaux à taille égale : 37 % des régions sont plus grandes chez les hommes, 30 % chez les femmes. *Adultes volontaires du Royaume-Uni.* (expert, anglais, résumé lu)
+- **S118.** [A network target for verbal episodic memory dysfunction derived from brain lesions and stimulation sites](https://doi.org/10.1038/s41467-026-80528-2). Howard et al., 2026, Nature Communications. Relie les troubles de la mémoire de 1 247 patients à un même réseau : hippocampe, cortex pariétal et préfrontal, cervelet. *Connexions estimées à partir de 1 000 personnes en bonne santé, pas des patients eux-mêmes.* (expert, anglais, extraits lus)
+- **S119.** [The primate amygdala as a neuroecological decision system](https://doi.org/10.1016/j.neuron.2026.10.026). Grabenhorst, 2026, Neuron. Propose que l'amygdale des primates prépare aussi des choix, sur la nourriture et la vie sociale. *Proposition d'un auteur, fondée sur des enregistrements chez les primates.* (expert, anglais, résumé lu)
+- **S120.** [Beyond Somatic Motor Control: Cerebellar Contributions to Cardiorespiratory Regulation](https://doi.org/10.1523/jneurosci.1101-26.2026). Bhuvanasundaram, Cummings, 2026, The Journal of Neuroscience. Réunit cinquante ans de résultats sur le rôle du cervelet dans la respiration et la circulation. *Beaucoup de résultats anciens, par stimulation ou lésion ; mécanisme encore mal connu.* (expert, anglais, résumé lu)
+- **S121.** [The C. elegans connectome at 40: Where now?](https://doi.org/10.1126/sciadv.aei4901). Venkatachalam, Leifer, 2026, Science Advances. Montre que le plan complet des connexions d'un ver ne suffit pas à prédire son activité nerveuse. *Ver de 302 neurones.* (étudiant, anglais, extraits lus)
+- **S122.** [Levodopa Boosts Hippocampal Activity and Strengthens Generalizable Rule Representations in the Prefrontal Cortex during the Inference of Meaning](https://doi.org/10.1523/jneurosci.1263-25.2026). Mainetto et al., 2026, The Journal of Neuroscience. Montre qu'un médicament qui augmente la dopamine renforce l'activité de l'hippocampe pendant l'apprentissage de mots inventés. *70 jeunes adultes en bonne santé.* (expert, anglais, résumé lu)
+- **S123.** [AMPARs and synaptic plasticity: the last 25 years](https://doi.org/10.1016/j.neuron.2013.10.025). Huganir, Nicoll, 2013, Neuron. Montre que le nombre et le fonctionnement des récepteurs AMPA du glutamate comptent beaucoup dans le renforcement et l'affaiblissement des synapses. (expert, anglais, résumé lu)
+- **S124.** [Structural basis of long-term potentiation in single dendritic spines](https://doi.org/10.1038/nature02617). Matsuzaki et al., 2004, Nature. Montre qu'une épine stimulée de façon répétée grossit vite et répond davantage au glutamate. *Neurones de l'hippocampe, en laboratoire ; l'effet dure surtout dans les petites épines.* (expert, anglais, résumé lu)
 
 ## Articles : cerveau et IA comparés (29)
 

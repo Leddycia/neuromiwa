@@ -2,6 +2,8 @@
 import { Vector3 } from 'three/webgpu';
 import { distancePour, type Cadre, type Contexte, type DefinitionScene, type Fidelite, type SceneActive } from '@neuromiwa/engine';
 import { creerDecor } from './decor';
+import { lireForce } from './force';
+import { creerForce } from './forceVivante';
 import { creerMachine, SORTIE } from './machine';
 import { chargerModele, type Partie } from './modele';
 import LISTE from './pieces.json';
@@ -31,13 +33,14 @@ const estPartie = (id: string | null): id is Partie => id !== null && id in CADR
 
 async function charger(contexte: Contexte): Promise<SceneActive> {
   const { scene, camera, niveau, temps } = contexte;
-  const signaux = creerSignaux(contexte);
+  const force = creerForce(contexte);
+  const signaux = creerSignaux(contexte, force.reponse);
   const decor = await creerDecor(contexte);
-  const modele = await chargerModele(contexte, signaux, decor.milieu, FICHIERS[niveau]).catch((erreur: unknown) => {
+  const modele = await chargerModele(contexte, signaux, force.recepteurs, decor.milieu, FICHIERS[niveau]).catch((erreur: unknown) => {
     decor.liberer(); // rien ne reste en mémoire d'un chargement manqué
     throw erreur;
   });
-  const machine = creerMachine(contexte, decor.milieu.cote.not());
+  const machine = creerMachine(contexte, decor.milieu.cote.not(), force.poids);
   scene.add(modele.groupe, machine.forme);
   const versLaDroite = new Vector3();
   const centre = (): Vector3 => (camera.aspect < 1 ? CENTRE_ETROIT : CENTRE);
@@ -51,11 +54,13 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
     triangles: modele.triangles + machine.triangles,
     suivre: () => {
       signaux.suivre(temps.value);
+      force.suivre(temps.value);
       camera.getWorldDirection(decor.milieu.regard.value).negate(); // la coupe reste face au visiteur
       placerMachine();
       return { lieu: signaux.lieu(temps.value), dedans: false };
     },
     agir: () => { signaux.envoyer(temps.value); },
+    regler: (reglage) => { force.regler(lireForce(reglage)); },
     choisir: modele.isoler,
     reperer: (id, face) => {
       if (estPartie(id)) return CADRES[id].cible;

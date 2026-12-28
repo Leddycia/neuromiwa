@@ -25,7 +25,16 @@ export const ht: Textes = {
     somme: 'Yon sèl siyal efase vit. Lè yo rapwoche, yo adisyone: nan similasyon sa a, twa siyal sifi pou depase limit la.',
     impulsion: 'Siyal ou yo adisyone jiskaske yo depase limit la. Lè sa a, newòn nan voye yon enpilsyon, prèske toujou menm fòs, epi li bezwen yon ti repo anvan li reponn ankò.',
     arrivee: 'Enpilsyon an travèse aksòn nan jiska bouton an, epi li rete la: li pa sote soti nan yon newòn al nan yon lòt.',
-    liberation: 'Kèk vezikil louvri epi molekil yo travèse espas la. Apre sa, reseptè yo louvri, epi yon siyal ki pi fèb fèt nan pikan an. An reyalite, yon enpilsyon pa toujou bay efè sa a.',
+    liberation: 'Kèk vezikil louvri epi molekil yo travèse espas la. Apre sa, reseptè yo louvri, epi yon siyal ki pi fèb pase enpilsyon an fèt nan pikan an. An reyalite, yon enpilsyon pa toujou bay efè sa a.',
+  },
+  force: {
+    titre: 'Fòs sinaps la', court: 'Fòs', poids: 'Pwa : {v}',
+    noms: { faible: 'Fèb', moyenne: 'Mwayen', forte: 'Fò' },
+    textes: {
+      faible: 'Sinaps fèb: pikan an pa gen anpil reseptè. Menm enpilsyon an fè yon siyal ki pi fèb fèt ladan l. Nan sèvo a, aktivite a ka febli yon sinaps tou.',
+      moyenne: 'Sinaps mwayen: se reglaj ki la okòmansman an. Kantite reseptè yo chwazi pou imaj la; yo pa mezire l sou sinaps sa a.',
+      forte: 'Sinaps fò: pikan an gen plis reseptè. Menm enpilsyon an fè yon siyal ki pi fò fèt ladan l. Nan sèvo a, aktivite a ka ranfòse yon sinaps.',
+    },
   },
   traversee: { titre: 'Antre', avertissement: 'Ou pral antre nan yon sèvo moun.', entrer: 'Antre', passer: 'Sote', revoir: 'Revwa antre a', schematique: 'Desen chematik', mesure: 'Fòm ki soti nan yon IRM', source: 'Sous', charge: 'Sèvo a ap chaje…', suivante: 'Pwochen kouch', visiter: 'Kòmanse vizit la' },
   vues: { titre: 'Vi', droite: 'Dwat', gauche: 'Goch', avant: 'Devan', dessus: 'Anwo', dessous: 'Anba' },

@@ -71,7 +71,7 @@ describe('règles des textes longs', () => {
   });
   it('refusent un chiffre dans une seule langue, une traduction en avance, un doublon', () => {
     expect(() => lireApprofondir(fr({ chiffre: 'Environ 12 choses' }))).toThrow(/trois langues/);
-    expect(() => lireApprofondir(avec({ textes: { ...long.textes, ht: { ...long.textes.ht, revisionTraduite: 3 } } }))).toThrow(/avance/);
+    expect(() => lireApprofondir(avec({ textes: { ...long.textes, ht: { ...long.textes.ht, revisionTraduite: long.revision + 1 } } }))).toThrow(/avance/);
     expect(() => lireApprofondir([long, long])).toThrow(/même identifiant/);
   });
 });

@@ -21,7 +21,7 @@ const VITESSE_AXONE = ARRIVEE_UM / ARRIVEE; // µm par seconde d'écran
 const VITESSE_EPINE = 1.1;
 const PORTEE_EPINE = 1.3; // la réponse s'affaiblit en s'éloignant du contact
 
-export function creerSignaux({ vivant }: Pick<Contexte, 'vivant'>): Signaux {
+export function creerSignaux({ vivant }: Pick<Contexte, 'vivant'>, reponse: Reel): Signaux {
   const rythme = creerRythme();
   const ages = Array.from({ length: VOIES }, () => uniform(JAMAIS));
   const chemin = uv().x.mul(CHEMIN_MAX_UM);
@@ -29,7 +29,7 @@ export function creerSignaux({ vivant }: Pick<Contexte, 'vivant'>): Signaux {
   return {
     ages,
     bouton: somme((a) => profil(chemin.sub(a.mul(VITESSE_AXONE)), 0.16, 0.5)).mul(0.62),
-    epine: somme((a) => profil(chemin.sub(a.sub(REPONSE).mul(VITESSE_EPINE)), 0.12, 0.75).mul(smoothstep(REPONSE, REPONSE + 0.5, a))).mul(chemin.div(PORTEE_EPINE).negate().exp()).mul(0.7),
+    epine: somme((a) => profil(chemin.sub(a.sub(REPONSE).mul(VITESSE_EPINE)), 0.12, 0.75).mul(smoothstep(REPONSE, REPONSE + 0.5, a))).mul(chemin.div(PORTEE_EPINE).negate().exp()).mul(reponse), // une synapse plus forte donne une réponse plus vive
     suivre: (instant) => {
       rythme.suivre(instant, vivant.value > 0);
       ages.forEach((a, i) => { a.value = rythme.age(i, instant); });

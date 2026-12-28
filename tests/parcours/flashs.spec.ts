@@ -5,7 +5,7 @@ import { attendre3D, ouvrir } from './outils';
 
 const CADENCE = 24;
 const CASES = 160;
-// D'où l'on part, ce que fait le visiteur (« # » : choisir une structure, « > » : changer d'échelle, « + » : envoyer des entrées sans arrêt, « x » : toucher la machine sans arrêt), puis le temps à mesurer en secondes.
+// D'où l'on part, ce que fait le visiteur (« # » : choisir une structure, « > » : changer d'échelle, « + » : envoyer des entrées sans arrêt, « x » : toucher la machine sans arrêt, « f » : changer la force de la synapse sans arrêt ; « ! » devant le départ : synapse forte), puis le temps à mesurer en secondes.
 const TRAJETS: readonly (readonly [string, string, number])[] = [
   ['depart', 'depart', 3], ['depart', 'entree', 7], ['entree', 'depart', 4.5], ['entree', '#cervelet-droit', 2], ['entree', '#hippocampe-gauche', 2],
   ['depart', 'dessus', 2], ['dessus', 'dessous', 2], ['droite', 'gauche', 2], ['depart', '#hippocampe-gauche', 2],
@@ -13,7 +13,7 @@ const TRAJETS: readonly (readonly [string, string, number])[] = [
   ['miroir', 'miroir', 3], ['miroir', 'entree', 7], ['miroir', 'x', 7], ['entree', '>neurone', 7],
 ];
 const TRAJETS_NEURONE: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 9], ['#corps-cellulaire', '+', 9], ['depart', '#axone', 3], ['miroir', 'miroir', 7]];
-const TRAJETS_SYNAPSE: typeof TRAJETS = [['depart', 'depart', 15], ['depart', '+', 12], ['#vesicules', '+', 9], ['depart', '#recepteurs', 3], ['miroir', 'miroir', 7], ['#epine', '+', 9]];
+const TRAJETS_SYNAPSE: typeof TRAJETS = [['depart', 'depart', 15], ['depart', '+', 12], ['#vesicules', '+', 9], ['depart', '#recepteurs', 3], ['miroir', 'miroir', 7], ['#epine', '+', 9], ['!depart', '+', 12], ['!miroir', 'miroir', 7], ['miroir', 'f', 6]];
 // Le retour se mesure juste après la plongée : le cerveau est encore en mémoire, comme chez un visiteur.
 const RETOUR: typeof TRAJETS = [['>neurone', '>cerveau', 6]];
 const RETOUR_NEURONE: typeof TRAJETS = [['depart', '>synapse', 7], ['>synapse', '>neurone', 6]];
@@ -22,10 +22,12 @@ const RETOUR_NEURONE: typeof TRAJETS = [['depart', '>synapse', 7], ['>synapse', 
 // La moyenne porte sur tous les points de la case : réduire l'image d'un seul coup n'en garderait que quelques-uns,
 // et une fibre très fine passerait pour un flash.
 // « attente » : secondes passées devant la tête qui tourne avant le clic sur « Entrer ».
-async function relever([avant, action, images, cadence, attente = 0]: [string, string, number, number, number?]): Promise<number[][]> {
+async function relever([debut, action, images, cadence, attente = 0]: [string, string, number, number, number?]): Promise<number[][]> {
   const moteur = (window as unknown as { neuromiwa: Moteur }).neuromiwa;
+  const avant = debut.replace('!', '');
+  moteur.regler(debut === avant ? 'moyenne' : 'forte');
   if (avant === 'miroir') moteur.couper(0.5); else moteur.couper(1);
-  const aller = (nom: string): void => { const ou = ['miroir', '+', 'x'].includes(nom) ? 'depart' : nom; if (ou.startsWith('>')) moteur.aller(ou.slice(1)); else if (ou.startsWith('#')) moteur.choisir(ou.slice(1) || null); else { moteur.choisir(null); moteur.regarder(ou as Vue); } };
+  const aller = (nom: string): void => { const ou = ['miroir', '+', 'x', 'f'].includes(nom) ? 'depart' : nom; if (ou.startsWith('>')) moteur.aller(ou.slice(1)); else if (ou.startsWith('#')) moteur.choisir(ou.slice(1) || null); else { moteur.choisir(null); moteur.regarder(ou as Vue); } };
   const [largeur, hauteur, cote] = [640, 400, 40];
   const copie = Object.assign(document.createElement('canvas'), { width: largeur, height: hauteur }).getContext('2d', { willReadFrequently: true });
   if (!copie) throw new Error('Mesure impossible');
@@ -52,11 +54,12 @@ async function relever([avant, action, images, cadence, attente = 0]: [string, s
   aller(avant);
   moteur.calmer(calme);
   moteur.figer(0);
-  if (action !== avant && action !== '+' && action !== 'x') aller(action);
+  if (action !== avant && !['+', 'x', 'f'].includes(action)) aller(action);
   const releves: number[][] = [];
   for (let i = 0; i < images; i += 1) {
     const t = i / cadence;
     if (action === '+' && i % 6 === 0) moteur.agir(); // quatre appuis par seconde
+    if (action === 'f' && i % 6 === 0) moteur.regler(i % 12 === 0 ? 'faible' : 'forte');
     if (action === 'x' && i % 6 === 0) toucher(i / 6);
     moteur.figer(Math.max(0, t - attente), Math.min(t, attente));
     releves.push(mesurer());
@@ -85,7 +88,7 @@ for (const [nom, largeur, dangereux] of [['un clignotement franc est repéré', 
         if (Math.floor(t * 12) % 2) dessin.fillRect(400, 0, l, 800); // six fois par seconde
       };
       const rien = (): void => undefined;
-      Object.assign(window, { neuromiwa: { toile, figer, choisir: rien, regarder: rien, calmer: rien, couper: rien } });
+      Object.assign(window, { neuromiwa: { toile, figer, choisir: rien, regarder: rien, calmer: rien, couper: rien, regler: rien } });
     }, largeur);
     const releves = await page.evaluate(relever, ['depart', 'depart', CADENCE * 2, CADENCE] as [string, string, number, number]);
     const pire = Math.max(...versCases(releves).map((c) => flashsLumiere(c, CADENCE)));

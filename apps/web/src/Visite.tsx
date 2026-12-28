@@ -17,10 +17,12 @@ import type { Mondes } from './mondes';
 import { nombre } from './nombre';
 import { PanneauReglages } from './PanneauReglages';
 import { changer, useCalme, usePenchable, usePreferences } from './preferences';
+import { ReglageForce } from './ReglageForce';
 import type { Textes } from './textes';
 import { Traversee } from './Traversee';
 import { useEntreeFixe } from './useEntreeFixe';
 import { useEssai } from './useEssai';
+import { useForce } from './useForce';
 import { useMoteur } from './useMoteur';
 import { useReperes } from './useReperes';
 import { useTransmission } from './useTransmission';
@@ -100,7 +102,8 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
   const sansModele = phase === 'texte' || phase === 'panne';
   const entreeFixe = useEntreeFixe(couches, sansModele && traversee === 'cours', finir);
   const essai = useEssai(sansModele && scene === 'neurone');
-  const transmission = useTransmission(sansModele && scene === 'synapse');
+  const { force, annoncee, changer: changerForce, oublier } = useForce(scene);
+  const transmission = useTransmission(sansModele && scene === 'synapse', force);
   const geste = scene === 'neurone' ? essai : scene === 'synapse' ? transmission : undefined; // le geste de cette échelle, quand il n'y a pas de 3D
   const sansEntree = phase === 'panne' || (phase === 'prete' && moteur?.aEntree === false); // en texte seul, elle se fait en images ; après une panne, seulement si on demande à la revoir
   useEffect(() => { if (sansEntree) abandonner(); }, [sansEntree, abandonner]);
@@ -118,6 +121,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
   const eclairage = eclairages.find((e) => e.id === point);
   const piece = eclairage ? null : point; // un éclairage parle du cerveau entier : aucune pièce n'est isolée
   useEffect(() => { moteur?.choisir(piece); }, [moteur, piece]);
+  useEffect(() => { moteur?.regler(force); }, [moteur, force]);
   useEffect(() => { moteur?.couper(part.current); }, [moteur]); // le miroir a pu bouger pendant le chargement
   const proposerInclinaison = penchable && !calme;
   const penche = proposerInclinaison && inclinaison; // une fois activée, seul le réglage « Mouvement » la coupe
@@ -199,8 +203,10 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
   const envoyer = (): void => { if (parIcone && point) choisir(null); geste?.envoyer(); }; // sur téléphone, l'icône de la structure laisse sa place à la réponse
   const gestePossible = sansModele && geste !== undefined && (!parIcone || (!miroir && !enLecture)); // sans 3D, pas de geste si une carte cache la réponse
   const agir = prete ? moteur.agir : gestePossible ? envoyer : undefined;
+  const reglable = scene === 'synapse' && (prete || sansModele) && !enPassage; // aussi quand le miroir est ouvert : le même geste change le poids
+  const reglerForce = (nouvelle: typeof force): void => { if (sansModele && point) choisir(null); changerForce(nouvelle); }; // sans 3D, l'image de la structure cacherait le changement
   const declenche = prete ? lieu : geste?.lieu;
-  const reponse = declenche ? textes.explications[declenche] : undefined; // ce que le visiteur vient de déclencher
+  const reponse = annoncee ? textes.force.textes[annoncee] : declenche ? textes.explications[declenche] : undefined; // ce que le visiteur vient de déclencher
   const explication = placeLibre ? reponse : undefined;
   const passages = action !== undefined || dedans || enPassage || !prete ? (VERS[scene] ?? []).filter((v) => connues.includes(v)) : []; // du cerveau, on plonge depuis l'intérieur
   const volets = suite ? [
@@ -212,7 +218,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
 
   return (
     <div className="visite" data-phase={phase} data-ecran={ecran ?? undefined} data-miroir={miroir} data-carte={enLecture || comparaison !== undefined} data-liste={listeOuverte} data-inclinable={resteAActiver} data-scene={scene} data-dedans={dedans} data-face={comparaisons.length > 0} data-traversee={traversee ?? undefined} data-moteur={moteur !== null}>
-      {entreeFixe ? <ImageFixe nom={`entree-${entreeFixe.couche.id}`} texte="" /> : transmission.image ? <ImageFixe nom={transmission.image} texte="" /> : sansModele && fiche && aSonImage(scene, fiche.id) ? <ImageFixe nom={`${scene}-${fiche.id}`} texte={texteImage} titre={textes.reglages.source} /> : null}
+      {entreeFixe ? <ImageFixe nom={`entree-${entreeFixe.couche.id}`} texte="" /> : transmission.image ? <ImageFixe nom={transmission.image} texte="" /> : sansModele && fiche && aSonImage(scene, fiche.id) ? <ImageFixe nom={`${scene}-${fiche.id}`} texte={texteImage} titre={textes.reglages.source} /> : transmission.repos ? <ImageFixe nom={transmission.repos} texte="" /> : null}
       {fiche && aSonImage(scene, fiche.id) ? <noscript><Cadre titre={textes.reglages.source}><Image nom={`${scene}-${fiche.id}`} texte={texteImage} /></Cadre></noscript> : null}
       <div className="face-machine" aria-hidden="true" />
       <div className="toile" ref={conteneur} aria-hidden="true" onPointerDown={() => { setListeOuverte(false); }} />
@@ -228,7 +234,8 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
         {essai.serie && essai.reponse && placeLibre ? <Courbe serie={essai.serie} reponse={essai.reponse} textes={textes.essai} ralenti={textes.signaux[scene]} /> : null}
         {parIcone ? echelle : null}
         <div className="rang">
-          {action && agir ? <button type="button" className="principal" onClick={agir}>{action}</button> : null}
+          {action && agir ? <button type="button" className="principal" onClick={() => { oublier(); agir(); }}>{action}</button> : null}
+          {reglable ? <ReglageForce langue={langue} textes={textes.force} force={force} miroir={miroir} surChanger={reglerForce} /> : null}
           {prete && !action && moteur.peutEntrer() ? (
             <button type="button" className="principal" onClick={() => { if (point) choisir(null); moteur.choisir(null); moteur.regarder(dedans ? 'depart' : 'entree'); }}>
               {dedans ? textes.boutons.sortir : textes.boutons.entrer}

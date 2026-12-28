@@ -26,8 +26,18 @@ export const fr = {
     somme: 'Une entrée seule s’efface vite. Rapprochées, elles s’additionnent : dans cette simulation, trois suffisent pour franchir le seuil.',
     impulsion: 'Vos entrées se sont additionnées jusqu’au seuil. Le neurone déclenche alors une impulsion, presque toujours de la même force, puis il lui faut un court repos avant de répondre de nouveau.',
     arrivee: 'L’impulsion parcourt l’axone jusqu’au bouton, puis s’arrête : elle ne saute pas d’un neurone à l’autre.',
-    liberation: 'Quelques vésicules s’ouvrent et leurs molécules traversent la fente. Les récepteurs s’ouvrent à leur tour, et un signal plus faible naît dans l’épine. En réalité, une impulsion n’a pas toujours cet effet.',
+    liberation: 'Quelques vésicules s’ouvrent, leurs molécules traversent la fente, puis les récepteurs s’ouvrent. Un signal plus faible que l’impulsion naît dans l’épine. En réalité, ce n’est pas toujours le cas.',
   } as Readonly<Record<string, string>>,
+  // Le réglage de la synapse. « poids » : ce que le même geste change du côté de la machine.
+  force: {
+    titre: 'Force de la synapse', court: 'Force', poids: 'Poids : {v}',
+    noms: { faible: 'Faible', moyenne: 'Moyenne', forte: 'Forte' },
+    textes: {
+      faible: 'Synapse faible : l’épine porte peu de récepteurs. La même impulsion y fait naître un signal plus faible. Dans le cerveau, l’activité peut aussi affaiblir une synapse.',
+      moyenne: 'Synapse moyenne : c’est le réglage de départ. Le nombre de récepteurs est choisi pour l’image ; il n’a pas été mesuré sur cette synapse.',
+      forte: 'Synapse forte : l’épine porte davantage de récepteurs. La même impulsion y fait naître un signal plus fort. Dans le cerveau, l’activité peut renforcer une synapse.',
+    },
+  },
   traversee: { titre: 'Introduction', avertissement: 'Vous allez entrer dans un cerveau humain.', entrer: 'Entrer', passer: 'Passer l’introduction', revoir: 'Revoir l’introduction', schematique: 'Dessin schématique', mesure: 'Forme tirée d’une IRM', source: 'Source', charge: 'Chargement du cerveau…', suivante: 'Couche suivante', visiter: 'Commencer la visite' },
   vues: { titre: 'Vues', droite: 'Droite', gauche: 'Gauche', avant: 'Avant', dessus: 'Dessus', dessous: 'Dessous' },
   // Sans 3D : la courbe du neurone et l’image de la structure choisie.

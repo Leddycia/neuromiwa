@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { Moteur } from '@neuromiwa/engine';
 import { attendre3D, ouvrir, ouvrirCarte, visite } from './outils';
 
@@ -73,6 +73,37 @@ for (const mouvement of ['no-preference', 'reduce'] as const) {
     expect(erreurs).toEqual([]);
   });
 }
+
+test('la force de la synapse se règle sur la ligne du geste, s’explique, et règle aussi le poids', async ({ page }) => {
+  const erreurs = await ouvrir(page, '/fr/synapse/');
+  await attendre3D(page);
+  const [reglage, explication] = [page.getByRole('group', { name: /^Force de la synapse/ }), page.locator('.explication')];
+  const [faible, moyenne, forte] = ['Faible', 'Moyenne', 'Forte'].map((name) => reglage.getByRole('radio', { name })) as [Locator, Locator, Locator];
+  await expect(moyenne).toBeChecked();
+  const haut = async (l: Locator): Promise<number> => (await l.boundingBox())?.y ?? NaN;
+  expect(await haut(reglage), 'une ligne de plus ferait monter l’explication sur la fente').toBeCloseTo(await haut(page.getByRole('button', { name: 'Envoyer une impulsion' })), 0);
+  await reglage.locator('label').last().click(); // on touche le carré, comme un visiteur
+  await expect(forte).toBeChecked();
+  await expect(explication).toContainText('davantage de récepteurs');
+  expect(await haut(explication), 'le texte ne couvre pas la fente').toBeGreaterThan(await hauteurDeLaFente(page) + 20);
+  await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+  await expect(explication).toContainText('impulsion parcourt l’axone', { timeout: 10_000 }); // le dernier geste a la parole
+  await page.getByRole('button', { name: 'Comparer à l’IA' }).click();
+  await expect(page.getByRole('group', { name: 'Force de la synapse. Poids : 0,8' })).toBeVisible();
+  await forte.focus();
+  await page.keyboard.press('ArrowRight'); // au clavier, on revient au premier
+  await expect(faible).toBeChecked();
+  await expect(page.getByText('Poids : 0,2').last()).toBeVisible();
+  await page.locator('.versMachine').click(); // referme le miroir
+  await page.getByRole('link', { name: 'Remonter au neurone' }).click();
+  await expect(statut(page)).toHaveText(FACE_AU_NEURONE, { timeout: 20_000 });
+  await expect(reglage).toHaveCount(0);
+  await page.getByRole('link', { name: 'Voir une synapse' }).click();
+  await expect(statut(page)).toHaveText(FACE_A_LA_SYNAPSE, { timeout: 20_000 });
+  await expect(faible).toBeChecked(); // elle est gardée d'une échelle à l'autre
+  await expect(explication).toBeEmpty();
+  expect(erreurs).toEqual([]);
+});
 
 test('chaque partie se touche ou s’ouvre par son adresse, et dit si elle est relevée ou dessinée', async ({ page }) => {
   await ouvrir(page, '/fr/synapse/bouton/');

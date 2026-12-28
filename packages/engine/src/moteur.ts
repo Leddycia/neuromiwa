@@ -58,6 +58,7 @@ export interface Moteur {
   readonly passer: () => void; // la termine tout de suite
   readonly aller: (scene: string) => void; // plonge vers une autre échelle, ou remonte
   readonly agir: () => void; // le geste proposé par la scène
+  readonly regler: (reglage: string) => void; // le réglage proposé par la scène ; il est gardé d'une échelle à l'autre
   readonly choisir: (point: string | null) => void;
   readonly lire: (oui: boolean) => void; // une carte est ouverte sur le point choisi : le modèle ne tourne pas pendant la lecture
   readonly regarder: (vue: Vue) => void;
@@ -209,6 +210,7 @@ function animer(
   let point: string | null = null;
   let [visee, inclinaison] = [NEUTRE, NEUTRE];
   let dedans = false;
+  let reglage: string | null = null;
   let part = 1;
   let lecture = false;
   let suivi: { readonly demandes: readonly Demande[]; readonly poser: (places: readonly (Place | null)[]) => void } | null = null;
@@ -270,6 +272,7 @@ function animer(
     prets.set(definition.id, tableau);
     limiter();
     active.couper?.(part);
+    if (reglage !== null) active.regler?.(reglage);
     active.choisir(point);
     recul = active.cadrer('depart', null).distance ?? 0;
   };
@@ -435,6 +438,10 @@ function animer(
     peutEntrer: () => definition.peutEntrer,
     aller,
     agir: () => { if (!passage) active?.agir?.(); },
+    regler: (nouveau) => {
+      reglage = nouveau;
+      active?.regler?.(nouveau);
+    },
     couper: (nouvelle) => {
       part = Math.min(1, Math.max(0, nouvelle));
       active?.couper?.(part);

@@ -6,6 +6,6 @@ Fait : `cerveau` (échelle 1), `neurone` (échelle 2), `synapse` (échelle 3), `
 
 `entree/trajet.ts` tient tout le déroulé : instants, gestes et caméra, sans affichage. `formes.ts` fait les maillages, `matieres.ts` les couleurs.
 
-`synapse/` se lit dans cet ordre : `rythme.ts` (quand une impulsion part, sans affichage), `lieux.ts` (places relevées et trajets des molécules), `signaux.ts` et `matiere.ts` (couleurs et coupe), `acteurs.ts` (vésicules, molécules, récepteurs), `machine.ts` (le poids), `index.ts` (l'assemblage). `artificiel.ts` donne le même aspect aux pièces artificielles de toutes les échelles.
+`synapse/` se lit dans cet ordre : `rythme.ts` (quand une impulsion part, sans affichage), `lieux.ts` (places relevées et trajets des molécules), `signaux.ts` et `matiere.ts` (couleurs et coupe), `acteurs.ts` (vésicules, molécules, récepteurs), `machine.ts` (le poids), `force.ts` et `forceVivante.ts` (la force choisie : récepteurs, réponse et poids), `index.ts` (l'assemblage). `artificiel.ts` donne le même aspect aux pièces artificielles de toutes les échelles.
 
 **Lot** : 4 à 11

@@ -1,11 +1,12 @@
 [
   {
     "id": "hippocampe",
-    "revision": 2,
+    "revision": 3,
     "sources": [
       "S35",
       "S36",
-      "S37"
+      "S37",
+      "S118"
     ],
     "ia": {
       "verdict": "hypothese-debattue",
@@ -17,21 +18,21 @@
     },
     "textes": {
       "fr": {
-        "savoirPlus": "En 1957, des médecins ont décrit la perte de la mémoire récente chez des patients dont les deux hippocampes étaient lésés. Plus tard, des chercheurs ont suivi des personnes qui exploraient une ville virtuelle : certains neurones de leur hippocampe s’activaient à des endroits précis. La mémoire et l’orientation se rejoignent donc ici. L’hippocampe ne travaille pas seul : les régions voisines participent aussi.",
+        "savoirPlus": "En 1957, des médecins ont décrit la perte de la mémoire récente chez des patients dont les deux hippocampes étaient lésés. Plus tard, des chercheurs ont suivi des personnes qui exploraient une ville virtuelle : certains neurones de leur hippocampe s’activaient à des endroits précis. La mémoire et l’orientation se rejoignent donc ici. L’hippocampe ne travaille pas seul : la mémoire dépend d’un réseau de régions, dont certaines sont éloignées, comme le cervelet.",
         "ia": "La plupart des grands modèles de langage reposent sur une architecture appelée « transformeur ». En simulation, une version modifiée de cette architecture reproduit l’activité de certaines cellules de l’hippocampe. En 2026, une étude menée chez dix personnes qui écoutaient des podcasts a aussi relevé des ressemblances. Limite de l’analogie : un calcul semblable ne prouve pas que les deux systèmes fonctionnent de la même façon.",
         "statut": "brouillon"
       },
       "ht": {
-        "savoirPlus": "An 1957, doktè yo te dekri pasyan ki te pèdi souvni resan yo paske de ipokanp yo te andomaje. Pita, chèchè yo te swiv moun ki t ap vizite yon vil vityèl: kèk newòn nan ipokanp yo te aktive nan kote byen presi. Kidonk, memwa ak oryantasyon rankontre isit la. Ipokanp la pa travay poukont li: zòn ki toupre l yo patisipe tou.",
+        "savoirPlus": "An 1957, doktè yo te dekri pasyan ki te pèdi souvni resan yo paske de ipokanp yo te andomaje. Pita, chèchè yo te swiv moun ki t ap vizite yon vil vityèl: kèk newòn nan ipokanp yo te aktive nan kote byen presi. Kidonk, memwa ak oryantasyon rankontre isit la. Ipokanp la pa travay poukont li: memwa depann de yon rezo zòn nan sèvo a, e gen ladan yo ki lwen, tankou sèvlè a.",
         "ia": "Transfòmè a se achitekti pifò gwo modèl langaj yo. Nan simulasyon, yon vèsyon modifye repwodui aktivite kèk selil ipokanp la. An 2026, yon etid sou dis moun ki t ap koute podkas te jwenn resanblans tou. Limit konparezon an: yon kalkil ki sanble pa pwouve toulède mache menm jan.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       },
       "en": {
-        "savoirPlus": "In 1957, doctors described the loss of recent memory in patients with damage to both hippocampi. Later, researchers monitored people as they explored a virtual town: some neurons in the hippocampus became active at specific locations. Memory and navigation therefore come together here. The hippocampus does not work alone: neighboring regions also take part.",
+        "savoirPlus": "In 1957, doctors described the loss of recent memory in patients with damage to both hippocampi. Later, researchers monitored people as they explored a virtual town: some neurons in the hippocampus became active at specific locations. Memory and navigation therefore come together here. The hippocampus does not work alone: memory depends on a network of regions, some of them distant, such as the cerebellum.",
         "ia": "Most large language models are built on an architecture called the transformer. In simulations, a modified version of this architecture reproduces the activity of certain hippocampal cells. In 2026, a study of ten people listening to podcasts also found similarities. Limits of the analogy: a similar computation does not prove that the two systems work the same way.",
         "statut": "brouillon",
-        "revisionTraduite": 2
+        "revisionTraduite": 3
       }
     }
   },
@@ -752,11 +753,13 @@
   },
   {
     "id": "epine",
-    "revision": 1,
+    "revision": 2,
     "sources": [
       "S115",
       "S15",
-      "S2"
+      "S2",
+      "S123",
+      "S124"
     ],
     "ia": {
       "verdict": "ressemblance-partielle",
@@ -766,21 +769,21 @@
     },
     "textes": {
       "fr": {
-        "savoirPlus": "Au contact, la membrane de l’épine est doublée d’une couche dense de protéines, qui maintient les récepteurs face au bouton. Cette épine est réelle : elle vient d’un fragment de cortex humain, coupé en tranches ultrafines, photographié au microscope électronique, puis reconstruit par calcul. Le tissu avait été prélevé pendant une opération de l’épilepsie. Chez le rat, la taille d’une synapse va de pair avec sa force.",
+        "savoirPlus": "Au contact, la membrane de l’épine est doublée d’une couche dense de protéines, qui maintient les récepteurs face au bouton. Cette épine est réelle : elle vient d’un fragment de cortex humain, coupé en tranches ultrafines, photographié au microscope électronique, puis reconstruit par calcul. Le tissu avait été prélevé pendant une opération de l’épilepsie. Chez le rat, la taille d’une synapse va de pair avec sa force ; en laboratoire, une épine fortement stimulée grossit et répond davantage.",
         "ia": "Un poids indique combien une entrée compte. La taille d’une synapse donne une idée semblable : chez le rat, une étude distingue au moins 26 niveaux de force. Limite de l’analogie : un poids est un nombre précis, généralement fixe pendant l’utilisation ; une synapse change avec le temps, et son effet varie d’une impulsion à l’autre.",
         "statut": "brouillon"
       },
       "ht": {
-        "savoirPlus": "Kote kontak la ye a, manbràn pikan an double ak yon kouch pwoteyin ki sere, ki kenbe reseptè yo anfas bouton an. Pikan sa a reyèl: li soti nan yon moso kòtèks moun yo te koupe an tranch ki fen anpil, foto ak yon mikwoskòp elektwonik, epi rekonstwi ak kalkil. Yo te pran tisi a pandan yon operasyon pou epilepsi. Nan rat, gwosè yon sinaps mache ak fòs li.",
+        "savoirPlus": "Kote kontak la ye a, manbràn pikan an double ak yon kouch pwoteyin ki sere, ki kenbe reseptè yo anfas bouton an. Pikan sa a reyèl: li soti nan yon moso kòtèks moun yo te koupe an tranch ki fen anpil, foto ak yon mikwoskòp elektwonik, epi rekonstwi ak kalkil. Yo te pran tisi a pandan yon operasyon pou epilepsi. Nan rat, gwosè yon sinaps mache ak fòs li; nan laboratwa, pikan yo estimile anpil grosi epi reponn plis.",
         "ia": "Yon pwa di ki enpòtans yon antre genyen. Gwosè yon sinaps bay yon lide ki sanble: nan rat, yon etid jwenn omwen 26 nivo fòs. Limit konparezon an: yon pwa se yon chif presi ki, anjeneral, pa chanje pandan itilizasyon an; yon sinaps chanje ak tan, epi efè l varye de yon enpilsyon a yon lòt.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       },
       "en": {
-        "savoirPlus": "At the contact, the spine’s membrane is lined with a dense layer of proteins that holds the receptors facing the bouton. This spine is real: it comes from a piece of human cortex cut into ultrathin slices, imaged with an electron microscope, and computationally reconstructed. The tissue was removed during epilepsy surgery. In rats, the size of a synapse goes hand in hand with its strength.",
+        "savoirPlus": "At the contact, the spine’s membrane is lined with a dense layer of proteins that holds the receptors facing the bouton. This spine is real: it comes from a piece of human cortex cut into ultrathin slices, imaged with an electron microscope, and computationally reconstructed. The tissue was removed during epilepsy surgery. In rats, the size of a synapse goes hand in hand with its strength; in the lab, a strongly stimulated spine grows and responds more.",
         "ia": "A weight indicates how much an input counts. The size of a synapse conveys a similar idea: in rats, one study distinguishes at least 26 levels of strength. Limits of the analogy: a weight is a precise number, usually fixed during use; a synapse changes over time, and its effect varies from one impulse to the next.",
         "statut": "brouillon",
-        "revisionTraduite": 1
+        "revisionTraduite": 2
       }
     }
   }

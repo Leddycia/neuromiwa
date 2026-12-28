@@ -142,6 +142,31 @@ test('une partie choisie : la transmission passe devant elle, puis la lui rend, 
   else await expect.poll(() => nomImage(page), { timeout: 15_000 }).toMatch(/^synapse-recepteurs/);
 });
 
+test('sans 3D, la force de la synapse change l’image au repos et toute la transmission', async ({ page }, info) => {
+  await preferer(page, TEXTE);
+  const erreurs = await ouvrir(page, '/fr/synapse/epine/');
+  await sansModele(page);
+  const suffixe = info.project.name === 'telephone' ? '-etroite' : '';
+  if (info.project.name === 'telephone') await expect(page.locator('.repere')).toHaveCount(1);
+  await page.locator('.crans label').first().click();
+  await expect(page).toHaveURL(/\/fr\/synapse\/$/); // l'image de l'épine isolée cacherait le changement
+  await expect.poll(() => nomImage(page)).toBe(`transmission-repos-faible${suffixe}.webp`);
+  await expect(page.locator('.explication')).toContainText('peu de récepteurs');
+  await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+  await expect.poll(() => nomImage(page), { intervals: [100], timeout: 8000 }).toBe(`transmission-arrivee-faible${suffixe}.webp`);
+  await page.locator('.crans label').last().click(); // en pleine transmission : elle continue, avec l'autre force
+  await expect.poll(() => nomImage(page), { intervals: [100], timeout: 12_000 }).toBe(`transmission-reponse-forte${suffixe}.webp`);
+  await expect.poll(() => nomImage(page), { timeout: 8000 }).toBe(`transmission-repos-forte${suffixe}.webp`);
+  await page.locator('.crans label').nth(1).click();
+  await expect(page.locator('.fixe')).toHaveCount(0); // au réglage de départ, l'image générale suffit
+  await expect(page.locator('.explication')).toContainText('réglage de départ');
+  await expect(page.locator('.explication')).toBeEmpty({ timeout: 12_000 }); // l'explication de la transmission finie ne revient pas
+  await page.locator('.versMachine').click();
+  await expect(page.getByRole('group', { name: 'Force de la synapse. Poids : 0,5' })).toBeVisible(); // sur téléphone aussi, miroir ouvert
+  expect((await pese(page)).octets).toBeLessThan(1_100_000); // deux séries d'images, demandées par le visiteur
+  expect(erreurs).toEqual([]);
+});
+
 test('sur un petit écran, l’explication de la synapse ne couvre ni la fente ni les boutons', async ({ page }) => {
   await preferer(page, TEXTE);
   for (const [width, height] of [[360, 640], [780, 360]] as const) {

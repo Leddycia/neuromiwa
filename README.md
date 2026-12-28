@@ -29,7 +29,8 @@ Neuromiwa est un travail personnel d'Angie-Reyna Leddycia Saint-Vil, né de ses 
 | [Le cerveau face à l'IA](apps/web/RESULTAT-LOT5.md) | 59 images par seconde sur le téléphone de référence |
 | [De la peau au cortex](apps/web/RESULTAT-LOT6.md) | 46 images par seconde au plus bas sur le téléphone de référence |
 | [Au cœur d'un neurone](apps/web/RESULTAT-LOT7.md) | 58 images par seconde pendant la plongée, 60 devant le neurone |
-| [Face à une synapse](apps/web/RESULTAT-LOT8.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
+| [Face à une synapse](apps/web/RESULTAT-LOT8.md) | 41 images par seconde au plus bas sur le téléphone de référence, moins de 30 quand il est très chaud |
+| [Changer la force d'une synapse](apps/web/RESULTAT-LOT9.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
 
 La suite : la première version complète.
 
