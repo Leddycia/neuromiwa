@@ -786,5 +786,173 @@
         "revisionTraduite": 3
       }
     }
+  },
+  {
+    "id": "sodium",
+    "revision": 1,
+    "sources": [
+      "S125",
+      "S130",
+      "S80"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S133",
+        "S127"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "La forme affichée est celle d’une protéine humaine, Nav1.2 : la place de ses atomes a été relevée au microscope électronique. Ce canal participe au départ et au trajet des impulsions dans le cerveau. Quand la tension de la membrane monte, il s’ouvre un court instant, puis se bloque avant de pouvoir servir de nouveau. L’ouverture montrée ici est dessinée et très ralentie.",
+        "ia": "Les puces qui font fonctionner l’IA contiennent des transistors. Dans un transistor, une tension commande le passage d’un courant. Dans une membrane nerveuse aussi, et les deux courants augmentent très vite avec la tension. Limite de l’analogie : le canal change de forme et laisse passer des ions ; le transistor ne bouge pas et fait circuler des électrons.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Fòm ou wè a se fòm yon pwoteyin moun, Nav1.2: yo jwenn plas atòm li yo ak yon mikwoskòp elektwonik. Kanal sa a ede enpilsyon yo kòmanse epi vwayaje nan sèvo a. Lè tansyon manbràn nan monte, li louvri yon ti moman, epi li bloke anvan li ka sèvi ankò. Ouvèti ou wè isit la desine, epi li ralanti anpil.",
+        "ia": "Pis elektwonik ki fè IA mache yo gen tranzistò ladan yo. Nan yon tranzistò, yon tansyon kòmande pasaj yon kouran. Se menm bagay nan manbràn yon newòn, epi toulède kouran yo ogmante trè vit ak tansyon an. Limit konparezon an: kanal la chanje fòm epi li kite iyon pase; tranzistò a pa bouje, epi se elektwon ki sikile ladan l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "The shape shown is that of a human protein, Nav1.2: the position of its atoms was determined with an electron microscope. This channel helps impulses start and travel in the brain. When the membrane voltage rises, it opens for a brief moment, then becomes blocked before it can be used again. The opening shown here is drawn and greatly slowed down.",
+        "ia": "The chips that run AI contain transistors. In a transistor, a voltage controls the flow of a current. The same is true in a nerve membrane, and both currents increase very quickly with voltage. Limits of the analogy: the channel changes shape and lets ions through; the transistor does not move, and it carries electrons.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "potassium",
+    "revision": 1,
+    "sources": [
+      "S127",
+      "S131"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S80"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Ce canal, Kv2.1, est très présent dans les neurones des mammifères. Quatre pièces identiques entourent un seul passage. Quand la tension change, une partie de chaque pièce se déplace d’environ un demi‑nanomètre : c’est ce mouvement qui commande le passage. La forme affichée, ouverte, est celle d’une protéine humaine relevée au microscope électronique. La fermeture est dessinée et très ralentie.",
+        "ia": "Un neurone artificiel n’a pas de canaux : son résultat est un nombre, obtenu par un calcul. Il n’a donc pas besoin de revenir au repos entre deux calculs. Dans le cerveau, ce retour au repos prend du temps et limite le nombre d’impulsions qu’un neurone peut envoyer chaque seconde.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Kanal sa a, Kv2.1, prezan anpil nan newòn mamifè yo. Kat moso ki idantik antoure yon sèl pasaj. Lè tansyon an chanje, yon pati nan chak moso deplase anviwon mwatye yon nanomèt: se mouvman sa a ki kòmande pasaj la. Fòm louvri ou wè a se fòm yon pwoteyin moun yo pran ak mikwoskòp elektwonik. Fèmti a desine, epi li ralanti anpil.",
+        "ia": "Yon newòn atifisyèl pa gen kanal: rezilta l se yon chif, ki soti nan yon kalkil. Kidonk, li pa bezwen tounen nan repo ant de kalkil. Nan sèvo a, retou nan repo sa a pran tan, epi li limite kantite enpilsyon yon newòn ka voye chak segond.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "This channel, Kv2.1, is very common in the neurons of mammals. Four identical parts surround a single passage. When the voltage changes, a section of each part shifts by about half a nanometer: this movement controls the passage. The open shape shown is that of a human protein, captured with an electron microscope. The closing is drawn and greatly slowed down.",
+        "ia": "An artificial neuron has no channels: its result is a number, obtained by a calculation. It therefore does not need to return to rest between two calculations. In the brain, this return to rest takes time and limits how many impulses a neuron can send each second.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "nmda",
+    "revision": 1,
+    "sources": [
+      "S126",
+      "S132"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S10",
+        "S132"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Ce récepteur humain est fait de quatre pièces. Le glutamate se fixe dans la partie située hors de la cellule ; la protéine change alors de forme et le passage s’ouvre. Le calcium qui entre agit ensuite dans le neurone : il participe à la plasticité, c’est‑à‑dire au changement de force des synapses. La forme est relevée au microscope électronique, l’ouverture est dessinée.",
+        "ia": "Dans le cerveau comme en IA, apprendre modifie la force des connexions. Dans une synapse, le calcium passé par ce récepteur participe à ce changement, sur place. En IA, chaque poids est corrigé par un calcul qui part de l’erreur du réseau entier, la rétropropagation. On débat encore pour savoir si le cerveau en utilise une forme.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Reseptè moun sa a fèt ak kat moso. Glitamat la kole nan pati ki deyò selil la; lè sa a, pwoteyin nan chanje fòm epi pasaj la louvri. Kalsyòm ki antre a aji apre sa nan newòn nan: li patisipe nan plastisite a, sa vle di nan chanjman fòs sinaps yo. Fòm nan pran ak mikwoskòp elektwonik, ouvèti a desine.",
+        "ia": "Nan sèvo a menm jan ak nan IA, aprann chanje fòs koneksyon yo. Nan yon sinaps, kalsyòm ki pase nan reseptè sa a patisipe nan chanjman sa a, sou plas. Nan IA, yo korije chak pwa ak yon kalkil ki soti nan erè tout rezo a: retwopwopagasyon. Yo toujou ap diskite si sèvo a sèvi ak yon fòm ladan l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "This human receptor is made of four parts. Glutamate binds to the section outside the cell; the protein then changes shape and the passage opens. The calcium that enters goes on to act inside the neuron: it takes part in plasticity, meaning changes in the strength of synapses. The shape was captured with an electron microscope; the opening is drawn.",
+        "ia": "In the brain as in AI, learning changes the strength of connections. At a synapse, the calcium that enters through this receptor takes part in that change, on the spot. In AI, each weight is corrected by a calculation based on the error of the whole network, called backpropagation. Whether the brain uses some form of it is still debated.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "filtre",
+    "revision": 1,
+    "sources": [
+      "S128",
+      "S129",
+      "S127"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S133"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Rouge : oxygène. Bleu : azote. Gris : carbone. Chaque atome est à la place relevée dans le canal Kv2.1. Dans le liquide, l’ion potassium est entouré d’eau. Dans le filtre, les atomes d’oxygène remplacent cette eau, et l’ion passe facilement. L’ion sodium est trop petit pour être bien tenu. Cette vue est la plus petite échelle du site.",
+        "ia": "Ce filtre trie des atomes grâce à sa forme. Un réseau d’IA n’a rien de tel : il ne manipule que des nombres. Dans une puce, un transistor laisse passer des électrons, tous identiques : il n’a rien à trier.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Wouj: oksijèn. Ble: azòt. Gri: kabòn. Chak atòm nan plas yo jwenn li nan kanal Kv2.1 la. Nan likid la, dlo antoure iyon potasyòm nan. Nan filt la, atòm oksijèn yo ranplase dlo a, epi iyon an pase fasil. Iyon sodyòm nan twò piti pou yo kenbe l byen. Se echèl ki pi piti nan sit la.",
+        "ia": "Filt sa a separe atòm yo gras ak fòm li. Yon rezo IA pa gen anyen konsa: se chif sèlman li trete. Nan yon pis elektwonik, yon tranzistò kite elektwon pase, epi yo tout idantik: li pa gen anyen pou l separe.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Red: oxygen. Blue: nitrogen. Gray: carbon. Each atom is at the position determined for the Kv2.1 channel. In the surrounding fluid, water surrounds the potassium ion. In the filter, oxygen atoms replace that water, and the ion passes easily. The sodium ion is too small to be held well. This view is the smallest scale on the site.",
+        "ia": "This filter sorts atoms by means of its shape. An AI network has nothing like it: it only handles numbers. In a chip, a transistor carries electrons, which are all identical: it has nothing to sort.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "membrane",
+    "revision": 1,
+    "sources": [
+      "S80"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S80"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Les lipides tournent leur tête vers l’eau et gardent leurs queues grasses au milieu. Un ion porte une charge électrique : il ne passe presque pas à travers ce milieu gras. Il y a plus de sodium hors du neurone et plus de potassium à l’intérieur. Cette différence rend le signal possible. Les lipides sont dessinés ; l’eau et les autres protéines ne sont pas montrées.",
+        "ia": "Un neurone artificiel n’a ni intérieur ni extérieur : il additionne des nombres, puis en donne un autre. Rien n’y sépare des charges électriques. Dans le cerveau, au contraire, le signal dépend de cette séparation, que chaque neurone doit entretenir en permanence.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Lipid yo vire tèt yo bò kote dlo a, epi yo kenbe ke gra yo nan mitan. Yon iyon gen yon chaj elektrik: li prèske pa ka pase nan mitan gra sa a. Gen plis sodyòm deyò newòn nan, ak plis potasyòm anndan l. Se diferans sa a ki pèmèt siyal la fèt. Lipid yo desine; dlo a ak lòt pwoteyin yo pa parèt.",
+        "ia": "Yon newòn atifisyèl pa gen ni anndan ni deyò: li adisyone chif, epi li bay yon lòt chif. Pa gen anyen ki separe chaj elektrik ladan l. Nan sèvo a, okontrè, siyal la depann de separasyon sa a, epi chak newòn dwe kenbe l tout tan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Lipids turn their heads toward the water and keep their fatty tails in the middle. An ion carries an electrical charge, so it can barely pass through this fatty middle. There is more sodium outside the neuron and more potassium inside. This difference makes the signal possible. The lipids are drawn; the water and the other proteins are not shown.",
+        "ia": "An artificial neuron has no inside or outside: it adds up numbers, then produces another one. Nothing in it separates electrical charges. In the brain, by contrast, the signal depends on this separation, which every neuron must constantly maintain.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

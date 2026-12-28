@@ -8,7 +8,7 @@
 *Antre nan sèvo a. Konprann IA.*
 *Step inside the brain. Understand AI.*
 
-Plateforme web immersive : on descend du cerveau entier jusqu'à la synapse, et aux étages clés un miroir montre l'équivalent dans la machine, avec ce qui se ressemble et ce qui diffère.
+Plateforme web immersive : on descend du cerveau entier jusqu'aux atomes, et aux étages clés un miroir montre l'équivalent dans la machine, avec ce qui se ressemble et ce qui diffère.
 
 **Voir le site** : [neuromiwa.vercel.app](https://neuromiwa.vercel.app)
 
@@ -31,6 +31,7 @@ Neuromiwa est un travail personnel d'Angie-Reyna Leddycia Saint-Vil, né de ses 
 | [Au cœur d'un neurone](apps/web/RESULTAT-LOT7.md) | 58 images par seconde pendant la plongée, 60 devant le neurone |
 | [Face à une synapse](apps/web/RESULTAT-LOT8.md) | 41 images par seconde au plus bas sur le téléphone de référence, moins de 30 quand il est très chaud |
 | [Changer la force d'une synapse](apps/web/RESULTAT-LOT9.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
+| [Des canaux jusqu'aux atomes](apps/web/RESULTAT-LOT10.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
 
 La suite : la première version complète.
 

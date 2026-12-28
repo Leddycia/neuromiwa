@@ -5,6 +5,7 @@ export interface PlaceImage { readonly x: number; readonly y: number } // de 0 �
 type Format = 'large' | 'etroite';
 const TAILLES: Readonly<Record<Format, { readonly largeur: number; readonly hauteur: number }>> = { large: { largeur: 1280, hauteur: 800 }, etroite: { largeur: 384, hauteur: 832 } };
 const ETROIT = 4 / 5; // comme dans le style du site : (max-aspect-ratio: 4/5)
+const CALEES_EN_BAS: readonly string[] = ['synapse', 'canaux']; // sur un écran étroit, comme dans le style du site
 const RELEVEES: Readonly<Record<string, Readonly<Record<string, Readonly<Record<Format, PlaceImage>>>>>> = PLACES;
 
 export const aSonImage = (scene: string, id: string): boolean => RELEVEES[scene]?.[id] !== undefined;
@@ -16,5 +17,6 @@ export function placeSurImage(scene: string, id: string, largeur: number, hauteu
   if (!place) return null;
   const image = TAILLES[format];
   const echelle = Math.max(largeur / image.largeur, hauteur / image.hauteur);
-  return { x: 0.5 + ((place.x - 0.5) * image.largeur * echelle) / largeur, y: 0.5 + ((place.y - 0.5) * image.hauteur * echelle) / hauteur };
+  const repere = format === 'etroite' && CALEES_EN_BAS.includes(scene) ? 1 : 0.5; // le point commun à l'image et à l'écran
+  return { x: 0.5 + ((place.x - 0.5) * image.largeur * echelle) / largeur, y: repere + ((place.y - repere) * image.hauteur * echelle) / hauteur };
 }

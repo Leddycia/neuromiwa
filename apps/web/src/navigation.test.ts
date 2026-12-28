@@ -43,7 +43,7 @@ describe('textes des pages', () => {
     expect(Object.values(noms).filter((nom) => nom === '')).toEqual([]);
     for (const t of textes(langue)) expect(remplir(t, noms)).not.toMatch(/[{}]/);
   });
-  it.each(LANGUES)('%s : les trois échelles sont nommées', (langue) => {
+  it.each(LANGUES)('%s : chaque échelle est nommée', (langue) => {
     for (const e of ECHELLES) expect([NAVIGATION[langue].echelles[e], NAVIGATION[langue].niveaux[e]].every(Boolean)).toBe(true);
   });
   it.each(LANGUES)('%s : chaque lien a une adresse sûre', (langue) => {

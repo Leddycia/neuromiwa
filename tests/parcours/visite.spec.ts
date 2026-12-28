@@ -122,7 +122,7 @@ test('sans 3D, les cartes restent lisibles, et le choix est gardé', async ({ pa
   await attendre3D(page);
 });
 
-for (const [scene, voisine] of [['cerveau', 'neurone-v1'], ['neurone', 'synapse-v1'], ['synapse', 'neurone-v1']] as const) {
+for (const [scene, voisine] of [['cerveau', 'neurone-v1'], ['neurone', 'synapse-v1'], ['synapse', 'canaux-v1'], ['canaux', 'synapse-v1']] as const) {
   test(`une connexion coupée une fois sur chaque fichier 3D passe inaperçue (${scene})`, async ({ page }) => {
     const demandes = new Map<string, number>();
     await page.route(/\/3d\/.*(\.glb|proximite\.json|(cavite|tissu|machine)-\d+k\.webp)$/, (r) => {
@@ -139,7 +139,7 @@ for (const [scene, voisine] of [['cerveau', 'neurone-v1'], ['neurone', 'synapse-
   });
 }
 
-for (const [scene, fichier] of [['cerveau', /tissu-\d+k\.webp$/], ['neurone', /neurone-\w+\.glb$/], ['synapse', /synapse-\w+\.glb$/]] as const) {
+for (const [scene, fichier] of [['cerveau', /tissu-\d+k\.webp$/], ['neurone', /neurone-\w+\.glb$/], ['synapse', /synapse-\w+\.glb$/], ['canaux', /canaux-\w+\.glb$/]] as const) {
   test(`un fichier 3D bloqué est redemandé (${scene})`, async ({ page }) => {
     let demandes = 0;
     await page.route(fichier, (r) => { demandes += 1; return demandes === 1 ? undefined : r.continue(); }); // la première fois, ni réponse, ni erreur
@@ -149,7 +149,7 @@ for (const [scene, fichier] of [['cerveau', /tissu-\d+k\.webp$/], ['neurone', /n
   });
 }
 
-for (const [scene, premier] of [['cerveau', /proximite\.json$/], ['neurone', /tissu-\d+k\.webp$/], ['synapse', /tissu-\d+k\.webp$/]] as const) {
+for (const [scene, premier] of [['cerveau', /proximite\.json$/], ['neurone', /tissu-\d+k\.webp$/], ['synapse', /tissu-\d+k\.webp$/], ['canaux', /tissu-\d+k\.webp$/]] as const) {
   test(`« Sans 3D » choisi pendant le chargement arrête les téléchargements (${scene})`, async ({ page }) => {
     let laisser = (): void => undefined;
     const choisi = new Promise<void>((fini) => { laisser = fini; });

@@ -2082,6 +2082,363 @@
         "transmission, étape « retrait », synapse forte, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "pdb-6j8e",
+      "fichier": "assets-raw/molecules/6J8E.cif.gz",
+      "octets": 303097,
+      "sha256": "8f51994d82de48490a7e3295fe76985024e09b7be0ad4e6f50f8e909e3cf5aea",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "canal sodium humain Nav1.2 : positions des atomes, telles que publiées"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://files.rcsb.org/download/6J8E.cif.gz"
+    },
+    {
+      "id": "pdb-9o10",
+      "fichier": "assets-raw/molecules/9O10.cif.gz",
+      "octets": 442232,
+      "sha256": "7a7f4d50637bba96a4a9a07fea0856adef92d858684597fca982e0b569bb9cc3",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "canal potassium Kv2.1 : positions des atomes, telles que publiées"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://files.rcsb.org/download/9O10.cif.gz"
+    },
+    {
+      "id": "pdb-7eos",
+      "fichier": "assets-raw/molecules/7EOS.cif.gz",
+      "octets": 558972,
+      "sha256": "556fe4ae8a03179946d701ead410be08aa9d825b4d7d1d287eb552fd515e7704",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "récepteur NMDA humain GluN1-GluN2A : positions des atomes, telles que publiées"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://files.rcsb.org/download/7EOS.cif.gz"
+    },
+    {
+      "id": "canaux-fin",
+      "fichier": "assets/canaux/canaux-fin.glb",
+      "derive_de": "pdb-6j8e, pdb-9o10, pdb-7eos",
+      "octets": 1821608,
+      "sha256": "456b20e7fef882f25a93f16bddd57ab803b3d416e1011e6cb6e6bde6c1bff1e3",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit (les trois protéines) ; Schematique (lipide)",
+      "modifications": [
+        "surface des protéines calculée depuis leurs atomes dans Blender (pipeline/canaux), toxine de 6J8E retirée",
+        "protéines redressées, passage vertical, milieu de la membrane à la hauteur zéro",
+        "254 150 triangles, compression meshopt"
+      ],
+      "statut": "échelle des molécules, ordinateur",
+      "source": "Protein Data Bank : 6J8E (Pan et al., 2019, doi 10.1126/science.aaw2999), 9O10 (Mandala et MacKinnon, 2025, doi 10.1073/pnas.2426744122), 7EOS (Wang et al., 2021, doi 10.1016/j.neuron.2021.05.031)"
+    },
+    {
+      "id": "canaux-leger",
+      "fichier": "assets/canaux/canaux-leger.glb",
+      "derive_de": "pdb-6j8e, pdb-9o10, pdb-7eos",
+      "octets": 510128,
+      "sha256": "7387515a29203b29f36d0b72feca557fadb3a7852a27261d6ddf796fc6d3817b",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit (les trois protéines) ; Schematique (lipide)",
+      "modifications": [
+        "surface des protéines calculée depuis leurs atomes dans Blender (pipeline/canaux), toxine de 6J8E retirée",
+        "protéines redressées, passage vertical, milieu de la membrane à la hauteur zéro",
+        "70 044 triangles, compression meshopt"
+      ],
+      "statut": "échelle des molécules, téléphone",
+      "source": "Protein Data Bank : 6J8E (Pan et al., 2019, doi 10.1126/science.aaw2999), 9O10 (Mandala et MacKinnon, 2025, doi 10.1073/pnas.2426744122), 7EOS (Wang et al., 2021, doi 10.1016/j.neuron.2021.05.031)"
+    },
+    {
+      "id": "affiche-canaux",
+      "fichier": "assets/affiches/canaux/affiche.webp",
+      "derive_de": "canaux-fin",
+      "octets": 61254,
+      "sha256": "1b73e3332809275bacf41a3fefe2e43e12c963a5174994cb41dfacf3debf3a31",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "canaux fermés, au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D des canaux"
+    },
+    {
+      "id": "affiche-canaux-machine",
+      "fichier": "assets/affiches/canaux/machine.webp",
+      "derive_de": "canaux-fin",
+      "octets": 19752,
+      "sha256": "d4eeac244d7c0613ce50392d13f618ef07b9075c30fd1dcda8be88248ca80a1d",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transistor, sans interface"
+      ],
+      "statut": "affichée avant la 3D des canaux"
+    },
+    {
+      "id": "affiche-canaux-etroite",
+      "fichier": "assets/affiches/canaux/affiche-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 44854,
+      "sha256": "fd86e6349c4025355a114ce825114be7b27e35b7a33cd889522532430b52eb13",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "canaux fermés, au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D des canaux"
+    },
+    {
+      "id": "affiche-canaux-machine-etroite",
+      "fichier": "assets/affiches/canaux/machine-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 13738,
+      "sha256": "a20f9eb7c779d5d3a97f622915b092c3ae7c56f70277f63032faac0ba9af48ab",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "transistor, sans interface"
+      ],
+      "statut": "affichée avant la 3D des canaux"
+    },
+    {
+      "id": "legere-canaux-sodium",
+      "fichier": "assets/legere/canaux-sodium.webp",
+      "derive_de": "canaux-fin",
+      "octets": 43928,
+      "sha256": "5a8a648b518c008361ef09ccf9640c1bac1019ffdeb6c0b5eaa66eebeb12ee4a",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « sodium » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-nmda",
+      "fichier": "assets/legere/canaux-nmda.webp",
+      "derive_de": "canaux-fin",
+      "octets": 51886,
+      "sha256": "832c01da4c22125c5992fc0dbfaea14243aca38d0f99394b03fb0eedb225a30c",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « nmda » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-potassium",
+      "fichier": "assets/legere/canaux-potassium.webp",
+      "derive_de": "canaux-fin",
+      "octets": 43202,
+      "sha256": "cb95a9b7409d580ba2146f5a9a90ee2c94a8fc6cad4ef1890d1f269d625231d7",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « potassium » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-filtre",
+      "fichier": "assets/legere/canaux-filtre.webp",
+      "derive_de": "canaux-fin",
+      "octets": 26960,
+      "sha256": "158290912afd159b8a8cc9e04dd4823ede8ded6f5d811a68b22f841b19c2e907",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « filtre » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-membrane",
+      "fichier": "assets/legere/canaux-membrane.webp",
+      "derive_de": "canaux-fin",
+      "octets": 46126,
+      "sha256": "fea72ab984c53c4e4deb09e130cf886608c89df006152a1e00a3409e518e3d91",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « membrane » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-sodium",
+      "fichier": "assets/legere/canaux-etape-sodium.webp",
+      "derive_de": "canaux-fin",
+      "octets": 58264,
+      "sha256": "5f5db8926892c3828edcf37ac872c39d6f8b89a9fb60aec2d6da3c1fa0f74673",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « sodium », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-potassium",
+      "fichier": "assets/legere/canaux-etape-potassium.webp",
+      "derive_de": "canaux-fin",
+      "octets": 58218,
+      "sha256": "d82f8dabcfa99b314d19c080e2e24828b42a62ada65561d1f16bb70bd3b73968",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « potassium », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-glutamate",
+      "fichier": "assets/legere/canaux-etape-glutamate.webp",
+      "derive_de": "canaux-fin",
+      "octets": 58754,
+      "sha256": "59f892b707b4fd2cacb8ab595a3e63bc849832647e95a0f9a5d09300ff6d78ee",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « glutamate », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-nmda",
+      "fichier": "assets/legere/canaux-etape-nmda.webp",
+      "derive_de": "canaux-fin",
+      "octets": 58664,
+      "sha256": "202394e6657fc7f60f6ec7ec7d2379734fb9d53e7135e8a3caf45f1b3deeffed",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « nmda », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-sodium-etroite",
+      "fichier": "assets/legere/canaux-sodium-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 26674,
+      "sha256": "9d91710b7f790590d5f0936032bf3cde407c00233ec1a3768bee38ccfe358ad7",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « sodium » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-nmda-etroite",
+      "fichier": "assets/legere/canaux-nmda-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 30650,
+      "sha256": "f57996a1d7bae941fe78626935aa89b81923a06465430e2100832e1f8027e9e3",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « nmda » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-potassium-etroite",
+      "fichier": "assets/legere/canaux-potassium-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 28852,
+      "sha256": "59bc9356767c48e6f8b77e0d48ced79d1893335af97f0f0552c343d06b77f471",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « potassium » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-filtre-etroite",
+      "fichier": "assets/legere/canaux-filtre-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 21766,
+      "sha256": "5c1d0a2e033cf94e10c64701c0e13703b83e36f8485fee937aa691da837c0fa5",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "structure « filtre » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-membrane-etroite",
+      "fichier": "assets/legere/canaux-membrane-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 29908,
+      "sha256": "5b455a3dd9e99d31a9233a92c36e46d7c557eea0577f62125f100074dbe48775",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "structure « membrane » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-sodium-etroite",
+      "fichier": "assets/legere/canaux-etape-sodium-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 30934,
+      "sha256": "18a736c2c2625ada3b2f0c0a53402be2b451db5b2b61cb1a955aa74b75100548",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « sodium », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-potassium-etroite",
+      "fichier": "assets/legere/canaux-etape-potassium-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 30892,
+      "sha256": "8429b2dbe1df387b7f143ffba90186a5d0642b004f4d7ab1cf67257a5ccd250d",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « potassium », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-glutamate-etroite",
+      "fichier": "assets/legere/canaux-etape-glutamate-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 31072,
+      "sha256": "54ef5ee4f852b0c65ac1d9d9956e26a49fc5e3204a30fa4d286b5d88c531d934",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « glutamate », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-canaux-etape-nmda-etroite",
+      "fichier": "assets/legere/canaux-etape-nmda-etroite.webp",
+      "derive_de": "canaux-fin",
+      "octets": 30900,
+      "sha256": "00eb2a564fdc610872f6c58fea1404f6c03f5803db047129dd1c16b1452d8495",
+      "licence": "CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "ouverture des canaux, étape « nmda », image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
     }
   ]
 }

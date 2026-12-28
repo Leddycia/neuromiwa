@@ -9,7 +9,7 @@ export function detailsDe(scene: string, { id, volumeCm3, longueurMm, fidelite }
     volumeCm3 === undefined ? null : carte.volume.replace('{v}', nombre(langue, volumeCm3, 1)),
     longueurMm === undefined ? null : carte.longueur.replace('{v}', nombre(langue, longueurMm, 1)),
   ].filter((t) => t !== null);
-  // Un neurone ou une synapse sont relevés dans du tissu ; une région du cerveau est découpée dans l'IRM. Une partie peut avoir sa propre origine.
-  const origine = fidelite === 'schematique' ? carte.schematique[scene] : fidelite === 'reconstruit' && volumeCm3 === undefined ? carte.releve[`${scene}-${id}`] ?? carte.releve[scene] : carte[fidelite];
+  // Un neurone ou une synapse sont relevés dans du tissu, une protéine l'est atome par atome ; une région du cerveau est découpée dans l'IRM. Une partie peut avoir sa propre origine.
+  const origine = fidelite === 'schematique' ? carte.schematique[scene] : (volumeCm3 === undefined ? carte.releve[`${scene}-${id}`] ?? carte.releve[scene] : undefined) ?? carte[fidelite];
   return origine ? [...mesures, origine] : mesures;
 }

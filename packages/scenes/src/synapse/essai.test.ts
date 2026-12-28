@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { avancer, ETAPES, ETAPE_MS, enCours, envoyer, imageDe, lieuDe, nomsDe, oublierFinie, reposDe, type Envoi } from './essai';
+import { avancer, ETAPES, ETAPE_MS, enCours, envoyer, imageDe, lieuDe, nomsDe, oublierFinie, reposDe } from './essai';
+import type { Envoi } from '../suite';
 import { DEPART, FORCES } from './force';
 import { ARRIVEE, FIN, LIEUX, REPONSE } from './rythme';
 

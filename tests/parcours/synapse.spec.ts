@@ -73,6 +73,26 @@ for (const mouvement of ['no-preference', 'reduce'] as const) {
   });
 }
 
+test('téléphone couché, l’explication ne couvre ni le titre ni les boutons', async ({ page }) => {
+  for (const [width, height] of [[780, 360], [700, 340], [667, 375]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/fr/synapse/');
+    await attendre3D(page);
+    await page.getByRole('button', { name: 'Envoyer une impulsion' }).click();
+    await expect(page.locator('.explication')).toContainText('Quelques petites bulles', { timeout: 15_000 }); // le texte le plus long
+    const couverts = await page.evaluate(() => {
+      const e = document.querySelector('.explication')?.getBoundingClientRect() ?? new DOMRect();
+      return [...document.querySelectorAll('.rang > *, .outils button, .entete h1, .entete [role="status"]')].filter((b) => {
+        const texte = document.createRange(); // les mots, pas la place vide à côté
+        texte.selectNodeContents(b);
+        const r = b.matches('h1, [role]') && !b.matches('.rang > *') ? texte.getBoundingClientRect() : b.getBoundingClientRect();
+        return r.left < e.right && r.right > e.left && r.top < e.bottom && r.bottom > e.top;
+      }).map((b) => b.textContent);
+    });
+    expect(couverts, `${width}x${height}`).toEqual([]);
+  }
+});
+
 test('la force de la synapse se règle sur la ligne du geste, s’explique, et règle aussi le poids', async ({ page }) => {
   const erreurs = await ouvrir(page, '/fr/synapse/');
   await attendre3D(page);

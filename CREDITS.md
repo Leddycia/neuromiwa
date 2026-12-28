@@ -39,6 +39,18 @@ La forme vient d'une synapse humaine réelle, relevée au microscope électroniq
 
 Pour Neuromiwa, un cube de 3 micromètres en a été extrait, les surfaces adoucies et la largeur de la fente réglée d'après Yakoubi et al., 2019, *eLife*, [doi 10.7554/eLife.48373](https://doi.org/10.7554/eLife.48373) ; les vésicules, les récepteurs et les molécules ont été dessinés (`pipeline/synapse/`).
 
+## Les canaux et les atomes
+
+La forme des trois protéines vient de structures relevées au microscope électronique et publiées dans la [Protein Data Bank](https://www.rcsb.org) sous licence CC0 1.0 :
+
+> [6J8E](https://www.rcsb.org/structure/6J8E), canal à sodium humain Nav1.2 : Pan et al., 2019, *Science*, [doi 10.1126/science.aaw2999](https://doi.org/10.1126/science.aaw2999).
+>
+> [9O10](https://www.rcsb.org/structure/9O10), canal à potassium humain Kv2.1 : Mandala et MacKinnon, 2025, *PNAS*, [doi 10.1073/pnas.2426744122](https://doi.org/10.1073/pnas.2426744122).
+>
+> [7EOS](https://www.rcsb.org/structure/7EOS), récepteur NMDA humain GluN1-GluN2A : Wang et al., 2021, *Neuron*, [doi 10.1016/j.neuron.2021.05.031](https://doi.org/10.1016/j.neuron.2021.05.031).
+
+Pour Neuromiwa, la surface des protéines a été calculée depuis leurs atomes, et la toxine de 6J8E retirée ; la membrane, les ions, leur trajet et l'ouverture des canaux ont été dessinés (`pipeline/canaux/`).
+
 ## La tête de l'entrée
 
 Le buste part du corps de base de [MakeHuman](http://www.makehumancommunity.org), distribué avec [MPFB2](https://github.com/makehumancommunity/mpfb2) sous licence CC0 1.0. Il a été composé, taillé et peint dans Blender (`pipeline/entree/`). Six visages types y sont mélangés : ce n'est le portrait de personne. Les fichiers d'origine, leur provenance et leur licence sont dans `pipeline/entree/makehuman/`.

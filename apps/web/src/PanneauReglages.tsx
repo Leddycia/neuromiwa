@@ -21,6 +21,12 @@ const ORIGINES: Readonly<Record<string, readonly { readonly texte: string; reado
     { texte: 'Shapson-Coe et al., 2024', lien: 'https://doi.org/10.1126/science.adk4858' },
     { texte: 'CC BY 4.0', lien: 'https://creativecommons.org/licenses/by/4.0/' },
   ],
+  canaux: [
+    { texte: '6J8E', lien: 'https://www.rcsb.org/structure/6J8E' },
+    { texte: '9O10', lien: 'https://www.rcsb.org/structure/9O10' },
+    { texte: '7EOS', lien: 'https://www.rcsb.org/structure/7EOS' },
+    { texte: 'CC0 1.0', lien: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+  ],
 };
 
 interface Proprietes {

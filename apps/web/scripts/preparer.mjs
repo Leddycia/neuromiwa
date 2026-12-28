@@ -11,6 +11,7 @@ const PUBLIES = {
   'decor-machine-4k', 'decor-machine-2k', 'entree-tete', 'affiche-tete', 'affiche-tete-etroite'],
   'neurone-v1': ['neurone-fin', 'neurone-leger', 'affiche-neurone', 'affiche-neurone-etroite', 'affiche-neurone-machine', 'affiche-neurone-machine-etroite'],
   'synapse-v1': ['synapse-fin', 'synapse-leger', 'affiche-synapse', 'affiche-synapse-etroite', 'affiche-synapse-machine', 'affiche-synapse-machine-etroite'],
+  'canaux-v1': ['canaux-fin', 'canaux-leger', 'affiche-canaux', 'affiche-canaux-etroite', 'affiche-canaux-machine', 'affiche-canaux-machine-etroite'],
 };
 
 const { assets } = JSON.parse(await readFile(path.join(RACINE, 'assets/manifest.json'), 'utf8'));

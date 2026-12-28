@@ -1,0 +1,6 @@
+[
+  { "id": "sodium", "age": 2.3 },
+  { "id": "potassium", "age": 5.9 },
+  { "id": "glutamate", "age": 7.8 },
+  { "id": "nmda", "age": 10 }
+]

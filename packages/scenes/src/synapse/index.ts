@@ -57,8 +57,9 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
       force.suivre(temps.value);
       camera.getWorldDirection(decor.milieu.regard.value).negate(); // la coupe reste face au visiteur
       placerMachine();
-      return { lieu: signaux.lieu(temps.value), dedans: false };
+      return { lieu: signaux.lieu(temps.value), dedans: false, pret: true };
     },
+    porte: () => CADRES.recepteurs.cible, // un récepteur est un canal : on plonge vers lui
     agir: () => { signaux.envoyer(temps.value); },
     regler: (reglage) => { force.regler(lireForce(reglage)); },
     choisir: modele.isoler,

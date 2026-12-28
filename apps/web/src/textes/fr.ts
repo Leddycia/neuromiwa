@@ -11,23 +11,27 @@ export const fr = {
     commencer: 'Explorer le cerveau',
     description: 'Explorez un cerveau humain en 3D, du cerveau entier jusqu’à la synapse, et comparez‑le à l’intelligence artificielle : points communs et différences.',
   },
-  scenes: { cerveau: 'Le cerveau humain', neurone: 'Un neurone humain', synapse: 'Une synapse humaine', temoin: 'Scène témoin' } as Readonly<Record<string, string>>,
+  scenes: { cerveau: 'Le cerveau humain', neurone: 'Un neurone humain', synapse: 'Une synapse humaine', canaux: 'Des molécules humaines', temoin: 'Scène témoin' } as Readonly<Record<string, string>>,
   lieux: {
     crane: 'Vu de l’extérieur', ouverture: 'Entrée dans le cortex, la couche extérieure du cerveau', cortex: 'Dans le cortex, la couche extérieure du cerveau', coeur: 'Au centre du cerveau',
     neurone: 'Une cellule nerveuse, dans le cortex', somme: 'Signal reçu : envoyez‑en vite d’autres', impulsion: 'Seuil atteint : le neurone envoie une impulsion électrique', echec: 'Cette vue n’a pas pu se charger. Réessayez dans un instant.',
     synapse: 'L’endroit où deux neurones communiquent', arrivee: 'Impulsion envoyée : elle rejoint la synapse', liberation: 'Des molécules passent vers l’autre neurone',
-    'plongee-neurone': 'Zoom sur un neurone…', 'plongee-synapse': 'Zoom sur une synapse…', 'remontee-cerveau': 'Retour au cerveau…', 'remontee-neurone': 'Retour au neurone…', // l’échelle où l’on va
+    canaux: 'Trois canaux : des protéines qui laissent passer des ions', sodium: 'Le canal à sodium s’ouvre : le sodium entre', potassium: 'Le canal à potassium s’ouvre : le potassium sort', nmda: 'Le glutamate ouvre le récepteur NMDA',
+    'plongee-neurone': 'Zoom sur un neurone…', 'plongee-synapse': 'Zoom sur une synapse…', 'plongee-canaux': 'Zoom sur des molécules…', 'remontee-synapse': 'Retour à la synapse…', 'remontee-cerveau': 'Retour au cerveau…', 'remontee-neurone': 'Retour au neurone…', // l’échelle où l’on va
     vide: 'Scène vide, pour les essais', attente: 'Chargement de la 3D…', texte: 'Version sans 3D', panne: 'La 3D n’a pas pu être chargée. Les textes restent disponibles.',
   } as Readonly<Record<string, string>>,
   boutons: { information: 'Informations', entrer: 'Entrer dans le cerveau', sortir: 'Sortir du cerveau', structures: 'Liste des parties', fermerListe: 'Fermer la liste', fermerCarte: 'Fermer la carte', reglages: 'Réglages', fermer: 'Fermer', charger3d: 'Afficher en 3D', incliner: 'Activer l’inclinaison', miroir: 'Comparer à l’IA', fermerMiroir: 'Fermer la comparaison' },
   passages: { 'cerveau-neurone': 'Voir un neurone', 'neurone-synapse': 'Voir une synapse', 'neurone-cerveau': 'Revenir au cerveau', 'synapse-neurone': 'Revenir au neurone' } as Readonly<Record<string, string>>,
-  actions: { neurone: 'Envoyer un signal', synapse: 'Envoyer une impulsion' } as Readonly<Record<string, string>>,
+  actions: { neurone: 'Envoyer un signal', synapse: 'Envoyer une impulsion', canaux: 'Envoyer une impulsion' } as Readonly<Record<string, string>>,
   // Affichée quand le visiteur vient d’agir, puis quand la cellule répond. Trois : la valeur de la simulation (packages/sim).
   explications: {
     somme: 'Un signal seul s’efface vite. Des signaux rapprochés s’additionnent : dans cette simulation, trois suffisent pour atteindre le seuil, le niveau à partir duquel le neurone répond.',
     impulsion: 'Vos signaux se sont additionnés jusqu’au seuil. Le neurone envoie alors une impulsion électrique, l’influx nerveux, le long de l’axone, son prolongement. Elle a presque toujours la même force. Il faut un court repos avant la suivante.',
     arrivee: 'L’impulsion électrique suit l’axone du premier neurone jusqu’à la synapse, puis s’arrête : elle ne saute pas d’un neurone à l’autre. Des molécules prennent le relais.',
     liberation: 'Quelques petites bulles, les vésicules, s’ouvrent et libèrent des molécules. Celles‑ci font naître dans l’autre neurone un petit signal électrique, bien plus faible que l’impulsion. En réalité, il arrive qu’aucune bulle ne s’ouvre.',
+    sodium: 'La tension électrique change, et le canal à sodium s’ouvre. Des ions sodium, des atomes chargés, entrent dans le neurone.',
+    potassium: 'Puis le canal à potassium s’ouvre : des ions potassium sortent, et le neurone revient au repos.',
+    nmda: 'Ailleurs, dans une synapse, une molécule, le glutamate, ouvre le récepteur NMDA : du sodium et du calcium entrent. Ces trois protéines sont réunies pour l’image.',
   } as Readonly<Record<string, string>>,
   // Le réglage de la synapse. « poids » : ce que le même geste change du côté de l’IA.
   force: {
@@ -43,10 +47,10 @@ export const fr = {
   vues: { titre: 'Angle de vue', droite: 'Côté droit', gauche: 'Côté gauche', avant: 'De face', dessus: 'De dessus', dessous: 'De dessous' },
   // Sans 3D : la courbe du neurone et l’image de la structure choisie.
   essai: { titre: 'Tension électrique du neurone', repos: 'Repos', entrees: 'Signaux reçus', duree: '1 ms', note: 'Courbe calculée, et non mesurée sur ce neurone. Elle suit les équations publiées en 1952 par Hodgkin et Huxley, établies sur l’axone géant du calmar.' },
-  images: { cerveau: 'Emplacement dans le cerveau : {nom}', neurone: 'Emplacement dans le neurone : {nom}', synapse: 'Emplacement dans la synapse : {nom}' } as Readonly<Record<string, string>>,
+  images: { cerveau: 'Emplacement dans le cerveau : {nom}', neurone: 'Emplacement dans le neurone : {nom}', synapse: 'Emplacement dans la synapse : {nom}', canaux: 'Emplacement dans la membrane : {nom}' } as Readonly<Record<string, string>>,
   langues: 'Langue',
   regle: 'Échelle',
-  signaux: { cerveau: 'Signaux montrés au ralenti', neurone: 'Signaux ralentis 1 000 fois', synapse: 'Mouvements très ralentis' } as Readonly<Record<string, string>>,
+  signaux: { cerveau: 'Signaux montrés au ralenti', neurone: 'Signaux ralentis 1 000 fois', synapse: 'Mouvements très ralentis', canaux: 'Mouvements très ralentis' } as Readonly<Record<string, string>>,
   miroir: {
     poignee: 'Faire glisser : plus de cerveau ou plus d’IA', valeur: 'Cerveau {c} %, IA {m} %', cerveau: 'Cerveau', machine: 'IA',
     rapproche: 'Points communs', casse: 'Différences', suivante: 'Voir une autre ({n} sur {total})', autre: 'Voir une autre comparaison',
@@ -58,8 +62,8 @@ export const fr = {
     volume: 'Volume : {v} cm³ dans ce cerveau',
     longueur: 'Longueur totale : {v} mm dans ce neurone',
     mesure: 'Forme réelle, mesurée par IRM. Les limites avec les parties voisines sont calculées par ordinateur.', reconstruit: 'Forme calculée par ordinateur à partir de l’IRM',
-    releve: { neurone: 'Tracé d’un vrai neurone humain, surface reconstruite par ordinateur', synapse: 'Forme réelle, vue au microscope dans un cortex humain et lissée par ordinateur', 'synapse-fente': 'Place et courbe réelles, vues au microscope. La largeur vient d’une autre étude.' } as Readonly<Record<string, string>>,
-    schematique: { neurone: 'Dessin explicatif : cette partie manque dans le tracé de ce neurone', synapse: 'Dessin explicatif : taille, place et nombre sont choisis pour l’image' } as Readonly<Record<string, string>>,
+    releve: { neurone: 'Tracé d’un vrai neurone humain, surface reconstruite par ordinateur', synapse: 'Forme réelle, vue au microscope dans un cortex humain et lissée par ordinateur', 'synapse-fente': 'Place et courbe réelles, vues au microscope. La largeur vient d’une autre étude.', canaux: 'Place réelle des atomes, vue au microscope électronique. La surface est calculée par ordinateur.', 'canaux-filtre': 'Place réelle des atomes, vue au microscope électronique' } as Readonly<Record<string, string>>,
+    schematique: { neurone: 'Dessin explicatif : cette partie manque dans le tracé de ce neurone', synapse: 'Dessin explicatif : taille, place et nombre sont choisis pour l’image', canaux: 'Dessin explicatif : les lipides sont simplifiés et moins nombreux qu’en réalité' } as Readonly<Record<string, string>>,
   },
   reglages: {
     image: 'Affichage', auto: 'Automatique', legere: '3D légère', fine: '3D détaillée', texte: 'Sans 3D',
@@ -69,11 +73,13 @@ export const fr = {
       cerveau: 'Ce cerveau est celui d’une femme de 58 ans. Il a été conservé dans le formol après son décès, puis examiné par IRM (Edlow et al., 2019, CC0). Le logiciel SynthSeg a calculé les limites de chaque partie.',
       neurone: 'Ce neurone vient du cortex d’une femme adulte. Des chercheurs l’ont tracé à partir d’une tranche de tissu (Molnár et al., 2016), puis le tracé a été publié sur NeuroMorpho.Org sous le numéro 107146, avec la licence CC BY 4.0. Nous avons adouci ce tracé et reconstruit la surface des branches.',
       synapse: 'Cette synapse vient du cortex temporal d’une personne opérée de l’épilepsie. Le tissu a été photographié au microscope électronique, puis reconstruit en 3D par des équipes de Harvard et de Google : ce sont les données H01 (Shapson‑Coe et al., 2024), publiées avec la licence CC BY 4.0. Nous en avons extrait un petit volume et adouci les surfaces. La largeur de la fente, l’espace entre les deux neurones, vient d’une autre étude.',
+      canaux: 'Ces trois protéines humaines viennent d’une base de données publique, la Protein Data Bank (CC0) : 6J8E, un canal à sodium (Pan et al., 2019) ; 9O10, un canal à potassium (Mandala et MacKinnon, 2025) ; 7EOS, un récepteur NMDA (Wang et al., 2021). Des chercheurs ont relevé la place de leurs atomes au microscope électronique. Nous avons calculé leur surface.',
     } as Readonly<Record<string, string>>,
     illustrations: {
       cerveau: 'Sont dessinés, et non mesurés : le crâne, les vaisseaux, les fibres, les signaux et les couleurs.',
       neurone: 'Sont dessinés, et non mesurés : les épines, la gaine de myéline, les neurones voisins, les signaux et les couleurs. Les branches les plus fines sont épaissies pour rester visibles.',
       synapse: 'Sont dessinés, et non mesurés : les vésicules, les récepteurs, les molécules, les signaux et les couleurs. Les molécules sont fortement grossies. Les mitochondries, qui fournissent l’énergie, ne sont pas représentées.',
+      canaux: 'Sont dessinés, et non mesurés : les lipides, les ions, leurs trajets, l’ouverture des canaux et les couleurs. Vus de loin, les ions sont grossis. L’eau n’est pas montrée. Ces trois protéines ne se côtoient pas ainsi dans un neurone : elles sont réunies pour l’image.',
     } as Readonly<Record<string, string>>,
     medical: 'Ce site a une vocation pédagogique. Il ne fournit aucun avis médical.',
   },

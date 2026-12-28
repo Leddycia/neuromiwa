@@ -234,7 +234,7 @@ function animer(
   const dimensionner = (): void => {
     const l = Math.max(1, conteneur.clientWidth);
     const h = Math.max(1, conteneur.clientHeight);
-    const avant = distancePour(CHAMP_DEGRES, camera.aspect, 1);
+    const [avant, reculAvant] = [distancePour(CHAMP_DEGRES, camera.aspect, 1), recul];
     const centre = active?.cadrer('depart', null).cible ?? new Vector3();
     camera.aspect = l / h;
     camera.updateProjectionMatrix();
@@ -245,7 +245,8 @@ function animer(
     // Quand l'écran tourne, on garde la même place à l'image, sauf si le visiteur s'est approché.
     if (controles.target.distanceTo(centre) > 1e-6) return;
     controles.target.copy(general?.cible ?? centre); // une scène peut viser un autre point sur un écran étroit
-    camera.position.sub(centre).multiplyScalar(distancePour(CHAMP_DEGRES, camera.aspect, 1) / avant).add(controles.target);
+    const rapport = recul && reculAvant ? recul / reculAvant : distancePour(CHAMP_DEGRES, camera.aspect, 1) / avant; // une scène peut montrer plus large sur un écran étroit
+    camera.position.sub(centre).multiplyScalar(rapport).add(controles.target);
   };
   dimensionner();
   conteneur.append(toile);

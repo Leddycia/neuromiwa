@@ -1,5 +1,5 @@
 // Les images fixes d'une scène (assets/affiches/<scene>/*.webp), prises depuis le site construit, puis inscrites au manifeste.
-// Appelé par pipeline/neurone/affiches.mjs et pipeline/synapse/affiches.mjs, à lancer depuis la racine après la construction du site.
+// Appelé par pipeline/{neurone,synapse,canaux}/affiches.mjs, à lancer depuis la racine après la construction du site.
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -32,7 +32,7 @@ async function photographier(navigateur, [suffixe, width, height, finesse], { sc
 }
 
 // « nom » : la scène dans une phrase (« du neurone ») ; « origine » : ce que couvre la licence des données (« tracé »).
-export async function refaireAffiches({ scene, nom: nomme, origine, ...vues }) {
+export async function refaireAffiches({ scene, nom: nomme, origine, licence = 'CC BY 4.0', ...vues }) {
   const serveur = spawn(process.execPath, [path.join(RACINE, 'apps/web/scripts/servir.mjs'), String(PORT)], { stdio: 'ignore' });
   try {
     await new Promise((r) => { setTimeout(r, 800); });
@@ -44,7 +44,7 @@ export async function refaireAffiches({ scene, nom: nomme, origine, ...vues }) {
       const fichier = `assets/affiches/${scene}/${nom}`;
       await writeFile(path.join(RACINE, fichier), contenu);
       return {
-        id, fichier, derive_de: `${scene}-fin`, octets: contenu.length, sha256: createHash('sha256').update(contenu).digest('hex'), licence: `CC BY 4.0 (${origine}) ; Angie-Reyna Leddycia Saint-Vil (image)`, etiquette_fidelite: 'Schematique',
+        id, fichier, derive_de: `${scene}-fin`, octets: contenu.length, sha256: createHash('sha256').update(contenu).digest('hex'), licence: `${licence} (${origine}) ; Angie-Reyna Leddycia Saint-Vil (image)`, etiquette_fidelite: 'Schematique',
         modifications: [`${sujet}, sans interface`], statut: `affichée avant la 3D ${nomme}`,
       };
     }));

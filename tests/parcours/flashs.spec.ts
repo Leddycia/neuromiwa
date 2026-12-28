@@ -14,6 +14,7 @@ const TRAJETS: readonly (readonly [string, string, number])[] = [
 ];
 const TRAJETS_NEURONE: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 9], ['#corps-cellulaire', '+', 9], ['depart', '#axone', 3], ['miroir', 'miroir', 7]];
 const TRAJETS_SYNAPSE: typeof TRAJETS = [['depart', 'depart', 15], ['depart', '+', 12], ['#vesicules', '+', 9], ['depart', '#recepteurs', 3], ['miroir', 'miroir', 7], ['#epine', '+', 9], ['!depart', '+', 12], ['!miroir', 'miroir', 7], ['miroir', 'f', 6]];
+const TRAJETS_CANAUX: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 16], ['#filtre', '+', 9], ['depart', '#filtre', 3], ['miroir', 'miroir', 7], ['#nmda', '+', 14]];
 // Le retour se mesure juste après la plongée : le cerveau est encore en mémoire, comme chez un visiteur.
 const RETOUR: typeof TRAJETS = [['>neurone', '>cerveau', 6]];
 const RETOUR_NEURONE: typeof TRAJETS = [['depart', '>synapse', 7], ['>synapse', '>neurone', 6]];
@@ -105,7 +106,7 @@ async function chargerVoisines(page: Page, scene: string, trajets: readonly (rea
   }
 }
 
-const LOTS = [0, 1, 2].flatMap((reste) => ([['cerveau', TRAJETS], ['neurone', TRAJETS_NEURONE], ['synapse', TRAJETS_SYNAPSE]] as const).map(([scene, trajets]) => ({ scene, reste, trajets: [...trajets.filter((_, i) => i % 3 === reste), ...(scene === 'cerveau' && reste === (TRAJETS.length - 1) % 3 ? RETOUR : []), ...(scene === 'neurone' && reste === 2 ? RETOUR_NEURONE : [])] })));
+const LOTS = [0, 1, 2].flatMap((reste) => ([['cerveau', TRAJETS], ['neurone', TRAJETS_NEURONE], ['synapse', TRAJETS_SYNAPSE], ['canaux', TRAJETS_CANAUX]] as const).map(([scene, trajets]) => ({ scene, reste, trajets: [...trajets.filter((_, i) => i % 3 === reste), ...(scene === 'cerveau' && reste === (TRAJETS.length - 1) % 3 ? RETOUR : []), ...(scene === 'neurone' && reste === 2 ? RETOUR_NEURONE : [])] })));
 for (const { scene, reste, trajets } of LOTS) {
   test(`jamais plus de trois flashs par seconde, sur les vues fixes et les déplacements : ${scene} (${reste + 1}/3)`, async ({ page }, infos) => {
     test.skip(infos.project.name === 'telephone', 'même animation que sur ordinateur');
@@ -161,7 +162,7 @@ test.describe('à la première visite', () => {
   });
 });
 
-for (const scene of ['cerveau', 'neurone', 'synapse']) test(`mouvement réduit : plus rien ne bouge seul (${scene})`, async ({ page }) => {
+for (const scene of ['cerveau', 'neurone', 'synapse', 'canaux']) test(`mouvement réduit : plus rien ne bouge seul (${scene})`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await ouvrir(page, `/fr/${scene}/?webgl=1`);
   await attendre3D(page);

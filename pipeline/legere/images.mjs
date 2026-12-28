@@ -1,5 +1,6 @@
-// Fait les images fixes de la version sans 3D (assets/legere/*.webp) : chaque structure isolée, chaque couche de l'entrée, et chaque étape de la transmission dans la synapse. Les inscrit au manifeste.
+// Fait les images fixes de la version sans 3D (assets/legere/*.webp) : chaque structure isolée, chaque couche de l'entrée, chaque étape de la transmission dans la synapse et de l'ouverture des canaux. Les inscrit au manifeste.
 // Lancer depuis la racine, après la construction du site : node pipeline/legere/images.mjs
+// Une seule échelle : node pipeline/legere/images.mjs canaux
 // Un autre site construit peut servir de modèle : SITE_ESSAIS=<dossier avec out/ et scripts/>
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
@@ -16,12 +17,18 @@ const SCENES = {
   cerveau: { instant: 64, qualite: 0.72, derive: 'neuromiwa-cerveau-v2-300k', licence: 'Angie-Reyna Leddycia Saint-Vil' },
   neurone: { instant: 64.4, qualite: 0.6, derive: 'neurone-fin', licence: 'CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)' },
   synapse: { instant: 64, qualite: 0.7, derive: 'synapse-fin', licence: 'CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)' },
+  canaux: { instant: 74.6, qualite: 0.66, derive: 'canaux-fin', licence: 'CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)' },
 };
+const CHOISIES = process.argv.slice(2);
+const inconnues = CHOISIES.filter((s) => !Object.hasOwn(SCENES, s));
+if (inconnues.length > 0) throw new Error(`Échelle inconnue : ${inconnues.join(', ')}. Au choix : ${Object.keys(SCENES).join(', ')}`);
+const demandees = CHOISIES.length > 0 ? CHOISIES : Object.keys(SCENES);
 // Les mêmes instants que les images fixes du mouvement réduit (packages/scenes/src/entree/trajet.ts), plus un pour le liquide.
 const COUCHES = { peau: 7.9, os: 11, 'dure-mere': 13.6, liquide: 16, cortex: 20.9 };
 const TRANSMISSION = 63.5; // la scène de la synapse en lance une seule, toutes les 7 s : celle-ci part à cet instant (packages/scenes/src/synapse/rythme.ts)
 const REPOS = -0.3; // juste avant ce départ, la précédente est finie : la synapse est au repos
 const FORCES = { faible: '-faible', moyenne: '', forte: '-forte' }; // les réglages du visiteur (packages/scenes/src/synapse/force.ts) ; celui de départ garde le nom simple
+const OUVERTURE = 60.6; // une ouverture des canaux part à cet instant (packages/scenes/src/canaux/rythme.ts : 0,6 s, puis toutes les 15 s)
 const ETIQUETTES = { mesure: 'Mesure', reconstruit: 'Reconstruit', schematique: 'Schematique' };
 
 const lireListe = async (scene) => JSON.parse(await readFile(path.join(RACINE, `packages/scenes/src/${scene}/pieces.json`), 'utf8'));
@@ -106,6 +113,28 @@ async function photographierTransmission(navigateur, format) {
   return images;
 }
 
+// L'ouverture des canaux, vue de face elle aussi.
+async function photographierOuverture(navigateur, format) {
+  const page = await ouvrir(navigateur, format, { entreeVue: true });
+  await page.goto(adresse('canaux', format.finesse));
+  await page.locator('.visite[data-phase="prete"]').waitFor({ timeout: 40_000 });
+  const images = [];
+  for (const { id, age } of JSON.parse(await readFile(path.join(RACINE, 'packages/scenes/src/canaux/etapes.json'), 'utf8'))) {
+    const donnees = await page.evaluate(([s, q]) => {
+      const { neuromiwa } = window;
+      neuromiwa.regarder('depart');
+      neuromiwa.figer(56); // le trajet vers la vue de départ est fini
+      neuromiwa.figer(s);
+      return neuromiwa.toile.toDataURL('image/webp', q);
+    }, [OUVERTURE + age, SCENES.canaux.qualite]);
+    const nom = `canaux-etape-${id}${format.suffixe}`;
+    images.push({ id: `legere-${nom}`, nom: `${nom}.webp`, contenu: contenuDe(donnees), scene: 'canaux', sujet: `ouverture des canaux, étape « ${id} »`, etiquette: ETIQUETTES.schematique });
+  }
+  await page.close();
+  return images;
+}
+
+const FAMILLES = { cerveau: ['entree'], synapse: ['transmission'] }; // les images d'une échelle qui ne portent pas son nom
 async function inscrire(images) {
   await mkdir(path.join(RACINE, 'assets/legere'), { recursive: true });
   const fiches = await Promise.all(images.map(async ({ id, nom, contenu, scene, sujet, etiquette }) => {
@@ -118,7 +147,8 @@ async function inscrire(images) {
   }));
   const chemin = path.join(RACINE, 'assets/manifest.json');
   const manifeste = JSON.parse(await readFile(chemin, 'utf8'));
-  const autres = manifeste.assets.filter((a) => !a.id.startsWith('legere-'));
+  const refaites = demandees.flatMap((scene) => [scene, ...(FAMILLES[scene] ?? [])]).map((famille) => `legere-${famille}-`); // une image qui n'existe plus quitte aussi le manifeste
+  const autres = manifeste.assets.filter((a) => !refaites.some((debut) => a.id.startsWith(debut)));
   await writeFile(chemin, `${JSON.stringify({ ...manifeste, assets: [...autres, ...fiches] }, null, 2)}\n`);
   return fiches;
 }
@@ -127,9 +157,14 @@ async function inscrire(images) {
 async function noterPlaces(images) {
   const places = images.flatMap(({ place }) => (place ? [place] : []));
   const formatsDe = (scene, id) => Object.fromEntries(places.filter((p) => p.scene === scene && p.id === id).map(({ format, x, y }) => [format, { x, y }]));
-  const parScene = Object.fromEntries(Object.keys(SCENES).map((scene) => [scene, Object.fromEntries([...new Set(places.filter((p) => p.scene === scene).map((p) => p.id))].map((id) => [id, formatsDe(scene, id)]))]));
-  await writeFile(path.join(RACINE, 'packages/scenes/src/places-fixes.json'), `${JSON.stringify(parScene, null, 1)}\n`);
+  const parScene = Object.fromEntries(demandees.map((scene) => [scene, Object.fromEntries([...new Set(places.filter((p) => p.scene === scene).map((p) => p.id))].map((id) => [id, formatsDe(scene, id)]))]));
+  const chemin = path.join(RACINE, 'packages/scenes/src/places-fixes.json');
+  const avant = CHOISIES.length > 0 ? JSON.parse(await readFile(chemin, 'utf8')) : {};
+  await writeFile(chemin, `${JSON.stringify({ ...avant, ...parScene }, null, 1)}\n`);
 }
+
+const PLUS = { cerveau: photographierCouches, synapse: photographierTransmission, canaux: photographierOuverture }; // ce qu'une échelle montre en plus de ses structures
+const enSuite = async (taches) => { const listes = []; for (const tache of taches) listes.push(...await tache()); return listes; };
 
 const serveur = spawn(process.execPath, [path.join(SITE, 'scripts/servir.mjs'), String(PORT)], { stdio: 'ignore' });
 try {
@@ -137,11 +172,8 @@ try {
   const navigateur = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
   try {
     const images = (await Promise.all(FORMATS.map(async (format) => [
-      ...await photographierStructures(navigateur, format, 'cerveau'),
-      ...await photographierStructures(navigateur, format, 'neurone'),
-      ...await photographierStructures(navigateur, format, 'synapse'),
-      ...await photographierCouches(navigateur, format),
-      ...await photographierTransmission(navigateur, format),
+      ...(await enSuite(demandees.map((scene) => () => photographierStructures(navigateur, format, scene)))),
+      ...(await enSuite(demandees.flatMap((scene) => (PLUS[scene] ? [() => PLUS[scene](navigateur, format)] : [])))),
     ]))).flat();
     const fiches = await inscrire(images);
     await noterPlaces(images);

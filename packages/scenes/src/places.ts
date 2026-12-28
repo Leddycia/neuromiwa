@@ -12,4 +12,5 @@ export const PLACES: Readonly<Record<string, Readonly<Record<string, Paire>>>> =
   cerveau: { neurone: enFace(0.57, 0.13), synapse: enFace(0.32, -0.19), dopamine: enFace(0.24, -0.51), attention: enFace(0.36, 0.44), 'femmes-et-hommes': enFace(0, 0.1) },
   neurone: { neurone: enFace(0, 0), impulsion: enFace(0.1, -0.5) },
   synapse: { synapse: enFace(0, 0), plasticite: enFace(0, -0.55) },
+  canaux: { transistor: enFace(0.62, -0.1) },
 };

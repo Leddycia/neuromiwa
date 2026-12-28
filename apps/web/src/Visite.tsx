@@ -5,6 +5,8 @@ import type { Langue } from '@neuromiwa/content';
 import type { Demande, Vue } from '@neuromiwa/engine';
 import { demanderInclinaison, ecouterInclinaison, NEUTRE } from '@neuromiwa/engine/inclinaison';
 import { aSonImage } from '@neuromiwa/scenes/fixes';
+import { JEU as OUVERTURE } from '@neuromiwa/scenes/ouverture';
+import { JEUX as TRANSMISSIONS } from '@neuromiwa/scenes/transmission';
 import { Carte, Comparaison, Liste, Miroir, Regle, Reperes, type Repere } from '@neuromiwa/ui';
 import { adresse, lirePoint, lireScene } from './adresses';
 import { ANCRE_MIROIR, basculerMiroir, useMiroir } from './ancre';
@@ -118,8 +120,8 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   const entreeFixe = useEntreeFixe(couches, sansModele && traversee === 'cours', finir);
   const essai = useEssai(sansModele && scene === 'neurone');
   const { force, annoncee, changer: changerForce, oublier } = useForce(scene);
-  const transmission = useTransmission(sansModele && scene === 'synapse', force);
-  const geste = scene === 'neurone' ? essai : scene === 'synapse' ? transmission : undefined; // le geste de cette échelle, quand il n'y a pas de 3D
+  const transmission = useTransmission(!sansModele ? null : scene === 'synapse' ? TRANSMISSIONS[force] : scene === 'canaux' ? OUVERTURE : null);
+  const geste = scene === 'neurone' ? essai : scene === 'synapse' || scene === 'canaux' ? transmission : undefined; // le geste de cette échelle, quand il n'y a pas de 3D
   const sansEntree = phase === 'panne' || (phase === 'prete' && moteur?.aEntree === false); // en texte seul, elle se fait en images ; après une panne, seulement si on demande à la revoir
   useEffect(() => { if (sansEntree) abandonner(); }, [sansEntree, abandonner]);
   const venaitDEntrer = useRef(false);

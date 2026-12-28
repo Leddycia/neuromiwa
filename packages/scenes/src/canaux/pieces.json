@@ -1,0 +1,7 @@
+[
+  { "id": "sodium", "couleur": "#d07a5c", "fidelite": "reconstruit" },
+  { "id": "nmda", "couleur": "#e58fc4", "fidelite": "reconstruit" },
+  { "id": "potassium", "couleur": "#a48fdc", "fidelite": "reconstruit" },
+  { "id": "filtre", "couleur": "#cdb6ff", "fidelite": "mesure" },
+  { "id": "membrane", "couleur": "#d8b98c", "fidelite": "schematique" }
+]

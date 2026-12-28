@@ -7,7 +7,7 @@ import type { Navigation } from './textes/navigation';
 
 interface Proprietes { readonly langue: Langue; readonly nav: Navigation; readonly actuelle?: string; readonly surChoisir?: (scene: string) => void }
 
-// Cerveau, neurone, synapse : toujours au même endroit, pour passer de l'un à l'autre en un geste. L'échelle affichée n'est pas un lien.
+// Cerveau, neurone, synapse, molécules : toujours au même endroit, pour passer de l'un à l'autre en un geste. L'échelle affichée n'est pas un lien.
 export function Echelles({ langue, nav, actuelle, surChoisir }: Proprietes): ReactNode {
   return (
     <nav className="echelles" aria-label={nav.explorer}>

@@ -746,5 +746,144 @@
         "revisionTraduite": 2
       }
     }
+  },
+  {
+    "id": "sodium",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S125",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Canal à sodium",
+        "phrase": "Cette protéine traverse la membrane. Quand elle s’ouvre, des ions sodium, des atomes chargés, entrent dans le neurone : l’impulsion commence.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kanal sodyòm",
+        "phrase": "Pwoteyin sa a travèse manbràn nan. Lè li louvri, iyon sodyòm, ki se atòm ki gen chaj elektrik, antre nan newòn nan: enpilsyon an kòmanse.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Sodium channel",
+        "phrase": "This protein spans the membrane. When it opens, sodium ions, which are charged atoms, enter the neuron, and the impulse begins.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "potassium",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S131",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Canal à potassium",
+        "phrase": "Il s’ouvre juste après le canal à sodium. Des ions potassium sortent alors du neurone, qui retrouve peu à peu son état de repos.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kanal potasyòm",
+        "phrase": "Li louvri jis apre kanal sodyòm nan. Lè sa a, iyon potasyòm soti nan newòn nan, ki tounen piti piti nan eta repo l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Potassium channel",
+        "phrase": "It opens just after the sodium channel. Potassium ions then leave the neuron, which gradually returns to its resting state.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "nmda",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S126",
+      "S132"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Récepteur NMDA",
+        "phrase": "Dans une synapse, le glutamate se fixe sur ce récepteur et l’ouvre. Du sodium et du calcium entrent alors dans le neurone.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Reseptè NMDA a",
+        "phrase": "Nan yon sinaps, glitamat la kole sou reseptè sa a epi li louvri l. Sodyòm ak kalsyòm antre nan newòn nan lè sa a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "NMDA receptor",
+        "phrase": "At a synapse, glutamate binds to this receptor and opens it. Sodium and calcium then enter the neuron.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "filtre",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S128",
+      "S129"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Filtre à potassium",
+        "phrase": "Ces sphères sont des atomes. Dans ce passage étroit, des atomes d’oxygène tiennent bien l’ion potassium, mais pas l’ion sodium, plus petit.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Filt potasyòm nan",
+        "phrase": "Ti boul sa yo se atòm. Nan pasaj etwat sa a, oksijèn yo kenbe iyon potasyòm nan, men pa iyon sodyòm nan, ki pi piti.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Potassium filter",
+        "phrase": "These spheres are atoms. In this narrow passage, oxygen atoms hold the potassium ion firmly, but not the smaller sodium ion.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "membrane",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Membrane du neurone",
+        "phrase": "Cette double couche de lipides, des molécules grasses, entoure le neurone. Les ions ne la traversent presque pas sans l’aide d’un canal.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Manbràn newòn nan",
+        "phrase": "De kouch lipid, ki se molekil gra, antoure newòn nan. San èd yon kanal, iyon yo prèske pa ka travèse manbràn sa a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Neuron membrane",
+        "phrase": "This double layer of lipids, which are fatty molecules, surrounds the neuron. Ions can barely cross it without the help of a channel.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

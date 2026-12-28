@@ -210,5 +210,40 @@
         "revisionTraduite": 2
       }
     }
+  },
+  {
+    "id": "transistor",
+    "analogie": "A12",
+    "verdict": "ressemblance-partielle",
+    "revision": 1,
+    "sources": [
+      "S133",
+      "S127"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Canal à sodium",
+        "machine": "Transistor",
+        "rapproche": "Tous deux laissent passer un courant commandé par une tension. Dans les deux cas, ce courant augmente très vite avec elle.",
+        "casse": "Le canal change de forme et laisse passer des ions. Le transistor ne bouge pas : il fait circuler des électrons entre deux bornes.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Kanal sodyòm",
+        "machine": "Tranzistò",
+        "rapproche": "Toulède kite yon kouran pase lè yon tansyon kòmande l. Nan toulède ka yo, kouran an ogmante trè vit ak tansyon an.",
+        "casse": "Kanal la chanje fòm epi li kite iyon pase. Tranzistò a pa bouje: se elektwon ki sikile ant de bòn li yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "cerveau": "Sodium channel",
+        "machine": "Transistor",
+        "rapproche": "Both let a current through under the control of a voltage. In both cases, the current increases very quickly with that voltage.",
+        "casse": "The channel changes shape and lets ions through. The transistor does not move: it carries electrons between two terminals.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

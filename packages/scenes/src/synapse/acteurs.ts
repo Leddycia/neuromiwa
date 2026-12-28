@@ -25,12 +25,12 @@ const PROFONDEUR = 0.11; // µm : d'où vient la vésicule qui prend la place
 
 export const RANGS = rangsDe(RECEPTEURS); // qui paraît d'abord quand la synapse devient plus forte
 
-const compter = (g: BufferGeometry): number => (g.index?.count ?? g.getAttribute('position').count) / 3;
-const instances = <T extends 'float' | 'vec3' | 'vec4'>(valeurs: readonly number[], taille: number): Node<T> => instancedBufferAttribute<T>(new InstancedBufferAttribute(Float32Array.from(valeurs), taille));
+export const compter = (g: BufferGeometry): number => (g.index?.count ?? g.getAttribute('position').count) / 3;
+export const instances = <T extends 'float' | 'vec3' | 'vec4'>(valeurs: readonly number[], taille: number): Node<T> => instancedBufferAttribute<T>(new InstancedBufferAttribute(Float32Array.from(valeurs), taille));
 const tourner = (v: Vecteur, q: Node<'vec4'>): Vecteur => v.add(q.xyz.cross(q.xyz.cross(v).add(v.mul(q.w))).mul(2));
 
 // Le fichier compressé garde des nombres entiers et une échelle à part : on les réunit, en micromètres.
-function enMicrons(maille: Mesh): BufferGeometry {
+export function enMicrons(maille: Mesh): BufferGeometry {
   maille.updateWorldMatrix(true, false);
   const [place, normale] = [maille.geometry.getAttribute('position'), maille.geometry.getAttribute('normal')];
   const point = new Vector3();

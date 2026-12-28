@@ -39,6 +39,12 @@ describe('la place d’une structure sur son image', () => {
     expect(courte?.x).toBeCloseTo(longue?.x ?? Number.NaN, 6);
     expect((courte?.y ?? 0) - 0.5).toBeCloseTo((((longue?.y ?? 0) - 0.5) * 832) / 640, 6);
   });
+  it('sur un écran court, une image calée en bas garde la distance au bas de l’écran', () => {
+    for (const [scene, id] of [['synapse', 'recepteurs'], ['canaux', 'filtre']] as const) {
+      const [longue, courte] = [placeSurImage(scene, id, 384, 832), placeSurImage(scene, id, 384, 640)];
+      expect((1 - (courte?.y ?? 0)) * 640).toBeCloseTo((1 - (longue?.y ?? 0)) * 832, 6);
+    }
+  });
   it('sans image, pas de place', () => {
     expect(placeSurImage('cerveau', 'inconnue', 384, 832)).toBeNull();
     expect(placeSurImage('temoin', 'cube', 384, 832)).toBeNull();

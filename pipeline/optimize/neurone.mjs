@@ -7,7 +7,7 @@ import { cloneDocument, meshopt, weld } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { compterTriangles, creerIo, valider } from './modele.mjs';
 
-const PIECES = { neurone: ['axone', 'corps', 'epines', 'gaine', 'voisin'], synapse: ['bouton', 'epine', 'recepteur', 'vesicule', 'voisins'] }; // selon le nom du fichier
+const PIECES = { neurone: ['axone', 'corps', 'epines', 'gaine', 'voisin'], synapse: ['bouton', 'epine', 'recepteur', 'vesicule', 'voisins'], canaux: ['lipide', 'nmda', 'potassium', 'sodium'] }; // selon le nom du fichier
 const BITS_POSITION = 16; // à 14 bits, un prolongement d'un demi-micromètre deviendrait anguleux
 
 const [source, sortie, triangles, poids] = process.argv.slice(2);
