@@ -26,6 +26,7 @@ import { PanneauAide } from './PanneauAide';
 import { PanneauReglages } from './PanneauReglages';
 import { changer, useCalme, usePenchable, usePreferences, useTactile } from './preferences';
 import { ReglageForce } from './ReglageForce';
+import { apresAffichage } from './apresAffichage';
 import { suivreIci } from './suivreIci';
 import type { Textes } from './textes';
 import type { Navigation } from './textes/navigation';
@@ -131,8 +132,9 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   }, [enTraversee]);
   const sceneAvant = useRef(scene);
   useEffect(() => { // on a changé d'échelle : le lien suivi a disparu, le clavier reste sur la visite
-    if (sceneAvant.current !== scene && document.activeElement === document.body) commandes.current?.focus({ preventScroll: true });
+    if (sceneAvant.current === scene) return;
     sceneAvant.current = scene;
+    return apresAffichage(() => { if (document.activeElement === document.body) commandes.current?.focus({ preventScroll: true }); });
   }, [scene]);
   const revoirEntree = (): void => { setReglagesOuverts(false); setListeOuverte(false); choisir(null); basculerMiroir(false); revoir(); if (!sansModele) relancer(); };
   const partirVers = (id: string): void => { if (enTraversee) abandonner(); choisirScene(id); }; // l'introduction quittée en route sera proposée à la prochaine visite
@@ -160,16 +162,16 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   // Une carte se ferme au bouton, au clavier ou avec Retour. Si le clavier était dedans, il revient au bouton qui l'ouvre.
   // Quand la comparaison prend sa place, c'est elle qui reçoit le clavier.
   // Sur téléphone, il va à l'icône de la structure choisie, ou de la carte refermée.
-  const avant = useRef({ point, miroir, montrerCarte, ecran });
+  const avant = useRef({ point, miroir, montrerCarte, ecran, scene });
   useEffect(() => {
-    const { point: ancien, miroir: ouvert, montrerCarte: montree, ecran: connu } = avant.current;
-    avant.current = { point, miroir, montrerCarte, ecran };
-    if (document.activeElement !== document.body || connu !== ecran) return; // la page arrive, ou le téléphone tourne : rien n'a été fermé
+    const { point: ancien, miroir: ouvert, montrerCarte: montree, ecran: connu, scene: quittee } = avant.current;
+    avant.current = { point, miroir, montrerCarte, ecran, scene };
+    if (document.activeElement !== document.body || connu !== ecran || quittee !== scene) return; // la page arrive, le téléphone tourne ou l'échelle change : rien n'a été fermé
     const versIcone = !montrerCarte && (point ? point !== ancien || montree : miroir && montree);
     const icone = versIcone ? Array.from(calque.current?.querySelectorAll<HTMLElement>(`[data-id="${point ?? comparaisonActuelle?.id}"]`) ?? []).find((i) => i.style.visibility === 'visible') : null; // une icône hors de l'écran ne reçoit pas le clavier
     const bouton = ouvert && !miroir || versIcone && !point ? boutonMiroir : versIcone || ancien && !point ? boutonListe : null;
     (icone ?? bouton?.current)?.focus({ preventScroll: true });
-  }, [point, miroir, montrerCarte, ecran]);
+  }, [point, miroir, montrerCarte, ecran, scene]);
   const fermerListe = useCallback(() => { setListeOuverte(false); boutonListe.current?.focus(); }, []);
   const { etape: guideOuvert, quitter: quitterGuide } = guide;
   useEffect(() => {

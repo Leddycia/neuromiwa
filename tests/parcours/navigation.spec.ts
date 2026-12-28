@@ -180,3 +180,15 @@ for (const moment of ['avant', 'cours'] as const) {
     await contexte.close();
   });
 }
+
+test('changer de vue avec une structure choisie : le clavier arrive sur la visite, pas sur un bouton', async ({ page }) => {
+  await ouvrir(page, '/fr/cerveau/hippocampe-gauche/');
+  await attendre3D(page);
+  const lien = page.locator('.echelles a[href="/fr/neurone/"]');
+  await lien.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/fr\/neurone\/$/);
+  await expect(page.locator('.commandes')).toBeFocused();
+  await page.waitForTimeout(500);
+  await expect(page.locator('.commandes'), 'il y reste').toBeFocused();
+});
