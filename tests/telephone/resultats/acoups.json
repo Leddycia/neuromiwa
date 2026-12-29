@@ -1,0 +1,261 @@
+{
+  "quand": "2026-12-29T11:21:47.062Z",
+  "modele": "SM-A165M",
+  "android": "17",
+  "surfaceAvant": 45.8,
+  "clic": 2011,
+  "arrive": 3045,
+  "images": [
+    [
+      344,
+      167
+    ],
+    [
+      511,
+      117
+    ],
+    [
+      628,
+      83
+    ],
+    [
+      711,
+      83
+    ],
+    [
+      944,
+      67
+    ],
+    [
+      1128,
+      67
+    ],
+    [
+      1328,
+      67
+    ],
+    [
+      1594,
+      67
+    ],
+    [
+      2094,
+      83
+    ],
+    [
+      2178,
+      100
+    ],
+    [
+      2361,
+      67
+    ],
+    [
+      2811,
+      67
+    ],
+    [
+      2911,
+      67
+    ],
+    [
+      3078,
+      250
+    ],
+    [
+      5611,
+      67
+    ],
+    [
+      6578,
+      200
+    ],
+    [
+      6778,
+      83
+    ],
+    [
+      6862,
+      100
+    ],
+    [
+      6961,
+      117
+    ],
+    [
+      7078,
+      117
+    ],
+    [
+      7195,
+      83
+    ]
+  ],
+  "taches": [
+    {
+      "a": 267,
+      "ms": 89,
+      "rendu": 4,
+      "scripts": [
+        "Promise.resolve 59 ms"
+      ]
+    },
+    {
+      "a": 356,
+      "ms": 165,
+      "rendu": 4,
+      "scripts": [
+        "TimerHandler:setTimeout 161 ms"
+      ]
+    },
+    {
+      "a": 521,
+      "ms": 119,
+      "rendu": 4,
+      "scripts": [
+        "TimerHandler:setTimeout 114 ms"
+      ]
+    },
+    {
+      "a": 640,
+      "ms": 78,
+      "rendu": 5,
+      "scripts": [
+        "TimerHandler:setTimeout 72 ms"
+      ]
+    },
+    {
+      "a": 718,
+      "ms": 93,
+      "rendu": 5,
+      "scripts": [
+        "TimerHandler:setTimeout 88 ms"
+      ]
+    },
+    {
+      "a": 962,
+      "ms": 63,
+      "rendu": 9,
+      "scripts": [
+        "FrameRequestCallback 9 ms"
+      ]
+    },
+    {
+      "a": 1143,
+      "ms": 70,
+      "rendu": 7,
+      "scripts": [
+        "FrameRequestCallback 6 ms"
+      ]
+    },
+    {
+      "a": 1344,
+      "ms": 63,
+      "rendu": 6,
+      "scripts": [
+        "FrameRequestCallback 5 ms"
+      ]
+    },
+    {
+      "a": 2110,
+      "ms": 86,
+      "rendu": 5,
+      "scripts": []
+    },
+    {
+      "a": 2196,
+      "ms": 98,
+      "rendu": 6,
+      "scripts": [
+        "FrameRequestCallback 6 ms"
+      ]
+    },
+    {
+      "a": 2826,
+      "ms": 73,
+      "rendu": 5,
+      "scripts": [
+        "FrameRequestCallback 5 ms"
+      ]
+    },
+    {
+      "a": 2927,
+      "ms": 65,
+      "rendu": 6,
+      "scripts": [
+        "FrameRequestCallback 6 ms"
+      ]
+    },
+    {
+      "a": 3005,
+      "ms": 66,
+      "rendu": 17,
+      "scripts": [
+        "FrameRequestCallback 16 ms"
+      ]
+    },
+    {
+      "a": 3072,
+      "ms": 257,
+      "rendu": 242,
+      "scripts": [
+        "FrameRequestCallback 242 ms"
+      ]
+    },
+    {
+      "a": 5623,
+      "ms": 61,
+      "rendu": 3,
+      "scripts": []
+    },
+    {
+      "a": 6573,
+      "ms": 210,
+      "rendu": 1,
+      "scripts": [
+        "TimerHandler:setTimeout 208 ms"
+      ]
+    },
+    {
+      "a": 6783,
+      "ms": 90,
+      "rendu": 2,
+      "scripts": [
+        "TimerHandler:setTimeout 88 ms"
+      ]
+    },
+    {
+      "a": 6874,
+      "ms": 99,
+      "rendu": 2,
+      "scripts": [
+        "TimerHandler:setTimeout 96 ms"
+      ]
+    },
+    {
+      "a": 6973,
+      "ms": 111,
+      "rendu": 2,
+      "scripts": [
+        "TimerHandler:setTimeout 109 ms"
+      ]
+    },
+    {
+      "a": 7084,
+      "ms": 117,
+      "rendu": 2,
+      "scripts": [
+        "TimerHandler:setTimeout 115 ms"
+      ]
+    },
+    {
+      "a": 7202,
+      "ms": 87,
+      "rendu": 2,
+      "scripts": [
+        "TimerHandler:setTimeout 85 ms"
+      ]
+    }
+  ],
+  "surfaceApres": 46
+}

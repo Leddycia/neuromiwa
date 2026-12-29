@@ -1,4 +1,4 @@
-# Le Galaxy A16 : réussi du lot 2 au lot 7, à confirmer pour la synapse
+# Le Galaxy A16 : réussi du lot 2 au lot 12, sauf téléphone très chaud
 
 Mesuré le 23/12/2026 sur le vrai téléphone : SM-A165M, Android 16, Chrome 159, 4 Go de mémoire annoncés, branché en USB.
 
@@ -7,6 +7,108 @@ Mesuré le 23/12/2026 sur le vrai téléphone : SM-A165M, Android 16, Chrome 159
 ![Le site sur l'A16, dehors puis dans le tissu](resultats/preuve.jpg)
 
 Les captures de cette page ont été refaites le 27/12/2026 : elles montrent le site de ce jour.
+
+## Lots 9 à 12, batterie sous 37 °C
+
+Mesuré le 29/12/2026, même téléphone, Android 17, réglage automatique : WebGL 2, finesse 1,25. La synapse est passée en premier, batterie à 34,7 °C au départ. Surface de 40 °C au début à 44 °C à la fin, batterie à 36,4 °C au plus. **Critère : 30 images par seconde partout.** Obtenu, en moyenne : 42 au plus bas, sur la synapse. Les autres vues tiennent 53 à 60. Les passages vers la synapse et la fin de l'entrée sont entre 43 et 47.
+
+![Le graphique, les artères, le corps calleux, le cortex et les molécules, photographiés sur l'A16](resultats/preuve-lots-9-a-12.jpg)
+
+### Synapse, avec le réglage de la force (lot 9)
+
+| Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
+|---|---|---|---|
+| Plongée depuis le neurone | 42,7 | 84 ms | 16,7 % |
+| Face à la synapse | 43,1 | 67 ms | 8,6 % |
+| Impulsion, 10 secondes | 42,4 | 50 ms | 5 % |
+| Synapse forte, impulsion | 42 | 50 ms | 7,5 % |
+| Miroir ouvert | 54,3 | 34 ms | 0 % |
+
+C'est la même cadence que le 27/12/2026, batterie à 38 °C. Le téléphone sortait de charge : sa batterie était fraîche, mais sa surface déjà à 40 °C. Une surface vraiment froide n'a pas été essayée.
+
+### Molécules (lot 10)
+
+| Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
+|---|---|---|---|
+| Plongée depuis la synapse | 56 | 50 ms | 2 % |
+| Face aux canaux | 60 | 17 ms | 0 % |
+| Impulsion | 59,9 | 33 ms | 0 % |
+| Miroir ouvert | 60 | 17 ms | 0 % |
+| Remontée à la synapse | 47 | 50 ms | 2 % |
+
+### Faisceaux, artères et cortex (lot 11)
+
+| Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
+|---|---|---|---|
+| Cerveau | 59,2 | 33 ms | 0 % |
+| Corps calleux | 60 | 17 ms | 0 % |
+| Voie motrice gauche | 59,8 | 33 ms | 0 % |
+| Artères | 60 | 17 ms | 0 % |
+| Artère cérébrale moyenne gauche | 59,3 | 33 ms | 0 % |
+| Première plongée vers le cortex | 52,4 | 300 ms | 8,7 % |
+| Cortex | 60 | 17 ms | 0 % |
+| Une couche choisie | 59,9 | 33 ms | 0 % |
+| Miroir ouvert | 59,7 | 33 ms | 0 % |
+
+**Un défaut trouvé : la première plongée vers le cortex était saccadée pendant une demi-seconde.** Une image de 300 ms la première fois. En imitant une première visite (programmes de la carte graphique neufs), quatre autres essais donnent 100 à 200 ms, puis trois ou quatre images de 70 à 120 ms. Une fois la vue connue du téléphone : 50 à 100 ms.
+
+Cause : vu de l'extérieur, le cerveau ne préparait pas le cortex d'avance. Tout se préparait donc pendant la plongée. Les autres plongées partent d'une vue qui a déjà préparé la suivante.
+
+**Corrigé le même jour.** Sur téléphone, le cortex se prépare dès qu'on regarde le cerveau : 1,24 Mo de plus, mesuré sur PC au format téléphone. Première visite imitée, avant et après :
+
+| | Avant, quatre essais | Après, deux essais |
+|---|---|---|
+| Surface du téléphone | 42,9 à 43,9 °C | 42,4 à 45,5 °C |
+| Images de plus de 60 ms pendant la plongée | 3 ou 4 par essai, jusqu'à 200 ms | aucune |
+| Image de l'arrivée | 83 ms au plus | 67 et 117 ms |
+| Pendant qu'on regarde le cerveau | rien | cinq images de 67 à 100 ms, environ une seconde après l'affichage |
+
+Deux autres essais, au-dessus de 45 °C (bridage « sévère »), donnent une image d'arrivée de 183 et 250 ms ; le second plongeait après 2 secondes seulement, avant la fin de la préparation. **À refaire téléphone froid.**
+
+### Graphique « femmes et hommes » (lot 12)
+
+Gestes tactiles envoyés par Chrome sur le vrai téléphone, pas un vrai doigt : l'icône ouvre la carte ; le curseur suit de 1 200 à 1 350, puis à 1 050 cm³, et la phrase change avec lui ; un geste vers le bas fait défiler la carte sans changer le volume ; l'autre étude s'affiche. Pendant ces gestes : 57,8 images par seconde, 33 ms au pire.
+
+### Les cinq vues d'affilée
+
+Les vues déjà visitées restent en mémoire. Rien ne ralentit.
+
+| Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
+|---|---|---|---|
+| Passage vers le cortex | 56,8 | 50 ms | 2 % |
+| Cortex | 60 | 17 ms | 0 % |
+| Passage vers le neurone | 55,2 | 83 ms | 6 % |
+| Neurone | 60 | 17 ms | 0 % |
+| Passage vers la synapse | 46,4 | 67 ms | 2,7 % |
+| Synapse | 43,2 | 50 ms | 4,2 % |
+| Passage vers les molécules | 55,8 | 33 ms | 0 % |
+| Molécules | 60 | 17 ms | 0 % |
+| Passage vers le cerveau | 54,6 | 50 ms | 1 % |
+| Cerveau | 53,5 | 34 ms | 0 % |
+
+### Visite complète, de la tête au neurone
+
+| Moment | 23/12/2026 | 27/12/2026 | 29/12/2026 |
+|---|---|---|---|
+| Membrane fine et liquide | 46,6 | 43,5 | 45,9 |
+| Arrivée au cortex | 47,6 | 41,4 | 45,4 |
+| Cerveau avec les ondes | 59 | 52,9 | 57,5 |
+| Plongée vers le neurone | 58,4 | 54,4 | 57,8 |
+| Remontée au cerveau | 57,2 | 44,8 | 53,8 |
+
+Batterie à 36 °C au lieu de 38, les chiffres remontent presque à ceux du 23/12/2026 : la chaleur explique sans doute une bonne part de la baisse.
+
+### Temps d'ouverture
+
+Sans rien en mémoire, un essai chacun. La 4G est imitée par Chrome : 9 Mbit/s et 85 ms d'attente. Texte visible en 0,2 à 0,4 s.
+
+| Page ouverte directement | Reçu | 3D prête, par câble | 3D prête, en 4G imitée |
+|---|---|---|---|
+| Cerveau | 2,1 Mo | 1,7 s | 3,8 s |
+| Cortex | 2,18 Mo | 0,8 s | 3,3 s |
+| Neurone | 1,92 Mo | 0,8 s | 3,4 s |
+| Synapse | 1,23 Mo | 0,9 s | 2,7 s |
+| Molécules | 1,28 Mo | 1 s | 2,8 s |
 
 ## Jusqu'à la synapse (lot 8)
 
@@ -146,8 +248,8 @@ La règle d'échelle passait sur le bouton « Structures » dès que le bouton d
 
 ## Pas encore prouvé
 
-- La synapse, téléphone froid, et pendant dix minutes d'affilée.
-- La version complète : sa visite entière et son temps d'ouverture, et la synapse téléphone froid. Le débogage USB s'est coupé 30 minutes après son activation, avant la fin des mesures.
+- La synapse pendant dix minutes d'affilée.
+- Le curseur du graphique et les icônes sous un vrai doigt : les gestes du 29/12/2026 étaient envoyés par Chrome.
 - Pendant la seconde de préparation de la première visite, il reste deux images longues, de 0,3 à 0,5 s. La tête est immobile à ce moment-là.
 - Les dix minutes d'affilée datent d'avant l'entrée et le neurone. Le parcours complet a été mesuré sur deux minutes.
 - Sans gyroscope, tourner sur soi avec le téléphone bien droit ne bouge pas le cerveau. Seul le fait de le pencher compte.
@@ -162,7 +264,10 @@ Site construit et servi (`pnpm build`, `pnpm servir`), téléphone branché, dé
 - `node tests/telephone/mesurer.mjs entree` : 2 minutes environ. L'entrée couche par couche, les ondes, le miroir ouvert, puis la plongée jusqu'au neurone et le retour : à refaire à chaque nouvelle échelle.
 - `node tests/telephone/mesurer.mjs neurone` : 1 minute environ. La seconde moitié seulement, du tissu au neurone.
 - `node tests/telephone/mesurer.mjs synapse` : 1 minute environ. Du neurone à la synapse, l'impulsion, le miroir, puis le retour.
-- `node tests/telephone/mesurer.mjs ouverture` : 1 minute environ. Le temps d'ouverture des pages de la synapse et du neurone, par câble puis en 4G imitée.
+- `node tests/telephone/mesurer.mjs molecules`, `faisceaux`, `cortex` ou `graphique` : 1 minute environ chacun.
+- `node tests/telephone/mesurer.mjs descente` : 2 minutes environ. Les cinq vues d'affilée, puis le retour au cerveau.
+- `node tests/telephone/mesurer.mjs acoups 8 neuf` : 30 secondes environ. Quand tombent les images longues de la plongée vers le cortex, et quel code les cause. `neuf` imite une première visite, sans rien effacer dans Chrome.
+- `node tests/telephone/mesurer.mjs ouverture` : 1 minute environ. Le temps d'ouverture des cinq pages, par câble puis en 4G imitée.
 - `node tests/telephone/mesurer.mjs capteurs` : 15 secondes environ.
 - `node tests/telephone/mesurer.mjs matrice` : 3 minutes environ.
 - `node tests/telephone/mesurer.mjs duree 600` : 10 minutes.

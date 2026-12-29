@@ -1,0 +1,54 @@
+{
+  "quand": "2026-12-29T11:07:31.324Z",
+  "modele": "SM-A165M",
+  "android": "17",
+  "surfaceAvant": 43.8,
+  "avant": {
+    "carte": false,
+    "volume": null,
+    "phrase": null,
+    "defilement": null
+  },
+  "ouverte": {
+    "carte": true,
+    "volume": "1200",
+    "phrase": "Un cerveau de 1 200 cm³ est plus volumineux que 78 % des cerveaux de femmes et 23 % des cerveaux d’hommes de cette étude.",
+    "defilement": 0
+  },
+  "droite": {
+    "carte": true,
+    "volume": "1350",
+    "phrase": "Un cerveau de 1 350 cm³ est plus volumineux que 99 % des cerveaux de femmes et 78 % des cerveaux d’hommes de cette étude.",
+    "defilement": 260.952392578125
+  },
+  "gauche": {
+    "carte": true,
+    "volume": "1050",
+    "phrase": "Un cerveau de 1 050 cm³ est plus volumineux que 18 % des cerveaux de femmes et 2 % des cerveaux d’hommes de cette étude.",
+    "defilement": 260.952392578125
+  },
+  "vertical": {
+    "carte": true,
+    "volume": "1050",
+    "phrase": "Un cerveau de 1 050 cm³ est plus volumineux que 18 % des cerveaux de femmes et 2 % des cerveaux d’hommes de cette étude.",
+    "defilement": 179.04762268066406
+  },
+  "autre": {
+    "carte": true,
+    "volume": "1050",
+    "phrase": "Un cerveau de 1 050 cm³ est plus volumineux que 60 % des cerveaux de femmes et 21 % des cerveaux d’hommes de cette étude.",
+    "defilement": 260.952392578125
+  },
+  "pendant": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 57.8,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 33,
+    "temps sous 30 i/s (%)": 0
+  },
+  "chaleur": 35.1,
+  "surfaceApres": 44.1
+}

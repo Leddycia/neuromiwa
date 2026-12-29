@@ -1,0 +1,58 @@
+{
+  "quand": "2026-12-29T11:04:26.773Z",
+  "modele": "SM-A165M",
+  "android": "17",
+  "surfaceAvant": 41.9,
+  "plongee": {
+    "rendu": "WebGL 2",
+    "triangles": 208888,
+    "finesse": 1.25,
+    "i/s moyen": 56,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 30,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 2
+  },
+  "repos": {
+    "rendu": "WebGL 2",
+    "triangles": 208888,
+    "finesse": 1.25,
+    "i/s moyen": 60,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 17,
+    "temps sous 30 i/s (%)": 0
+  },
+  "geste": {
+    "rendu": "WebGL 2",
+    "triangles": 208888,
+    "finesse": 1.25,
+    "i/s moyen": 59.9,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 33,
+    "temps sous 30 i/s (%)": 0
+  },
+  "miroir": {
+    "rendu": "WebGL 2",
+    "triangles": 208888,
+    "finesse": 1.25,
+    "i/s moyen": 60,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 17,
+    "temps sous 30 i/s (%)": 0
+  },
+  "remontee": {
+    "rendu": "WebGL 2",
+    "triangles": 185113,
+    "finesse": 1.25,
+    "i/s moyen": 47,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 29.9,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 2
+  },
+  "chaleur": 35,
+  "surfaceApres": 42.2
+}

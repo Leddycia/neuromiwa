@@ -1,63 +1,79 @@
 {
-  "quand": "2026-12-27T14:45:45.893Z",
+  "quand": "2026-12-29T11:13:52.139Z",
   "modele": "SM-A165M",
   "android": "17",
+  "surfaceAvant": 43.9,
   "lignes": [
     {
       "debit": "câble USB",
+      "echelle": "cerveau",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 1.7,
+      "reçu (Mo)": 2.1
+    },
+    {
+      "debit": "câble USB",
+      "echelle": "cortex",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 0.8,
+      "reçu (Mo)": 2.18
+    },
+    {
+      "debit": "câble USB",
+      "echelle": "neurone",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 0.8,
+      "reçu (Mo)": 1.92
+    },
+    {
+      "debit": "câble USB",
       "echelle": "synapse",
+      "page visible (s)": 0.2,
+      "3D prête (s)": 0.9,
+      "reçu (Mo)": 1.23
+    },
+    {
+      "debit": "câble USB",
+      "echelle": "canaux",
       "page visible (s)": 0.2,
       "3D prête (s)": 1,
-      "reçu (Mo)": 1.19
-    },
-    {
-      "debit": "câble USB",
-      "echelle": "neurone",
-      "page visible (s)": 0.2,
-      "3D prête (s)": 0.9,
-      "reçu (Mo)": 1.88
-    },
-    {
-      "debit": "câble USB",
-      "echelle": "synapse",
-      "page visible (s)": 0.2,
-      "3D prête (s)": 0.9,
-      "reçu (Mo)": 1.19
-    },
-    {
-      "debit": "câble USB",
-      "echelle": "neurone",
-      "page visible (s)": 0.2,
-      "3D prête (s)": 1.2,
-      "reçu (Mo)": 1.88
+      "reçu (Mo)": 1.28
     },
     {
       "debit": "4G, 9 Mbit/s",
-      "echelle": "synapse",
+      "echelle": "cerveau",
       "page visible (s)": 0.3,
-      "3D prête (s)": 2.6,
-      "reçu (Mo)": 1.19
+      "3D prête (s)": 3.8,
+      "reçu (Mo)": 2.1
+    },
+    {
+      "debit": "4G, 9 Mbit/s",
+      "echelle": "cortex",
+      "page visible (s)": 0.3,
+      "3D prête (s)": 3.3,
+      "reçu (Mo)": 2.18
     },
     {
       "debit": "4G, 9 Mbit/s",
       "echelle": "neurone",
       "page visible (s)": 0.3,
-      "3D prête (s)": 3.6,
-      "reçu (Mo)": 1.88
+      "3D prête (s)": 3.4,
+      "reçu (Mo)": 1.92
     },
     {
       "debit": "4G, 9 Mbit/s",
       "echelle": "synapse",
-      "page visible (s)": 0.3,
+      "page visible (s)": 0.4,
       "3D prête (s)": 2.7,
-      "reçu (Mo)": 1.19
+      "reçu (Mo)": 1.23
     },
     {
       "debit": "4G, 9 Mbit/s",
-      "echelle": "neurone",
+      "echelle": "canaux",
       "page visible (s)": 0.3,
-      "3D prête (s)": 3.2,
-      "reçu (Mo)": 1.88
+      "3D prête (s)": 2.8,
+      "reçu (Mo)": 1.28
     }
-  ]
+  ],
+  "surfaceApres": 43.6
 }

@@ -1,0 +1,58 @@
+{
+  "quand": "2026-12-29T11:05:33.447Z",
+  "modele": "SM-A165M",
+  "android": "17",
+  "surfaceAvant": 42.3,
+  "cerveau": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 59.2,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 33,
+    "temps sous 30 i/s (%)": 0
+  },
+  "corps-calleux": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 60,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.9,
+    "pire image (ms)": 17,
+    "temps sous 30 i/s (%)": 0
+  },
+  "voie-motrice-gauche": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 59.8,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 33,
+    "temps sous 30 i/s (%)": 0
+  },
+  "arteres": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 60,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 17,
+    "temps sous 30 i/s (%)": 0
+  },
+  "artere-cerebrale-moyenne-gauche": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 59.3,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 33,
+    "temps sous 30 i/s (%)": 0
+  },
+  "chaleur": 35.1,
+  "surfaceApres": 43.2
+}

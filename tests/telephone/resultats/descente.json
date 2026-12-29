@@ -1,0 +1,108 @@
+{
+  "quand": "2026-12-29T11:14:45.676Z",
+  "modele": "SM-A165M",
+  "android": "17",
+  "surfaceAvant": 43.2,
+  "vers cortex": {
+    "rendu": "WebGL 2",
+    "triangles": 215280,
+    "finesse": 1.25,
+    "i/s moyen": 56.8,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.2,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 2
+  },
+  "cortex": {
+    "rendu": "WebGL 2",
+    "triangles": 215280,
+    "finesse": 1.25,
+    "i/s moyen": 60,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 17,
+    "temps sous 30 i/s (%)": 0
+  },
+  "vers neurone": {
+    "rendu": "WebGL 2",
+    "triangles": 173187,
+    "finesse": 1.25,
+    "i/s moyen": 55.2,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 30,
+    "pire image (ms)": 83,
+    "temps sous 30 i/s (%)": 6
+  },
+  "neurone": {
+    "rendu": "WebGL 2",
+    "triangles": 173187,
+    "finesse": 1.25,
+    "i/s moyen": 60,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.9,
+    "pire image (ms)": 17,
+    "temps sous 30 i/s (%)": 0
+  },
+  "vers synapse": {
+    "rendu": "WebGL 2",
+    "triangles": 185113,
+    "finesse": 1.25,
+    "i/s moyen": 46.4,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 29.9,
+    "pire image (ms)": 67,
+    "temps sous 30 i/s (%)": 2.7
+  },
+  "synapse": {
+    "rendu": "WebGL 2",
+    "triangles": 185113,
+    "finesse": 1.25,
+    "i/s moyen": 43.2,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 29.9,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 4.2
+  },
+  "vers canaux": {
+    "rendu": "WebGL 2",
+    "triangles": 208888,
+    "finesse": 1.25,
+    "i/s moyen": 55.8,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 30,
+    "pire image (ms)": 33,
+    "temps sous 30 i/s (%)": 0
+  },
+  "canaux": {
+    "rendu": "WebGL 2",
+    "triangles": 208888,
+    "finesse": 1.25,
+    "i/s moyen": 60,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 59.5,
+    "pire image (ms)": 17,
+    "temps sous 30 i/s (%)": 0
+  },
+  "vers cerveau": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 54.6,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 30,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 1
+  },
+  "cerveau": {
+    "rendu": "WebGL 2",
+    "triangles": 211020,
+    "finesse": 1.25,
+    "i/s moyen": 53.5,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 29.9,
+    "pire image (ms)": 34,
+    "temps sous 30 i/s (%)": 0
+  },
+  "chaleur": 36.4,
+  "surfaceApres": 43.6
+}

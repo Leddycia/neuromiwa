@@ -1,32 +1,33 @@
 {
-  "quand": "2026-12-27T14:44:31.419Z",
+  "quand": "2026-12-29T11:03:01.408Z",
   "modele": "SM-A165M",
   "android": "17",
+  "surfaceAvant": 40,
   "plongee": {
-    "rendu": "WebGL 2",
-    "triangles": 185113,
-    "finesse": 1.25,
-    "i/s moyen": 45.4,
-    "i/s médian": 59.9,
-    "i/s, 5 % les plus lentes": 29.9,
-    "pire image (ms)": 50,
-    "temps sous 30 i/s (%)": 9
-  },
-  "repos": {
     "rendu": "WebGL 2",
     "triangles": 185113,
     "finesse": 1.25,
     "i/s moyen": 42.7,
     "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 20,
+    "pire image (ms)": 84,
+    "temps sous 30 i/s (%)": 16.7
+  },
+  "repos": {
+    "rendu": "WebGL 2",
+    "triangles": 185113,
+    "finesse": 1.25,
+    "i/s moyen": 43.1,
+    "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 29.9,
-    "pire image (ms)": 50,
-    "temps sous 30 i/s (%)": 3.1
+    "pire image (ms)": 67,
+    "temps sous 30 i/s (%)": 8.6
   },
   "depart": {
     "rendu": "WebGL 2",
     "triangles": 185113,
     "finesse": 1.25,
-    "i/s moyen": 41.7,
+    "i/s moyen": 42.2,
     "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 29.9,
     "pire image (ms)": 50,
@@ -36,31 +37,42 @@
     "rendu": "WebGL 2",
     "triangles": 185113,
     "finesse": 1.25,
-    "i/s moyen": 42.3,
+    "i/s moyen": 42.4,
     "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 29.9,
     "pire image (ms)": 50,
-    "temps sous 30 i/s (%)": 3.7
+    "temps sous 30 i/s (%)": 5
+  },
+  "forte": {
+    "rendu": "WebGL 2",
+    "triangles": 185113,
+    "finesse": 1.25,
+    "i/s moyen": 42,
+    "i/s médian": 59.9,
+    "i/s, 5 % les plus lentes": 29.9,
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 7.5
   },
   "miroir": {
     "rendu": "WebGL 2",
     "triangles": 185113,
     "finesse": 1.25,
-    "i/s moyen": 55.1,
+    "i/s moyen": 54.3,
     "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 30,
-    "pire image (ms)": 33,
+    "pire image (ms)": 34,
     "temps sous 30 i/s (%)": 0
   },
   "remontee": {
     "rendu": "WebGL 2",
     "triangles": 173187,
     "finesse": 1.25,
-    "i/s moyen": 56.4,
+    "i/s moyen": 56.2,
     "i/s médian": 59.9,
     "i/s, 5 % les plus lentes": 30,
-    "pire image (ms)": 33,
-    "temps sous 30 i/s (%)": 0
+    "pire image (ms)": 50,
+    "temps sous 30 i/s (%)": 1
   },
-  "chaleur": 37.9
+  "chaleur": 35.5,
+  "surfaceApres": 41.7
 }
