@@ -12,10 +12,10 @@ describe('réglages gardés dans le navigateur', () => {
 
   it('retrouve à la visite suivante le choix du visiteur, sans toucher au reste', async () => {
     const premiere = await charger();
-    expect(premiere.lire()).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false });
+    expect(premiere.lire()).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] });
     premiere.changer({ mouvement: 'reduit' });
     premiere.changer({ image: 'texte' });
-    expect((await charger()).lire()).toEqual({ image: 'texte', mouvement: 'reduit', inclinaison: false, entreeVue: false, guideVu: false });
+    expect((await charger()).lire()).toEqual({ image: 'texte', mouvement: 'reduit', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] });
   });
   it('se souvient que l’entrée a été vue', async () => {
     (await charger()).changer({ entreeVue: true });
@@ -32,14 +32,22 @@ describe('réglages gardés dans le navigateur', () => {
     (await charger()).changer({ guideVu: true });
     expect((await charger()).lire().guideVu).toBe(true);
   });
+  it('garde les bonnes réponses du quiz, sans doublon ni valeur abîmée', async () => {
+    (await charger()).changer({ quiz: ['seuil', 'fente'] });
+    expect((await charger()).lire().quiz).toEqual(['seuil', 'fente']);
+    contenu.set('neuromiwa.preferences', '{"quiz":["seuil","seuil",3,null,"<b>","fente"]}');
+    expect((await charger()).lire().quiz).toEqual(['seuil', 'fente']);
+    contenu.set('neuromiwa.preferences', '{"quiz":"seuil"}');
+    expect((await charger()).lire().quiz).toEqual([]);
+  });
   it('efface tout ce que le site garde, et rien d’autre', async () => {
     const { changer, effacer, lire } = await charger();
-    changer({ image: 'texte', entreeVue: true, guideVu: true });
+    changer({ image: 'texte', entreeVue: true, guideVu: true, quiz: ['seuil'] });
     contenu.set('neuromiwa.langue', 'ht');
     contenu.set('ailleurs', 'intact');
     expect(effacer()).toBe(true);
     expect([...contenu.keys()]).toEqual(['ailleurs']);
-    expect(lire()).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false });
+    expect(lire()).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] });
   });
   it('relit ce qui est gardé quand un autre onglet l’a effacé', async () => {
     const { changer, lire, relire } = await charger();
@@ -47,7 +55,7 @@ describe('réglages gardés dans le navigateur', () => {
     contenu.clear(); // effacé ailleurs
     expect(lire().image).toBe('texte');
     relire();
-    expect(lire()).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false });
+    expect(lire()).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] });
   });
   it('dit quand le navigateur refuse d’effacer', async () => {
     vi.stubGlobal('localStorage', { getItem: () => null, removeItem: () => { throw new Error('interdit'); } });
@@ -58,6 +66,6 @@ describe('réglages gardés dans le navigateur', () => {
     vi.stubGlobal('localStorage', { getItem: refuser, setItem: refuser });
     const { changer, lire } = await charger();
     changer({ image: 'legere' });
-    expect(lire()).toEqual({ image: 'legere', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false });
+    expect(lire()).toEqual({ image: 'legere', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] });
   });
 });

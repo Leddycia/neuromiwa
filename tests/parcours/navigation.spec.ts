@@ -5,7 +5,7 @@ import { attendre3D, lienEchelle, ouvrir, versEchelle, visite } from './outils';
 
 const nav = NAVIGATION.fr;
 const VUES = ['/fr/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/fr/neurone/', '/fr/neurone/axone/', '/fr/synapse/', '/fr/synapse/#miroir'];
-const TEXTE = ['/fr/aide/', '/fr/plan/', '/fr/mentions-legales/', '/fr/confidentialite/', '/fr/cookies/', '/fr/accessibilite/'];
+const TEXTE = ['/fr/quiz/', '/fr/aide/', '/fr/plan/', '/fr/mentions-legales/', '/fr/confidentialite/', '/fr/cookies/', '/fr/accessibilite/'];
 
 interface Commande { readonly nom: string; readonly vers: string | null; readonly marque: boolean }
 // Ce qu'un visiteur voit et peut toucher : un nom, et l'adresse où il mène.
@@ -25,6 +25,7 @@ for (const chemin of ['/fr/', ...VUES, ...TEXTE]) {
     for (const e of ['cerveau', 'cortex', 'neurone', 'synapse']) if (!chemin.includes(`/${e}/`)) expect(adresses, `${e} est joignable`).toContain(`/fr/${e}/`);
     if (chemin !== '/fr/') expect(adresses.filter((a) => a === '/fr/').length, 'l’accueil est joignable').toBeGreaterThan(0);
     if (chemin !== '/fr/aide/') expect(adresses, 'l’aide est joignable').toContain('/fr/aide/');
+    if (chemin !== '/fr/quiz/') expect(adresses, 'le quiz est joignable').toContain('/fr/quiz/');
     expect(erreurs).toEqual([]);
   });
 }
@@ -97,14 +98,14 @@ test('le plan du site mène à toutes les pages, et les pages légales ont le m�
 test('pendant la visite, les pages légales sont dans les Réglages, et l’aide s’ouvre sans quitter la vue', async ({ page }) => {
   await ouvrir(page, '/fr/neurone/');
   await attendre3D(page);
-  await page.locator('.outils a').click();
+  await page.locator('.versAide').click();
   const aide = page.getByRole('dialog', { name: nav.pages.aide });
   await expect(aide).toBeVisible();
   await expect(page).toHaveURL(/\/fr\/neurone\/$/);
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press('Escape');
   await expect(aide).toHaveCount(0);
-  await expect(page.locator('.outils a')).toBeFocused();
+  await expect(page.locator('.versAide')).toBeFocused();
   await page.locator('.outils button').click();
   await page.getByRole('dialog').getByRole('link', { name: nav.pages.confidentialite }).click();
   await expect(page).toHaveURL(/\/fr\/confidentialite\/$/);

@@ -71,6 +71,8 @@ Ces chiffres corrigent deux idées reçues. « 100 milliards de neurones » est 
 
 **Femmes et hommes.** Le cerveau des hommes est en moyenne environ 11 % plus volumineux ; à taille égale, les différences sont petites et vont dans les deux sens (S32, S33, S117). Texte à employer et formules interdites : plan, partie G. **Ajout du 28/12/2026, le graphique.** Volumes sans les ventricules, sexe déclaré : 12,5 % d'écart moyen et 44 % de recouvrement chez 927 adultes de 19 à 26 ans (S134), 11,2 % et 60 % chez 464 adultes de 21 à 89 ans (S156). Les deux études ne se comparent pas entre elles : appareils et âges différents. Détail et limites : [pipeline/groupes](../pipeline/groupes/README.md).
 
+**Ajouts du 29/12/2026, le neurone artificiel à régler.** Le visiteur choisit trois entrées (de 0 à 1) et trois poids (de −1 à 1), et le calcul s'écrit en entier. Ce qui est établi : chaque entrée est multipliée par son poids, tout est additionné, puis une règle d'activation donne le résultat ; la règle ReLU garde la somme si elle dépasse 0, et donne 0 sinon (S85, section 4.1). Ce qui est simplifié, et dit sur la carte : le biais, un nombre fixe ajouté à la somme, n'est pas dessiné ; il existe d'autres règles que ReLU ; dans une vraie IA, les poids sont réglés pendant l'apprentissage. Dans la 3D, l'épaisseur d'un trait suit la taille du poids, le violet marque un poids négatif, et l'éclat du résultat ne monte plus au-delà de 1,5. Ne jamais écrire que ReLU est la règle la plus courante : la source lue ne le dit pas.
+
 ## Parcours prévus
 
 | Parcours | Question | Analogies | Phase |

@@ -1,6 +1,6 @@
 // L'aspect commun des pièces artificielles, du neurone à la synapse : des boules et des liens réguliers, bleutés, où passent des valeurs. Illustration.
 import { BufferAttribute, BufferGeometry, IcosahedronGeometry, LineCurve3, Mesh, MeshBasicNodeMaterial, Quaternion, TubeGeometry, Vector3, type Node } from 'three/webgpu';
-import { attribute, float, normalView, positionViewDirection, smoothstep, vec3 } from 'three/tsl';
+import { attribute, float, normalLocal, normalView, positionLocal, positionViewDirection, smoothstep, vec3 } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { COULEUR_ONDE } from './cerveau/lueur';
 
@@ -63,15 +63,16 @@ export const seul = (role: number): Reel => trajet().z.sub(role).abs().lessThan(
 export const cloche = (x: Reel, large: number): Reel => x.div(large).mul(x.div(large)).negate().exp();
 
 export interface Artificiel { readonly forme: Mesh; readonly triangles: number; readonly liberer: () => void }
-// « eclat » : la valeur qui passe. « lisses » : les pièces sans bagues.
-export function assembler(morceaux: readonly BufferGeometry[], eclat: Reel, lisses: Reel, cote: Node<'bool'>): Artificiel {
+// « eclat » : la valeur qui passe. « lisses » : les pièces sans bagues. « teinte » : la couleur de cette valeur. « gonfle » : de combien une pièce grossit, le long de ses normales.
+export function assembler(morceaux: readonly BufferGeometry[], eclat: Reel, lisses: Reel, cote: Node<'bool'>, { teinte = COULEUR_ONDE, gonfle }: { readonly teinte?: Node<'vec3'>; readonly gonfle?: Reel } = {}): Artificiel {
   const geometrie = mergeGeometries([...morceaux]);
   morceaux.forEach((m) => { m.dispose(); });
   const matiere = new MeshBasicNodeMaterial({ fog: false });
   const [ici, bord, relief] = [trajet(), normalView.dot(positionViewDirection).abs().oneMinus(), normalView.dot(LUMIERE).mul(0.5).add(0.5)];
   // Des bagues régulières : ici, l'information est découpée en pas, jamais continue.
   const bagues = smoothstep(0.32, 0.4, ici.x.mul(26).fract().sub(0.5).abs()).mul(lisses.oneMinus()).mul(ici.x.mul(ici.x.oneMinus()).greaterThan(0.004).select(float(1), float(0)));
-  matiere.colorNode = vec3(0.03, 0.13, 0.26).mul(relief.pow(1.6).add(0.12)).mul(ici.y.mul(0.9).add(0.5)).add(vec3(0.12, 0.46, 0.8).mul(bord.pow(3)).mul(0.6)).add(vec3(0.04, 0.2, 0.32).mul(bagues)).add(COULEUR_ONDE.mul(eclat));
+  matiere.colorNode = vec3(0.03, 0.13, 0.26).mul(relief.pow(1.6).add(0.12)).mul(ici.y.mul(0.9).add(0.5)).add(vec3(0.12, 0.46, 0.8).mul(bord.pow(3)).mul(0.6)).add(vec3(0.04, 0.2, 0.32).mul(bagues)).add(teinte.mul(eclat));
+  if (gonfle) matiere.positionNode = positionLocal.add(normalLocal.mul(gonfle));
   matiere.maskNode = cote;
   const forme = new Mesh(geometrie, matiere);
   forme.visible = false; // miroir fermé : la face machine ne coûte rien

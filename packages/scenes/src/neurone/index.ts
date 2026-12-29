@@ -3,8 +3,9 @@ import { Vector3 } from 'three/webgpu';
 import { distancePour, type Cadre, type Contexte, type DefinitionScene, type Fidelite, type SceneActive } from '@neuromiwa/engine';
 import { lireModele } from '../lireModele';
 import { lisse } from '../lisse';
+import { lire } from './calcul';
 import { creerDecor } from './decor';
-import { creerMachine, SORTIE } from './machine';
+import { creerMachine, ETIQUETTES, SORTIE } from './machine';
 import { creerModele, type Partie } from './modele';
 import LISTE from './pieces.json';
 import { creerSignaux, LIEUX } from './signaux';
@@ -49,16 +50,19 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
     triangles,
     suivre: () => {
       signaux.suivre(temps.value, vivant.value > 0);
+      machine.suivre(temps.value);
       // De loin, le neurone entier reste net ; de près, le tissu se referme autour de lui.
       decor.milieu.portee.value = 0.3 + 0.9 * lisse(0.4, 1.3, camera.position.length());
       return { lieu: signaux.lieu(temps.value), dedans: false, pret: true };
     },
     porte: () => modele.lieu('epines'), // une synapse se pose sur une épine : on plonge vers elle
     agir: () => { signaux.envoyer(temps.value); },
+    regler: (reglage) => { machine.regler(lire(reglage)); },
     choisir: modele.isoler,
     reperer: (id, face) => {
       if (estPartie(id)) return placeDe(id);
       const paire = COMPARAISONS[id];
+      if (face === 'machine' && ETIQUETTES[id]) return ETIQUETTES[id];
       return paire ? (face === 'machine' ? paire.machine : placeDe(paire.cerveau)) : null;
     },
     couper: (part) => { decor.couper(part); machine.forme.visible = part < 1; },

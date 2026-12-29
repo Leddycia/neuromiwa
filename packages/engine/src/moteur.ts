@@ -60,9 +60,9 @@ export interface Moteur {
   readonly passer: () => void; // la termine tout de suite
   readonly aller: (scene: string) => void; // plonge vers une autre échelle, ou remonte
   readonly agir: () => void; // le geste proposé par la scène
-  readonly regler: (reglage: string) => void; // le réglage proposé par la scène ; il est gardé d'une échelle à l'autre
+  readonly regler: (scene: string, reglage: string) => void; // le réglage proposé par cette scène ; il l'attend si une autre est affichée
   readonly choisir: (point: string | null) => void;
-  readonly lire: (oui: boolean) => void; // une carte est ouverte sur le point choisi : le modèle ne tourne pas pendant la lecture
+  readonly lire: (oui: boolean) => void; // une carte parle d'une partie précise du modèle : il ne tourne pas pendant la lecture
   readonly regarder: (vue: Vue) => void;
   readonly suivre: (demandes: readonly Demande[], poser: (places: readonly (Place | null)[]) => void) => () => void; // dit à chaque image où sont ces éléments, jusqu'à l'appel de la fonction rendue
   readonly calmer: (calme: boolean) => void;
@@ -217,7 +217,7 @@ function animer(
   let point: string | null = null;
   let [visee, inclinaison] = [NEUTRE, NEUTRE];
   let dedans = false;
-  let reglage: string | null = null;
+  const reglages = new Map<string, string>(); // un par échelle
   let part = 1;
   let lecture = false;
   let suivi: { readonly demandes: readonly Demande[]; readonly poser: (places: readonly (Place | null)[]) => void } | null = null;
@@ -267,7 +267,7 @@ function animer(
     inclinaison.x || inclinaison.y ? pencher(camera, controles.target, inclinaison, dedans ? TOUR_DEDANS : TOUR_DEHORS) : null;
   const tourner = (pas: number): void => {
     repos = tenu ? REPOS_S : Math.max(0, repos - pas);
-    controles.autoRotate = !calme && !(point && lecture) && repos === 0 && controles.getDistance() >= recul * LOIN;
+    controles.autoRotate = !calme && !lecture && repos === 0 && controles.getDistance() >= recul * LOIN;
     tour = definition.balancement === undefined ? 1 : sensDuTour(controles.getAzimuthalAngle(), definition.balancement, tour);
     controles.autoRotateSpeed = VITESSE_DU_TOUR * tour;
     controles.update(pas); // en temps réel : même vitesse sur un appareil lent
@@ -283,7 +283,8 @@ function animer(
     prets.set(definition.id, tableau);
     limiter();
     active.couper?.(part);
-    if (reglage !== null) active.regler?.(reglage);
+    const reglage = reglages.get(definition.id);
+    if (reglage !== undefined) active.regler?.(reglage);
     active.choisir(point);
     recul = active.cadrer('depart', null).distance ?? 0;
   };
@@ -449,9 +450,9 @@ function animer(
     peutEntrer: () => definition.peutEntrer,
     aller,
     agir: () => { if (!passage) active?.agir?.(); },
-    regler: (nouveau) => {
-      reglage = nouveau;
-      active?.regler?.(nouveau);
+    regler: (scene, nouveau) => {
+      reglages.set(scene, nouveau);
+      if (active && definition.id === scene) active.regler?.(nouveau);
     },
     couper: (nouvelle) => {
       part = Math.min(1, Math.max(0, nouvelle));

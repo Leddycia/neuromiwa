@@ -3,6 +3,10 @@ import type { Pages } from './type';
 const contact = { texte: 'paj kontak la', lien: 'https://svarl.dev/ht/contact.html' };
 
 export const ht: Pages = {
+  quiz: {
+    description: 'Kenz kesyon sou sèvo a ak IA, twa pou chak vi, ak yon esplikasyon pou chak repons.',
+    sections: [{ lignes: ['Twa kesyon pou chak vi, depi sèvo a rive nan molekil yo. Chak repons gen yon esplikasyon, epi ou ka jwenn li nan vizit la. Bon repons ou yo rete sèlman sou aparèy sa a.'] }],
+  },
   aide: {
     description: 'Deplase w nan 3D a, chanje vi, li enfòmasyon yo epi konpare sèvo a ak IA.',
     sections: [
@@ -17,7 +21,8 @@ export const ht: Pages = {
       { titre: 'Pase soti nan sèvo a rive nan molekil yo', lignes: ['Senk bouton, « {cerveau} », « {cortex} », « {neurone} », « {synapse} » ak « {canaux} », la pandan tout vizit la. Sou sèvo a, « {entrer} » fè w pase anndan l. Ou ka zoume tou: lè w pi pre, ou plonje nan vi ki vin apre a; lè w pi lwen, ou remonte.'] },
       { titre: 'Konnen kote ou ye', lignes: ['Chemen ki anlè paj la, pa egzanp « {accueil} › {cerveau} › Ipokanp goch », montre kote ou ye. Chak non mennen w nan paj pa l, epi bouton Retounen navigatè a mache tou.'] },
       { titre: 'Li enfòmasyon yo', lignes: ['Touche yon pati nan modèl la, oswa chwazi l dapre non li ak « {structures} ». Sou telefòn, ikòn enfòmasyon an louvri kat li apre sa.'] },
-      { titre: 'Konpare sèvo a ak IA', lignes: ['« {miroir} » mete yon imaj IA a bò kote sèvo a. Glise manch lan pou w wè plis nan youn oswa nan lòt. « {fermerMiroir} » kite sèvo a poukont li.'] },
+      { titre: 'Konpare sèvo a ak IA', lignes: ['« {miroir} » mete yon imaj IA a bò kote sèvo a. Glise manch lan pou w wè plis nan youn oswa nan lòt. « {fermerMiroir} » kite sèvo a poukont li.', 'Nan vi « {neurone} », « {reglerIA} » louvri yon newòn atifisyèl. Chanje antre li yo ak pwa li yo: kalkil la ak rezilta a swiv touswit.'] },
+      { titre: 'Teste konesans ou', lignes: ['« {quiz} », anlè chak paj, poze twa kesyon sou chak vi. Bon repons ou yo konte epi yo rete sou aparèy sa a. « {cookies} », nan reglaj yo ak anba paj yo, pèmèt ou efase yo.'] },
       { titre: 'Si 3D a lan oswa li pa parèt', lignes: ['Nan « {reglages} », chwazi afichaj « {legere} », oswa « {texte} » pou w li tout bagay san 3D. Ou ka chanje lang lan epi redui animasyon yo tou.'] },
     ],
   },
@@ -53,7 +58,7 @@ export const ht: Pages = {
       {
         titre: 'Sa ki rete sou aparèy ou',
         lignes: [
-          'Reglaj ou yo rete nan navigatè w la, nou pa janm resevwa yo. Paj « {cookies} », anba paj sa a, dekri yo epi li pèmèt ou efase yo.',
+          'Reglaj ou yo ak bon repons ou yo nan quiz la rete nan navigatè w la, nou pa janm resevwa yo. Paj « {cookies} », anba paj sa a, dekri yo epi li pèmèt ou efase yo.',
           'Sou telefòn, si w aktive enklinezon an, mouvman aparèy la sèvi sèlman pou oryante vi a. Nou pa anrejistre yo ni voye yo.',
         ],
       },
@@ -70,20 +75,20 @@ export const ht: Pages = {
   cookies: {
     description: 'Neuromiwa pa sèvi ak okenn cookie. Men sa navigatè w la kenbe, ak kijan pou w efase l.',
     sections: [
-      { lignes: ['Neuromiwa pa sèvi ak okenn cookie. Navigatè w la kenbe sèlman reglaj ou yo, nan estokaj lokal li.'] },
+      { lignes: ['Neuromiwa pa sèvi ak okenn cookie. Navigatè w la kenbe sèlman reglaj ou yo ak bon repons ou yo nan quiz la, nan estokaj lokal li.'] },
       {
         titre: 'Sa ki kenbe',
         liste: [
-          'neuromiwa.preferences: afichaj ak animasyon ou chwazi, enklinezon telefòn nan, epi si w deja wè entwodiksyon an ak gid la.',
+          'neuromiwa.preferences: afichaj ak animasyon ou chwazi, enklinezon telefòn nan, bon repons ou yo nan quiz la, epi si w deja wè entwodiksyon an ak gid la.',
           'neuromiwa.langue: lang ou chwazi nan meni an.',
         ],
       },
       { titre: 'Pandan konbyen tan', lignes: ['Jiskaske w efase yo, isit la oswa nan navigatè w la. Gen navigatè ki efase yo poukont yo apre yon peryòd san vizit.'] },
       {
         titre: 'Poukisa pa gen okenn avi ki parèt',
-        lignes: [['Reglaj sa yo sèvi sèlman pou montre sit la jan ou mande l. Yo pa pèmèt ni idantifye w ni swiv ou. Dapre ', { texte: 'règ CNIL yo', lien: 'https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/faq' }, ', itilizasyon sa a pa mande konsantman.']],
+        lignes: [['Enfòmasyon sa yo sèvi sèlman pou montre sit la jan ou mande l epi pou jwenn kote ou te rive nan quiz la. Yo pa pèmèt ni idantifye w ni swiv ou. Dapre ', { texte: 'règ CNIL yo', lien: 'https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/faq' }, ', itilizasyon sa a pa mande konsantman.']],
       },
-      { titre: 'Efase reglaj ou yo', lignes: ['Lè sa a, sit la reprann reglaj depa li yo. L ap pwopoze w entwodiksyon an ak gid la ankò.'] },
+      { titre: 'Efase reglaj ou yo', lignes: ['Lè sa a, sit la reprann reglaj depa li yo, epi quiz la rekòmanse depi zewo. L ap pwopoze w entwodiksyon an ak gid la ankò.'] },
     ],
   },
   accessibilite: {

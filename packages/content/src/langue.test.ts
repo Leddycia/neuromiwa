@@ -5,8 +5,9 @@ import comparaisons from '../comparaisons/comparaisons.json';
 import eclairages from '../eclairages/eclairages.json';
 import couches from '../entree/couches.json';
 import structures from '../fiches/structures.json';
+import quiz from '../quiz/quiz.json';
 
-const fiches = [...structures, ...approfondir, ...comparaisons, ...couches, ...eclairages];
+const fiches = [...structures, ...approfondir, ...comparaisons, ...couches, ...eclairages, ...quiz];
 const phrases = (valeur: unknown): string[] => (typeof valeur === 'string' ? [valeur] : valeur && typeof valeur === 'object' ? Object.values(valeur).flatMap(phrases) : []);
 
 describe('langue des textes', () => {

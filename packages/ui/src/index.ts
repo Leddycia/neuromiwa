@@ -6,6 +6,7 @@ export type { Element } from './Liste';
 export { MenuLangues } from './MenuLangues';
 export { Panneau } from './Panneau';
 export { Regle } from './Regle';
+export { Sources } from './Sources';
 export { Comparaison } from './Comparaison';
 export { Miroir } from './Miroir';
 export { Reperes } from './Reperes';

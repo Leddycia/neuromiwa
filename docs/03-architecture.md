@@ -136,7 +136,11 @@ erDiagram
 
 Chaque vue a une adresse partageable : langue, scène, face, niveau. Un enseignant envoie un lien et la classe arrive au bon endroit.
 
-**Où sont les textes.** Dans `packages/content` : `fiches/structures.json` (cartes), `fiches/approfondir.json` (« En savoir plus » et « Dans l'IA ? »), `comparaisons/comparaisons.json` (Miroir) et `sources/sources.json` (registre). Un test vérifie que chaque comparaison garde le verdict et les sources du [socle scientifique](02-science.md). Une nouvelle comparaison demande aussi la place de son icône, dans `packages/scenes/src/places.ts` ; un test le rappelle.
+**Où sont les textes.** Dans `packages/content` : `fiches/structures.json` (cartes), `fiches/approfondir.json` (« En savoir plus » et « Dans l'IA ? »), `comparaisons/comparaisons.json` (Miroir), `quiz/quiz.json` (quiz) et `sources/sources.json` (registre). Un test vérifie que chaque comparaison garde le verdict et les sources du [socle scientifique](02-science.md). Une nouvelle comparaison demande aussi la place de son icône, dans `packages/scenes/src/places.ts` ; un test le rappelle.
+
+**Quiz.** Trois questions par vue, dont une au moins sur l'IA. Une question ne dit rien de nouveau : elle nomme la carte ou la comparaison où sa réponse se lit, et un test vérifie que cette carte existe. Les bonnes réponses restent dans le navigateur, avec les réglages (`neuromiwa.preferences`). L'adresse `#miroir-attention` ouvre une comparaison précise.
+
+**Réglages d'une échelle.** La page envoie un texte à la scène (`moteur.regler(scene, reglage)`) ; le moteur le garde par échelle et le redonne quand on y revient. Deux échelles en ont un : la force de la synapse, et le neurone artificiel (trois entrées, trois poids). Le calcul du neurone artificiel est une fonction pure (`packages/scenes/src/neurone/calcul.ts`), lue à la fois par la carte et par la 3D : les deux montrent toujours les mêmes nombres. Dans la 3D, les valeurs glissent lentement d'un réglage à l'autre, même en mouvement réduit, pour que l'image ne clignote jamais plus de trois fois par seconde (`flashs.spec.ts`).
 
 ## Budgets de performance
 

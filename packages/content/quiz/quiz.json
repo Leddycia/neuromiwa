@@ -1,0 +1,647 @@
+[
+  {
+    "id": "hippocampe",
+    "scene": "cerveau",
+    "vers": {
+      "partie": "hippocampe-gauche"
+    },
+    "juste": 0,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Quelle partie aide à former de nouveaux souvenirs et à se repérer dans l’espace ?",
+        "choix": [
+          "L’hippocampe",
+          "Le cervelet",
+          "Le corps calleux"
+        ],
+        "explication": "L’hippocampe ne travaille pas seul : la mémoire dépend de tout un réseau de régions.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Ki pati ki ede fòme nouvo souvni epi ki ede nou jwenn wout nou?",
+        "choix": [
+          "Ipokanp la",
+          "Sèvlè a",
+          "Kò kale a"
+        ],
+        "explication": "Ipokanp la pa travay poukont li: memwa depann de yon rezo zòn nan sèvo a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "Which part helps us form new memories and find our way around?",
+        "choix": [
+          "The hippocampus",
+          "The cerebellum",
+          "The corpus callosum"
+        ],
+        "explication": "The hippocampus does not work alone: memory depends on a whole network of regions.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "odorat",
+    "scene": "cerveau",
+    "vers": {
+      "partie": "thalamus-gauche"
+    },
+    "juste": 2,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Quel sens atteint le cortex sans passer d’abord par le thalamus ?",
+        "choix": [
+          "La vue",
+          "Le toucher",
+          "L’odorat"
+        ],
+        "explication": "Presque toutes les informations des sens passent par le thalamus avant d’atteindre le cortex. L’odorat fait exception.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Ki enfòmasyon ki rive nan kòtèks la san yo pa pase dabò nan talamis la?",
+        "choix": [
+          "Sa nou wè",
+          "Sa nou touche",
+          "Odè yo"
+        ],
+        "explication": "Prèske tout enfòmasyon sans yo pase nan talamis la anvan yo rive nan kòtèks la. Odè yo se eksepsyon an.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "Which sense reaches the cortex without first going through the thalamus?",
+        "choix": [
+          "Sight",
+          "Touch",
+          "Smell"
+        ],
+        "explication": "Almost all information from the senses passes through the thalamus before reaching the cortex. Smell is the exception.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "attention",
+    "scene": "cerveau",
+    "vers": {
+      "comparaison": "attention"
+    },
+    "juste": 1,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Que désigne le mot « attention » dans un modèle de langage ?",
+        "choix": [
+          "Un effort de concentration",
+          "Un calcul où certains mots comptent plus que d’autres",
+          "Un signal envoyé par l’utilisateur"
+        ],
+        "explication": "Le mot est le même, mais pas ce qu’il désigne. Chez l’être humain, l’attention a des capacités limitées. Dans un modèle de langage, c’est un calcul.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Kisa mo « atansyon » vle di nan yon modèl langaj?",
+        "choix": [
+          "Yon efò konsantrasyon",
+          "Yon kalkil kote kèk mo konte plis pase lòt",
+          "Yon siyal itilizatè a voye"
+        ],
+        "explication": "Se menm mo a, men se pa menm bagay la. Kay moun, atansyon gen limit. Nan yon modèl langaj, se yon kalkil.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "What does the word “attention” mean in a language model?",
+        "choix": [
+          "An effort to concentrate",
+          "A calculation in which some words count more than others",
+          "A signal sent by the user"
+        ],
+        "explication": "The word is the same, but not what it refers to. Human attention has limited capacity. In a language model, it is a calculation.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "entree-des-sens",
+    "scene": "cortex",
+    "vers": {
+      "partie": "couche-4"
+    },
+    "juste": 1,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Dans quelle couche du cortex les informations des sens arrivent-elles surtout ?",
+        "choix": [
+          "La couche 1",
+          "La couche 4",
+          "La couche 6"
+        ],
+        "explication": "Elles y arrivent par le thalamus. Une étude chez le rat montre que les couches 5 et 6 reçoivent aussi des signaux du thalamus.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Nan ki kouch kòtèks la enfòmasyon sans yo antre sitou?",
+        "choix": [
+          "Kouch 1",
+          "Kouch 4",
+          "Kouch 6"
+        ],
+        "explication": "Yo pase nan talamis la anvan. Yon etid sou rat montre kouch 5 ak 6 resevwa siyal nan talamis la tou.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "Which layer of the cortex is the main entry for information from the senses?",
+        "choix": [
+          "Layer 1",
+          "Layer 4",
+          "Layer 6"
+        ],
+        "explication": "It arrives by way of the thalamus. A study in rats shows that layers 5 and 6 also receive signals from the thalamus.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "myeline",
+    "scene": "cortex",
+    "vers": {
+      "partie": "substance-blanche"
+    },
+    "juste": 2,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "À quoi sert la myéline, qui donne sa couleur à la substance blanche ?",
+        "choix": [
+          "À nourrir les neurones",
+          "À garder les souvenirs",
+          "À accélérer les signaux"
+        ],
+        "explication": "La myéline est une gaine qui entoure des fibres nerveuses. Des cellules gliales, les oligodendrocytes, la fabriquent.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Kisa myelin nan fè, li menm ki bay matyè blanch la koulè li?",
+        "choix": [
+          "Li bay newòn yo manje",
+          "Li kenbe souvni yo",
+          "Li fè siyal yo ale pi vit"
+        ],
+        "explication": "Myelin nan se yon anvlòp ki antoure kèk fib nè. Se selil gliyal, oligodandwosit yo, ki fabrike l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "What does myelin, which gives white matter its color, do?",
+        "choix": [
+          "It feeds the neurons",
+          "It stores memories",
+          "It speeds up signals"
+        ],
+        "explication": "Myelin is a sheath that wraps around nerve fibers. Glial cells called oligodendrocytes make it.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche",
+    "scene": "cortex",
+    "vers": {
+      "comparaison": "couche"
+    },
+    "juste": 0,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Dans un réseau d’IA, qu’est-ce qu’une couche ?",
+        "choix": [
+          "Une étape de calcul",
+          "Une bande de tissu",
+          "Un groupe de cellules"
+        ],
+        "explication": "Le mot est le même, mais une couche du cortex est une bande de tissu, reliée aux autres dans les deux sens.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Nan yon rezo IA, kisa yon kouch ye?",
+        "choix": [
+          "Yon etap kalkil",
+          "Yon bann tisi",
+          "Yon gwoup selil"
+        ],
+        "explication": "Se menm mo a, men yon kouch kòtèks se yon bann tisi, ki konekte ak lòt yo nan tou de sans.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "In an AI network, what is a layer?",
+        "choix": [
+          "A calculation step",
+          "A band of tissue",
+          "A group of cells"
+        ],
+        "explication": "The word is the same, but a layer of the cortex is a band of tissue, connected to the others in both directions.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "seuil",
+    "scene": "neurone",
+    "vers": {
+      "partie": "corps-cellulaire"
+    },
+    "juste": 1,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Quand un neurone envoie-t-il une impulsion électrique ?",
+        "choix": [
+          "À chaque signal reçu",
+          "Quand les signaux additionnés atteignent un seuil",
+          "Quand tous les neurones voisins s’arrêtent"
+        ],
+        "explication": "Un signal seul s’efface vite. Des signaux rapprochés s’additionnent ; s’ils atteignent le seuil, une impulsion part dans l’axone.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Kilè yon newòn voye yon enpilsyon elektrik?",
+        "choix": [
+          "Chak fwa li resevwa yon siyal",
+          "Lè siyal ki adisyone yo rive nan yon limit",
+          "Lè tout newòn vwazen yo sispann"
+        ],
+        "explication": "Yon sèl siyal efase vit. Siyal ki rapwoche yo adisyone; si yo rive nan limit la, yon enpilsyon pati nan aksòn nan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "When does a neuron fire an electrical impulse?",
+        "choix": [
+          "Each time it receives a signal",
+          "When the added signals reach a threshold",
+          "When all the neighboring neurons stop"
+        ],
+        "explication": "A single signal fades quickly. Signals that arrive close together add up; if they reach the threshold, an impulse starts along the axon.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "ressemblance",
+    "scene": "neurone",
+    "vers": {
+      "comparaison": "neurone"
+    },
+    "juste": 2,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Qu’ont en commun un neurone et un neurone artificiel ?",
+        "choix": [
+          "Ils sont faits de matière vivante",
+          "Ils envoient des impulsions électriques",
+          "Ils combinent des informations et transmettent un résultat"
+        ],
+        "explication": "La ressemblance est partielle : tous deux reçoivent, combinent et transmettent, mais pas de la même façon.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Kisa yon newòn ak yon newòn atifisyèl gen an komen?",
+        "choix": [
+          "Yo fèt ak matyè vivan",
+          "Yo voye enpilsyon elektrik",
+          "Yo konbine enfòmasyon epi yo voye yon rezilta"
+        ],
+        "explication": "Yo sanble an pati sèlman: toulède resevwa, konbine epi voye, men yo pa fè l menm jan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "What do a neuron and an artificial neuron have in common?",
+        "choix": [
+          "They are made of living matter",
+          "They fire electrical impulses",
+          "They combine information and pass on a result"
+        ],
+        "explication": "The similarity is partial: both receive, combine and pass on information, but not in the same way.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "difference",
+    "scene": "neurone",
+    "vers": {
+      "comparaison": "neurone"
+    },
+    "juste": 0,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Quelle est la différence entre un neurone et un neurone artificiel ?",
+        "choix": [
+          "L’un est une cellule vivante, l’autre un calcul",
+          "L’un reçoit des informations, l’autre non",
+          "L’un transmet un résultat, l’autre non"
+        ],
+        "explication": "Le neurone additionne les signaux au fil du temps, puis envoie des impulsions électriques. Le neurone artificiel calcule un nombre.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Ki diferans ki genyen ant yon newòn ak yon newòn atifisyèl?",
+        "choix": [
+          "Youn se yon selil vivan, lòt la se yon kalkil",
+          "Youn resevwa enfòmasyon, lòt la pa resevwa",
+          "Youn voye yon rezilta, lòt la pa voye"
+        ],
+        "explication": "Newòn nan adisyone siyal yo pandan tan ap pase, epi li voye enpilsyon elektrik. Newòn atifisyèl la kalkile yon chif.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "What is the difference between a neuron and an artificial neuron?",
+        "choix": [
+          "One is a living cell, the other a calculation",
+          "One receives information, the other does not",
+          "One passes on a result, the other does not"
+        ],
+        "explication": "The neuron adds up signals over time, then fires electrical impulses. The artificial neuron calculates a number.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "fente",
+    "scene": "synapse",
+    "vers": {
+      "partie": "fente"
+    },
+    "juste": 2,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Dans une synapse chimique, comment le message passe-t-il d’un neurone à l’autre ?",
+        "choix": [
+          "L’impulsion saute jusqu’à l’autre neurone",
+          "Les deux neurones se touchent",
+          "Des molécules traversent la fente"
+        ],
+        "explication": "L’impulsion s’arrête à la synapse, et des molécules prennent le relais. Dans les synapses électriques, des canaux relient directement les deux cellules.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Nan yon sinaps chimik, kijan mesaj la soti nan yon newòn pou l rive nan lòt la?",
+        "choix": [
+          "Enpilsyon an sote rive nan lòt newòn nan",
+          "De newòn yo touche youn ak lòt",
+          "Molekil travèse espas ki separe yo"
+        ],
+        "explication": "Enpilsyon an rete nan sinaps la, epi molekil pran relè a. Nan sinaps elektrik yo, gen kanal ki konekte de selil yo dirèkteman.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "In a chemical synapse, how does the message pass from one neuron to the other?",
+        "choix": [
+          "The impulse jumps to the other neuron",
+          "The two neurons touch",
+          "Molecules cross the gap"
+        ],
+        "explication": "The impulse stops at the synapse, and molecules take over. In electrical synapses, channels connect the two cells directly.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "recepteurs",
+    "scene": "synapse",
+    "vers": {
+      "partie": "recepteurs"
+    },
+    "juste": 0,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Que se passe-t-il quand un récepteur de cette vue reconnaît une molécule messagère ?",
+        "choix": [
+          "Il s’ouvre, et un petit signal électrique naît",
+          "Il fabrique d’autres molécules",
+          "Il renvoie la molécule au premier neurone"
+        ],
+        "explication": "Les récepteurs sont des protéines. Selon leur type, la même molécule peut exciter un neurone ou le freiner.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Kisa ki pase lè yon reseptè nan vi sa a rekonèt yon molekil mesaje?",
+        "choix": [
+          "Li louvri, epi yon ti siyal elektrik fèt",
+          "Li fabrike lòt molekil",
+          "Li voye molekil la tounen nan premye newòn nan"
+        ],
+        "explication": "Reseptè yo se pwoteyin. Dapre kalite yo, menm molekil la ka eksite yon newòn oswa frennen l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "What happens when a receptor in this view recognizes a messenger molecule?",
+        "choix": [
+          "It opens, and a small electrical signal arises",
+          "It makes more molecules",
+          "It sends the molecule back to the first neuron"
+        ],
+        "explication": "Receptors are proteins. Depending on their type, the same molecule can excite a neuron or slow it down.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "poids",
+    "scene": "synapse",
+    "vers": {
+      "comparaison": "synapse"
+    },
+    "juste": 1,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Dans l’IA, qu’est-ce qui règle l’influence d’un neurone artificiel sur le suivant ?",
+        "choix": [
+          "Une molécule",
+          "Un poids, c’est-à-dire un nombre",
+          "La distance qui les sépare"
+        ],
+        "explication": "Un poids est généralement fixe quand on utilise l’IA. L’effet d’une synapse chimique varie avec le temps et dépend en partie du hasard.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Nan IA, kisa ki regle enfliyans yon newòn atifisyèl genyen sou pwochen an?",
+        "choix": [
+          "Yon molekil",
+          "Yon pwa, sa vle di yon chif",
+          "Distans ki separe yo"
+        ],
+        "explication": "Anjeneral, yon pwa pa chanje pandan n ap itilize IA a. Efè yon sinaps chimik chanje ak tan, epi li depann an pati de aza.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "In AI, what sets how much one artificial neuron influences the next?",
+        "choix": [
+          "A molecule",
+          "A weight, that is, a number",
+          "The distance between them"
+        ],
+        "explication": "A weight is usually fixed while the AI is in use. The effect of a chemical synapse changes over time and depends partly on chance.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "sodium",
+    "scene": "canaux",
+    "vers": {
+      "partie": "sodium"
+    },
+    "juste": 1,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Que se passe-t-il quand le canal à sodium s’ouvre ?",
+        "choix": [
+          "Du potassium sort du neurone",
+          "Du sodium entre dans le neurone",
+          "Le neurone revient au repos"
+        ],
+        "explication": "L’impulsion commence alors. Le canal à potassium s’ouvre juste après : du potassium sort, et le neurone revient peu à peu au repos.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Kisa ki pase lè kanal sodyòm nan louvri?",
+        "choix": [
+          "Potasyòm soti nan newòn nan",
+          "Sodyòm antre nan newòn nan",
+          "Newòn nan tounen nan eta repo l"
+        ],
+        "explication": "Se lè sa a enpilsyon an kòmanse. Kanal potasyòm nan louvri jis apre: potasyòm soti, epi newòn nan tounen piti piti nan eta repo l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "What happens when the sodium channel opens?",
+        "choix": [
+          "Potassium leaves the neuron",
+          "Sodium enters the neuron",
+          "The neuron returns to rest"
+        ],
+        "explication": "The impulse then begins. The potassium channel opens just after: potassium leaves, and the neuron gradually returns to rest.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "filtre",
+    "scene": "canaux",
+    "vers": {
+      "partie": "filtre"
+    },
+    "juste": 2,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Pourquoi l’ion sodium passe-t-il mal dans le filtre à potassium ?",
+        "choix": [
+          "Il est trop gros",
+          "Il n’a pas de charge électrique",
+          "Il est trop petit pour être bien tenu"
+        ],
+        "explication": "Dans ce passage étroit, des atomes d’oxygène tiennent bien l’ion potassium, mais pas l’ion sodium.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Poukisa iyon sodyòm nan pa pase fasil nan filt potasyòm nan?",
+        "choix": [
+          "Li twò gwo",
+          "Li pa gen chaj elektrik",
+          "Li twò piti pou yo kenbe l byen"
+        ],
+        "explication": "Nan pasaj etwat sa a, atòm oksijèn yo kenbe iyon potasyòm nan byen, men pa iyon sodyòm nan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "Why does the sodium ion pass poorly through the potassium filter?",
+        "choix": [
+          "It is too large",
+          "It has no electric charge",
+          "It is too small to be held well"
+        ],
+        "explication": "In this narrow passage, oxygen atoms hold the potassium ion well, but not the sodium ion.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "transistor",
+    "scene": "canaux",
+    "vers": {
+      "comparaison": "transistor"
+    },
+    "juste": 0,
+    "revision": 1,
+    "textes": {
+      "fr": {
+        "question": "Quelle est la différence entre un canal à sodium et un transistor ?",
+        "choix": [
+          "Le canal change de forme, le transistor non",
+          "Une tension commande le canal, mais pas le transistor",
+          "Un courant traverse le transistor, mais pas le canal"
+        ],
+        "explication": "Une tension commande les deux. Le canal laisse passer des ions ; le transistor fait circuler des électrons.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "question": "Ki diferans ki genyen ant yon kanal sodyòm ak yon tranzistò?",
+        "choix": [
+          "Kanal la chanje fòm, tranzistò a pa chanje",
+          "Yon tansyon kòmande kanal la, men pa tranzistò a",
+          "Yon kouran travèse tranzistò a, men pa kanal la"
+        ],
+        "explication": "Yon tansyon kòmande toulède. Kanal la kite iyon pase; tranzistò a fè elektwon sikile.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "question": "What is the difference between a sodium channel and a transistor?",
+        "choix": [
+          "The channel changes shape, the transistor does not",
+          "A voltage controls the channel, but not the transistor",
+          "A current flows through the transistor, but not the channel"
+        ],
+        "explication": "A voltage controls both. The channel lets ions through; the transistor carries electrons.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  }
+]

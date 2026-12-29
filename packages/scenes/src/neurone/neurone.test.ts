@@ -1,9 +1,11 @@
 import { readFileSync, statSync } from 'node:fs';
 import { verifierScene } from '@neuromiwa/engine';
+import { PerspectiveCamera } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { neurone } from '../index';
 import { STRUCTURES } from '../structures';
-import { PIECES_MACHINE, placeEntree } from './machine';
+import { DEPART } from './calcul';
+import { ETIQUETTES, placeEntree, SORTIE } from './machine';
 import { cycleDe, DENDRITES, eclatDe, EFFACEMENT_MS, entreeDuVisiteur, entreesDuCycle, placeDe } from './rythme';
 import { creerSignaux } from './signaux';
 import { viserParmi, type Reperes } from './viser';
@@ -121,11 +123,21 @@ describe('toucher une branche', () => {
 });
 
 describe('neurone artificiel', () => {
-  it('ses entrées sont distinctes et entourent la somme', () => {
-    const places = Array.from({ length: PIECES_MACHINE.entrees }, (_, i) => placeEntree(i));
+  const places = DEPART.map((_, i) => placeEntree(i));
+  it('a une boule par entrée du calcul, bien séparées de la somme et des autres', () => {
     for (const [i, a] of places.entries()) {
       expect(a.length()).toBeGreaterThan(0.06);
-      for (const b of places.slice(i + 1)) expect(a.distanceTo(b)).toBeGreaterThan(0.02);
+      for (const b of [...places.slice(i + 1), SORTIE]) expect(a.distanceTo(b)).toBeGreaterThan(0.03);
     }
+  });
+  it('se voit en entier dans la moitié d’écran laissée à l’IA', () => {
+    const camera = new PerspectiveCamera(45, 384 / 832, 0.001, 10);
+    camera.position.set(-0.5, 0.12, -0.86).normalize().multiplyScalar(0.5);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+    for (const p of [...places, SORTIE]) expect(p.clone().project(camera).x).toBeGreaterThan(0);
+  });
+  it('ses noms sont posés sur ses boules', () => {
+    expect(Object.keys(ETIQUETTES)).toEqual(['entree-1', 'entree-2', 'entree-3', 'resultat']);
   });
 });

@@ -13,5 +13,7 @@ export { eclairagesPour, lireEclairages } from './eclairages';
 export type { Eclairage } from './eclairages';
 export { lireGroupes } from './groupes';
 export type { Etude, Groupes } from './groupes';
+export { lireQuiz, quizPour } from './quiz';
+export type { Question } from './quiz';
 export { lireSources, referencesPour } from './sources';
 export type { Reference, Source } from './sources';

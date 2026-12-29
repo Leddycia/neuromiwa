@@ -19,7 +19,7 @@ export async function avecReprise<T>(demander: () => Promise<T>, { attendre = pa
       return await demander();
     } catch (erreur) {
       if (definitive(erreur) || (rang > 0 && heure() - debut > LIMITE_MS)) throw erreur;
-      console.warn('Fichier 3D coupé ou bloqué en route, nouvelle tentative', erreur);
+      console.warn('Fichier coupé ou bloqué en route, nouvelle tentative', erreur);
       await attendre(pause);
     }
   }

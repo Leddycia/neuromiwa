@@ -58,6 +58,13 @@ export const fr = {
     illustration: 'L’image de l’IA est un dessin : une IA est un programme, elle n’a pas de forme réelle.',
     verdicts: { 'meme-principe': 'Probablement le même principe', 'ressemblance-partielle': 'Ressemblance partielle', 'hypothese-debattue': 'Ressemblance encore débattue', 'faux-ami': 'Ressemblance trompeuse', 'sans-equivalent': 'Aucun équivalent connu' } as Readonly<Record<VerdictSuite, string>>,
   },
+  // Le neurone artificiel que l’on règle, du côté de l’IA.
+  neuroneIA: {
+    bouton: 'Régler l’IA', titre: 'Régler le neurone artificiel', entree: 'Entrée {n}', poids: 'Poids {n}', resultat: 'Résultat : {v}', sortie: 'Résultat',
+    formule: 'Chaque entrée est multipliée par son poids, puis tout est additionné.',
+    positif: 'La somme dépasse 0 : elle devient le résultat.', nul: 'La somme ne dépasse pas 0 : le résultat est 0.',
+    note: 'Exemple simplifié. D’habitude, un nombre fixe, le biais, s’ajoute à la somme. La règle utilisée s’appelle ReLU ; il en existe d’autres. Dans une vraie IA, les poids sont réglés pendant l’apprentissage.',
+  },
   groupes: {
     titre: 'Volume du cerveau, mesuré par IRM', etude: 'Choisir un groupe d’âge', ages: '{a} à {b} ans', femmes: 'Femmes', hommes: 'Hommes', curseur: 'Choisir un volume',
     phrase: 'Un cerveau de {v} cm³ est plus volumineux que {f} % des cerveaux de femmes et {h} % des cerveaux d’hommes de cette étude.',
@@ -73,6 +80,13 @@ export const fr = {
     mesure: 'Forme réelle, mesurée par IRM. Les limites avec les parties voisines sont calculées par ordinateur.', reconstruit: 'Forme calculée par ordinateur à partir de l’IRM',
     releve: { 'cerveau-artere': 'Artère relevée dans l’IRM d’une autre personne, puis placée dans ce cerveau. Les passages clairs montrent le sens du sang, très ralenti.', cerveau: 'Trajet calculé par ordinateur à partir de l’IRM d’une autre personne, puis placé dans ce cerveau. Le nombre de fibres est choisi pour l’image.', cortex: 'Cellules réelles, vues au microscope électronique. La surface des neurones est reconstruite par ordinateur.', neurone: 'Tracé d’un vrai neurone humain, surface reconstruite par ordinateur', synapse: 'Forme réelle, vue au microscope dans un cortex humain et lissée par ordinateur', 'synapse-fente': 'Place et courbe réelles, vues au microscope. La largeur vient d’une autre étude.', canaux: 'Place réelle des atomes, vue au microscope électronique. La surface est calculée par ordinateur.', 'canaux-filtre': 'Place réelle des atomes, vue au microscope électronique' } as Readonly<Record<string, string>>,
     schematique: { neurone: 'Dessin explicatif : cette partie manque dans le tracé de ce neurone', synapse: 'Dessin explicatif : taille, place et nombre sont choisis pour l’image', canaux: 'Dessin explicatif : les lipides sont simplifiés et moins nombreux qu’en réalité' } as Readonly<Record<string, string>>,
+  },
+  quiz: {
+    vues: 'Choisir la vue', question: 'Question {n} sur {total}',
+    progres: 'Bonnes réponses : {n} sur {total}', total: 'Bonnes réponses, toutes les vues : {n} sur {total}',
+    juste: 'Bonne réponse.', faux: 'Réponse inexacte. La bonne réponse : « {reponse} ».',
+    voir: 'Voir dans la visite', suivante: 'Question suivante', vueSuivante: 'Continuer avec « {vue} »', reprendre: 'Reprendre les questions manquées',
+    fini: 'Vous avez répondu juste à toutes les questions.', recommencer: 'Recommencer le quiz', montrer: 'Afficher la réponse',
   },
   reglages: {
     image: 'Affichage', auto: 'Automatique', legere: '3D légère', fine: '3D détaillée', texte: 'Sans 3D',

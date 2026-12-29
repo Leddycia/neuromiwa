@@ -19,8 +19,8 @@ export const lireForce = (valeur: string): Force => FORCES.find((f) => f === val
 const VITESSE = 5; // par seconde : le changement se voit, sans se faire attendre
 const PRES = 0.004;
 // Une valeur glisse vers sa cible, puis s'y arrête exactement.
-export function approcher(valeur: number, cible: number, duree: number): number {
-  const suite = cible + (valeur - cible) * Math.exp(-VITESSE * duree);
+export function approcher(valeur: number, cible: number, duree: number, vitesse = VITESSE): number {
+  const suite = cible + (valeur - cible) * Math.exp(-vitesse * duree);
   return Math.abs(suite - cible) < PRES ? cible : suite;
 }
 

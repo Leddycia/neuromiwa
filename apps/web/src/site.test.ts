@@ -1,4 +1,5 @@
 import { cartesPour, LANGUES } from '@neuromiwa/content';
+import { calculer, DEPART, type Reglage } from '@neuromiwa/scenes/calcul';
 import { FORCES } from '@neuromiwa/scenes/force';
 import { STRUCTURES } from '@neuromiwa/scenes/structures';
 import { describe, expect, it } from 'vitest';
@@ -6,7 +7,7 @@ import { adresse, lirePoint, lireScene, traduire } from './adresses';
 import { detailsDe } from './details';
 import { autresLangues, langueConnue } from './langue';
 import { mondesPour } from './mondes';
-import { nombre } from './nombre';
+import { ecrireCalcul, nombre } from './nombre';
 import { decoder } from './preferences';
 import { echellesAutour, SCENES } from './registre';
 import { TEXTES, textesPour } from './textes';
@@ -56,6 +57,17 @@ describe('scènes et textes', () => {
     for (const phrase of Object.values(textes)) expect(phrase.split(/\s+/).length).toBeLessThanOrEqual(34); // sur téléphone, l'explication s'arrête sous la fente
     expect(textes.moyenne).toMatch(/mesuré|mezire|measured/); // le nombre de récepteurs est choisi pour l'image
   });
+  it.each(LANGUES)('le neurone artificiel a ses mots en « %s », et le calcul s’écrit en entier', (langue) => {
+    const { bouton, entree, poids, resultat, note } = TEXTES[langue].neuroneIA;
+    expect(bouton.length).toBeLessThanOrEqual(15); // sur téléphone, à côté du geste
+    for (const nom of [entree, poids]) expect(nom).toContain('{n}');
+    expect(resultat).toContain('{v}');
+    expect(note).toMatch(/biais|bias/); // l'exemple est simplifié, et il le dit
+    const lisible = (reglage: Reglage): string => ecrireCalcul(langue, reglage, calculer(reglage).somme).replaceAll('\u00a0', ' ');
+    const attendu = ['0,8 × 0,9 + 0,5 × 0,4 − 0,6 × 0,7 = 0,50', '−1,0 × 1,0 + 0,0 × 0,0 + 0,2 × 0,1 = −0,98'].map((t) => (langue === 'en' ? t.replaceAll(',', '.') : t));
+    expect([lisible(DEPART), lisible([{ valeur: 1, poids: -1 }, { valeur: 0, poids: 0 }, { valeur: 0.2, poids: 0.1 }])]).toEqual(attendu);
+    expect(mondesPour('neurone', langue, 'preversion').neurone?.sourcesIA.map((s) => s.id)).toEqual(['S85']);
+  });
   it.each(LANGUES)('chaque échelle a ses cartes, ses textes longs et ses comparaisons en « %s »', (langue) => {
     const mondes = mondesPour('cerveau', langue, 'preversion');
     expect(Object.keys(mondes)).toEqual(['cerveau', 'cortex', 'neurone', 'synapse', 'canaux']);
@@ -82,14 +94,14 @@ describe('scènes et textes', () => {
   });
   it.each(LANGUES)('une interface non relue en « %s » ne part pas en ligne', (langue) => {
     expect(textesPour(langue, 'preversion')).toBe(TEXTES[langue]);
-    expect(JSON.stringify(TEXTES[langue])).not.toMatch(/brouillon|relire|relu\b|provisoire|pwovizwa|draft|preview/i); // l'état des textes ne se montre pas
+    expect(JSON.stringify(TEXTES[langue]).replaceAll('ReLU', '')).not.toMatch(/brouillon|relire|relu\b|provisoire|pwovizwa|draft|preview/i); // l'état des textes ne se montre pas ; ReLU est le nom d'une règle de calcul
     expect(() => textesPour(langue, 'en-ligne')).toThrow(/pas relue/);
   });
   it('écrit les nombres selon la langue', () => { expect([nombre('fr', 3.54, 1), nombre('ht', 3.54, 1), nombre('en', 3.54, 1), nombre('fr', 5)]).toEqual(['3,5', '3,5', '3.5', '5']); });
 });
 
 describe('préférences du visiteur', () => {
-  it.each([null, '', 'abc', 'null', '{"image":"pirate","mouvement":3}'])('%s revient au réglage de départ', (brut) => { expect(decoder(brut)).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false }); });
+  it.each([null, '', 'abc', 'null', '{"image":"pirate","mouvement":3}'])('%s revient au réglage de départ', (brut) => { expect(decoder(brut)).toEqual({ image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] }); });
   it('garde l’inclinaison choisie', () => { expect(decoder('{"inclinaison":true}').inclinaison).toBe(true); });
-  it('garde un réglage valide', () => { expect(decoder('{"image":"legere","mouvement":"reduit"}')).toEqual({ image: 'legere', mouvement: 'reduit', inclinaison: false, entreeVue: false, guideVu: false }); });
+  it('garde un réglage valide', () => { expect(decoder('{"image":"legere","mouvement":"reduit"}')).toEqual({ image: 'legere', mouvement: 'reduit', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] }); });
 });

@@ -54,6 +54,12 @@ export const ht: Textes = {
     illustration: 'Imaj IA a se yon desen: yon IA se yon pwogram, li pa gen fòm reyèl.',
     verdicts: { 'meme-principe': 'Pwobableman menm prensip', 'ressemblance-partielle': 'Yo sanble an pati', 'hypothese-debattue': 'Resanblans yo toujou ap diskite', 'faux-ami': 'Resanblans ki ka twonpe', 'sans-equivalent': 'Pa gen ekivalan yo konnen' },
   },
+  neuroneIA: {
+    bouton: 'Regle IA a', titre: 'Regle newòn atifisyèl la', entree: 'Antre {n}', poids: 'Pwa {n}', resultat: 'Rezilta: {v}', sortie: 'Rezilta',
+    formule: 'Yo miltipliye chak antre ak pwa pa l, epi yo adisyone tout.',
+    positif: 'Sòm nan depase 0: li tounen rezilta a.', nul: 'Sòm nan pa depase 0: rezilta a se 0.',
+    note: 'Egzanp senplifye. Dabitid, yo ajoute yon chif fiks sou sòm nan: yo rele l biais. Règ yo itilize a rele ReLU; gen lòt. Nan yon vrè IA, pwa yo regle pandan aprantisaj la.',
+  },
   groupes: {
     titre: 'Volim sèvo a, mezire ak IRM', etude: 'Chwazi yon gwoup laj', ages: '{a} a {b} an', femmes: 'Fanm', hommes: 'Gason', curseur: 'Chwazi yon volim',
     phrase: 'Yon sèvo ki gen {v} cm³ pi gwo pase {f} % sèvo fanm yo ak {h} % sèvo gason yo nan etid sa a.',
@@ -69,6 +75,13 @@ export const ht: Textes = {
     mesure: 'Vrè fòm, mezire ak IRM. Limit ak pati ki bò kote l yo kalkile ak òdinatè.', reconstruit: 'Fòm òdinatè kalkile apati IRM nan',
     releve: { 'cerveau-artere': 'Atè yo jwenn nan IRM yon lòt moun, epi yo mete l nan sèvo sa a. Pasaj klè yo montre direksyon san an, men anpil pi dousman.', cerveau: 'Chemen òdinatè kalkile ak IRM yon lòt moun, epi yo mete l nan sèvo sa a. Kantite fib yo chwazi pou imaj la.', cortex: 'Vrè selil, yo wè yo ak mikwoskòp elektwonik. Se òdinatè ki rekonstwi sifas newòn yo.', neurone: 'Trase sou yon vrè newòn moun, sifas la rekonstwi ak òdinatè', synapse: 'Vrè fòm, yo wè l ak mikwoskòp nan yon kòtèks moun, epi òdinatè adousi l', 'synapse-fente': 'Vrè plas ak vrè koub, yo wè yo ak mikwoskòp. Lajè a soti nan yon lòt etid.', canaux: 'Vrè plas atòm yo, yo wè yo ak mikwoskòp elektwonik. Se òdinatè ki kalkile sifas la.', 'canaux-filtre': 'Vrè plas atòm yo, yo wè yo ak mikwoskòp elektwonik' },
     schematique: { neurone: 'Desen pou esplike: pati sa a manke nan trase newòn sa a', synapse: 'Desen pou esplike: gwosè, plas ak kantite chwazi pou imaj la', canaux: 'Desen pou esplike: lipid yo senplifye, epi yo mwens pase nan reyalite a' },
+  },
+  quiz: {
+    vues: 'Chwazi vi a', question: 'Kesyon {n} sou {total}',
+    progres: 'Bon repons: {n} sou {total}', total: 'Bon repons, nan tout vi yo: {n} sou {total}',
+    juste: 'Bon repons.', faux: 'Se pa bon repons lan. Bon repons lan se: « {reponse} ».',
+    voir: 'Wè l nan vizit la', suivante: 'Kesyon ki vin apre a', vueSuivante: 'Kontinye ak « {vue} »', reprendre: 'Reprann kesyon ou te rate yo',
+    fini: 'Ou jwenn bon repons pou tout kesyon yo.', recommencer: 'Rekòmanse quiz la', montrer: 'Montre repons lan',
   },
   reglages: {
     image: 'Afichaj', auto: 'Otomatik', legere: '3D lejè', fine: '3D detaye', texte: 'San 3D',

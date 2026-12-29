@@ -16,13 +16,14 @@ interface Proprietes {
   readonly surMonter?: (() => void) | undefined;
   readonly titre?: string;
   readonly lieu?: string;
-  readonly surAide?: (e: MouseEvent) => void; // absent : le lien ouvre la page d'aide
+  readonly surQuiz?: (e: MouseEvent) => void; // absent : le lien ouvre la page du quiz
+  readonly surAide?: (e: MouseEvent) => void; // idem pour l'aide
   readonly surReglages: () => void;
 }
 
-// Le même en-tête partout : le logo, le chemin, puis l'aide et les réglages, toujours dans cet ordre.
-export function EnTete({ langue, textes, nav, chemin, miettes, surMonter, titre, lieu, surAide, surReglages }: Proprietes): ReactNode {
-  const aide = adresse(langue, 'aide');
+// Le même en-tête partout : le logo, le chemin, puis le quiz, l'aide et les réglages, toujours dans cet ordre.
+export function EnTete({ langue, textes, nav, chemin, miettes, surMonter, titre, lieu, surQuiz, surAide, surReglages }: Proprietes): ReactNode {
+  const [quiz, aide] = [adresse(langue, 'quiz'), adresse(langue, 'aide')];
   return (
     <header className="entete">
       <a className="marque" href={adresse(langue)}>
@@ -36,7 +37,8 @@ export function EnTete({ langue, textes, nav, chemin, miettes, surMonter, titre,
       {lieu === undefined ? null : <p role="status">{lieu}</p>}
       <div className="outils">
         <noscript><ChoixLangue langue={langue} titre={textes.langues} chemin={chemin} /></noscript>{/* avec le script, la langue est dans les Réglages */}
-        {chemin === aide ? null : <a className="bouton" href={aide} onClick={surAide}>{nav.pages.aide}</a>}
+        {chemin === quiz ? null : <a className="bouton versQuiz" href={quiz} onClick={surQuiz}>{nav.pages.quiz}</a>}
+        {chemin === aide ? null : <a className="bouton versAide" href={aide} onClick={surAide}>{nav.pages.aide}</a>}
         <button type="button" onClick={surReglages}>{textes.boutons.reglages}</button>
       </div>
     </header>

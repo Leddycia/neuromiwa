@@ -80,7 +80,7 @@ test('on peut refuser la proposition, et retrouver le guide dans l’aide', asyn
   await page.reload();
   await attendre3D(page);
   await expect(page.locator('.invitation')).toHaveCount(0);
-  await page.locator('.outils a').click();
+  await page.locator('.versAide').click();
   await page.getByRole('dialog').getByRole('button', { name: guide.suivre }).click();
   await expect(boite(page)).toBeFocused();
   await boite(page).getByRole('button', { name: guide.quitter }).click();
@@ -113,7 +113,7 @@ test('relancer le guide depuis l’aide le reprend au début, et y ramène le cl
   await attendre3D(page);
   await suivant(page);
   await expect(boite(page)).toContainText('Étape 2 sur 5');
-  await page.locator('.outils a').click();
+  await page.locator('.versAide').click();
   await page.getByRole('dialog').getByRole('button', { name: guide.suivre }).click();
   await expect(boite(page)).toContainText('Étape 1 sur 5');
   await expect(boite(page)).toBeFocused();

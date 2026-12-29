@@ -7,9 +7,9 @@ export const en: Navigation = {
   echelles: { cerveau: 'Brain', cortex: 'Cortex', neurone: 'Neuron', synapse: 'Synapse', canaux: 'Molecules' },
   niveaux: { cerveau: 'The whole organ', cortex: 'Six layers of cells', neurone: 'A single cell', synapse: 'Where two cells meet', canaux: 'Proteins, ions, and their atoms' },
   informations: 'Information',
-  pages: { aide: 'Help', plan: 'Site map', 'mentions-legales': 'Legal notice', confidentialite: 'Privacy', cookies: 'Cookies', accessibilite: 'Accessibility' },
+  pages: { quiz: 'Quiz', aide: 'Help', plan: 'Site map', 'mentions-legales': 'Legal notice', confidentialite: 'Privacy', cookies: 'Cookies', accessibilite: 'Accessibility' },
   droits: '© 2026 Angie-Reyna Leddycia Saint-Vil. All rights reserved.',
-  miseAJour: 'Last updated: December 28, 2026',
+  miseAJour: 'Last updated: December 29, 2026',
   guide: {
     titre: 'Getting started guide', invitation: 'First visit? Take the guide', masquer: 'Hide this suggestion', suivre: 'Take the guide',
     rang: 'Step {n} of {total}', fait: 'Done', icone: 'Its information icon opens its card.', suivant: 'Next', quitter: 'Leave the guide', terminer: 'Finish',

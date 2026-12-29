@@ -291,3 +291,24 @@ for (const langue of ['fr', 'ht', 'en']) {
     expect(image.violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 }
+
+test('sans 3D, une connexion coupée une fois sur chaque image passe inaperçue', async ({ page }) => {
+  const demandes = new Map<string, number>();
+  await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', '{"entreeVue":true,"image":"texte"}'); });
+  await page.route(/\/3d\/.*\.webp$/, (r) => {
+    const adresse = r.request().url();
+    demandes.set(adresse, (demandes.get(adresse) ?? 0) + 1);
+    return demandes.get(adresse) === 1 ? r.abort('connectionreset') : r.continue();
+  });
+  // Le milieu de l'écran : un fond uni pèse quelques centaines d'octets, une image plusieurs milliers.
+  const { width = 0, height = 0 } = page.viewportSize() ?? {};
+  const milieu = async (): Promise<number> => (await page.screenshot({ clip: { x: width / 2 - 80, y: height / 2 - 80, width: 160, height: 160 } })).length;
+  for (const vue of ['cerveau', 'cortex', 'neurone', 'synapse', 'canaux']) {
+    await page.goto(`/fr/${vue}/`);
+    await expect(visite(page)).toHaveAttribute('data-phase', 'texte');
+    await expect.poll(milieu, { message: vue, timeout: 8000 }).toBeGreaterThan(5000);
+  }
+  await page.goto('/fr/cerveau/thalamus-gauche/');
+  await expect.poll(() => nomImage(page), { timeout: 8000 }).toMatch(/^cerveau-thalamus-gauche/);
+  await expect(page.locator('.fixe > [data-arrivee="true"]')).toHaveCount(1);
+});

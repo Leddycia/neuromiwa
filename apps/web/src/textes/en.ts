@@ -54,6 +54,12 @@ export const en: Textes = {
     illustration: 'The AI image is a drawing: AI is a program and has no physical shape.',
     verdicts: { 'meme-principe': 'Probably the same principle', 'ressemblance-partielle': 'Partial similarity', 'hypothese-debattue': 'Similarity still debated', 'faux-ami': 'Misleading similarity', 'sans-equivalent': 'No known equivalent' },
   },
+  neuroneIA: {
+    bouton: 'Adjust the AI', titre: 'Adjust the artificial neuron', entree: 'Input {n}', poids: 'Weight {n}', resultat: 'Result: {v}', sortie: 'Result',
+    formule: 'Each input is multiplied by its weight, then everything is added up.',
+    positif: 'The sum is above 0: it becomes the result.', nul: 'The sum is not above 0: the result is 0.',
+    note: 'Simplified example. Usually, a fixed number, the bias, is added to the sum. The rule used is called ReLU; there are others. In a real AI, the weights are set during training.',
+  },
   groupes: {
     titre: 'Brain volume, measured by MRI', etude: 'Choose an age group', ages: 'Ages {a}–{b}', femmes: 'Women', hommes: 'Men', curseur: 'Choose a volume',
     phrase: 'A brain of {v} cm³ is larger than {f}% of the women’s brains and {h}% of the men’s brains in this study.',
@@ -69,6 +75,13 @@ export const en: Textes = {
     mesure: 'Real shape, measured by MRI. The boundaries with neighboring parts are calculated by computer.', reconstruit: 'Shape calculated by computer from the MRI scan',
     releve: { 'cerveau-artere': 'Artery traced in another person’s MRI, then placed in this brain. The bright bands show the direction of the blood, greatly slowed down.', cerveau: 'Path calculated by computer from another person’s MRI, then placed in this brain. The number of fibers is chosen for the image.', cortex: 'Real cells, seen under an electron microscope. The surface of the neurons is reconstructed by computer.', neurone: 'Traced from a real human neuron, surface reconstructed by computer', synapse: 'Real shape, seen under a microscope in human cortex and smoothed by computer', 'synapse-fente': 'Real position and curve, seen under a microscope. The width comes from another study.', canaux: 'Real atom positions, seen under an electron microscope. The surface is calculated by computer.', 'canaux-filtre': 'Real atom positions, seen under an electron microscope' },
     schematique: { neurone: 'Explanatory drawing: this part is missing from the tracing of this neuron', synapse: 'Explanatory drawing: size, position, and number were chosen for the image', canaux: 'Explanatory drawing: the lipids are simplified and fewer than in reality' },
+  },
+  quiz: {
+    vues: 'Choose a view', question: 'Question {n} of {total}',
+    progres: 'Correct answers: {n} of {total}', total: 'Correct answers in all views: {n} of {total}',
+    juste: 'Correct.', faux: 'That is not the right answer. The correct answer: “{reponse}”.',
+    voir: 'See it in the tour', suivante: 'Next question', vueSuivante: 'Continue with “{vue}”', reprendre: 'Try the missed questions again',
+    fini: 'You have answered every question correctly.', recommencer: 'Start the quiz again', montrer: 'Show the answer',
   },
   reglages: {
     image: 'Display', auto: 'Automatic', legere: 'Light 3D', fine: 'Detailed 3D', texte: 'No 3D',

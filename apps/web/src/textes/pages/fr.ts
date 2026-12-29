@@ -3,6 +3,10 @@ import type { Pages } from './type';
 const contact = { texte: 'page de contact', lien: 'https://svarl.dev/fr/contact.html' };
 
 export const fr: Pages = {
+  quiz: {
+    description: 'Quinze questions sur le cerveau et l’IA, trois par vue, avec une explication pour chaque réponse.',
+    sections: [{ lignes: ['Trois questions par vue, du cerveau aux molécules. Chaque réponse est expliquée et se retrouve dans la visite. Vos bonnes réponses sont gardées sur cet appareil seulement.'] }],
+  },
   aide: {
     description: 'Se déplacer dans la 3D, changer de vue, lire les informations et comparer le cerveau à l’IA.',
     sections: [
@@ -17,7 +21,8 @@ export const fr: Pages = {
       { titre: 'Passer du cerveau aux molécules', lignes: ['Cinq boutons, « {cerveau} », « {cortex} », « {neurone} », « {synapse} » et « {canaux} », accompagnent toute la visite. Sur le cerveau, « {entrer} » vous fait passer à l’intérieur. Vous pouvez aussi zoomer : au plus près, vous plongez vers la vue suivante ; au plus loin, vous remontez.'] },
       { titre: 'Savoir où vous êtes', lignes: ['Le chemin en haut de la page, par exemple « {accueil} › {cerveau} › Hippocampe gauche », indique votre place. Chaque nom ramène à sa page, et le bouton Retour du navigateur fonctionne aussi.'] },
       { titre: 'Lire les informations', lignes: ['Touchez une partie du modèle, ou choisissez-la par son nom avec « {structures} ». Sur téléphone, son icône d’information ouvre ensuite sa carte.'] },
-      { titre: 'Comparer le cerveau à l’IA', lignes: ['« {miroir} » place une image de l’IA à côté du cerveau. Faites glisser la poignée pour voir plus de l’un ou de l’autre. « {fermerMiroir} » ramène au cerveau seul.'] },
+      { titre: 'Comparer le cerveau à l’IA', lignes: ['« {miroir} » place une image de l’IA à côté du cerveau. Faites glisser la poignée pour voir plus de l’un ou de l’autre. « {fermerMiroir} » ramène au cerveau seul.', 'Dans la vue « {neurone} », « {reglerIA} » ouvre un neurone artificiel. Changez ses entrées et ses poids : le calcul et le résultat suivent aussitôt.'] },
+      { titre: 'Tester vos connaissances', lignes: ['« {quiz} », en haut de chaque page, pose trois questions sur chaque vue. Vos bonnes réponses sont comptées et gardées sur cet appareil. « {cookies} », dans les réglages et en bas des pages, permet de les effacer.'] },
       { titre: 'Si la 3D est lente ou ne s’affiche pas', lignes: ['Dans « {reglages} », choisissez l’affichage « {legere} », ou « {texte} » pour tout lire sans 3D. Vous pouvez y changer la langue et réduire les animations.'] },
     ],
   },
@@ -53,7 +58,7 @@ export const fr: Pages = {
       {
         titre: 'Ce qui reste sur votre appareil',
         lignes: [
-          'Vos réglages restent dans votre navigateur et ne nous sont jamais envoyés. La page « {cookies} », en bas de cette page, les décrit et permet de les effacer.',
+          'Vos réglages et vos bonnes réponses au quiz restent dans votre navigateur et ne nous sont jamais envoyés. La page « {cookies} », en bas de cette page, les décrit et permet de les effacer.',
           'Sur téléphone, si vous activez l’inclinaison, les mouvements de l’appareil servent uniquement à orienter la vue. Ils ne sont ni enregistrés ni envoyés.',
         ],
       },
@@ -70,20 +75,20 @@ export const fr: Pages = {
   cookies: {
     description: 'Neuromiwa n’utilise aucun cookie. Voici ce que votre navigateur garde, et comment l’effacer.',
     sections: [
-      { lignes: ['Neuromiwa n’utilise aucun cookie. Votre navigateur garde seulement vos réglages, dans son stockage local.'] },
+      { lignes: ['Neuromiwa n’utilise aucun cookie. Votre navigateur garde seulement vos réglages et vos bonnes réponses au quiz, dans son stockage local.'] },
       {
         titre: 'Ce qui est gardé',
         liste: [
-          'neuromiwa.preferences : l’affichage et les animations choisis, l’inclinaison du téléphone, et si vous avez déjà vu l’introduction et le guide.',
+          'neuromiwa.preferences : l’affichage et les animations choisis, l’inclinaison du téléphone, vos bonnes réponses au quiz, et si vous avez déjà vu l’introduction et le guide.',
           'neuromiwa.langue : la langue choisie dans le menu.',
         ],
       },
       { titre: 'Pendant combien de temps', lignes: ['Jusqu’à ce que vous les effaciez, ici ou dans votre navigateur. Certains navigateurs les effacent d’eux-mêmes après une période sans visite.'] },
       {
         titre: 'Pourquoi aucun bandeau ne s’affiche',
-        lignes: [['Ces réglages servent uniquement à afficher le site comme vous l’avez demandé. Ils ne permettent ni de vous identifier ni de vous suivre. D’après les ', { texte: 'règles de la CNIL', lien: 'https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/faq' }, ', cet usage ne demande pas de consentement.']],
+        lignes: [['Ces informations servent uniquement à afficher le site comme vous l’avez demandé et à retrouver votre progression dans le quiz. Ils ne permettent ni de vous identifier ni de vous suivre. D’après les ', { texte: 'règles de la CNIL', lien: 'https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/faq' }, ', cet usage ne demande pas de consentement.']],
       },
-      { titre: 'Effacer vos réglages', lignes: ['Le site reprend alors ses réglages de départ. L’introduction et le guide vous seront proposés de nouveau.'] },
+      { titre: 'Effacer vos réglages', lignes: ['Le site reprend alors ses réglages de départ, et le quiz repart de zéro. L’introduction et le guide vous seront proposés de nouveau.'] },
     ],
   },
   accessibilite: {

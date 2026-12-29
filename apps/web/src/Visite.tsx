@@ -1,32 +1,37 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Langue } from '@neuromiwa/content';
+import type { Langue, Question } from '@neuromiwa/content';
 import type { Demande, Vue } from '@neuromiwa/engine';
 import { demanderInclinaison, ecouterInclinaison, NEUTRE } from '@neuromiwa/engine/inclinaison';
 import { aSonImage } from '@neuromiwa/scenes/fixes';
 import { JEU as OUVERTURE } from '@neuromiwa/scenes/ouverture';
 import { JEUX as TRANSMISSIONS } from '@neuromiwa/scenes/transmission';
 import { Carte, Comparaison, Liste, Miroir, Regle, Reperes, type Repere } from '@neuromiwa/ui';
-import { adresse, lirePoint, lireScene } from './adresses';
-import { ANCRE_MIROIR, basculerMiroir, useMiroir } from './ancre';
+import { adresse, ANCRE_MIROIR, lirePoint, lireScene } from './adresses';
+import { allerA, basculerMiroir, comparaisonVoulue, useMiroir } from './ancre';
 import { nomsDesBoutons } from './Contenu';
 import { Courbe } from './Courbe';
 import { detailsDe } from './details';
 import { Echelles } from './Echelles';
 import { useEcran } from './ecran';
 import { EnTete } from './EnTete';
+import { Etiquettes, type Etiquette } from './Etiquettes';
 import { GraphiqueGroupes } from './GraphiqueGroupes';
 import { Guide, InvitationGuide } from './Guide';
 import { Cadre, Image, ImageFixe } from './ImageFixe';
+import { useFond } from './images';
 import { LiensInformation } from './LiensInformation';
 import type { Mondes } from './mondes';
 import { filVisite } from './navigation';
 import { nombre } from './nombre';
 import { PanneauAide } from './PanneauAide';
+import { PanneauQuiz } from './PanneauQuiz';
 import { PanneauReglages } from './PanneauReglages';
 import { changer, useCalme, usePenchable, usePreferences, useTactile } from './preferences';
+import { adresseReponse } from './etapesQuiz';
 import { ReglageForce } from './ReglageForce';
+import { ReglageIA } from './ReglageIA';
 import { apresAffichage } from './apresAffichage';
 import { suivreIci } from './suivreIci';
 import type { Textes } from './textes';
@@ -38,6 +43,7 @@ import { useEssai } from './useEssai';
 import { useForce } from './useForce';
 import { useGuide } from './useGuide';
 import { useMoteur } from './useMoteur';
+import { useReglageIA } from './useReglageIA';
 import { useReperes } from './useReperes';
 import { useTransmission } from './useTransmission';
 import { useTraversee } from './useTraversee';
@@ -49,6 +55,7 @@ export interface ProprietesVisite {
   readonly textes: Textes;
   readonly nav: Navigation;
   readonly aide: Page;
+  readonly questions: readonly Question[];
   readonly preversion: boolean;
 }
 const AVIS_MS = 9000;
@@ -57,13 +64,13 @@ const AUCUN: readonly Repere[] = [];
 const VUES = ['droite', 'gauche', 'avant', 'dessus', 'dessous'] as const satisfies readonly Vue[];
 const MINCES: readonly string[] = ['cortex']; // de côté ou de dessus, une scène mince ne montre que sa tranche
 
-export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }: ProprietesVisite): ReactNode {
+export function Visite({ langue, depart, mondes, textes, nav, aide, questions, preversion }: ProprietesVisite): ReactNode {
   const chemin = usePathname();
   const connues = useMemo(() => Object.keys(mondes), [mondes]);
   const scene = lireScene(chemin, connues, depart);
   const monde = mondes[scene];
   if (!monde) throw new Error(`Échelle inconnue : ${scene}`);
-  const { fiches, suites, structures, comparaisons, couches, eclairages } = monde;
+  const { fiches, suites, structures, comparaisons, couches, eclairages, sourcesIA } = monde;
   const cartes = useMemo(() => [...fiches, ...eclairages].map((c) => c.id), [eclairages, fiches]); // tout ce qui a une carte, et donc une adresse
   const point = lirePoint(chemin, cartes);
   const { image, inclinaison } = usePreferences();
@@ -79,6 +86,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   const [listeOuverte, setListeOuverte] = useState(false);
   const [reglagesOuverts, setReglagesOuverts] = useState(false);
   const [aideOuverte, setAideOuverte] = useState(false);
+  const [quizOuvert, setQuizOuvert] = useState(false);
   const tactile = useTactile();
   // Sur téléphone, une carte ne s'ouvre que par son icône. On retient ce qui était affiché à ce moment : dès que le choix change, la carte est refermée.
   const ecran = useEcran();
@@ -86,7 +94,16 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   const affiche = `${scene} ${point ?? ''} ${miroir}`;
   const [lue, setLue] = useState<string | null>(null);
   const montrerCarte = !parIcone || lue === affiche;
-  useEffect(() => { setLue(null); }, [affiche]);
+  const aLire = useRef<string | null>(null); // la carte demandée depuis le quiz : elle s'ouvre dès que sa vue est là, même sur téléphone
+  useEffect(() => {
+    const demandee = aLire.current === affiche;
+    if (demandee) aLire.current = null;
+    setLue(demandee ? affiche : null);
+  }, [affiche]);
+  useEffect(() => { // une adresse peut demander une comparaison précise
+    const voulue = miroir ? comparaisons.findIndex((c) => c.id === comparaisonVoulue()) : -1;
+    if (voulue >= 0) setRang(voulue);
+  }, [comparaisons, miroir]);
 
   // L'adresse est la seule mémoire du choix : le bouton Retour et les liens partagés marchent toujours.
   const choisir = useCallback((id: string | null) => {
@@ -104,7 +121,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
     setAvis(false);
     if (connues.includes(id) && id !== lireScene(location.pathname, connues, depart)) history.pushState(null, '', adresse(langue, id) + location.search + location.hash);
   }, [connues, depart, langue]);
-  const resterIci = useCallback((id: string) => { choisirScene(id); setAvis(true); }, [choisirScene]);
+  const resterIci = useCallback((id: string) => { aLire.current = null; choisirScene(id); setAvis(true); }, [choisirScene]);
   useEffect(() => {
     if (!avis) return;
     const minuteur = setTimeout(() => { setAvis(false); }, AVIS_MS);
@@ -118,9 +135,11 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   });
   useEffect(() => { if (traversee === 'cours') moteur?.commencer(); else if (traversee === null) moteur?.passer(); }, [moteur, traversee]);
   const sansModele = phase === 'texte' || phase === 'panne';
+  const enPassage = lieu === 'plongee' || lieu === 'remontee';
   const guide = useGuide({ point, miroir, scene, en3D: !sansModele, avecMiroir: comparaisons.length > 0, pret: ecran !== null && !enTraversee && (sansModele || phase === 'prete'), toile: conteneur });
   const suivreGuide = (): void => { setAideOuverte(false); setListeOuverte(false); if (enTraversee) finir(); guide.commencer(); };
   const entreeFixe = useEntreeFixe(couches, sansModele && traversee === 'cours', finir);
+  useFond(conteneur, scene, sansModele && traversee !== 'inconnue');
   const essai = useEssai(sansModele && scene === 'neurone');
   const { force, annoncee, changer: changerForce, oublier } = useForce(scene);
   const transmission = useTransmission(!sansModele ? null : scene === 'synapse' ? TRANSMISSIONS[force] : scene === 'canaux' ? OUVERTURE : null);
@@ -143,7 +162,9 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   const eclairage = eclairages.find((e) => e.id === point);
   const piece = eclairage ? null : point; // un éclairage parle du cerveau entier : aucune pièce n'est isolée
   useEffect(() => { moteur?.choisir(piece); }, [moteur, piece]);
-  useEffect(() => { moteur?.regler(force); }, [moteur, force]);
+  const { ouvert: iaOuverte, fermer: fermerIA, ...ia } = useReglageIA(moteur, affiche, miroir && !point && !enTraversee && !enPassage && sourcesIA.length > 0);
+  const etiquettes = useMemo((): readonly Etiquette[] => [...ia.reglage.keys()].map((i) => ({ id: `entree-${i + 1}`, nom: textes.neuroneIA.entree.replace('{n}', String(i + 1)) })).concat({ id: 'resultat', nom: textes.neuroneIA.sortie }), [ia.reglage.length, textes]);
+  useEffect(() => { moteur?.regler('synapse', force); }, [moteur, force]);
   useEffect(() => { moteur?.couper(part.current); }, [moteur]); // le miroir a pu bouger pendant le chargement
   const proposerInclinaison = penchable && !calme;
   const penche = proposerInclinaison && inclinaison; // une fois activée, seul le réglage « Mouvement » la coupe
@@ -159,8 +180,18 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
 
   const fermerCarte = useCallback(() => { if (parIcone) setLue(null); else choisir(null); }, [choisir, parIcone]); // sur téléphone, la structure reste choisie, avec son icône
   const ouvrirMiroir = (): void => { setListeOuverte(false); if (point) choisir(null); basculerMiroir(true); };
+  const ouvrirIA = (): void => { setListeOuverte(false); if (point) choisir(null); ia.ouvrir(`${scene}  ${miroir}`); }; // la carte de la partie choisie laisse sa place
   const fermerMiroir = useCallback(() => { basculerMiroir(false); }, []);
   const comparaisonActuelle = comparaisons[rang % comparaisons.length];
+  const voirReponse = (q: Question): void => {
+    setQuizOuvert(false);
+    setListeOuverte(false);
+    setAvis(false);
+    if (enTraversee) abandonner();
+    if ('comparaison' in q.vers) { const { comparaison: voulue } = q.vers; setRang(mondes[q.scene]?.comparaisons.findIndex((c) => c.id === voulue) ?? 0); }
+    const cible = `${q.scene} ${'partie' in q.vers ? q.vers.partie : ''} ${'comparaison' in q.vers}`;
+    if (cible === affiche) setLue(affiche); else { aLire.current = cible; allerA(adresseReponse(langue, q)); }
+  };
   // Une carte se ferme au bouton, au clavier ou avec Retour. Si le clavier était dedans, il revient au bouton qui l'ouvre.
   // Quand la comparaison prend sa place, c'est elle qui reçoit le clavier.
   // Sur téléphone, il va à l'icône de la structure choisie, ou de la carte refermée.
@@ -178,12 +209,12 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   const { etape: guideOuvert, quitter: quitterGuide } = guide;
   useEffect(() => {
     const surTouche = (e: KeyboardEvent): void => {
-      if (e.key !== 'Escape' || reglagesOuverts || aideOuverte) return;
-      if (enTraversee) finir(); else if (listeOuverte) fermerListe(); else if (parIcone && lue === affiche) setLue(null); else if (point) choisir(null); else if (miroir) fermerMiroir(); else if (guideOuvert) quitterGuide();
+      if (e.key !== 'Escape' || reglagesOuverts || aideOuverte || quizOuvert) return;
+      if (enTraversee) finir(); else if (listeOuverte) fermerListe(); else if (iaOuverte) fermerIA(); else if (parIcone && lue === affiche) setLue(null); else if (point) choisir(null); else if (miroir) fermerMiroir(); else if (guideOuvert) quitterGuide();
     };
     addEventListener('keydown', surTouche);
     return () => { removeEventListener('keydown', surTouche); };
-  }, [affiche, aideOuverte, choisir, enTraversee, fermerListe, fermerMiroir, finir, guideOuvert, listeOuverte, lue, miroir, parIcone, point, quitterGuide, reglagesOuverts]);
+  }, [affiche, aideOuverte, choisir, enTraversee, fermerIA, fermerListe, fermerMiroir, finir, guideOuvert, iaOuverte, listeOuverte, lue, miroir, parIcone, point, quitterGuide, quizOuvert, reglagesOuverts]);
 
   const elements = useMemo(() => [
     ...eclairages.map((e) => ({ id: e.id, nom: e.nom, adresse: adresse(langue, scene, e.id) })),
@@ -195,13 +226,13 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   const nomPage = fiche?.nom ?? eclairage?.nom ?? textes.scenes[scene] ?? scene;
   const prete = phase === 'prete' && moteur !== null && !enTraversee;
   const suite = point ? suites[point] : undefined;
-  const enPassage = lieu === 'plongee' || lieu === 'remontee';
-  const comparaison = miroir && !point && montrerCarte ? comparaisonActuelle : undefined;
+  const comparaison = miroir && !point && montrerCarte && !iaOuverte ? comparaisonActuelle : undefined;
   const ficheLue = montrerCarte ? fiche : undefined;
   const eclairageLu = montrerCarte ? eclairage : undefined;
   const enLecture = Boolean(ficheLue ?? eclairageLu);
-  useEffect(() => { moteur?.lire(enLecture); }, [moteur, enLecture]);
-  const avecIcones = parIcone && !montrerCarte && !enTraversee && !enPassage;
+  const surUnePartie = ficheLue !== undefined || iaOuverte;
+  useEffect(() => { moteur?.lire(surUnePartie); }, [moteur, surUnePartie]);
+  const avecIcones = parIcone && !montrerCarte && !iaOuverte && !enTraversee && !enPassage;
   const reperes = useMemo((): readonly Repere[] => {
     if (!avecIcones) return AUCUN;
     if (fiche) return [{ id: fiche.id, face: 'cerveau', nom: fiche.nom }, ...(miroir && suites[fiche.id] ? [{ id: fiche.id, face: 'machine', nom: textes.carte.ia } as const] : [])];
@@ -222,7 +253,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
     return () => { clearTimeout(minuteur); };
   }, [nomPage, enPassage, phase]);
   const action = textes.actions[scene]; // le geste propre à cette échelle
-  const placeLibre = !parIcone || (!comparaison && !enLecture && reperes.length === 0); // sur téléphone, elle ne couvre ni carte ni icône
+  const placeLibre = !parIcone || (!comparaison && !enLecture && !iaOuverte && reperes.length === 0); // sur téléphone, elle ne couvre ni carte ni icône
   const envoyer = (): void => { if (parIcone && point) choisir(null); geste?.envoyer(); }; // sur téléphone, l'icône de la structure laisse sa place à la réponse
   const gestePossible = sansModele && geste !== undefined && (!parIcone || (!miroir && !enLecture)); // sans 3D, pas de geste si une carte cache la réponse
   const agir = prete ? moteur.agir : gestePossible ? envoyer : undefined;
@@ -240,14 +271,15 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
   const echelle = prete && regle && !enPassage ? <Regle pixels={regle.pixels} titre={textes.regle} note={calme && !reponse ? undefined : textes.signaux[scene]} texte={`${nombre(langue, regle.valeur)} ${regle.unite}`} /> : null;
 
   return (
-    <div className="visite" data-phase={phase} data-ecran={ecran ?? undefined} data-miroir={miroir} data-carte={enLecture || comparaison !== undefined} data-liste={listeOuverte} data-inclinable={resteAActiver} data-scene={scene} data-dedans={dedans} data-face={comparaisons.length > 0} data-traversee={traversee ?? undefined} data-moteur={moteur !== null} data-guide={guide.etape ?? undefined}>
+    <div className="visite" data-phase={phase} data-ecran={ecran ?? undefined} data-miroir={miroir} data-carte={enLecture || iaOuverte || comparaison !== undefined} data-ia={iaOuverte} data-liste={listeOuverte} data-inclinable={resteAActiver} data-scene={scene} data-dedans={dedans} data-face={comparaisons.length > 0} data-traversee={traversee ?? undefined} data-moteur={moteur !== null} data-guide={guide.etape ?? undefined}>
       {entreeFixe ? <ImageFixe nom={`entree-${entreeFixe.couche.id}`} texte="" /> : transmission.image ? <ImageFixe nom={transmission.image} texte="" /> : sansModele && fiche && aSonImage(scene, fiche.id) ? <ImageFixe nom={`${scene}-${fiche.id}`} texte={texteImage} titre={textes.reglages.source} /> : transmission.repos ? <ImageFixe nom={transmission.repos} texte="" /> : null}
       {fiche && aSonImage(scene, fiche.id) ? <noscript><Cadre titre={textes.reglages.source}><Image nom={`${scene}-${fiche.id}`} texte={texteImage} /></Cadre></noscript> : null}
       <div className="face-machine" aria-hidden="true" />
       <div className="toile" ref={conteneur} aria-hidden="true" onPointerDown={() => { setListeOuverte(false); }} />
       {comparaisons.length > 0 && !enTraversee ? <Miroir ouvert={miroir} calme={calme} nom={textes.miroir.poignee} valeur={textes.miroir.valeur} cerveau={textes.miroir.cerveau} machine={textes.miroir.machine} surChanger={deplacerMiroir} /> : null}
       {reperes.length > 0 ? <Reperes cadre={calque} reperes={reperes} information={textes.boutons.information} surOuvrir={ouvrirCarte} /> : null}
-      <EnTete langue={langue} textes={textes} nav={nav} chemin={chemin} titre={textes.scenes[scene] ?? scene} surAide={suivreIci(() => { setAideOuverte(true); })}
+      {iaOuverte && prete ? <Etiquettes moteur={moteur} etiquettes={etiquettes} part={part} /> : null}
+      <EnTete langue={langue} textes={textes} nav={nav} chemin={chemin} titre={textes.scenes[scene] ?? scene} surQuiz={suivreIci(() => { setQuizOuvert(true); })} surAide={suivreIci(() => { setAideOuverte(true); })}
         miettes={filVisite(langue, nav, { id: scene, nom: nav.echelles[scene] ?? textes.scenes[scene] ?? scene }, fiche?.nom ?? eclairage?.nom)} surMonter={() => { choisir(null); }}
         lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : enPassage ? `${lieu}-${scene}` : lieu ?? 'attente') : phase] ?? ''} surReglages={() => { setReglagesOuverts(true); }} />
       {connues.length > 1 ? <Echelles langue={langue} nav={nav} actuelle={scene} surChoisir={partirVers} /> : null}
@@ -260,8 +292,11 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
         {parIcone ? echelle : null}
         {guide.etape ? <Guide key={guide.depart} guide={guide} textes={nav.guide} noms={noms} tactile={tactile} parIcone={parIcone} /> : guide.propose ? <InvitationGuide guide={guide} textes={nav.guide} /> : null}
         <div className="rang">
-          {action && agir ? <button type="button" className="principal" onClick={() => { oublier(); agir(); }}>{action}</button> : null}
+          {action && agir ? <button type="button" className="principal" onClick={() => { oublier(); fermerIA(); agir(); }}>{action}</button> : null}
           {reglable ? <ReglageForce langue={langue} textes={textes.force} force={force} miroir={miroir} surChanger={reglerForce} /> : null}
+          {miroir && sourcesIA.length > 0 && (prete || sansModele) && !enPassage ? (
+            <button type="button" className="versMachine reglerIA" ref={ia.bouton} aria-expanded={iaOuverte} onClick={iaOuverte ? fermerIA : ouvrirIA}>{textes.neuroneIA.bouton}</button>
+          ) : null}
           {prete && !action && moteur.peutEntrer() ? (
             <button type="button" className="principal" onClick={() => { if (point) choisir(null); moteur.choisir(null); moteur.regarder(dedans ? 'depart' : 'entree'); }}>
               {dedans ? textes.boutons.sortir : textes.boutons.entrer}
@@ -299,6 +334,9 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
             {eclairageLu.graphique ? <GraphiqueGroupes groupes={eclairageLu.graphique.groupes} langue={langue} textes={textes.groupes} /> : null}
           </Carte>
         ) : null}
+        {iaOuverte ? (
+          <ReglageIA langue={langue} textes={textes.neuroneIA} reglage={ia.reglage} sources={sourcesIA} titreSources={textes.carte.sources} fermer={textes.boutons.fermerCarte} surRegler={ia.regler} surFermer={fermerIA} />
+        ) : null}
         {comparaison ? (
           <Comparaison id={comparaison.id} cerveau={comparaison.cerveau} machine={comparaison.machine} verdict={textes.miroir.verdicts[comparaison.verdict]}
             points={[{ titre: textes.miroir.rapproche, texte: comparaison.rapproche }, { titre: textes.miroir.casse, texte: comparaison.casse }]}
@@ -313,6 +351,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
       <PanneauReglages langue={langue} scene={scene} chemin={chemin} ancre={miroir ? ANCRE_MIROIR : ''} textes={textes} ouvert={reglagesOuverts} surFermer={() => { setReglagesOuverts(false); }} surRevoir={couches.length > 0 ? revoirEntree : undefined}>
         <LiensInformation langue={langue} nav={nav} />
       </PanneauReglages>
+      <PanneauQuiz langue={langue} questions={questions} textes={textes} nav={nav} depart={scene} ouvert={quizOuvert} surFermer={() => { setQuizOuvert(false); }} surVoir={voirReponse} />
       <PanneauAide textes={textes} nav={nav} aide={aide} noms={noms} ouvert={aideOuverte} surFermer={() => { setAideOuverte(false); }} surGuide={suivreGuide} />
     </div>
   );

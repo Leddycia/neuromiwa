@@ -37,7 +37,7 @@ describe('remplir un texte', () => {
 });
 
 describe('textes des pages', () => {
-  it('l’aide n’est pas répétée en pied de page : elle est déjà en haut', () => { expect(PAGES_EN_PIED).toEqual(PAGES_INFORMATION.filter((p) => p !== 'aide')); });
+  it('le quiz et l’aide ne sont pas répétés en pied de page : ils sont déjà en haut', () => { expect(PAGES_EN_PIED).toEqual(['plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite']); });
   it.each(LANGUES)('%s : chaque bouton cité existe et porte un nom', (langue) => {
     const noms = nomsDesBoutons(TEXTES[langue], NAVIGATION[langue]);
     expect(Object.values(noms).filter((nom) => nom === '')).toEqual([]);

@@ -1,6 +1,6 @@
 // Ce que la page sait de chaque échelle : ses cartes, ses comparaisons, son entrée. Préparé à la construction du site, sans aucune 3D.
 import {
-  cartesPour, comparaisonsPour, couchesPour, decouper, eclairagesPour, suitePour, type Carte, type Comparaison, type Couche, type Eclairage, type Langue, type Mode, type Suite,
+  cartesPour, comparaisonsPour, couchesPour, decouper, eclairagesPour, referencesPour, suitePour, type Carte, type Comparaison, type Couche, type Eclairage, type Langue, type Mode, type Reference, type Suite,
 } from '@neuromiwa/content';
 import { STRUCTURES, type Structure } from '@neuromiwa/scenes/structures';
 
@@ -11,10 +11,12 @@ export interface Monde {
   readonly comparaisons: readonly Comparaison[]; // vide : la scène n'a pas de face « machine »
   readonly couches: readonly Couche[]; // vide : la scène n'a pas d'entrée
   readonly eclairages: readonly Eclairage[]; // des cartes sur le cerveau en général, sans structure
+  readonly sourcesIA: readonly Reference[]; // d'où vient le calcul que l'on règle du côté de l'IA ; vide : rien à régler
 }
 export type Mondes = Readonly<Record<string, Monde>>;
 
 const COMPARAISONS: Readonly<Record<string, readonly string[]>> = { cerveau: ['neurone', 'synapse', 'dopamine', 'attention'], cortex: ['couche'], neurone: ['neurone', 'impulsion'], synapse: ['synapse', 'plasticite'], canaux: ['transistor'] };
+const SOURCES_IA: Readonly<Record<string, readonly string[]>> = { neurone: ['S85'] };
 const AVEC_ENTREE = 'cerveau';
 const A_PART = 'temoin'; // scène d'essai : aucune échelle voisine
 
@@ -34,6 +36,7 @@ function mondeDe(scene: string, langue: Langue, mode: Mode): Monde {
     comparaisons: comparaisonsPour(langue, mode).filter((c) => choisies.includes(c.id)),
     couches: scene === AVEC_ENTREE ? couchesPour(langue, mode) : [],
     eclairages: eclairagesPour(scene, langue, mode),
+    sourcesIA: referencesPour(SOURCES_IA[scene] ?? []),
   };
 }
 

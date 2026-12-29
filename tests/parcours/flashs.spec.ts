@@ -5,7 +5,7 @@ import { attendre3D, ouvrir } from './outils';
 
 const CADENCE = 24;
 const CASES = 160;
-// D'où l'on part, ce que fait le visiteur (« # » : choisir une structure, « > » : changer d'échelle, « + » : envoyer des entrées sans arrêt, « x » : toucher la machine sans arrêt, « f » : changer la force de la synapse sans arrêt ; « ! » devant le départ : synapse forte), puis le temps à mesurer en secondes.
+// D'où l'on part, ce que fait le visiteur (« # » : choisir une structure, « > » : changer d'échelle, « + » : envoyer des entrées sans arrêt, « x » : toucher la machine sans arrêt, « r » : passer sans arrêt d'un réglage extrême du neurone artificiel à l'autre, « f » : changer la force de la synapse sans arrêt ; « ! » devant le départ : synapse forte), puis le temps à mesurer en secondes.
 const TRAJETS: readonly (readonly [string, string, number])[] = [
   ['depart', 'depart', 3], ['depart', 'entree', 7], ['entree', 'depart', 4.5], ['entree', '#cervelet-droit', 2], ['entree', '#hippocampe-gauche', 2],
   ['depart', 'dessus', 2], ['dessus', 'dessous', 2], ['droite', 'gauche', 2], ['depart', '#hippocampe-gauche', 2],
@@ -15,7 +15,7 @@ const TRAJETS: readonly (readonly [string, string, number])[] = [
   ['miroir', 'miroir', 3], ['miroir', 'entree', 7], ['miroir', 'x', 7], ['entree', '>cortex', 7],
 ];
 const TRAJETS_CORTEX: typeof TRAJETS = [['depart', 'depart', 13], ['#couche-5', '#couche-5', 13], ['#couche-2', '#couche-2', 13], ['depart', '#couche-4', 3], ['miroir', 'miroir', 7], ['#couche-6', '#substance-blanche', 13]];
-const TRAJETS_NEURONE: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 9], ['#corps-cellulaire', '+', 9], ['depart', '#axone', 3], ['miroir', 'miroir', 7]];
+const TRAJETS_NEURONE: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 9], ['#corps-cellulaire', '+', 9], ['depart', '#axone', 3], ['miroir', 'miroir', 7], ['miroir', 'r', 9]];
 const TRAJETS_SYNAPSE: typeof TRAJETS = [['depart', 'depart', 15], ['depart', '+', 12], ['#vesicules', '+', 9], ['depart', '#recepteurs', 3], ['miroir', 'miroir', 7], ['#epine', '+', 9], ['!depart', '+', 12], ['!miroir', 'miroir', 7], ['miroir', 'f', 6]];
 const TRAJETS_CANAUX: typeof TRAJETS = [['depart', 'depart', 17], ['depart', '+', 16], ['#filtre', '+', 9], ['depart', '#filtre', 3], ['miroir', 'miroir', 7], ['#nmda', '+', 14]];
 // Le retour se mesure juste après la plongée : le cerveau est encore en mémoire, comme chez un visiteur.
@@ -30,9 +30,9 @@ const RETOUR_NEURONE: typeof TRAJETS = [['depart', '>synapse', 7], ['>synapse', 
 async function relever([debut, action, images, cadence, attente = 0]: [string, string, number, number, number?]): Promise<number[][]> {
   const moteur = (window as unknown as { neuromiwa: Moteur }).neuromiwa;
   const avant = debut.replace('!', '');
-  moteur.regler(debut === avant ? 'moyenne' : 'forte');
+  moteur.regler('synapse', debut === avant ? 'moyenne' : 'forte');
   if (avant === 'miroir') moteur.couper(0.5); else moteur.couper(1);
-  const aller = (nom: string): void => { const ou = ['miroir', '+', 'x', 'f'].includes(nom) ? 'depart' : nom; if (ou.startsWith('>')) moteur.aller(ou.slice(1)); else if (ou.startsWith('#')) moteur.choisir(ou.slice(1) || null); else { moteur.choisir(null); moteur.regarder(ou as Vue); } };
+  const aller = (nom: string): void => { const ou = ['miroir', '+', 'x', 'f', 'r'].includes(nom) ? 'depart' : nom; if (ou.startsWith('>')) moteur.aller(ou.slice(1)); else if (ou.startsWith('#')) moteur.choisir(ou.slice(1) || null); else { moteur.choisir(null); moteur.regarder(ou as Vue); } };
   const [largeur, hauteur, cote] = [640, 400, 40];
   const copie = Object.assign(document.createElement('canvas'), { width: largeur, height: hauteur }).getContext('2d', { willReadFrequently: true });
   if (!copie) throw new Error('Mesure impossible');
@@ -59,12 +59,13 @@ async function relever([debut, action, images, cadence, attente = 0]: [string, s
   aller(avant);
   moteur.calmer(calme);
   moteur.figer(0);
-  if (action !== avant && !['+', 'x', 'f'].includes(action)) aller(action);
+  if (action !== avant && !['+', 'x', 'f', 'r'].includes(action)) aller(action);
   const releves: number[][] = [];
   for (let i = 0; i < images; i += 1) {
     const t = i / cadence;
     if (action === '+' && i % 6 === 0) moteur.agir(); // quatre appuis par seconde
-    if (action === 'f' && i % 6 === 0) moteur.regler(i % 12 === 0 ? 'faible' : 'forte');
+    if (action === 'f' && i % 6 === 0) moteur.regler('synapse', i % 12 === 0 ? 'faible' : 'forte');
+    if (action === 'r' && i % 6 === 0) moteur.regler('neurone', i % 12 === 0 ? '1 1 1 1 1 1' : '1 -1 1 -1 1 -1');
     if (action === 'x' && i % 6 === 0) toucher(i / 6);
     moteur.figer(Math.max(0, t - attente), Math.min(t, attente));
     releves.push(mesurer());
@@ -173,4 +174,15 @@ for (const scene of ['cerveau', 'cortex', 'neurone', 'synapse', 'canaux']) test(
   const releves = await page.evaluate(relever, ['depart', 'depart', 12, 4] as [string, string, number, number]);
   const ecart = Math.max(...releves.flatMap((r) => r.map((v, i) => Math.abs(v - (releves[0]?.[i] ?? 0)))));
   expect(ecart).toBeLessThanOrEqual(2);
+});
+
+test('mouvement réduit : les réglages du neurone artificiel ne font pas clignoter l’image non plus', async ({ page }, infos) => {
+  test.skip(infos.project.name === 'telephone', 'même animation que sur ordinateur');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await ouvrir(page, '/fr/neurone/?webgl=1');
+  await attendre3D(page);
+  const cases = versCases(await page.evaluate(relever, ['miroir', 'r', 5 * CADENCE, CADENCE] as [string, string, number, number]));
+  expect(cases.some((c) => new Set(c.map((x) => x.join())).size > 5), 'les réglages se voient').toBe(true);
+  expect(Math.max(...cases.map((c) => flashsLumiere(c, CADENCE)))).toBeLessThanOrEqual(3);
+  expect(Math.max(...cases.map((c) => flashsRouges(c, CADENCE)))).toBeLessThanOrEqual(3);
 });

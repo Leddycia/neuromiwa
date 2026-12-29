@@ -1,15 +1,16 @@
 'use client';
-// Réglages du visiteur, gardés dans son navigateur seulement.
+// Réglages du visiteur et bonnes réponses au quiz, gardés dans son navigateur seulement.
 import { useSyncExternalStore } from 'react';
 import type { ChoixQualite } from '@neuromiwa/engine/qualite';
 import { CLE_LANGUE } from './detection';
 
 export type Mouvement = 'appareil' | 'reduit';
-export interface Preferences { readonly image: ChoixQualite; readonly mouvement: Mouvement; readonly inclinaison: boolean; readonly entreeVue: boolean; readonly guideVu: boolean }
+export interface Preferences { readonly image: ChoixQualite; readonly mouvement: Mouvement; readonly inclinaison: boolean; readonly entreeVue: boolean; readonly guideVu: boolean; readonly quiz: readonly string[] }
 
 const CLE = 'neuromiwa.preferences';
-const DEFAUT: Preferences = { image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false };
+const DEFAUT: Preferences = { image: 'auto', mouvement: 'appareil', inclinaison: false, entreeVue: false, guideVu: false, quiz: [] };
 const IMAGES: readonly string[] = ['auto', 'legere', 'fine', 'texte'];
+const QUESTION = /^[a-z][a-z0-9-]*$/;
 
 // Une valeur inconnue ou abîmée revient au réglage de départ.
 export function decoder(brut: string | null): Preferences {
@@ -22,6 +23,7 @@ export function decoder(brut: string | null): Preferences {
       inclinaison: lu?.inclinaison === true,
       entreeVue: lu?.entreeVue === true,
       guideVu: typeof lu?.guideVu === 'boolean' ? lu.guideVu : lu?.entreeVue === true, // qui connaissait déjà le site avant le guide n'est pas un nouveau venu
+      quiz: Array.isArray(lu?.quiz) ? [...new Set(lu.quiz.filter((id): id is string => typeof id === 'string' && QUESTION.test(id)))] : DEFAUT.quiz, // les questions du quiz déjà réussies
     };
   } catch { return DEFAUT; } // contenu illisible : le visiteur retrouve les réglages de départ
 }

@@ -3,6 +3,10 @@ import type { Pages } from './type';
 const contact = { texte: 'contact page', lien: 'https://svarl.dev/contact.html' };
 
 export const en: Pages = {
+  quiz: {
+    description: 'Fifteen questions about the brain and AI, three for each view, with an explanation for every answer.',
+    sections: [{ lignes: ['Three questions for each view, from the brain to the molecules. Every answer is explained and can be found in the tour. Your correct answers are kept on this device only.'] }],
+  },
   aide: {
     description: 'Move around in 3D, switch views, read the information and compare the brain with AI.',
     sections: [
@@ -17,7 +21,8 @@ export const en: Pages = {
       { titre: 'Go from the brain to the molecules', lignes: ['Five buttons, “{cerveau}”, “{cortex}”, “{neurone}”, “{synapse}” and “{canaux}”, stay with you throughout the tour. On the brain, “{entrer}” takes you inside. You can also zoom: all the way in, you dive to the next view; all the way out, you go back up.'] },
       { titre: 'Know where you are', lignes: ['The path at the top of the page, such as “{accueil} › {cerveau} › Left hippocampus”, shows your location. Each name takes you to its page, and your browser’s Back button works too.'] },
       { titre: 'Read the information', lignes: ['Tap or click a part of the model, or pick it by name from “{structures}”. On a phone, its information icon then opens its card.'] },
-      { titre: 'Compare the brain with AI', lignes: ['“{miroir}” places an image of the AI next to the brain. Drag the handle to see more of one or the other. “{fermerMiroir}” brings back the brain alone.'] },
+      { titre: 'Compare the brain with AI', lignes: ['“{miroir}” places an image of the AI next to the brain. Drag the handle to see more of one or the other. “{fermerMiroir}” brings back the brain alone.', 'In the “{neurone}” view, “{reglerIA}” opens an artificial neuron. Change its inputs and weights: the calculation and the result follow at once.'] },
+      { titre: 'Test your knowledge', lignes: ['“{quiz}”, at the top of every page, asks three questions about each view. Your correct answers are counted and kept on this device. “{cookies}”, in the settings and at the bottom of the pages, lets you erase them.'] },
       { titre: 'If the 3D view is slow or does not appear', lignes: ['In “{reglages}”, choose the “{legere}” display, or “{texte}” to read everything without 3D. You can also change the language and reduce animations there.'] },
     ],
   },
@@ -53,7 +58,7 @@ export const en: Pages = {
       {
         titre: 'What stays on your device',
         lignes: [
-          'Your settings stay in your browser and are never sent to us. The “{cookies}” page, linked at the bottom of this page, describes them and lets you erase them.',
+          'Your settings and your correct quiz answers stay in your browser and are never sent to us. The “{cookies}” page, linked at the bottom of this page, describes them and lets you erase them.',
           'On a phone, if you turn on tilting, the device’s movements are used only to steer the view. They are neither recorded nor sent.',
         ],
       },
@@ -70,20 +75,20 @@ export const en: Pages = {
   cookies: {
     description: 'Neuromiwa uses no cookies. Here is what your browser keeps, and how to erase it.',
     sections: [
-      { lignes: ['Neuromiwa uses no cookies. Your browser only keeps your settings, in its local storage.'] },
+      { lignes: ['Neuromiwa uses no cookies. Your browser only keeps your settings and your correct quiz answers, in its local storage.'] },
       {
         titre: 'What is kept',
         liste: [
-          'neuromiwa.preferences: your choice of display and animations, phone tilting, and whether you have already seen the introduction and the guide.',
+          'neuromiwa.preferences: your choice of display and animations, phone tilting, your correct quiz answers, and whether you have already seen the introduction and the guide.',
           'neuromiwa.langue: the language chosen in the menu.',
         ],
       },
       { titre: 'For how long', lignes: ['Until you erase them, here or in your browser. Some browsers erase them on their own after a period without a visit.'] },
       {
         titre: 'Why there is no banner',
-        lignes: [['These settings are used only to display the site the way you asked. They cannot identify you or track you. Under the ', { texte: 'CNIL’s rules', lien: 'https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/faq' }, ' (in French), this use does not require consent.']],
+        lignes: [['This information is used only to display the site the way you asked and to keep your place in the quiz. It cannot identify you or track you. Under the ', { texte: 'CNIL’s rules', lien: 'https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/faq' }, ' (in French), this use does not require consent.']],
       },
-      { titre: 'Erase your settings', lignes: ['The site then returns to its original settings. The introduction and the guide will be offered to you again.'] },
+      { titre: 'Erase your settings', lignes: ['The site then returns to its original settings, and the quiz starts from zero. The introduction and the guide will be offered to you again.'] },
     ],
   },
   accessibilite: {

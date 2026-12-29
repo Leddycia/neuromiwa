@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { eclairagesPour, LANGUES } from '@neuromiwa/content';
+import { eclairagesPour, LANGUES, quizPour } from '@neuromiwa/content';
 import { STRUCTURES } from '@neuromiwa/scenes/structures';
 import { adresse } from '../../../../src/adresses';
 import { autresLangues, langueConnue } from '../../../../src/langue';
@@ -32,5 +32,5 @@ export async function generateMetadata({ params }: Proprietes): Promise<Metadata
 export default async function Page({ params }: Proprietes): Promise<ReactNode> {
   const { langue: brute, scene } = await params;
   const langue = langueConnue(brute);
-  return <Visite langue={langue} depart={scene} mondes={mondesPour(scene, langue, MODE)} textes={textesPour(langue, MODE)} nav={NAVIGATION[langue]} aide={PAGES[langue].aide} preversion={MODE === 'preversion'} />;
+  return <Visite langue={langue} depart={scene} mondes={mondesPour(scene, langue, MODE)} textes={textesPour(langue, MODE)} nav={NAVIGATION[langue]} aide={PAGES[langue].aide} questions={quizPour(langue, MODE)} preversion={MODE === 'preversion'} />;
 }

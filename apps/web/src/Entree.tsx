@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Comparaison, Langue } from '@neuromiwa/content';
 import { Miroir } from '@neuromiwa/ui';
-import { adresse } from './adresses';
-import { ANCRE_MIROIR } from './ancre';
+import { adresse, ANCRE_MIROIR } from './adresses';
 import { usePreparation } from './avance';
 import { creerDessin, type Reseau } from './onde';
 import { useCalme } from './preferences';
