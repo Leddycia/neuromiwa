@@ -15,6 +15,7 @@ const FORMATS = [{ suffixe: '', width: 1280, height: 800, finesse: 1 }, { suffix
 // L'instant photographié : la caméra est arrivée depuis longtemps.
 const SCENES = {
   cerveau: { instant: 64, qualite: 0.72, derive: 'neuromiwa-cerveau-v2-300k', licence: 'Angie-Reyna Leddycia Saint-Vil' },
+  cortex: { instant: 64, qualite: 0.66, derive: 'cortex-fin', licence: 'CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)' },
   neurone: { instant: 64.4, qualite: 0.6, derive: 'neurone-fin', licence: 'CC BY 4.0 (tracé) ; Angie-Reyna Leddycia Saint-Vil (image)' },
   synapse: { instant: 64, qualite: 0.7, derive: 'synapse-fin', licence: 'CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)' },
   canaux: { instant: 74.6, qualite: 0.66, derive: 'canaux-fin', licence: 'CC0 1.0 (structures) ; Angie-Reyna Leddycia Saint-Vil (image)' },
@@ -148,8 +149,14 @@ async function inscrire(images) {
   const chemin = path.join(RACINE, 'assets/manifest.json');
   const manifeste = JSON.parse(await readFile(chemin, 'utf8'));
   const refaites = demandees.flatMap((scene) => [scene, ...(FAMILLES[scene] ?? [])]).map((famille) => `legere-${famille}-`); // une image qui n'existe plus quitte aussi le manifeste
-  const autres = manifeste.assets.filter((a) => !refaites.some((debut) => a.id.startsWith(debut)));
-  await writeFile(chemin, `${JSON.stringify({ ...manifeste, assets: [...autres, ...fiches] }, null, 2)}\n`);
+  const aRefaire = ({ id }) => refaites.some((debut) => id.startsWith(debut));
+  // Une image refaite garde sa place dans la liste ; les nouvelles suivent la dernière de leur échelle.
+  const parId = new Map(fiches.map((f) => [f.id, f]));
+  const connues = new Set(manifeste.assets.map((a) => a.id));
+  const gardees = manifeste.assets.flatMap((a) => (aRefaire(a) ? [parId.get(a.id)].filter(Boolean) : [a]));
+  const fin = gardees.findLastIndex(aRefaire) + 1 || gardees.length;
+  const assets = [...gardees.slice(0, fin), ...fiches.filter((f) => !connues.has(f.id)), ...gardees.slice(fin)];
+  await writeFile(chemin, `${JSON.stringify({ ...manifeste, assets }, null, 2)}\n`);
   return fiches;
 }
 

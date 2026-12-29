@@ -1,4 +1,4 @@
-// Les 23 pièces : matières, mise en avant d'une structure, reste du cerveau en transparence.
+// Les 23 pièces du modèle : matières, mise en avant d'une structure, reste du cerveau en transparence.
 import {
   Box3, Color, Mesh, MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, Vector3, type Group, type Intersection, type NodeMaterial, type Object3D, type Raycaster,
 } from 'three/webgpu';
@@ -7,7 +7,9 @@ import type { Contexte } from '@neuromiwa/engine';
 import type { Decor } from './decor';
 import { COULEUR_ONDE, profil } from './lueur';
 import { PROFONDEUR_DU_TROU_MM } from './penetration';
-import LISTE from './pieces.json';
+import TOUTES from './pieces.json';
+
+const LISTE = TOUTES.filter((p) => p.famille === 'interne' || p.famille === 'externe'); // les faisceaux de fibres et les artères ont leurs propres fichiers
 
 const ORDRE_FANTOME = 5;
 const ECLAT_CHOISI = 0.16;

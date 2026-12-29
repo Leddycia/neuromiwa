@@ -1,5 +1,5 @@
 // L'aspect commun des pièces artificielles, du neurone à la synapse : des boules et des liens réguliers, bleutés, où passent des valeurs. Illustration.
-import { BufferGeometry, Float32BufferAttribute, IcosahedronGeometry, LineCurve3, Mesh, MeshBasicNodeMaterial, TubeGeometry, Vector3, type Node } from 'three/webgpu';
+import { BufferAttribute, BufferGeometry, IcosahedronGeometry, LineCurve3, Mesh, MeshBasicNodeMaterial, Quaternion, TubeGeometry, Vector3, type Node } from 'three/webgpu';
 import { attribute, float, normalView, positionViewDirection, smoothstep, vec3 } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { COULEUR_ONDE } from './cerveau/lueur';
@@ -9,19 +9,52 @@ const LUMIERE = vec3(-0.48, 0.62, 0.62);
 
 // Chaque sommet porte trois nombres. « u » : place sur le trajet, de 0 au départ à 1 à l'arrivée ; puis le poids ; puis le rôle de la pièce.
 export function marquer(forme: BufferGeometry, u: number, poids: number, role: number): BufferGeometry {
-  const nombre = forme.getAttribute('position').count;
-  forme.setAttribute('trajet', new Float32BufferAttribute(Array.from({ length: nombre }, () => [u, poids, role]).flat(), 3));
+  const valeurs = new Float32Array(forme.getAttribute('position').count * 3);
+  for (let i = 0; i < valeurs.length; i += 3) { valeurs[i] = u; valeurs[i + 1] = poids; valeurs[i + 2] = role; }
+  forme.setAttribute('trajet', new BufferAttribute(valeurs, 3));
   return forme;
 }
-export const boule = (place: Vector3, rayon: number, u: number, poids: number, role: number): BufferGeometry =>
-  marquer(new IcosahedronGeometry(rayon, 3).translate(place.x, place.y, place.z), u, poids, role);
+// Un réseau compte plus de cent pièces. Chacune est une copie de ces deux modèles, calculée sur les nombres eux-mêmes : une à une, avec les outils de three.js, elles arrêtaient l'image pendant la plongée.
+const AXE = new Vector3(0, 0, 1);
+interface Modele { readonly places: Float32Array; readonly normales: Float32Array; readonly uv: Float32Array }
+const lireNombres = (forme: BufferGeometry): Modele => ({ places: forme.getAttribute('position').array as Float32Array, normales: forme.getAttribute('normal').array as Float32Array, uv: forme.getAttribute('uv').array as Float32Array });
+const BOULE = lireNombres(new IcosahedronGeometry(1, 3));
+const TUBE = lireNombres(new TubeGeometry(new LineCurve3(new Vector3(), AXE), 24, 1, 7).toNonIndexed()); // une unité de long, une unité de rayon
+const formeDe = ({ places, normales, uv }: Modele): BufferGeometry =>
+  new BufferGeometry().setAttribute('position', new BufferAttribute(places, 3)).setAttribute('normal', new BufferAttribute(normales, 3)).setAttribute('uv', new BufferAttribute(uv, 2));
+
+export function boule({ x, y, z }: Vector3, rayon: number, u: number, poids: number, role: number): BufferGeometry {
+  const places = new Float32Array(BOULE.places.length);
+  for (let i = 0; i < places.length; i += 3) {
+    places[i] = x + (BOULE.places[i] ?? 0) * rayon;
+    places[i + 1] = y + (BOULE.places[i + 1] ?? 0) * rayon;
+    places[i + 2] = z + (BOULE.places[i + 2] ?? 0) * rayon;
+  }
+  return marquer(formeDe({ places, normales: BOULE.normales.slice(), uv: BOULE.uv.slice() }), u, poids, role);
+}
 
 export interface Lien { readonly de: Vector3; readonly a: Vector3; readonly rayon: number; readonly poids: number; readonly role: number }
 export function lien({ de, a, rayon, poids, role }: Lien): BufferGeometry {
-  const [longs, cotes] = [24, 7];
-  const forme = marquer(new TubeGeometry(new LineCurve3(de, a), longs, rayon, cotes).toNonIndexed(), 0, poids, role);
-  const [place, trajet, axe, point] = [forme.getAttribute('position'), forme.getAttribute('trajet'), a.clone().sub(de), new Vector3()];
-  for (let i = 0; i < place.count; i += 1) trajet.setX(i, point.fromBufferAttribute(place, i).sub(de).dot(axe) / axe.lengthSq());
+  const long = a.clone().sub(de);
+  const tour = new Quaternion().setFromUnitVectors(AXE, long.clone().normalize());
+  const [cote, haut] = [new Vector3(1, 0, 0).applyQuaternion(tour), new Vector3(0, 1, 0).applyQuaternion(tour)];
+  const forme = marquer(formeDe({ places: new Float32Array(TUBE.places.length), normales: new Float32Array(TUBE.places.length), uv: TUBE.uv.slice() }), 0, poids, role);
+  const [places, normales, trajets] = ['position', 'normal', 'trajet'].map((nom) => forme.getAttribute(nom).array) as [Float32Array, Float32Array, Float32Array];
+  for (let i = 0; i < places.length; i += 3) {
+    const n = TUBE.normales[i] ?? 0; // le modèle a un rayon de 1 : sa normale dit aussi où est le sommet autour de l'axe
+    const m = TUBE.normales[i + 1] ?? 0;
+    const u = TUBE.places[i + 2] ?? 0;
+    const x = cote.x * n + haut.x * m;
+    const y = cote.y * n + haut.y * m;
+    const z = cote.z * n + haut.z * m;
+    normales[i] = x;
+    normales[i + 1] = y;
+    normales[i + 2] = z;
+    places[i] = de.x + x * rayon + long.x * u;
+    places[i + 1] = de.y + y * rayon + long.y * u;
+    places[i + 2] = de.z + z * rayon + long.z * u;
+    trajets[i] = u;
+  }
   return forme;
 }
 

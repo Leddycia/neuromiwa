@@ -14,7 +14,7 @@ export const en: Pages = {
           'Keyboard: Tab moves from one button to the next, Enter activates it and Esc closes whatever is open. On the brain, buttons such as “{dessus}” or “{avant}” change the viewing angle.',
         ],
       },
-      { titre: 'Go from the brain to the molecules', lignes: ['Four buttons, “{cerveau}”, “{neurone}”, “{synapse}” and “{canaux}”, stay with you throughout the tour. On the brain, “{entrer}” takes you inside. You can also zoom: all the way in, you dive to the next view; all the way out, you go back up.'] },
+      { titre: 'Go from the brain to the molecules', lignes: ['Five buttons, “{cerveau}”, “{cortex}”, “{neurone}”, “{synapse}” and “{canaux}”, stay with you throughout the tour. On the brain, “{entrer}” takes you inside. You can also zoom: all the way in, you dive to the next view; all the way out, you go back up.'] },
       { titre: 'Know where you are', lignes: ['The path at the top of the page, such as “{accueil} › {cerveau} › Left hippocampus”, shows your location. Each name takes you to its page, and your browser’s Back button works too.'] },
       { titre: 'Read the information', lignes: ['Tap or click a part of the model, or pick it by name from “{structures}”. On a phone, its information icon then opens its card.'] },
       { titre: 'Compare the brain with AI', lignes: ['“{miroir}” places an image of the AI next to the brain. Drag the handle to see more of one or the other. “{fermerMiroir}” brings back the brain alone.'] },

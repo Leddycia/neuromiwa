@@ -1,0 +1,9 @@
+[
+  { "id": "couche-1", "couleur": "#c99bbd", "fidelite": "reconstruit", "cellules": 3657 },
+  { "id": "couche-2", "couleur": "#e8867f", "fidelite": "reconstruit", "cellules": 6740 },
+  { "id": "couche-3", "couleur": "#eda06a", "fidelite": "reconstruit", "cellules": 7221 },
+  { "id": "couche-4", "couleur": "#edcf7c", "fidelite": "reconstruit", "cellules": 6568 },
+  { "id": "couche-5", "couleur": "#96c79a", "fidelite": "reconstruit", "cellules": 7336 },
+  { "id": "couche-6", "couleur": "#7fb2dc", "fidelite": "reconstruit", "cellules": 3705 },
+  { "id": "substance-blanche", "couleur": "#e9e2d3", "fidelite": "reconstruit", "cellules": 13946 }
+]

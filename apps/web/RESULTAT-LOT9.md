@@ -1,6 +1,6 @@
 # Lot 9 : changer la force d'une synapse
 
-**28/12/2026. Réussi sur ordinateur, pas encore mesuré sur le vrai Galaxy A16.** C'est la troisième manipulation prévue, après « isoler une région » et « faire décharger le neurone ». Les autres morceaux du lot 9 (version sans 3D, carte « femmes et hommes ») étaient déjà faits.
+**28/12/2026. Réussi sur ordinateur, puis sur le vrai Galaxy A16 le 29/12/2026** : 42 images par seconde au plus bas, synapse forte comprise ([mesures](../../tests/telephone/RESULTAT.md)). C'est la troisième manipulation prévue, après « isoler une région » et « faire décharger le neurone ». Les autres morceaux du lot 9 (version sans 3D, carte « femmes et hommes ») étaient déjà faits.
 
 ![Synapse faible, synapse forte face au poids, et la même vue au format téléphone](preuves/lot9-force.jpg)
 
@@ -43,6 +43,5 @@ Les deux derniers viennent d'une relecture indépendante du code.
 
 ## Ce qui reste
 
-- **Mesurer sur le vrai A16**, téléphone froid.
 - Sur un écran de 320 pixels de large, le réglage passe à la ligne en français et en créole, et l'explication couvre la fente.
 - En force faible, les molécules visent aussi des places sans récepteur. Dans une vraie synapse, toutes n'en rencontrent pas non plus ; rien n'a été mesuré ici.

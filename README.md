@@ -32,6 +32,8 @@ Neuromiwa est un travail personnel d'Angie-Reyna Leddycia Saint-Vil, né de ses 
 | [Face à une synapse](apps/web/RESULTAT-LOT8.md) | 41 images par seconde au plus bas sur le téléphone de référence, moins de 30 quand il est très chaud |
 | [Changer la force d'une synapse](apps/web/RESULTAT-LOT9.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
 | [Des canaux jusqu'aux atomes](apps/web/RESULTAT-LOT10.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
+| [Les faisceaux de fibres, les grandes artères et les couches du cortex](apps/web/RESULTAT-LOT11.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
+| [Femmes et hommes : le graphique à curseur](apps/web/RESULTAT-LOT12.md) | Contrôlé sur ordinateur, pas encore essayé sur le téléphone de référence |
 
 La suite : la première version complète.
 

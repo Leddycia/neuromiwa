@@ -9,6 +9,12 @@
       "S117",
       "S34"
     ],
+    "graphique": {
+      "sources": [
+        "S134",
+        "S156"
+      ]
+    },
     "textes": {
       "fr": {
         "nom": "Cerveaux de femmes et d’hommes",

@@ -11,17 +11,18 @@ export const fr = {
     commencer: 'Explorer le cerveau',
     description: 'Explorez un cerveau humain en 3D, du cerveau entier jusqu’à la synapse, et comparez‑le à l’intelligence artificielle : points communs et différences.',
   },
-  scenes: { cerveau: 'Le cerveau humain', neurone: 'Un neurone humain', synapse: 'Une synapse humaine', canaux: 'Des molécules humaines', temoin: 'Scène témoin' } as Readonly<Record<string, string>>,
+  scenes: { cerveau: 'Le cerveau humain', cortex: 'Un fragment de cortex humain', neurone: 'Un neurone humain', synapse: 'Une synapse humaine', canaux: 'Des molécules humaines', temoin: 'Scène témoin' } as Readonly<Record<string, string>>,
   lieux: {
     crane: 'Vu de l’extérieur', ouverture: 'Entrée dans le cortex, la couche extérieure du cerveau', cortex: 'Dans le cortex, la couche extérieure du cerveau', coeur: 'Au centre du cerveau',
+    couches: 'Les six couches du cortex, de la surface à la substance blanche',
     neurone: 'Une cellule nerveuse, dans le cortex', somme: 'Signal reçu : envoyez‑en vite d’autres', impulsion: 'Seuil atteint : le neurone envoie une impulsion électrique', echec: 'Cette vue n’a pas pu se charger. Réessayez dans un instant.',
     synapse: 'L’endroit où deux neurones communiquent', arrivee: 'Impulsion envoyée : elle rejoint la synapse', liberation: 'Des molécules passent vers l’autre neurone',
     canaux: 'Trois canaux : des protéines qui laissent passer des ions', sodium: 'Le canal à sodium s’ouvre : le sodium entre', potassium: 'Le canal à potassium s’ouvre : le potassium sort', nmda: 'Le glutamate ouvre le récepteur NMDA',
-    'plongee-neurone': 'Zoom sur un neurone…', 'plongee-synapse': 'Zoom sur une synapse…', 'plongee-canaux': 'Zoom sur des molécules…', 'remontee-synapse': 'Retour à la synapse…', 'remontee-cerveau': 'Retour au cerveau…', 'remontee-neurone': 'Retour au neurone…', // l’échelle où l’on va
+    'plongee-cortex': 'Zoom sur le cortex…', 'plongee-neurone': 'Zoom sur un neurone…', 'plongee-synapse': 'Zoom sur une synapse…', 'plongee-canaux': 'Zoom sur des molécules…', 'remontee-cortex': 'Retour au cortex…', 'remontee-synapse': 'Retour à la synapse…', 'remontee-cerveau': 'Retour au cerveau…', 'remontee-neurone': 'Retour au neurone…', // l’échelle où l’on va
     vide: 'Scène vide, pour les essais', attente: 'Chargement de la 3D…', texte: 'Version sans 3D', panne: 'La 3D n’a pas pu être chargée. Les textes restent disponibles.',
   } as Readonly<Record<string, string>>,
   boutons: { information: 'Informations', entrer: 'Entrer dans le cerveau', sortir: 'Sortir du cerveau', structures: 'Liste des parties', fermerListe: 'Fermer la liste', fermerCarte: 'Fermer la carte', reglages: 'Réglages', fermer: 'Fermer', charger3d: 'Afficher en 3D', incliner: 'Activer l’inclinaison', miroir: 'Comparer à l’IA', fermerMiroir: 'Fermer la comparaison' },
-  passages: { 'cerveau-neurone': 'Voir un neurone', 'neurone-synapse': 'Voir une synapse' } as Readonly<Record<string, string>>,
+  passages: { 'cerveau-cortex': 'Voir le cortex', 'cerveau-neurone': 'Voir un neurone', 'neurone-synapse': 'Voir une synapse' } as Readonly<Record<string, string>>,
   actions: { neurone: 'Envoyer un signal', synapse: 'Envoyer une impulsion', canaux: 'Envoyer une impulsion' } as Readonly<Record<string, string>>,
   // Affichée quand le visiteur vient d’agir, puis quand la cellule répond. Trois : la valeur de la simulation (packages/sim).
   explications: {
@@ -47,22 +48,30 @@ export const fr = {
   vues: { titre: 'Angle de vue', droite: 'Côté droit', gauche: 'Côté gauche', avant: 'De face', dessus: 'De dessus', dessous: 'De dessous' },
   // Sans 3D : la courbe du neurone et l’image de la structure choisie.
   essai: { titre: 'Tension électrique du neurone', repos: 'Repos', entrees: 'Signaux reçus', duree: '1 ms', note: 'Courbe calculée, et non mesurée sur ce neurone. Elle suit les équations publiées en 1952 par Hodgkin et Huxley, établies sur l’axone géant du calmar.' },
-  images: { cerveau: 'Emplacement dans le cerveau : {nom}', neurone: 'Emplacement dans le neurone : {nom}', synapse: 'Emplacement dans la synapse : {nom}', canaux: 'Emplacement dans la membrane : {nom}' } as Readonly<Record<string, string>>,
+  images: { cerveau: 'Emplacement dans le cerveau : {nom}', cortex: 'Emplacement dans le cortex : {nom}', neurone: 'Emplacement dans le neurone : {nom}', synapse: 'Emplacement dans la synapse : {nom}', canaux: 'Emplacement dans la membrane : {nom}' } as Readonly<Record<string, string>>,
   langues: 'Langue',
   regle: 'Échelle',
-  signaux: { cerveau: 'Signaux montrés au ralenti', neurone: 'Signaux ralentis 1 000 fois', synapse: 'Mouvements très ralentis', canaux: 'Mouvements très ralentis' } as Readonly<Record<string, string>>,
+  signaux: { cerveau: 'Signaux montrés au ralenti', cortex: 'Signaux montrés au ralenti', neurone: 'Signaux ralentis 1 000 fois', synapse: 'Mouvements très ralentis', canaux: 'Mouvements très ralentis' } as Readonly<Record<string, string>>,
   miroir: {
     poignee: 'Faire glisser : plus de cerveau ou plus d’IA', valeur: 'Cerveau {c} %, IA {m} %', cerveau: 'Cerveau', machine: 'IA',
     rapproche: 'Points communs', casse: 'Différences', suivante: 'Voir une autre ({n} sur {total})', autre: 'Voir une autre comparaison',
     illustration: 'L’image de l’IA est un dessin : une IA est un programme, elle n’a pas de forme réelle.',
     verdicts: { 'meme-principe': 'Probablement le même principe', 'ressemblance-partielle': 'Ressemblance partielle', 'hypothese-debattue': 'Ressemblance encore débattue', 'faux-ami': 'Ressemblance trompeuse', 'sans-equivalent': 'Aucun équivalent connu' } as Readonly<Record<VerdictSuite, string>>,
   },
+  groupes: {
+    titre: 'Volume du cerveau, mesuré par IRM', etude: 'Choisir un groupe d’âge', ages: '{a} à {b} ans', femmes: 'Femmes', hommes: 'Hommes', curseur: 'Choisir un volume',
+    phrase: 'Un cerveau de {v} cm³ est plus volumineux que {f} % des cerveaux de femmes et {h} % des cerveaux d’hommes de cette étude.',
+    effectif: '{f} femmes et {h} hommes, {pays}', pays: { jeunes: 'Pays-Bas', 'tous-ages': 'États-Unis' },
+    etudes: 'D’où viennent ces courbes ?',
+    origine: 'De deux études publiques. Chaque personne y a indiqué son sexe, femme ou homme. Le volume compté exclut les ventricules, des cavités remplies de liquide. Les appareils et les âges diffèrent : les volumes d’une étude ne se comparent pas à ceux de l’autre. Les courbes sont lissées, et les pourcentages sont approchés. Chez les plus jeunes, une mesure très éloignée des autres a été écartée.',
+  },
   carte: {
     savoirPlus: 'En savoir plus', ia: 'Et dans l’IA ?', sources: 'Sources',
     volume: 'Volume : {v} cm³ dans ce cerveau',
+    cellules: '{v} cellules dans cette partie du fragment',
     longueur: 'Longueur totale : {v} mm dans ce neurone',
     mesure: 'Forme réelle, mesurée par IRM. Les limites avec les parties voisines sont calculées par ordinateur.', reconstruit: 'Forme calculée par ordinateur à partir de l’IRM',
-    releve: { neurone: 'Tracé d’un vrai neurone humain, surface reconstruite par ordinateur', synapse: 'Forme réelle, vue au microscope dans un cortex humain et lissée par ordinateur', 'synapse-fente': 'Place et courbe réelles, vues au microscope. La largeur vient d’une autre étude.', canaux: 'Place réelle des atomes, vue au microscope électronique. La surface est calculée par ordinateur.', 'canaux-filtre': 'Place réelle des atomes, vue au microscope électronique' } as Readonly<Record<string, string>>,
+    releve: { 'cerveau-artere': 'Artère relevée dans l’IRM d’une autre personne, puis placée dans ce cerveau. Les passages clairs montrent le sens du sang, très ralenti.', cerveau: 'Trajet calculé par ordinateur à partir de l’IRM d’une autre personne, puis placé dans ce cerveau. Le nombre de fibres est choisi pour l’image.', cortex: 'Cellules réelles, vues au microscope électronique. La surface des neurones est reconstruite par ordinateur.', neurone: 'Tracé d’un vrai neurone humain, surface reconstruite par ordinateur', synapse: 'Forme réelle, vue au microscope dans un cortex humain et lissée par ordinateur', 'synapse-fente': 'Place et courbe réelles, vues au microscope. La largeur vient d’une autre étude.', canaux: 'Place réelle des atomes, vue au microscope électronique. La surface est calculée par ordinateur.', 'canaux-filtre': 'Place réelle des atomes, vue au microscope électronique' } as Readonly<Record<string, string>>,
     schematique: { neurone: 'Dessin explicatif : cette partie manque dans le tracé de ce neurone', synapse: 'Dessin explicatif : taille, place et nombre sont choisis pour l’image', canaux: 'Dessin explicatif : les lipides sont simplifiés et moins nombreux qu’en réalité' } as Readonly<Record<string, string>>,
   },
   reglages: {
@@ -70,13 +79,15 @@ export const fr = {
     mouvement: 'Animations', selonAppareil: 'Selon mon appareil', reduit: 'Réduites',
     source: 'D’où vient cette image ?',
     credits: {
-      cerveau: 'Ce cerveau est celui d’une femme de 58 ans. Il a été conservé dans le formol après son décès, puis examiné par IRM (Edlow et al., 2019, CC0). Le logiciel SynthSeg a calculé les limites de chaque partie.',
+      cerveau: 'Ce cerveau est celui d’une femme de 58 ans. Il a été conservé dans le formol après son décès, puis examiné par IRM (Edlow et al., 2019, CC0). Le logiciel SynthSeg a calculé les limites de chaque partie. Les grands faisceaux de fibres viennent d’une autre personne, en bonne santé. Une IRM de diffusion a relevé la direction des fibres (Snoek et al., 2021, CC0). Nous avons calculé leur trajet, puis nous l’avons placé dans ce cerveau. Ce calcul se trompe parfois, surtout là où des faisceaux se croisent. Les grandes artères viennent d’une troisième personne. Son IRM montre le sang en mouvement (Di Noto et al., 2023, CC0). Nous avons relevé le trajet et l’épaisseur de ses artères, puis nous les avons placées dans ce cerveau. Les artères fines n’apparaissent pas dans cette IRM.',
+      cortex: 'Ce fragment vient du cortex temporal d’une personne opérée de l’épilepsie. Il mesure environ 3,5 mm de haut et 0,17 mm d’épaisseur. Le tissu a été photographié au microscope électronique, puis reconstruit en 3D par des équipes de Harvard et de Google : ce sont les données H01 (Shapson-Coe et al., 2024), publiées avec la licence CC BY 4.0. Nous en avons repris la place et la taille de 49 173 cellules, les limites des couches et le tracé de 104 neurones. Nous avons reconstruit la surface de leurs branches.',
       neurone: 'Ce neurone vient du cortex d’une femme adulte. Des chercheurs l’ont tracé à partir d’une tranche de tissu (Molnár et al., 2016), puis le tracé a été publié sur NeuroMorpho.Org sous le numéro 107146, avec la licence CC BY 4.0. Nous avons adouci ce tracé et reconstruit la surface des branches.',
       synapse: 'Cette synapse vient du cortex temporal d’une personne opérée de l’épilepsie. Le tissu a été photographié au microscope électronique, puis reconstruit en 3D par des équipes de Harvard et de Google : ce sont les données H01 (Shapson‑Coe et al., 2024), publiées avec la licence CC BY 4.0. Nous en avons extrait un petit volume et adouci les surfaces. La largeur de la fente, l’espace entre les deux neurones, vient d’une autre étude.',
       canaux: 'Ces trois protéines humaines viennent d’une base de données publique, la Protein Data Bank (CC0) : 6J8E, un canal à sodium (Pan et al., 2019) ; 9O10, un canal à potassium (Mandala et MacKinnon, 2025) ; 7EOS, un récepteur NMDA (Wang et al., 2021). Des chercheurs ont relevé la place de leurs atomes au microscope électronique. Nous avons calculé leur surface.',
     } as Readonly<Record<string, string>>,
     illustrations: {
-      cerveau: 'Sont dessinés, et non mesurés : le crâne, les vaisseaux, les fibres, les signaux et les couleurs.',
+      cerveau: 'Sont dessinés, et non mesurés : le crâne, les petits vaisseaux et les petites fibres vus de l’intérieur, les signaux et les couleurs.',
+      cortex: 'Sont dessinés, et non mesurés : les signaux, leur ordre et les couleurs. Leur ordre suit un schéma établi surtout chez le chat. Les branches sont épaissies pour rester visibles, et seuls 104 neurones ont les leurs. Quand le tracé s’interrompt, le vide est laissé. Sur téléphone, une cellule sur trois est affichée.',
       neurone: 'Sont dessinés, et non mesurés : les épines, la gaine de myéline, les neurones voisins, les signaux et les couleurs. Les branches les plus fines sont épaissies pour rester visibles.',
       synapse: 'Sont dessinés, et non mesurés : les vésicules, les récepteurs, les molécules, les signaux et les couleurs. Les molécules sont fortement grossies. Les mitochondries, qui fournissent l’énergie, ne sont pas représentées.',
       canaux: 'Sont dessinés, et non mesurés : les lipides, les ions, leurs trajets, l’ouverture des canaux et les couleurs. Vus de loin, les ions sont grossis. L’eau n’est pas montrée. Ces trois protéines ne se côtoient pas ainsi dans un neurone : elles sont réunies pour l’image.',

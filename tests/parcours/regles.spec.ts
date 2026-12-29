@@ -2,13 +2,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { attendre3D, ouvrir } from './outils';
 
-const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/neurone/', '/ht/neurone/#miroir', '/en/neurone/gaine/', '/fr/synapse/', '/en/synapse/#miroir', '/fr/canaux/', '/ht/canaux/filtre/', '/en/canaux/#miroir', '/en/temoin/', '/page-absente/', '/fr/aide/', '/ht/plan/', '/en/mentions-legales/', '/ht/confidentialite/', '/fr/cookies/', '/en/accessibilite/'];
+const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/ht/cortex/couche-3/', '/en/cortex/#miroir', '/fr/neurone/', '/ht/neurone/#miroir', '/en/neurone/gaine/', '/fr/synapse/', '/en/synapse/#miroir', '/fr/canaux/', '/ht/canaux/filtre/', '/en/canaux/#miroir', '/en/temoin/', '/page-absente/', '/fr/aide/', '/ht/plan/', '/en/mentions-legales/', '/ht/confidentialite/', '/fr/cookies/', '/en/accessibilite/'];
 const sansDebordement = (page: Page): Promise<boolean> => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 for (const chemin of PAGES) {
   test(`accessibilité et mise en page : ${chemin}`, async ({ page }) => {
     await page.goto(chemin);
-    if (/cerveau|neurone|synapse|canaux|temoin/.test(chemin)) await attendre3D(page);
+    if (/cerveau|cortex|neurone|synapse|canaux|temoin/.test(chemin)) await attendre3D(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     expect(await sansDebordement(page)).toBe(true);
@@ -50,6 +50,7 @@ test('le cerveau se prépare avec peu de programmes graphiques', async ({ page }
     WebGL2RenderingContext.prototype.linkProgram = function lier(programme) { suivi.programmes += 1; linkProgram.call(this, programme); };
     Object.assign(window, { suivi });
   });
+  await page.route(/\/cortex-v1\//, () => undefined); // sur téléphone, le cortex se prépare ensuite : sans ses fichiers, on ne compte que le cerveau
   await page.goto('/fr/cerveau/?webgl=1');
   await attendre3D(page);
   const compter = (): Promise<number> => page.evaluate(() => (window as unknown as { suivi: { programmes: number } }).suivi.programmes);
@@ -62,21 +63,33 @@ test('le cerveau se prépare avec peu de programmes graphiques', async ({ page }
   await page.evaluate(() => { (window as unknown as { neuromiwa: { choisir: (id: string) => void } }).neuromiwa.choisir('hippocampe-gauche'); });
   await page.waitForTimeout(500);
   expect(await compter()).toBe(programmes);
+  await page.evaluate(() => { (window as unknown as { neuromiwa: { choisir: (id: string) => void } }).neuromiwa.choisir('corps-calleux'); });
+  await page.waitForTimeout(500);
+  expect(await compter(), 'un faisceau de fibres est préparé lui aussi').toBe(programmes);
+  await page.evaluate(() => { (window as unknown as { neuromiwa: { choisir: (id: string) => void } }).neuromiwa.choisir('arteres'); });
+  await page.waitForTimeout(500);
+  expect(await compter(), 'les artères partagent le programme des faisceaux').toBe(programmes);
 });
 
 test('poids : le premier écran et la première scène tiennent dans le budget', async ({ page }, infos) => {
   test.setTimeout(90_000);
-  const octets = { premier: 0, scene: 0 };
+  const telephone = infos.project.name === 'telephone';
+  const octets = { premier: 0, scene: 0, suivante: 0 };
   let cle: keyof typeof octets = 'premier';
-  page.on('response', (r) => { const k = cle; void r.request().sizes().then((t) => { octets[k] += t.responseBodySize; }).catch(() => undefined); });
+  page.on('response', (r) => { const k = r.url().includes('/cortex-v1/') ? 'suivante' : cle; // préparée une fois la première affichée
+    void r.request().sizes().then((t) => { octets[k] += t.responseBodySize; }).catch(() => undefined); });
   await page.goto('/fr/');
   await page.waitForLoadState('networkidle');
   cle = 'scene';
+  const cortex = telephone ? page.waitForResponse((r) => /cortex-leger\.glb$/.test(r.url()), { timeout: 30_000 }) : null;
   await page.goto('/fr/cerveau/');
   await attendre3D(page);
+  await (await cortex)?.finished();
   await page.waitForLoadState('networkidle');
-  const [premier, scene] = infos.project.name === 'telephone' ? [0.5e6, 3e6] : [1e6, 5e6];
-  console.log(`${infos.project.name} : premier écran ${(octets.premier / 1e6).toFixed(2)} Mo, scène ${(octets.scene / 1e6).toFixed(2)} Mo transférés`);
+  if (telephone) await expect.poll(() => octets.suivante).toBeGreaterThan(1e6);
+  const [premier, scene] = telephone ? [0.5e6, 3e6] : [1e6, 5e6];
+  console.log(`${infos.project.name} : premier écran ${(octets.premier / 1e6).toFixed(2)} Mo, scène ${(octets.scene / 1e6).toFixed(2)} Mo, vue suivante ${(octets.suivante / 1e6).toFixed(2)} Mo transférés`);
   expect.soft(octets.premier).toBeLessThanOrEqual(premier);
   expect.soft(octets.scene).toBeLessThanOrEqual(scene);
+  expect.soft(octets.suivante).toBeLessThanOrEqual(telephone ? 1.5e6 : 0);
 });

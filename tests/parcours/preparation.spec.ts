@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { attendre3D, ouvrir } from './outils';
+import { attendre3D, ouvrir, versEchelle } from './outils';
 
 const demandes = (page: Page): string[] => {
   const adresses: string[] = [];
@@ -18,10 +18,33 @@ test('l’accueil prépare la visite, qui ne retélécharge pas le cerveau', asy
   await page.getByRole('link', { name: 'Explorer le cerveau' }).click();
   await attendre3D(page);
   const recus = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => ({ nom: r.name, octets: (r as PerformanceResourceTiming).transferSize })));
-  const prets = recus.filter(({ nom }) => /\.glb$|-\dk\.webp$|proximite/.test(nom));
+  const prets = recus.filter(({ nom }) => /\/cerveau-v2\/.*(\.glb|-\dk\.webp|proximite\.json)$/.test(nom)); // le cortex, préparé ensuite, ne compte pas
   expect(prets).toHaveLength(5);
   expect(prets.filter(({ octets }) => octets > 0)).toEqual([]);
   expect(erreurs).toEqual([]);
+});
+
+test('en version légère, le cerveau vu de l’extérieur prépare le cortex avant qu’on y plonge', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', '{"image":"legere","entreeVue":true}'); });
+  const modele = page.waitForResponse((r) => /cortex-leger\.glb$/.test(r.url()), { timeout: 30_000 }); // sans aucun geste
+  const erreurs = await ouvrir(page, '/fr/cerveau/');
+  await attendre3D(page);
+  await (await modele).finished();
+  await page.waitForTimeout(3000); // la carte graphique prépare la vue
+  const vues = demandes(page);
+  await versEchelle(page, 'cortex');
+  await expect(page.getByRole('status')).toHaveText(/six couches du cortex/, { timeout: 10_000 });
+  expect(vues.filter((a) => a.includes('/cortex-v1/') && !a.endsWith('.webp'))).toEqual([]);
+  expect(erreurs).toEqual([]);
+});
+
+test('en version fine, le cortex attend qu’on entre dans le cerveau', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', '{"image":"fine","entreeVue":true}'); });
+  const vues = demandes(page);
+  await ouvrir(page, '/fr/cerveau/');
+  await attendre3D(page);
+  await page.waitForTimeout(3000);
+  expect(vues.filter((a) => /cortex-(leger|fin)\.glb$/.test(a))).toEqual([]);
 });
 
 test('en « Sans 3D », l’accueil ne prépare rien', async ({ page }) => {

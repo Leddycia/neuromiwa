@@ -3,7 +3,7 @@ import type { Langue } from '@neuromiwa/content/langues';
 import { adresse } from './adresses';
 import type { Navigation } from './textes/navigation';
 
-export const ECHELLES = ['cerveau', 'neurone', 'synapse', 'canaux'] as const; // du plus grand au plus petit
+export const ECHELLES = ['cerveau', 'cortex', 'neurone', 'synapse', 'canaux'] as const; // du plus grand au plus petit
 export const PAGES_INFORMATION = ['aide', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite'] as const;
 export type PageInformation = typeof PAGES_INFORMATION[number];
 export const PAGES_EN_PIED = PAGES_INFORMATION.filter((p) => p !== 'aide'); // l'aide est déjà en haut de chaque page

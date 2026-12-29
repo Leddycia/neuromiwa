@@ -17,7 +17,7 @@
 .fil a { display: inline-flex; align-items: center; min-height: 32px; min-width: 24px; color: var(--texte); text-underline-offset: 3px; text-decoration-color: var(--trait-vif); }
 .fil a:hover { text-decoration-color: var(--accent); }
 .fil span { overflow: hidden; text-overflow: ellipsis; color: var(--doux); }
-/* Cerveau, neurone, synapse, molécules : en haut au centre sur grand écran, sous le pouce ailleurs. */
+/* Les cinq vues, du cerveau aux molécules : en haut au centre sur grand écran, sous le pouce ailleurs. */
 .echelles { position: absolute; z-index: 3; left: 16px; bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
 .echelles ul { display: flex; margin: 0; padding: 0; border: 1px solid var(--trait-vif); border-radius: 999px; background: var(--plein); list-style: none; }
 .echelles li { flex: 1; }
@@ -26,11 +26,15 @@
 .echelles [aria-current] { background: #ffb07229; color: var(--accent); font-weight: 650; }
 @media (min-width: 1001px), (min-width: 740px) and (max-height: 480px) {
   .echelles { left: 50%; bottom: auto; top: 14px; transform: translateX(-50%); }
-  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 232px); } /* jamais sous les quatre boutons du centre */
+  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 264px); } /* jamais sous les cinq boutons du centre */
 }
 @media (min-width: 740px) and (max-width: 1000px) and (max-height: 480px) { /* téléphone couché : la barre se resserre pour laisser le titre et les Réglages de chaque côté */
   .echelles a, .echelles span { padding: 0 9px; }
-  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 186px); }
+  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 219px); }
+}
+@media (min-width: 740px) and (max-width: 820px) and (max-height: 480px) { /* les plus petits téléphones couchés */
+  .echelles a, .echelles span { padding: 0 5px; font-size: .92em; }
+  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 188px); }
 }
 @media (min-width: 740px) and (max-height: 480px) { /* téléphone couché : les boutons descendent, le modèle reste visible, et l’échelle garde son coin */
   .visite .commandes { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -54,6 +58,8 @@
 @media (max-aspect-ratio: 4/5) { :root { --affiche: url('/3d/cerveau-v2/affiche-etroite.webp'); --machine: url('/3d/miroir-v2/machine-etroite.webp'); --tete: url('/3d/cerveau-v2/tete-etroite.webp'); } } /* même cadrage que la 3D sur téléphone */
 .visite { position: fixed; inset: 0; overflow: hidden; background: var(--fond) var(--affiche) center / cover no-repeat; }
 .visite[data-scene="temoin"] { background-image: none; }
+.visite[data-scene="cortex"] { --affiche: url('/3d/cortex-v1/affiche.webp'); --machine: url('/3d/cortex-v1/machine.webp'); }
+@media (max-aspect-ratio: 4/5) { .visite[data-scene="cortex"] { --affiche: url('/3d/cortex-v1/affiche-etroite.webp'); --machine: url('/3d/cortex-v1/machine-etroite.webp'); } }
 .visite[data-scene="neurone"] { --affiche: url('/3d/neurone-v1/affiche.webp'); --machine: url('/3d/neurone-v1/machine.webp'); }
 @media (max-aspect-ratio: 4/5) { .visite[data-scene="neurone"] { --affiche: url('/3d/neurone-v1/affiche-etroite.webp'); --machine: url('/3d/neurone-v1/machine-etroite.webp'); } }
 .visite[data-scene="synapse"] { --affiche: url('/3d/synapse-v1/affiche.webp'); --machine: url('/3d/synapse-v1/machine.webp'); }
@@ -98,6 +104,33 @@
 @media (max-height: 480px) { .visite[data-scene="synapse"]:is([data-phase="texte"], [data-phase="panne"]) .explication { width: 340px; padding: 8px 12px; } } /* une ligne de plus que sur le neurone : plus large, elle s'arrête au-dessus des boutons */
 @media (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { .visite[data-scene="synapse"]:not([data-carte="true"]) .explication { width: calc(100vw - 350px); padding: 8px 12px; } } /* petit téléphone couché : le texte va jusqu'au titre, donc il est moins haut et ne couvre pas la force */
 /* La réponse du neurone, sans 3D. */
+/* Les deux groupes : une couleur et un trait chacun, vérifiés pour les daltoniens. Le curseur est posé sur la ligne du bas, qui sert d'axe. */
+.groupes { --femmes: #c98500; --hommes: #199e70; margin: 12px 0; padding-top: 10px; border-top: 1px solid var(--trait); }
+.groupes figcaption { margin-bottom: 8px; font-weight: 650; }
+.groupes .femmes { --teinte: var(--femmes); }
+.groupes .hommes { --teinte: var(--hommes); }
+.groupes .choix legend { color: var(--doux); font-size: .9rem; font-weight: 400; }
+.groupes-cadre { position: relative; height: 158px; }
+.groupes-dessin { position: absolute; inset: 0 0 38px; border-bottom: 1px solid var(--trait-vif); }
+.groupes-dessin > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.groupes path { stroke: none; transition: d .45s ease; }
+.groupes .fond { fill: var(--teinte); fill-opacity: .1; }
+.groupes .part { fill: var(--teinte); fill-opacity: .34; }
+.groupes .trait { fill: none; stroke: var(--teinte); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.groupes .hommes .trait { stroke-dasharray: 6 4; }
+.groupes-dessin svg svg { overflow: visible; }
+.groupes-dessin text { fill: var(--texte); font-size: .85rem; }
+.groupes-dessin .groupes-reperes text { fill: var(--doux); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.groupes-curseur { stroke: var(--texte); stroke-width: 2px; }
+.groupes input[type="range"] { position: absolute; left: -13px; bottom: 16px; width: calc(100% + 26px); height: 44px; margin: 0; appearance: none; background: none; cursor: ew-resize; outline: none; }
+.groupes input::-webkit-slider-runnable-track { height: 44px; background: none; }
+.groupes input::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: 26px; height: 26px; margin-top: 9px; border: 2px solid var(--fond); border-radius: 50%; background: var(--texte); }
+.groupes input::-moz-range-track { height: 44px; background: none; }
+.groupes input::-moz-range-thumb { box-sizing: border-box; width: 26px; height: 26px; border: 2px solid var(--fond); border-radius: 50%; background: var(--texte); }
+.groupes input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
+.groupes input:focus-visible::-moz-range-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
+.groupes[data-calme="true"] path { transition: none; }
+@media (scripting: none) { .groupes input, .groupes .choix { display: none; } } /* sans script, le graphique reste sur son volume de départ */
 .courbe { width: min(30rem, 100%); margin: 0; padding: 10px 14px; border: 1px solid var(--trait); border-radius: 14px; background: var(--verre); pointer-events: none; }
 .courbe figcaption { font-size: .9rem; font-weight: 650; }
 .courbe p { margin: 0; color: var(--doux); font-size: .8rem; }

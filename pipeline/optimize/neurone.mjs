@@ -1,4 +1,4 @@
-// Dernière étape du neurone et de la synapse : compresse un modèle déjà à la bonne taille, le valide et note ses mesures.
+// Dernière étape des modèles du neurone, de la synapse, des canaux et du cortex : compresse un modèle déjà à la bonne taille, le valide et note ses mesures.
 // Usage : node neurone.mjs <source.glb> <sortie.glb> <triangles au plus> <octets au plus>
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -7,7 +7,7 @@ import { cloneDocument, meshopt, weld } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { compterTriangles, creerIo, valider } from './modele.mjs';
 
-const PIECES = { neurone: ['axone', 'corps', 'epines', 'gaine', 'voisin'], synapse: ['bouton', 'epine', 'recepteur', 'vesicule', 'voisins'], canaux: ['lipide', 'nmda', 'potassium', 'sodium'] }; // selon le nom du fichier
+const PIECES = { neurone: ['axone', 'corps', 'epines', 'gaine', 'voisin'], synapse: ['bouton', 'epine', 'recepteur', 'vesicule', 'voisins'], canaux: ['lipide', 'nmda', 'potassium', 'sodium'], cortex: ['branches', 'corps'] }; // selon le nom du fichier
 const BITS_POSITION = 16; // à 14 bits, un prolongement d'un demi-micromètre deviendrait anguleux
 
 const [source, sortie, triangles, poids] = process.argv.slice(2);

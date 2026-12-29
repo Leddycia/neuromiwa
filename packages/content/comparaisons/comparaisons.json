@@ -245,5 +245,42 @@
         "revisionTraduite": 1
       }
     }
+  },
+  {
+    "id": "couche",
+    "analogie": "A11",
+    "verdict": "faux-ami",
+    "revision": 1,
+    "sources": [
+      "S6",
+      "S20",
+      "S21",
+      "S67"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Couche du cortex",
+        "machine": "Couche d’un réseau",
+        "rapproche": "Le même mot et la même image : des niveaux empilés, reliés entre eux.",
+        "casse": "Une couche du cortex est une bande de tissu, reliée aux autres dans les deux sens. Une couche d’IA est une étape de calcul, souvent à sens unique.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Kouch kòtèks la",
+        "machine": "Kouch yon rezo",
+        "rapproche": "Menm mo a ak menm imaj la: nivo youn sou lòt, ki konekte youn ak lòt.",
+        "casse": "Yon kouch kòtèks se yon bann tisi, ki konekte ak lòt yo nan tou de sans. Yon kouch IA se yon etap kalkil, nan yon sèl sans.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "cerveau": "Layer of the cortex",
+        "machine": "Layer of a network",
+        "rapproche": "The same word and the same picture: stacked levels connected to one another.",
+        "casse": "A layer of the cortex is a band of tissue, connected to the others in both directions. An AI layer is a calculation step, usually one-way.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

@@ -29,6 +29,7 @@ export default function Introuvable(): ReactNode {
                 <div className="rang">
                   <a className="bouton principal" href={adresse(l)}>{TEXTES[l].introuvable.retour}</a>
                   <a className="bouton" href={adresse(l, 'cerveau')}>{TEXTES[l].accueil.commencer}</a>
+                  <a className="bouton" href={adresse(l, 'cortex')}>{TEXTES[l].passages['cerveau-cortex']}</a>
                   <a className="bouton" href={adresse(l, 'neurone')}>{TEXTES[l].passages['cerveau-neurone']}</a>
                   <a className="bouton" href={adresse(l, 'synapse')}>{TEXTES[l].passages['neurone-synapse']}</a>
                   <a className="bouton" href={adresse(l, 'plan')}>{NAVIGATION[l].pages.plan}</a>

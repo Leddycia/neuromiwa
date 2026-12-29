@@ -46,7 +46,7 @@ const seTouchent = (a: Boite, b: Boite): boolean => a.gauche < b.droite - 0.5 &&
 test.describe('sur téléphone', () => {
   test.skip(({ isMobile }) => !isMobile, 'sur grand écran, les cartes tiennent à côté de la scène');
 
-  for (const [chemin, nombre] of [['/fr/cerveau/', 8], ['/ht/cerveau/', 8], ['/en/cerveau/', 8], ['/fr/neurone/', 4], ['/ht/neurone/', 4], ['/en/neurone/', 4], ['/fr/synapse/', 4], ['/ht/synapse/', 4], ['/en/synapse/', 4], ['/fr/canaux/', 2], ['/ht/canaux/', 2], ['/en/canaux/', 2]] as const) {
+  for (const [chemin, nombre] of [['/fr/cerveau/', 8], ['/ht/cerveau/', 8], ['/en/cerveau/', 8], ['/fr/cortex/', 2], ['/ht/cortex/', 2], ['/en/cortex/', 2], ['/fr/neurone/', 4], ['/ht/neurone/', 4], ['/en/neurone/', 4], ['/fr/synapse/', 4], ['/ht/synapse/', 4], ['/en/synapse/', 4], ['/fr/canaux/', 2], ['/ht/canaux/', 2], ['/en/canaux/', 2]] as const) {
     test(`miroir ouvert, aucune carte : une icône lisible sur chaque élément, des deux côtés (${chemin})`, async ({ page }) => {
       const erreurs = await ouvrir(page, `${chemin}#miroir`);
       await attendre3D(page);

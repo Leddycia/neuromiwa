@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import donnees from '../eclairages/eclairages.json';
 import type { Mode } from './fiches';
+import { lireGroupes, type Groupes } from './groupes';
 import type { Langue } from './langues';
 import { relecture } from './schema';
 import { lireSources, referencesPour, type Reference } from './sources';
@@ -22,6 +23,7 @@ const schema = z.array(z.strictObject({
   scene: z.string().regex(/^[a-z]+$/), // l'échelle où la carte s'ouvre
   revision: z.int().positive(),
   sources: z.array(z.string().regex(/^S\d+$/)).min(1, 'Un éclairage cite au moins une source'),
+  graphique: z.strictObject({ sources: z.array(z.string().regex(/^S\d+$/)).min(1) }).optional(), // les deux groupes, et les études dont ils viennent
   textes: z.strictObject({ fr: texte, ht: traduction, en: traduction }),
 }).refine((e) => [e.textes.ht, e.textes.en].every((t) => t.revisionTraduite <= e.revision), 'Une traduction ne peut pas être en avance sur le français'))
   .refine((l) => new Set(l.map((e) => e.id)).size === l.length, 'Deux éclairages portent le même identifiant');
@@ -34,16 +36,18 @@ export interface Eclairage {
   readonly detail: string;
   readonly savoirPlus: string;
   readonly sources: readonly Reference[];
+  readonly graphique: { readonly groupes: Groupes; readonly sources: readonly Reference[] } | null;
 }
 
 export function lireEclairages(brut: unknown = donnees): readonly FicheEclairage[] { return schema.parse(brut); }
 
 export function eclairagesPour(scene: string, langue: Langue, mode: Mode, liste: readonly FicheEclairage[] = lireEclairages()): readonly Eclairage[] {
   const registre = lireSources();
-  return liste.filter((e) => e.scene === scene).map(({ id, revision, sources, textes }): Eclairage => {
+  return liste.filter((e) => e.scene === scene).map(({ id, revision, sources, graphique, textes }): Eclairage => {
     const t = textes[langue];
     const enRetard = 'revisionTraduite' in t && Number(t.revisionTraduite) < revision;
     if (mode === 'en-ligne' && (t.statut !== 'publie' || enRetard)) throw new Error(`Mise en ligne refusée : l'éclairage « ${id} » n'est pas publié en « ${langue} »`);
-    return { id, nom: t.nom, phrase: t.phrase, detail: t.detail, savoirPlus: t.savoirPlus, sources: referencesPour(sources, registre) };
+    return { id, nom: t.nom, phrase: t.phrase, detail: t.detail, savoirPlus: t.savoirPlus, sources: referencesPour(sources, registre),
+      graphique: graphique ? { groupes: lireGroupes(), sources: referencesPour(graphique.sources, registre) } : null };
   });
 }

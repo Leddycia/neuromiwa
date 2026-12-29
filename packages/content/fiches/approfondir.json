@@ -450,6 +450,276 @@
     }
   },
   {
+    "id": "corps-calleux",
+    "revision": 1,
+    "sources": [
+      "S136"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S141",
+        "S139"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Des chercheurs ont suivi 22 personnes atteintes d’une épilepsie que les médicaments ne contrôlaient pas, avant et après une opération qui coupe ce faisceau. Après l’opération, l’activité des deux hémisphères était beaucoup moins synchronisée, surtout dans des régions du front et du haut du cerveau. Mais une partie de cette synchronisation restait : d’autres chemins relient donc aussi les deux côtés.",
+        "ia": "Certains modèles d’IA sont trop grands pour un seul processeur. On les répartit donc sur plusieurs processeurs, qui échangent leurs résultats pendant le calcul. Les deux hémisphères échangent eux aussi leurs informations. La différence : dans une IA, ce partage sert à gagner de la place et du temps, et il se choisit librement. Dans le cerveau, certaines fonctions, comme le langage, dépendent souvent davantage d’un hémisphère.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Chèchè yo te swiv 22 moun ki gen yon epilepsi medikaman pa t ka kontwole, anvan ak apre yon operasyon ki koupe fèso sa a. Apre operasyon an, aktivite de emisfè yo te mwens senkwonize anpil, sitou nan zòn ki devan ak anwo sèvo a. Men yon pati nan senkwonizasyon an te rete: kidonk, gen lòt chemen ki konekte de bò yo tou.",
+        "ia": "Gen modèl IA ki twò gwo pou yon sèl pwosesè. Yo separe yo sou plizyè pwosesè, ki boukante rezilta yo pandan kalkil la. De emisfè yo boukante enfòmasyon tou. Diferans lan: nan yon IA, separasyon sa a sèvi pou jwenn plas ak tan, epi yo chwazi l jan yo vle. Nan sèvo a, gen fonksyon, tankou langaj, ki souvan depann plis de yon emisfè.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Researchers followed 22 people whose epilepsy could not be controlled by medication, before and after surgery that cuts this bundle. After surgery, activity in the two hemispheres was much less synchronized, especially in regions at the front and top of the brain. But some of this synchronization remained, so other paths also connect the two sides.",
+        "ia": "Some AI models are too large for a single processor. They are split across several processors, which exchange their results during the calculation. The two hemispheres also exchange information. The difference: in an AI, the split saves space and time, and can be chosen freely. In the brain, some functions, such as language, often depend more on one hemisphere.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "voie-motrice",
+    "revision": 1,
+    "sources": [
+      "S137",
+      "S135"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S137"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "On l’appelle aussi faisceau corticospinal. C’est la voie principale des mouvements volontaires. La plupart de ses fibres changent de côté à la jonction entre le tronc cérébral et la moelle épinière : c’est pourquoi chaque hémisphère commande surtout le côté opposé du corps. Dans cette image, une partie des fibres manque. Là où plusieurs faisceaux se croisent, le calcul perd souvent leur trace.",
+        "ia": "Aucun équivalent dans une IA qui produit du texte ou des images : elle n’a pas de muscles à commander. Une IA peut piloter un robot, et ses commandes atteignent alors des moteurs par des câbles. Mais une personne a conçu et branché ces câbles, alors que les fibres de la voie motrice trouvent leur trajet pendant le développement du cerveau.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Yo rele l tou fèso kòtikospinal. Se prensipal chemen mouvman volontè yo. Pifò fib li yo chanje bò kote twon serebral la kontre ak mwèl epinyè a: se poutèt sa chak emisfè kòmande sitou bò opoze kò a. Nan imaj sa a, yon pati nan fib yo manke. Kote plizyè fèso kwaze, kalkil la souvan pèdi tras yo.",
+        "ia": "Pa gen ekivalan nan yon IA ki fè tèks oswa imaj: li pa gen misk pou l kòmande. Yon IA ka kondwi yon wobo, epi kòmand li yo rive nan motè yo ak kab. Men se yon moun ki fè plan kab sa yo epi ki konekte yo, alòske fib chemen mouvman an jwenn wout yo pandan sèvo a ap devlope.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "It is also called the corticospinal tract. It is the main pathway for voluntary movement. Most of its fibers switch sides where the brainstem meets the spinal cord, which is why each hemisphere mainly controls the opposite side of the body. In this image, some of the fibers are missing. Where several bundles cross, the calculation often loses track of them.",
+        "ia": "There is no equivalent in an AI that produces text or images: it has no muscles to control. An AI can drive a robot, and its commands then reach the motors through cables. But a person designed and connected those cables, whereas the fibers of the motor pathway find their route as the brain develops.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "faisceau-arque",
+    "revision": 1,
+    "sources": [
+      "S138",
+      "S139"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S68",
+        "S87"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "On a longtemps décrit un seul trajet entre deux régions du langage : l’aire de Broca, à l’avant, et l’aire de Wernicke, plus en arrière. En 2005, une étude par IRM a montré un second trajet, parallèle au premier, qui passe par le lobe pariétal. En 2007, une autre étude a comparé les deux hémisphères : chez plus de la moitié des personnes, la liaison directe était nettement plus développée à gauche.",
+        "ia": "Le Transformer, présenté en 2017 pour la traduction, comporte deux parties : l’une lit la phrase de départ, l’autre écrit la traduction. Un calcul, l’attention, transmet les informations de la première à la seconde. Cela rappelle la liaison entre deux régions du langage. Mais dans le cerveau, ces liaisons sont plus nombreuses et plus complexes. Et beaucoup de modèles de langage récents n’ont gardé qu’une seule des deux parties.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Pandan lontan, yo te dekri yon sèl chemen ant de zòn langaj: zòn Broca, devan, ak zòn Wernicke, pi dèyè. An 2005, yon etid ak IRM te montre yon dezyèm chemen, paralèl ak premye a, ki pase nan lòb paryetal la. An 2007, yon lòt etid te konpare de emisfè yo: kay plis pase mwatye moun yo, koneksyon dirèk la te pi devlope agoch.",
+        "ia": "Transfòmè a, ki te prezante an 2017 pou tradiksyon, gen de pati: youn li fraz la, lòt la ekri tradiksyon an. Yon kalkil, atansyon an, pase enfòmasyon soti nan premye a rive nan dezyèm nan. Sa sanble ak koneksyon ant de zòn langaj. Men nan sèvo a, koneksyon sa yo pi plis epi yo pi konplèks. Epi anpil modèl langaj ki resan kenbe youn sèlman nan de pati yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "For a long time, a single path was described between two language regions: Broca’s area, at the front, and Wernicke’s area, further back. In 2005, an MRI study showed a second path, parallel to the first, that passes through the parietal lobe. In 2007, another study compared the two hemispheres: in more than half of people, the direct connection was clearly more developed on the left.",
+        "ia": "The Transformer, introduced in 2017 for translation, has two parts: one reads the original sentence, the other writes the translation. A calculation called attention passes information from the first to the second. This recalls the connection between two language regions. But in the brain, these connections are more numerous and more complex. And many recent language models have kept only one of the two parts.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "cingulum",
+    "revision": 1,
+    "sources": [
+      "S140",
+      "S135"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S142",
+        "S68"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Ses fibres ne vont pas toutes d’un bout à l’autre : tout au long du trajet, certaines le rejoignent et d’autres le quittent. Des études l’associent aux émotions, à la douleur et à la mémoire des événements vécus. Pourtant, une lésion du cingulum n’entraîne en général que des troubles légers, car d’autres chemins existent en parallèle. Dans cette image, le calcul n’a pas retrouvé la partie qui rejoint le lobe temporal.",
+        "ia": "Dans beaucoup de réseaux d’IA, une liaison directe longe toutes les couches de calcul. Chaque couche y lit des informations, puis y ajoute son résultat : c’est une connexion résiduelle. Dans le cingulum aussi, des fibres s’ajoutent tout au long du trajet. La ressemblance est surtout une question de forme : la connexion résiduelle additionne des nombres, alors que chaque fibre nerveuse transmet son propre signal.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Se pa tout fib li yo ki fè tout wout la: sou tout chemen an, gen ki antre ladan l epi gen lòt ki kite l. Etid yo asosye l ak emosyon, doulè ak memwa sa nou viv. Men, yon blesi nan sengilòm nan anjeneral bay sèlman pwoblèm ki lejè, paske gen lòt chemen an paralèl. Nan imaj sa a, kalkil la pa jwenn pati ki rive nan lòb tanporal la.",
+        "ia": "Nan anpil rezo IA, yon koneksyon dirèk pase bò tout kouch kalkil yo. Chak kouch li enfòmasyon ladan l, epi li ajoute rezilta pa l: se yon koneksyon rezidyèl. Nan sengilòm nan tou, gen fib ki ajoute sou tout chemen an. Resanblans lan se sitou yon kesyon fòm: koneksyon rezidyèl la adisyone chif, alòske chak fib nè pote pwòp siyal pa l.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Not all of its fibers run from one end to the other: along the way, some join it and others leave. Studies link it to emotions, pain, and memory of personal events. Yet damage to the cingulum usually causes only mild problems, because other paths run in parallel. In this image, the calculation did not find the part that reaches the temporal lobe.",
+        "ia": "In many AI networks, a direct connection runs alongside all the layers of calculation. Each layer reads information from it, then adds its own result: this is a residual connection. In the cingulum too, fibers join all along the way. The resemblance is mostly one of form: the residual connection adds up numbers, whereas each nerve fiber carries its own signal.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "arteres",
+    "revision": 1,
+    "sources": [
+      "S144",
+      "S145"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S150",
+        "S146"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Au repos, ces quatre artères apportent environ 0,7 litre de sang par minute. Les deux carotides, à l’avant du cou, en transportent près des trois quarts ; les deux vertébrales, à l’arrière, le reste. Sous le cerveau, elles forment un anneau : le cercle de Willis. Chez plus d’une personne sur deux, cet anneau diffère du modèle des livres. C’est le cas ici : l’artère postérieure droite semble partir surtout de la carotide.",
+        "ia": "Un processeur d’IA a lui aussi besoin d’une alimentation, électrique cette fois. Il consomme plus quand il calcule plus, et le cerveau envoie plus de sang vers ses régions les plus actives. La différence : le sang transporte de l’oxygène et du sucre, que les cellules transforment en énergie. L’électricité, elle, fournit directement cette énergie.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Lè yon moun ap repoze, kat atè sa yo pote anviwon 0,7 lit san chak minit. De kawotid yo, ki devan kou a, pote prèske twa ka ladan l; de vètebral yo, ki dèyè, pote rès la. Anba sèvo a, yo fòme yon wonn: sèk Willis la. Kay plis pase yon moun sou de, wonn sa a diferan de modèl ki nan liv yo. Se ka a isit la: atè posteryè dwat la sanble soti sitou nan kawotid la.",
+        "ia": "Yon pwosesè IA bezwen yon alimantasyon tou, men fwa sa a se kouran elektrik. Li konsome plis lè li kalkile plis, epi sèvo a voye plis san nan zòn ki pi aktif yo. Diferans lan: san an pote oksijèn ak sik, epi selil yo fè enèji ak yo. Elektrisite a menm bay enèji sa a dirèkteman.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "At rest, these four arteries carry about 0.7 liters of blood per minute. The two carotid arteries, at the front of the neck, carry nearly three quarters of it; the two vertebral arteries, at the back, carry the rest. Beneath the brain, they form a ring called the circle of Willis. In more than half of people, this ring differs from the textbook model. That is the case here: the right posterior artery seems to start mainly from the carotid.",
+        "ia": "An AI processor also needs a supply, electrical this time. It uses more power when it calculates more, and the brain sends more blood to its most active regions. The difference: blood carries oxygen and sugar, which cells turn into energy. Electricity provides that energy directly.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "arteres-cerebrales-anterieures",
+    "revision": 1,
+    "sources": [
+      "S148",
+      "S144",
+      "S143"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S141",
+        "S148"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Elles alimentent notamment la région qui commande la jambe. Quand l’une d’elles se bouche, la faiblesse touche donc souvent la jambe du côté opposé. Chacune transporte environ 12 % du sang qui va au cerveau. Dans cette image, deux courts passages sont complétés par calcul : l’air des sinus, derrière le nez, y efface le signal. Le haut de ces artères manque aussi, car l’image s’arrête là.",
+        "ia": "Aucun équivalent. Un modèle d’IA n’a pas de région à alimenter : ses calculs peuvent se faire sur n’importe quel processeur, et changer de place d’un jour à l’autre. Dans le cerveau, la région qui commande la jambe reste au même endroit, et l’artère qui l’alimente aussi.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Yo bay san, pami lòt zòn, nan zòn ki kòmande janm nan. Lè youn ladan yo bouche, feblès la souvan parèt nan janm lòt bò a. Chak pote anviwon 12 % nan san ki ale nan sèvo a. Nan imaj sa a, de ti pasaj konplete ak kalkil: lè ki nan sinis yo, dèyè nen an, efase siyal la la. Anwo atè sa yo manke tou, paske imaj la kanpe la.",
+        "ia": "Pa gen ekivalan. Yon modèl IA pa gen zòn pou l bay manje: kalkil li yo ka fèt sou nenpòt pwosesè, epi yo ka chanje plas de yon jou a lòt. Nan sèvo a, zòn ki kòmande janm nan rete menm kote a, epi atè ki ba l san an tou.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Among other areas, they supply the region that controls the leg. When one of them is blocked, weakness therefore often affects the leg on the opposite side. Each carries about 12% of the blood going to the brain. In this image, two short passages were filled in by calculation: air in the sinuses, behind the nose, erases the signal there. The top of these arteries is also missing, because the image stops there.",
+        "ia": "No equivalent. An AI model has no region to supply: its calculations can run on any processor, and move from one day to the next. In the brain, the region that controls the leg stays in the same place, and so does the artery that supplies it.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "artere-cerebrale-moyenne",
+    "revision": 1,
+    "sources": [
+      "S144",
+      "S143"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S147"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Chez 94 personnes en bonne santé, chaque artère cérébrale moyenne transportait environ 21 % du sang qui va au cerveau. L’antérieure en transportait 12 %, et la postérieure 8 %. Elle passe dans un grand pli, le sillon latéral, puis ses branches rejoignent la surface. Cette image ne montre que les plus grosses : les branches fines sont trop petites pour cette IRM.",
+        "ia": "Aucun équivalent. Si cette artère se bouche, une grande région manque de sang, et ses cellules peuvent mourir. Couper le courant d’un processeur arrête le calcul, mais ne détruit pas le modèle : ses paramètres sont enregistrés, et le calcul peut recommencer ailleurs.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Kay 94 moun ki an sante, chak atè serebral mwayen te pote anviwon 21 % nan san ki ale nan sèvo a. Anteryè a te pote 12 %, epi posteryè a 8 %. Li pase nan yon gwo pli, siyon lateral la, epi branch li yo rive sou sifas la. Imaj sa a montre sèlman pi gwo yo: ti branch fen yo twò piti pou IRM sa a.",
+        "ia": "Pa gen ekivalan. Si atè sa a bouche, yon gwo zòn manke san, epi selil li yo ka mouri. Lè yo koupe kouran yon pwosesè, kalkil la kanpe, men modèl la pa detwi: paramèt li yo anrejistre, epi kalkil la ka rekòmanse yon lòt kote.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "In 94 healthy people, each middle cerebral artery carried about 21% of the blood going to the brain. The anterior artery carried 12%, and the posterior artery 8%. It runs through a large fold, the lateral sulcus, then its branches reach the surface. This image shows only the largest ones: the fine branches are too small for this MRI.",
+        "ia": "No equivalent. If this artery is blocked, a large region lacks blood, and its cells can die. Cutting the power to a processor stops the calculation, but does not destroy the model: its parameters are saved, and the calculation can start again elsewhere.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "artere-cerebrale-posterieure",
+    "revision": 1,
+    "sources": [
+      "S149",
+      "S144",
+      "S145"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S149"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Quand elle se bouche, une partie du champ visuel peut disparaître, même si les yeux sont en bon état. Des troubles de la sensibilité sont aussi fréquents. Chaque artère postérieure transporte environ 8 % du sang qui va au cerveau. Chez cette personne, celle de droite semble recevoir son sang surtout de la carotide, à l’avant du cou. Cet anneau d’artères varie beaucoup d’une personne à l’autre.",
+        "ia": "Aucun équivalent. Une IA qui analyse des images peut utiliser les mêmes processeurs qu’une IA qui écrit du texte : aucune alimentation n’est réservée à la vision. Dans le cerveau, la région principale de la vision dépend surtout de cette artère. Si le sang manque, la personne perd une partie de ce qu’elle voit.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Lè li bouche, yon pati nan chan vizyèl la ka disparèt, menm si je yo an bon eta. Pwoblèm sansiblite souvan parèt tou. Chak atè posteryè pote anviwon 8 % nan san ki ale nan sèvo a. Kay moun sa a, atè ki adwat la sanble resevwa san li sitou nan kawotid la, ki devan kou a. Wonn atè sa a varye anpil de yon moun a yon lòt.",
+        "ia": "Pa gen ekivalan. Yon IA ki analize imaj ka sèvi ak menm pwosesè ak yon IA ki ekri tèks: pa gen alimantasyon ki rezève pou vizyon. Nan sèvo a, prensipal zòn vizyon an depann sitou de atè sa a. Si san an manke, moun nan pèdi yon pati nan sa li wè.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "When it is blocked, part of the visual field can disappear, even if the eyes are healthy. Sensory problems are also common. Each posterior artery carries about 8% of the blood going to the brain. In this person, the right one seems to get its blood mainly from the carotid, at the front of the neck. This ring of arteries varies a lot from one person to another.",
+        "ia": "No equivalent. An AI that analyzes images can use the same processors as an AI that writes text: no supply is reserved for vision. In the brain, the main vision region depends mostly on this artery. If blood is lacking, the person loses part of what they see.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
     "id": "corps-cellulaire",
     "revision": 2,
     "sources": [
@@ -950,6 +1220,246 @@
       "en": {
         "savoirPlus": "Lipids turn their heads toward the water and keep their fatty tails in the middle. An ion carries an electrical charge, so it can barely pass through this fatty middle. There is more sodium outside the neuron and more potassium inside. This difference makes the signal possible. The lipids are drawn; the water and the other proteins are not shown.",
         "ia": "An artificial neuron has no inside or outside: it adds up numbers, then produces another one. Nothing in it separates electrical charges. In the brain, by contrast, the signal depends on this separation, which every neuron must constantly maintain.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-1",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S151"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S67",
+        "S104"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le cortex reçoit deux sortes d’informations : celles des sens, et celles que le cerveau produit lui-même, comme une attente ou un effort d’attention. Les secondes arrivent surtout par la couche 1. Les longues branches des neurones plus profonds peuvent ainsi combiner les deux. Dans ce fragment, les gros corps cellulaires sont rares dans cette couche.",
+        "ia": "Dans un réseau d’IA simple, l’information va dans un seul sens, de l’entrée vers la sortie. D’autres réseaux, dits récurrents, réutilisent leurs résultats précédents. Le cortex va plus loin : il combine sans cesse ce qui vient des sens et ce qui vient d’autres régions du cerveau. Aucun de ces réseaux ne reproduit l’organisation de la couche 1.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Kòtèks la resevwa de kalite enfòmasyon: sa ki soti nan sans yo, ak sa sèvo a pwodui li menm, tankou yon atant oswa yon efò atansyon. Dezyèm kalite a antre sitou nan kouch 1. Konsa, branch long newòn ki pi fon yo ka konbine tou de. Nan moso sa a, gwo kò selil yo ra nan kouch sa a.",
+        "ia": "Nan yon rezo IA senp, enfòmasyon an ale nan yon sèl direksyon, soti nan antre a rive nan soti a. Gen lòt rezo, yo rele rekiran, ki reyitilize rezilta yo te jwenn anvan. Kòtèks la ale pi lwen: li toujou ap konbine sa ki soti nan sans yo ak sa ki soti nan lòt rejyon sèvo a. Okenn nan rezo sa yo pa repwodui òganizasyon kouch 1.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "The cortex receives two kinds of information: what comes from the senses, and what the brain produces itself, such as an expectation or an effort of attention. The second kind arrives mainly through layer 1. The long branches of deeper neurons can therefore combine both. In this fragment, large cell bodies are rare in this layer.",
+        "ia": "In a simple AI network, information flows in one direction, from input to output. Other networks, called recurrent, reuse their previous results. The cortex goes further: it constantly combines what comes from the senses with what comes from other brain regions. None of these networks reproduces the organization of layer 1.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-2",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S152"
+    ],
+    "ia": {
+      "verdict": "faux-ami",
+      "sources": [
+        "S67",
+        "S152"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Avec la couche 3, elle occupe une plus grande part du cortex chez l’être humain que chez la souris, et ses types de neurones sont plus variés. Des chercheurs ont étudié la forme, les signaux électriques et les gènes actifs de neurones humains, prélevés pendant des opérations. Un même type se retrouve dans les couches 2 et 3 et change peu à peu avec la profondeur : la limite entre elles n’est donc pas nette.",
+        "ia": "Dans un réseau d’IA, une couche a une limite exacte : chaque neurone artificiel appartient à une seule couche, choisie par les concepteurs. Dans le cortex, les limites se repèrent à l’aspect des cellules, et certains neurones changent peu à peu d’une couche à l’autre. Le mot est le même, mais il ne désigne pas la même chose.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Ansanm ak kouch 3, li pran yon pi gwo pati nan kòtèks moun pase nan kòtèks sourit, epi kalite newòn li yo pi varye. Chèchè yo etidye fòm, siyal elektrik ak jèn aktif newòn moun yo te pran pandan operasyon. Gen yon menm kalite ki nan kouch 2 ak kouch 3, epi ki chanje piti piti ak pwofondè a: kidonk, limit ant yo pa byen klè.",
+        "ia": "Nan yon rezo IA, yon kouch gen yon limit egzak: chak newòn atifisyèl nan yon sèl kouch, moun ki fè rezo a chwazi. Nan kòtèks la, yo jwenn limit yo dapre aparans selil yo, epi gen newòn ki chanje piti piti soti nan yon kouch rive nan yon lòt. Mo a se menm, men li pa vle di menm bagay.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Together with layer 3, it takes up a larger share of the cortex in humans than in mice, and its neuron types are more varied. Researchers studied the shape, electrical signals, and active genes of human neurons removed during surgery. One type is found in both layers 2 and 3 and changes gradually with depth, so the boundary between them is not sharp.",
+        "ia": "In an AI network, a layer has an exact boundary: each artificial neuron belongs to a single layer, chosen by the designers. In the cortex, boundaries are identified from the appearance of the cells, and some neurons change gradually from one layer to the next. The word is the same, but it does not mean the same thing.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-3",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S152"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S111",
+        "S67"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le bas de cette couche contient des neurones particuliers. Deux de leurs types portent une protéine qui, chez les primates, signale des neurones à longue portée. La maladie d’Alzheimer détruit ces neurones plus que d’autres. Mieux les connaître aide à comprendre pourquoi certaines cellules sont plus fragiles que d’autres.",
+        "ia": "Des chercheurs ont enregistré des neurones humains des couches 2 et 3. Leurs branches produisent leurs propres impulsions et peuvent trier des signaux, un travail qui demande d’habitude un réseau artificiel de plusieurs couches. Un seul de ces neurones fait donc plus qu’un neurone artificiel, qui additionne ses entrées puis applique une règle simple.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Pati anba kouch sa a gen newòn espesyal. De nan kalite yo gen yon pwoteyin ki, kay primat yo, montre newòn ki voye siyal lwen. Maladi Alzheimer detwi newòn sa yo plis pase lòt. Lè nou konnen yo pi byen, sa ede nou konprann poukisa gen selil ki pi frajil pase lòt.",
+        "ia": "Chèchè yo anrejistre newòn moun nan kouch 2 ak 3. Branch yo pwodui pwòp enpilsyon pa yo, epi yo ka triye siyal, yon travay ki mande dabitid yon rezo atifisyèl ki gen plizyè kouch. Kidonk, yon sèl nan newòn sa yo fè plis pase yon newòn atifisyèl, ki adisyone sa l resevwa epi aplike yon règ senp.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "The lower part of this layer contains distinctive neurons. Two of their types carry a protein that, in primates, marks neurons with long-range connections. Alzheimer’s disease destroys these neurons more than others. Knowing them better helps explain why some cells are more fragile than others.",
+        "ia": "Researchers recorded human neurons in layers 2 and 3. Their branches produce their own impulses and can sort signals, a task that usually requires an artificial network with several layers. A single one of these neurons therefore does more than an artificial neuron, which adds up its inputs and then applies a simple rule.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-4",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S21",
+      "S153"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S67",
+        "S153"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Selon le schéma classique, un signal passe de la couche 4 aux couches 2 et 3, puis aux couches 5 et 6. L’animation suit cet ordre. Mais une étude chez le rat le nuance : les couches 5 et 6 reçoivent aussi des signaux directement du thalamus. Quand les chercheurs ont bloqué la couche 4, elles ont continué à répondre. Le trajet réel est donc plus complexe que ce schéma.",
+        "ia": "Un réseau d’IA a lui aussi une couche d’entrée, qui reçoit les données, par exemple les points d’une image. Mais elle se trouve au début du réseau, et tout passe par elle. La couche 4 se trouve au milieu du cortex, et elle n’est pas la seule à recevoir les signaux du thalamus.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Dapre chema klasik la, yon siyal soti nan kouch 4, li ale nan kouch 2 ak 3, epi nan kouch 5 ak 6. Animasyon an swiv lòd sa a. Men yon etid sou rat montre se pa tout: kouch 5 ak 6 resevwa siyal dirèkteman nan talamis la tou. Lè chèchè yo te bloke kouch 4, yo te kontinye reponn. Kidonk, vrè chemen an pi konplike pase chema sa a.",
+        "ia": "Yon rezo IA gen yon kouch antre tou, ki resevwa done yo, pa egzanp pwen ki nan yon imaj. Men li nan kòmansman rezo a, epi tout bagay pase ladan l. Kouch 4 nan mitan kòtèks la, epi se pa li sèl ki resevwa siyal talamis la.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "In the classic diagram, a signal goes from layer 4 to layers 2 and 3, then to layers 5 and 6. The animation follows this order. But a study in rats adds a nuance: layers 5 and 6 also receive signals directly from the thalamus. When researchers blocked layer 4, they kept responding. The real path is therefore more complex than this diagram.",
+        "ia": "An AI network also has an input layer, which receives the data, such as the dots of an image. But it sits at the start of the network, and everything goes through it. Layer 4 is in the middle of the cortex, and it is not the only one to receive signals from the thalamus.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-5",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S151",
+      "S154"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S3",
+        "S154"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Ces neurones sont plus grands chez l’être humain que chez le rat. Des chercheurs ont mesuré les signaux électriques le long de leurs branches, dans du tissu prélevé pendant des opérations. Un signal né au bout d’une longue branche humaine agit peu sur le corps cellulaire. Les parties éloignées d’un même neurone sont donc plus indépendantes les unes des autres que chez le rat.",
+        "ia": "Dans un neurone artificiel, chaque entrée a un poids, un nombre réglé pendant l’apprentissage, et sa place ne compte pas. Dans un neurone de la couche 5, un signal reçu loin du corps cellulaire a moins d’effet. Pour imiter un neurone du cortex simulé en détail, des chercheurs ont eu besoin d’un réseau artificiel de cinq à huit couches.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Newòn sa yo pi gwo kay moun pase kay rat. Chèchè yo mezire siyal elektrik yo sou branch yo, nan tisi yo te pran pandan operasyon. Yon siyal ki fèt nan pwent yon branch long kay moun gen ti efè sèlman sou kò selil la. Kidonk, pati ki lwen nan yon menm newòn pi endepandan youn ak lòt pase kay rat.",
+        "ia": "Nan yon newòn atifisyèl, chak antre gen yon pwa, yon nonm ki regle pandan aprantisaj la, epi plas li pa konte. Nan yon newòn kouch 5, yon siyal ki rive lwen kò selil la gen mwens efè. Pou imite yon newòn kòtèks yo te simile an detay, chèchè yo te bezwen yon rezo atifisyèl ki gen senk a uit kouch.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "These neurons are larger in humans than in rats. Researchers measured the electrical signals along their branches, in tissue removed during surgery. A signal that starts at the tip of a long human branch has little effect on the cell body. The distant parts of a single neuron are therefore more independent of one another than in rats.",
+        "ia": "In an artificial neuron, each input has a weight, a number adjusted during training, and its position does not matter. In a layer 5 neuron, a signal received far from the cell body has less effect. To imitate a cortical neuron simulated in detail, researchers needed an artificial network with five to eight layers.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-6",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S155"
+    ],
+    "ia": {
+      "verdict": "faux-ami",
+      "sources": [
+        "S67",
+        "S155"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le cortex et le thalamus échangent dans les deux sens. Certains neurones de la couche 6 reçoivent directement des signaux du thalamus, et d’autres lui en envoient. Ces retours modifient la façon dont le thalamus et le cortex répondent, par exemple à une image. Cette couche contient plusieurs sortes de neurones, et le rôle exact de chacune reste à préciser.",
+        "ia": "Dans un réseau d’IA simple, la dernière couche donne le résultat, et le calcul s’arrête là. La couche 6 est la dernière en profondeur, mais pas la dernière étape : elle renvoie des signaux au thalamus, d’où venait l’information. Le trajet forme donc une boucle.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Kòtèks la ak talamis la fè echanj nan tou de sans. Gen newòn nan kouch 6 ki resevwa siyal dirèkteman nan talamis la, epi gen lòt ki voye siyal ba li. Retou sa yo chanje jan talamis la ak kòtèks la reponn, pa egzanp devan yon imaj. Kouch sa a gen plizyè kalite newòn, epi yo poko konnen wòl egzak chak kalite.",
+        "ia": "Nan yon rezo IA senp, dènye kouch la bay rezilta a, epi kalkil la fini la. Kouch 6 se dènye a nan pwofondè, men se pa dènye etap la: li voye siyal tounen nan talamis la, kote enfòmasyon an te soti. Kidonk, chemen an fè yon bouk.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "The cortex and the thalamus exchange signals in both directions. Some layer 6 neurons receive signals directly from the thalamus, and others send signals back to it. This feedback changes how the thalamus and the cortex respond, for example to an image. This layer contains several kinds of neurons, and the exact role of each remains to be clarified.",
+        "ia": "In a simple AI network, the last layer gives the result, and the calculation stops there. Layer 6 is the last one in depth, but not the last step: it sends signals back to the thalamus, where the information came from. The path therefore forms a loop.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "substance-blanche",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S80"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S142",
+        "S80"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Les disques visibles ici sont surtout des cellules gliales, qui protègent et nourrissent les neurones. Dans l’ensemble du fragment, elles sont deux fois plus nombreuses que les neurones. Les plus courantes sont les oligodendrocytes : ce sont eux qui fabriquent la myéline, une gaine qui accélère les signaux. Les fibres elles-mêmes ne sont pas montrées.",
+        "ia": "Dans certains réseaux d’IA, des connexions directes, dites résiduelles, transmettent un résultat à une couche plus éloignée sans passer par toutes les autres. La substance blanche relie elle aussi des régions éloignées. Mais une connexion résiduelle est une simple addition dans un calcul, alors que les fibres sont des prolongements de cellules vivantes, qui transportent des impulsions électriques.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Ti wonn ou wè isit la se sitou selil gliyal, ki pwoteje newòn yo epi ki ba yo manje. Nan tout moso a, yo de fwa plis pase newòn yo. Sa ki pi kouran yo se oligodandwosit yo: se yo ki fabrike myelin nan, yon anvlòp ki fè siyal yo ale pi vit. Fib yo menm pa parèt.",
+        "ia": "Nan kèk rezo IA, gen koneksyon dirèk, yo rele rezidyèl, ki voye yon rezilta bay yon kouch ki pi lwen san pase nan tout lòt yo. Matyè blanch lan konekte rejyon ki lwen tou. Men yon koneksyon rezidyèl se yon senp adisyon nan yon kalkil, alòske fib yo se pwolonjman selil vivan, ki pote enpilsyon elektrik.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "The discs you see here are mostly glial cells, which protect and nourish neurons. In the whole fragment, they outnumber neurons two to one. The most common are oligodendrocytes: they make myelin, a sheath that speeds up signals. The fibers themselves are not shown.",
+        "ia": "In some AI networks, direct connections, called residual connections, pass a result to a more distant layer without going through all the others. White matter also connects distant regions. But a residual connection is a simple addition in a calculation, whereas fibers are extensions of living cells that carry electrical impulses.",
         "statut": "brouillon",
         "revisionTraduite": 1
       }

@@ -4,7 +4,7 @@ import { NAVIGATION } from '../../apps/web/src/textes/navigation';
 import { attendre3D, lienEchelle, ouvrir, versEchelle, visite } from './outils';
 
 const nav = NAVIGATION.fr;
-const VUES = ['/fr/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/neurone/', '/fr/neurone/axone/', '/fr/synapse/', '/fr/synapse/#miroir'];
+const VUES = ['/fr/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/fr/neurone/', '/fr/neurone/axone/', '/fr/synapse/', '/fr/synapse/#miroir'];
 const TEXTE = ['/fr/aide/', '/fr/plan/', '/fr/mentions-legales/', '/fr/confidentialite/', '/fr/cookies/', '/fr/accessibilite/'];
 
 interface Commande { readonly nom: string; readonly vers: string | null; readonly marque: boolean }
@@ -22,7 +22,7 @@ for (const chemin of ['/fr/', ...VUES, ...TEXTE]) {
     expect(enDouble(vues.map((c) => c.nom)), 'aucun nom de bouton deux fois').toEqual([]);
     expect(enDouble(vues.flatMap((c) => (c.vers && !c.marque ? [c.vers] : []))), 'aucune destination deux fois, hors logo').toEqual([]);
     const adresses = vues.map((c) => c.vers);
-    for (const e of ['cerveau', 'neurone', 'synapse']) if (!chemin.includes(`/${e}/`)) expect(adresses, `${e} est joignable`).toContain(`/fr/${e}/`);
+    for (const e of ['cerveau', 'cortex', 'neurone', 'synapse']) if (!chemin.includes(`/${e}/`)) expect(adresses, `${e} est joignable`).toContain(`/fr/${e}/`);
     if (chemin !== '/fr/') expect(adresses.filter((a) => a === '/fr/').length, 'l’accueil est joignable').toBeGreaterThan(0);
     if (chemin !== '/fr/aide/') expect(adresses, 'l’aide est joignable').toContain('/fr/aide/');
     expect(erreurs).toEqual([]);
@@ -132,7 +132,7 @@ test('page introuvable : un titre clair, et toutes les sections à un geste', as
   await expect(page).toHaveTitle('Page introuvable | Neuromiwa');
   await expect(page.locator('body')).not.toContainText('404');
   const adresses = (await commandes(page)).map((c) => c.vers);
-  for (const a of ['/fr/', '/fr/cerveau/', '/fr/neurone/', '/fr/synapse/', '/fr/plan/']) expect(adresses).toContain(a);
+  for (const a of ['/fr/', '/fr/cerveau/', '/fr/cortex/', '/fr/neurone/', '/fr/synapse/', '/fr/plan/']) expect(adresses).toContain(a);
 });
 
 test('une panne imprévue s’explique simplement, et l’on peut repartir', async ({ page }) => {

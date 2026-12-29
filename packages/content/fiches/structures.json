@@ -471,6 +471,289 @@
     }
   },
   {
+    "id": "corps-calleux",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S136"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Corps calleux",
+        "phrase": "Le principal faisceau de fibres entre les deux hémisphères. Un faisceau réunit des fibres nerveuses qui suivent le même chemin.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kò kale (corps calleux)",
+        "phrase": "Prensipal fèso fib ant de emisfè yo. Yon fèso se yon gwoup fib nè ki swiv menm chemen.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Corpus callosum",
+        "phrase": "The main fiber bundle between the two hemispheres. A bundle is a group of nerve fibers that follow the same path.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "voie-motrice",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S137"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Voie motrice gauche",
+          "droite": "Voie motrice droite"
+        },
+        "phrase": {
+          "gauche": "Ce faisceau transmet les commandes des mouvements volontaires, du cortex vers la moelle épinière. Celui de gauche commande surtout le côté droit du corps.",
+          "droite": "Ce faisceau transmet les commandes des mouvements volontaires, du cortex vers la moelle épinière. Celui de droite commande surtout le côté gauche du corps."
+        },
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Chemen mouvman goch",
+          "droite": "Chemen mouvman dwat"
+        },
+        "phrase": {
+          "gauche": "Fèso sa a mennen kòmand mouvman volontè yo soti nan kòtèks la rive nan mwèl epinyè a. Agoch, li kòmande sitou bò dwat kò a.",
+          "droite": "Fèso sa a mennen kòmand mouvman volontè yo soti nan kòtèks la rive nan mwèl epinyè a. Adwat, li kòmande sitou bò goch kò a."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left motor pathway",
+          "droite": "Right motor pathway"
+        },
+        "phrase": {
+          "gauche": "This bundle carries voluntary movement commands from the cortex to the spinal cord. The left one mainly controls the right side of the body.",
+          "droite": "This bundle carries voluntary movement commands from the cortex to the spinal cord. The right one mainly controls the left side of the body."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "faisceau-arque",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S138",
+      "S139"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Faisceau arqué gauche",
+          "droite": "Faisceau arqué droit"
+        },
+        "phrase": {
+          "gauche": "Un faisceau en forme d’arc. Il relie des régions du langage situées à l’avant et sur le côté du cerveau.",
+          "droite": "Un faisceau en forme d’arc, comme celui de gauche. Chez plus de la moitié des personnes, il est nettement moins développé de ce côté."
+        },
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Fèso ake goch",
+          "droite": "Fèso ake dwat"
+        },
+        "phrase": {
+          "gauche": "Yon fèso ki gen fòm yon ak. Li konekte zòn langaj ki devan ak sou kote sèvo a.",
+          "droite": "Yon fèso ki gen fòm yon ak, tankou sa ki agoch la. Kay plis pase mwatye moun yo, li mwens devlope bò sa a."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left arcuate fasciculus",
+          "droite": "Right arcuate fasciculus"
+        },
+        "phrase": {
+          "gauche": "An arc-shaped bundle. It connects language regions at the front and on the side of the brain.",
+          "droite": "An arc-shaped bundle, like the one on the left. In more than half of people, it is clearly less developed on this side."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "cingulum",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S140"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Cingulum gauche",
+          "droite": "Cingulum droit"
+        },
+        "phrase": "Un long faisceau courbe, au-dessus du corps calleux. Il relie des régions de l’avant, du haut et du côté du cerveau.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Sengilòm goch",
+          "droite": "Sengilòm dwat"
+        },
+        "phrase": "Yon long fèso koube, anwo kò kale a. Li konekte zòn ki devan, anwo ak sou kote sèvo a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left cingulum",
+          "droite": "Right cingulum"
+        },
+        "phrase": "A long, curved bundle above the corpus callosum. It connects regions at the front, top, and side of the brain.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "arteres",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S144",
+      "S145"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Grandes artères",
+        "phrase": "Elles apportent au cerveau le sang, et donc l’oxygène. Quatre artères montent du cou, puis se rejoignent sous le cerveau.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Gwo atè yo",
+        "phrase": "Yo pote san ak oksijèn nan sèvo a. Kat atè monte soti nan kou a, epi yo rankontre anba sèvo a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Major arteries",
+        "phrase": "They bring blood, and with it oxygen, to the brain. Four arteries rise from the neck, then join beneath the brain.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "arteres-cerebrales-anterieures",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S147"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Artères cérébrales antérieures",
+        "phrase": "Deux artères voisines, une par hémisphère. Elles passent entre les deux hémisphères et alimentent surtout la face intérieure de chacun.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Atè serebral anteryè yo",
+        "phrase": "De atè vwazen, youn pou chak emisfè. Yo pase ant de emisfè yo, epi yo bay san sitou nan fas anndan yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Anterior cerebral arteries",
+        "phrase": "Two neighboring arteries, one per hemisphere. They run between the two hemispheres and mainly supply the inner face of each.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "artere-cerebrale-moyenne",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S147",
+      "S144"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Artère cérébrale moyenne gauche",
+          "droite": "Artère cérébrale moyenne droite"
+        },
+        "phrase": "Elle alimente une grande partie du côté du cerveau. Des trois artères cérébrales, c’est elle qui transporte le plus de sang.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Atè serebral mwayen goch",
+          "droite": "Atè serebral mwayen dwat"
+        },
+        "phrase": "Li bay san nan yon gwo pati sou kote sèvo a. Nan twa atè serebral yo, se li ki pote plis san.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left middle cerebral artery",
+          "droite": "Right middle cerebral artery"
+        },
+        "phrase": "It supplies a large part of the side of the brain. Of the three cerebral arteries, it carries the most blood.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "artere-cerebrale-posterieure",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S147",
+      "S149"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Artère cérébrale postérieure gauche",
+          "droite": "Artère cérébrale postérieure droite"
+        },
+        "phrase": "Elle contourne le tronc cérébral et alimente surtout l’arrière du cerveau, où se trouve la région principale de la vision.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Atè serebral posteryè goch",
+          "droite": "Atè serebral posteryè dwat"
+        },
+        "phrase": "Li vire toutotou twon serebral la, epi li bay san sitou nan dèyè sèvo a, kote prensipal zòn vizyon an ye.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left posterior cerebral artery",
+          "droite": "Right posterior cerebral artery"
+        },
+        "phrase": "It curves around the brainstem and mainly supplies the back of the brain, where the main vision region is located.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
     "id": "corps-cellulaire",
     "niveau": "decouverte",
     "revision": 2,
@@ -881,6 +1164,204 @@
       "en": {
         "nom": "Neuron membrane",
         "phrase": "This double layer of lipids, which are fatty molecules, surrounds the neuron. Ions can barely cross it without the help of a channel.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-1",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S151"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Couche 1",
+        "phrase": "La couche la plus proche de la surface. Les neurones des couches plus profondes y envoient de longues branches, qui se divisent en nombreux rameaux.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kouch 1",
+        "phrase": "Kouch ki pi pre sifas la. Newòn ki pi fon yo voye branch long ladan l, ki separe an anpil ti branch.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Layer 1",
+        "phrase": "The layer closest to the surface. Neurons in deeper layers send long branches into it, which split into many smaller ones.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-2",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S152"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Couche 2",
+        "phrase": "Une couche mince, où les corps cellulaires sont serrés. Ses neurones échangent surtout avec d’autres parties du cortex.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kouch 2",
+        "phrase": "Yon kouch mens, kote kò selil yo sere. Newòn li yo fè echanj sitou ak lòt pati nan kòtèks la.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Layer 2",
+        "phrase": "A thin layer where cell bodies are tightly packed. Its neurons mainly exchange signals with other parts of the cortex.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-3",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S152"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Couche 3",
+        "phrase": "Elle contient de grands neurones en forme de pyramide. Certains envoient des signaux vers des régions éloignées du cerveau.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kouch 3",
+        "phrase": "Li gen gwo newòn ki gen fòm piramid. Gen ladan yo ki voye siyal nan rejyon sèvo a ki lwen.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Layer 3",
+        "phrase": "It contains large, pyramid-shaped neurons. Some of them send signals to distant regions of the brain.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-4",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S21",
+      "S153"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Couche 4",
+        "phrase": "L’entrée principale des informations des sens dans le cortex. Elles y arrivent par le thalamus, un relais situé au centre du cerveau.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kouch 4",
+        "phrase": "Antre prensipal enfòmasyon sans yo nan kòtèks la. Yo pase anvan nan talamis la, yon relè nan mitan sèvo a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Layer 4",
+        "phrase": "The main entry point for information from the senses. It arrives through the thalamus, a relay at the center of the brain.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-5",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S151",
+      "S154"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Couche 5",
+        "phrase": "Une couche de grands neurones. Leur branche principale monte vers la surface et peut traverser presque tout le cortex.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kouch 5",
+        "phrase": "Yon kouch gwo newòn. Branch prensipal yo monte nan direksyon sifas la, epi li ka travèse prèske tout kòtèks la.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Layer 5",
+        "phrase": "A layer of large neurons. Their main branch rises toward the surface and can cross almost the entire cortex.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "couche-6",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S155"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Couche 6",
+        "phrase": "La couche la plus profonde du cortex. Une partie de ses neurones envoie des signaux au thalamus, le relais des informations des sens.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kouch 6",
+        "phrase": "Kouch ki pi fon nan kòtèks la. Yon pati nan newòn li yo voye siyal bay talamis la, relè enfòmasyon sans yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Layer 6",
+        "phrase": "The deepest layer of the cortex. Some of its neurons send signals to the thalamus, the relay for information from the senses.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "substance-blanche",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S2",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Substance blanche",
+        "phrase": "Sous le cortex, des fibres nerveuses relient ses régions entre elles et au reste du cerveau. Leur gaine, la myéline, lui donne sa couleur.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Matyè blanch",
+        "phrase": "Anba kòtèks la, fib nè konekte rejyon li yo youn ak lòt ak rès sèvo a. Myelin, anvlòp yo, ba li koulè li.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "White matter",
+        "phrase": "Beneath the cortex, nerve fibers connect its regions to each other and to the rest of the brain. Their sheath, myelin, gives it its color.",
         "statut": "brouillon",
         "revisionTraduite": 1
       }

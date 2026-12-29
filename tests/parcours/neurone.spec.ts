@@ -23,7 +23,7 @@ test('du cerveau au neurone sans arrêt visible, puis retour avec le navigateur 
   await attendre3D(page);
   await entrerDansLeCerveau(page);
   await regleSansBouton(page);
-  await page.waitForTimeout(3500); // le temps de regarder autour de soi : le neurone se prépare
+  await page.waitForTimeout(3500); // le temps de regarder autour de soi
   await page.evaluate(() => {
     const suivi = { pire: 0, images: 0 };
     let avant = performance.now();
@@ -84,9 +84,11 @@ test('zoomer encore au plus près fait plonger, dézoomer encore fait remonter',
     for (let i = 0; i < 60 && !page.url().includes(scene); i += 1) { await page.mouse.wheel(0, 240 * sens); await page.waitForTimeout(60); }
     await expect.poll(async () => (await infos(page)).scene, { timeout: 15_000 }).toBe(scene);
   };
+  await rouler(-1, 'cortex');
+  await page.waitForTimeout(3000);
   await rouler(-1, 'neurone');
   await page.waitForTimeout(3000);
-  await rouler(1, 'cerveau');
+  await rouler(1, 'cortex');
 });
 
 test('une entrée ne suffit pas, trois entrées rapprochées déclenchent une impulsion', async ({ page }) => {
@@ -170,18 +172,17 @@ test('sans 3D ou sans script, on va quand même d’une échelle à l’autre', 
 test('si le neurone ne se charge pas, la page le dit et permet de réessayer', async ({ page }) => {
   let demandes = 0;
   await page.route('**/neurone-*.glb', (r) => { demandes += 1; return r.abort(); });
-  await page.goto('/fr/cerveau/');
+  await page.goto('/fr/cortex/'); // la vue juste au-dessus : c'est elle qui prépare le neurone
   await attendre3D(page);
-  await entrerDansLeCerveau(page);
   await expect.poll(() => demandes, { timeout: 15_000 }).toBe(3); // la préparation échoue en silence, après trois tentatives
   await expect(visite(page)).toHaveAttribute('data-phase', 'prete');
   await page.waitForTimeout(1500);
   expect(demandes, 'une échelle qui manque n’est pas redemandée sans fin').toBe(3);
   await versEchelle(page, 'neurone');
-  await expect(statut(page)).toHaveText(/n’a pas pu se charger/, { timeout: 15_000 }); // on reste dans le cerveau, et on le dit
-  await expect(page).toHaveURL(/\/fr\/cerveau\/$/);
+  await expect(statut(page)).toHaveText(/n’a pas pu se charger/, { timeout: 15_000 }); // on reste devant le cortex, et on le dit
+  await expect(page).toHaveURL(/\/fr\/cortex\/$/);
   await expect(visite(page)).toHaveAttribute('data-phase', 'prete');
-  await expect.poll(async () => { const i = await infos(page); return [i.scene, i.enPassage]; }).toEqual(['cerveau', false]);
+  await expect.poll(async () => { const i = await infos(page); return [i.scene, i.enPassage]; }).toEqual(['cortex', false]);
   await page.unroute('**/neurone-*.glb');
   await versEchelle(page, 'neurone');
   await expect(statut(page)).toHaveText('Une cellule nerveuse, dans le cortex', { timeout: 20_000 });

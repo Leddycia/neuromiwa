@@ -184,6 +184,220 @@
       "statut": "calcul interne : distance a la surface, pour l'ouverture du cortex"
     },
     {
+      "id": "irm-aomic-fa",
+      "fichier": "assets-raw/aomic/sub-0001_model-DTI_desc-WLS_FA.nii.gz",
+      "octets": 598164,
+      "sha256": "ab4d20cb95a87a72e06a8d0fb736c57ce6ca0bf4af879abac111bb7cde540033",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "personne sub-0001 du jeu AOMIC PIOP1 : force de la direction de l'eau, point par point, tel que publié"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://openneuro.org/datasets/ds002785 (derivatives/dwipreproc/sub-0001/dwi)"
+    },
+    {
+      "id": "irm-aomic-directions",
+      "fichier": "assets-raw/aomic/sub-0001_model-DTI_desc-WLS_EVECS.nii.gz",
+      "octets": 1851450,
+      "sha256": "343b64e194d8fa7750acf803cfdbd93b5f8a885f5492d6d9f21a5809914fbad5",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "personne sub-0001 du jeu AOMIC PIOP1 : direction principale de l'eau, point par point, tel que publié"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://openneuro.org/datasets/ds002785 (derivatives/dwipreproc/sub-0001/dwi)"
+    },
+    {
+      "id": "irm-aomic-masque",
+      "fichier": "assets-raw/aomic/sub-0001_desc-brain_mask.nii.gz",
+      "octets": 9697,
+      "sha256": "31b7eca2b307e18a60ca507d137dd1cdde491f2182e124e6d6ddcdda30198391",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "personne sub-0001 du jeu AOMIC PIOP1 : le cerveau, sans le crâne, tel que publié"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://openneuro.org/datasets/ds002785 (derivatives/dwipreproc/sub-0001/dwi)"
+    },
+    {
+      "id": "irm-aomic-regions",
+      "fichier": "assets-raw/aomic/sub-0001_desc-aparcaseg_dseg.nii.gz",
+      "octets": 752262,
+      "sha256": "9bdbc546a65fffcc7ed5c831e8d8a739ec7781ca036b4b7c5b23ae33a107690c",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "personne sub-0001 du jeu AOMIC PIOP1 : régions du cortex et noyaux profonds, tel que publié"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://openneuro.org/datasets/ds002785 (derivatives/fmriprep/sub-0001/anat)"
+    },
+    {
+      "id": "irm-aomic-matiere-blanche",
+      "fichier": "assets-raw/aomic/sub-0001_label-WM_probseg.nii.gz",
+      "octets": 4478278,
+      "sha256": "f14503786bd6f93558642fa7aa38e0848e576a8db133b10030d9f095c1a2eef3",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "personne sub-0001 du jeu AOMIC PIOP1 : matière blanche, tel que publié"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://openneuro.org/datasets/ds002785 (derivatives/fmriprep/sub-0001/anat)"
+    },
+    {
+      "id": "irm-lausanne-t1",
+      "fichier": "assets-raw/lausanne/sub-001_ses-20101222_T1w.nii.gz",
+      "octets": 9536437,
+      "sha256": "c84f3e4df07f6dd7de4cfabdc1b4dbb4a074587f9ca7c61af7f5bfafbc6ecfea",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "personne sub-001, sans anévrisme : image d’ensemble de la tête, telle que publiée"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://openneuro.org/datasets/ds003949 (sub-001/ses-20101222/anat)"
+    },
+    {
+      "id": "irm-lausanne-angio",
+      "fichier": "assets-raw/lausanne/sub-001_ses-20101222_angio.nii.gz",
+      "octets": 23175457,
+      "sha256": "f2d8b306a6f685a0b9282745fbc3eae3a7f4e965ac6f9ec02932e082062d866c",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [
+        "personne sub-001, sans anévrisme : sang en mouvement, tel que publié"
+      ],
+      "statut": "source, gardée hors du dépôt",
+      "source": "https://openneuro.org/datasets/ds003949 (sub-001/ses-20101222/anat)"
+    },
+    {
+      "id": "neuromiwa-faisceaux",
+      "fichier": "essais/l3-cerveau-complet/modeles/faisceaux.json",
+      "octets": 104083,
+      "sha256": "8d0673ea85fbc221a2e24debca110cd1f972e1f6775107b6a8fad80b858cde2e",
+      "source": "pipeline/faisceaux/faisceaux.py",
+      "derive_de": "irm-aomic-fa, irm-aomic-directions, irm-aomic-masque, irm-aomic-regions, irm-aomic-matiere-blanche, irm-edlow-500um",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (données : CC0, Snoek et al., 2021)",
+      "etiquette_fidelite": "Reconstruit",
+      "description": "sept faisceaux de fibres, 540 fibres de 24 points",
+      "modifications": [
+        "suivi des directions de l'IRM de diffusion",
+        "choix des faisceaux",
+        "mise en place dans notre cerveau"
+      ],
+      "statut": "affichés quand le visiteur les choisit",
+      "limites": [
+        "une seule personne, différente de celle du cerveau montré",
+        "une seule direction par point : les croisements sont mal suivis",
+        "le nombre de fibres est choisi pour l'image"
+      ],
+      "citation": "Snoek et al., 2021, Scientific Data, doi 10.1038/s41597-021-00870-6 ; données OpenNeuro ds002785"
+    },
+    {
+      "id": "neuromiwa-arteres",
+      "fichier": "essais/l3-cerveau-complet/modeles/arteres.json",
+      "octets": 12168,
+      "sha256": "92dfe71a91d463cb773ed1f2531f966d534c44164785bb7f4c36f03a60862230",
+      "source": "pipeline/arteres/arteres.py",
+      "derive_de": "irm-lausanne-angio, irm-lausanne-t1, irm-edlow-500um",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (données : CC0, Di Noto et al., 2023)",
+      "etiquette_fidelite": "Reconstruit",
+      "description": "axe et épaisseur des grandes artères : carotides, vertébrales, tronc basilaire, artères cérébrales antérieures, moyennes et postérieures",
+      "modifications": [
+        "recherche des artères dans l’image",
+        "relevé de l’axe et de l’épaisseur",
+        "deux passages courts complétés par calcul",
+        "mise en place dans notre cerveau"
+      ],
+      "statut": "affichées quand le visiteur les choisit",
+      "limites": [
+        "une seule personne, différente de celle du cerveau montré",
+        "image de 9 cm de haut : la fin des branches hautes manque",
+        "les artères de moins de 1 mm de large ne se voient pas",
+        "deux passages des artères antérieures sont complétés par calcul"
+      ],
+      "citation": "Di Noto et al., 2023, Neuroinformatics, doi 10.1007/s12021-022-09597-0 ; données OpenNeuro ds003949"
+    },
+    {
+      "id": "volumes-aomic-personnes",
+      "fichier": "assets-raw/aomic-id1000/participants.tsv",
+      "octets": 129230,
+      "sha256": "5a8d0d1181cd1976f62809c812f9b4e4a7c35f8055a6824626e07184c3079fb4",
+      "modifications": [
+        "âge et sexe seulement, le reste n’est pas lu"
+      ],
+      "source": "https://openneuro.org/datasets/ds003097",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "statut": "source, gardée hors du dépôt"
+    },
+    {
+      "id": "volumes-aomic",
+      "fichier": "assets-raw/aomic-id1000/aseg-volume.tsv",
+      "octets": 492553,
+      "sha256": "4358303d8358db218f4ac5f1c6c3feccfd852f57dd24ed65e3bbb6f2325a291f",
+      "modifications": [
+        "volume du cerveau sans les ventricules"
+      ],
+      "source": "https://openneuro.org/datasets/ds003097 (derivatives/fs_stats/data-subcortical_type-aseg_measure-volume_hemi-both.tsv)",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "statut": "source, gardée hors du dépôt"
+    },
+    {
+      "id": "volumes-dallas-personnes",
+      "fichier": "assets-raw/dallas/participants.tsv",
+      "octets": 65202,
+      "sha256": "d739c81d5728d2f2968f30dfcaeef1320f1f3d435f2c42ea26be2286ca239c75",
+      "modifications": [
+        "âge au premier examen et sexe seulement, le reste n’est pas lu"
+      ],
+      "source": "https://openneuro.org/datasets/ds004856",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "statut": "source, gardée hors du dépôt"
+    },
+    {
+      "id": "volumes-dallas",
+      "fichier": "assets-raw/dallas/Template_Structural_MRI.xlsx",
+      "octets": 2653261,
+      "sha256": "4de326963652a08a8b0ca5c2d9c2828b464ac10d6b279941faeee30a53b1b94f",
+      "modifications": [
+        "volume du cerveau sans les ventricules, premier examen"
+      ],
+      "source": "https://openneuro.org/datasets/ds004856 (derivatives/brainsummary)",
+      "licence": "CC0 1.0",
+      "etiquette_fidelite": "Mesure",
+      "statut": "source, gardée hors du dépôt"
+    },
+    {
+      "id": "neuromiwa-groupes",
+      "fichier": "packages/content/eclairages/groupes.json",
+      "octets": 2669,
+      "sha256": "73143ff122f6616875a6e6e8db8d40d4191862f46442c92bc7360f4e0cd48790",
+      "source": "pipeline/groupes/groupes.py",
+      "derive_de": "volumes-aomic-personnes, volumes-aomic, volumes-dallas-personnes, volumes-dallas",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (données : CC0, Snoek et al., 2021 ; Park et al., 2025)",
+      "etiquette_fidelite": "Reconstruit",
+      "description": "volume du cerveau de deux groupes, femmes et hommes, dans deux études",
+      "modifications": [
+        "personnes réunies en groupes",
+        "cinq extrêmes réunis de chaque côté",
+        "une mesure écartée",
+        "courbes lissées"
+      ],
+      "statut": "affiché sur la carte « femmes et hommes »",
+      "limites": [
+        "les deux études ne se comparent pas entre elles",
+        "sexe déclaré, deux réponses possibles"
+      ],
+      "citation": "Snoek et al., 2021, doi 10.1038/s41597-021-00870-6 ; Park et al., 2025, doi 10.1038/s41597-025-04847-7"
+    },
+    {
       "id": "decor-cavite-4k",
       "fichier": "essais/l3-cerveau-complet/decor/cavite-4k.webp",
       "octets": 202554,
@@ -490,6 +704,76 @@
       ],
       "statut": "source, gardée hors du dépôt",
       "source": "H01 (Google et Harvard, h01-release) : volume c3 et synapses 20210729 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "cortex-fin",
+      "fichier": "assets/cortex/cortex-fin.glb",
+      "octets": 2863512,
+      "sha256": "146a2eed91b21ed1ae2c7fb79d35c5eded2ead3a8cbef555c442642ee82a3098",
+      "derive_de": "H01 : tracés de 104 neurones corrigés à la main (c3)",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "tracés élagués et adoucis, branches et corps cellulaires modelés dans Blender (pipeline/cortex)",
+        "épaisseur des branches tirée du tracé, puis épaissie à l’écran pour rester visible",
+        "399 112 triangles, compression meshopt"
+      ],
+      "statut": "échelle du cortex, ordinateur",
+      "source": "H01 (Google et Harvard, h01-release) : corps cellulaires, couches et neurones corrigés à la main, version c3 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "cellules-cortex-fin",
+      "fichier": "assets/cortex/cellules-fin.json",
+      "octets": 524726,
+      "sha256": "3edbbbfb8714ba12a8dc48846582b3420c7f344c7e46b1c46760f10daf584328",
+      "derive_de": "H01 : corps cellulaires et couches (c3)",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "place, taille et couche de chaque cellule (pipeline/cortex/cortex.py)",
+        "49 173 cellules"
+      ],
+      "statut": "échelle du cortex, ordinateur",
+      "source": "H01 (Google et Harvard, h01-release) : corps cellulaires, couches et neurones corrigés à la main, version c3 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858",
+      "limites": [
+        "un seul fragment, d’une seule personne, retiré pendant une opération de l’épilepsie",
+        "0,17 mm d’épaisseur"
+      ]
+    },
+    {
+      "id": "cortex-leger",
+      "fichier": "assets/cortex/cortex-leger.glb",
+      "octets": 1122280,
+      "sha256": "12fa3fe297f8d0b50a19438051e120f6152ab008eadc7feb5beb83009f830efa",
+      "derive_de": "H01 : tracés de 104 neurones corrigés à la main (c3)",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "tracés élagués et adoucis, branches et corps cellulaires modelés dans Blender (pipeline/cortex)",
+        "épaisseur des branches tirée du tracé, puis épaissie à l’écran pour rester visible",
+        "133 858 triangles, compression meshopt"
+      ],
+      "statut": "échelle du cortex, téléphone",
+      "source": "H01 (Google et Harvard, h01-release) : corps cellulaires, couches et neurones corrigés à la main, version c3 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858"
+    },
+    {
+      "id": "cellules-cortex-leger",
+      "fichier": "assets/cortex/cellules-leger.json",
+      "octets": 175054,
+      "sha256": "2e75dcf6c12efff5ebffa1229bfe82f3e31fc5acfce9ccdf6f28171a2b8852e0",
+      "derive_de": "H01 : corps cellulaires et couches (c3)",
+      "licence": "CC BY 4.0 (relevé) ; Angie-Reyna Leddycia Saint-Vil (modifications)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "place, taille et couche de chaque cellule (pipeline/cortex/cortex.py)",
+        "une cellule sur trois : 16 391"
+      ],
+      "statut": "échelle du cortex, téléphone",
+      "source": "H01 (Google et Harvard, h01-release) : corps cellulaires, couches et neurones corrigés à la main, version c3 ; Shapson-Coe et al., 2024, doi 10.1126/science.adk4858",
+      "limites": [
+        "un seul fragment, d’une seule personne, retiré pendant une opération de l’épilepsie",
+        "0,17 mm d’épaisseur"
+      ]
     },
     {
       "id": "synapse-fin",
@@ -1824,6 +2108,344 @@
       "statut": "affichée dans la version sans 3D"
     },
     {
+      "id": "legere-cerveau-corps-calleux",
+      "fichier": "assets/legere/cerveau-corps-calleux.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 61276,
+      "sha256": "6e401ce5d0dd30e526a7cca4f1f5d1f0edef037e73011c143af3436228d730cf",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « corps-calleux » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-voie-motrice-gauche",
+      "fichier": "assets/legere/cerveau-voie-motrice-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 64900,
+      "sha256": "732e13b332b8c8efb0eb8d3ff3829665da5c49c8e5a609fe270dd64c623589f1",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « voie-motrice-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-voie-motrice-droite",
+      "fichier": "assets/legere/cerveau-voie-motrice-droite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 67268,
+      "sha256": "04fc622d5cb692fe5aa04973a56e01f8caa46d6f00889e62f75e8695e5fd5c7c",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « voie-motrice-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-faisceau-arque-gauche",
+      "fichier": "assets/legere/cerveau-faisceau-arque-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 59372,
+      "sha256": "ec21d62c7c682cf655d88c8048faed2cb3b111250d6eb68a2e2e79aa577eaa61",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « faisceau-arque-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-faisceau-arque-droit",
+      "fichier": "assets/legere/cerveau-faisceau-arque-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 56534,
+      "sha256": "eebad121a062dcb5d20d6747e1b267e71ebd9d27895cbfc769958df8399d5e53",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « faisceau-arque-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cingulum-gauche",
+      "fichier": "assets/legere/cerveau-cingulum-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 65406,
+      "sha256": "0571751a02c1f5fee2ce44add91ea1c5c0381746bb87e72b822eae5fddeeb1ee",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « cingulum-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cingulum-droit",
+      "fichier": "assets/legere/cerveau-cingulum-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 63954,
+      "sha256": "391ff8119819b754948a57760efded7ae9f90e6c1e7393d4921b0ce3608bc9af",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « cingulum-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-corps-calleux-etroite",
+      "fichier": "assets/legere/cerveau-corps-calleux-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 32186,
+      "sha256": "096dbd7def0ea188b805c35967a10bacdddf214cfe496fccab8a7dd978ccb391",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « corps-calleux » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-voie-motrice-gauche-etroite",
+      "fichier": "assets/legere/cerveau-voie-motrice-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28650,
+      "sha256": "073427fce47b9a6131b261a640cfe2e1a5767c45f4ee52fbca34c68655b14be8",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « voie-motrice-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-voie-motrice-droite-etroite",
+      "fichier": "assets/legere/cerveau-voie-motrice-droite-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27580,
+      "sha256": "e3bceb535658126cdd107a2dd77e710427370e53e38526b462223c2aa57fc0eb",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « voie-motrice-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-faisceau-arque-gauche-etroite",
+      "fichier": "assets/legere/cerveau-faisceau-arque-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28350,
+      "sha256": "0591e5f3747ae15d807b7007f536fee34c08328ca683a1cacaadf1cbfd1c63de",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « faisceau-arque-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-faisceau-arque-droit-etroite",
+      "fichier": "assets/legere/cerveau-faisceau-arque-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 25884,
+      "sha256": "f68fdfdc0b115646b9a15f1b5a6caf2e518bc2ade2bca6f8c6b9ab3e30556b75",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « faisceau-arque-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cingulum-gauche-etroite",
+      "fichier": "assets/legere/cerveau-cingulum-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28978,
+      "sha256": "b48f4d176671310067770d7bf119ba4ba2fac75e365f2b63d5daf824dccd6a9e",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « cingulum-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-cingulum-droit-etroite",
+      "fichier": "assets/legere/cerveau-cingulum-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27364,
+      "sha256": "b18e5d5aafe2ffe1c0e7ce9c2d4c89d3b1c441d76695fd0fa6daeb385f5e6417",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « cingulum-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-arteres",
+      "fichier": "assets/legere/cerveau-arteres.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 48476,
+      "sha256": "ec9277aec9cae483c49514684ea91bf4a9b0866c817fda34886a56160b11d5d6",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « arteres » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-arteres-cerebrales-anterieures",
+      "fichier": "assets/legere/cerveau-arteres-cerebrales-anterieures.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 51920,
+      "sha256": "1574aa9a0e783cade2c79c820b6397d3e2f0faa94db59265be7ebcd068ce0a25",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « arteres-cerebrales-anterieures » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-moyenne-gauche",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-moyenne-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 55940,
+      "sha256": "7d9dd3463713d2dd8848b749882803fb238eb69ed7737108de6c0e0b7404723d",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-moyenne-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-moyenne-droite",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-moyenne-droite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 58220,
+      "sha256": "8d77a58ac43584b387e8e53498d882123608e4457c2fb4da20fb1e84e85cbddd",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-moyenne-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-posterieure-gauche",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-posterieure-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 70288,
+      "sha256": "181fc8fe3958d478da33c6575105d1c5ba7a7af41f767e9a63f36949cfd74f25",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-posterieure-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-posterieure-droite",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-posterieure-droite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 74272,
+      "sha256": "2b06dd1b079d307481a08655407bcdc08c812221cd00eceaa0418bfdd848c578",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-posterieure-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-arteres-etroite",
+      "fichier": "assets/legere/cerveau-arteres-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 23522,
+      "sha256": "957ff7efe4668c566f2f74832eba1966b61b85827426b564f49d8464e448cd8a",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « arteres » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-arteres-cerebrales-anterieures-etroite",
+      "fichier": "assets/legere/cerveau-arteres-cerebrales-anterieures-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 24218,
+      "sha256": "2fd72352715b07dbaed79a54f26934ffdbdb7992ae58a7da056a632f86a2f024",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « arteres-cerebrales-anterieures » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-moyenne-gauche-etroite",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-moyenne-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27734,
+      "sha256": "58b84a4a6b73b7625f1e35eeab057e9c610a88747cfd2f26350defd89d390b34",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-moyenne-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-moyenne-droite-etroite",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-moyenne-droite-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26164,
+      "sha256": "3fda3d7f66451fdd4e866f9b8c7a1c7223d36b9da8605ac972457976b77dfcef",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-moyenne-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-posterieure-gauche-etroite",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-posterieure-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27774,
+      "sha256": "4758580b42e0e74e5423446b9babe8a60a5394ac9af59e957731299fb6111df9",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-posterieure-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-artere-cerebrale-posterieure-droite-etroite",
+      "fichier": "assets/legere/cerveau-artere-cerebrale-posterieure-droite-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 29022,
+      "sha256": "c3c0e7aa1719ecce903d060db4906ce93ef85c7e1f9c6151cf21d4ffc7ab8aca",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « artere-cerebrale-posterieure-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
       "id": "legere-transmission-repos-faible-etroite",
       "fichier": "assets/legere/transmission-repos-faible-etroite.webp",
       "derive_de": "synapse-fin",
@@ -2439,6 +3061,240 @@
         "ouverture des canaux, étape « nmda », image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-1",
+      "fichier": "assets/legere/cortex-couche-1.webp",
+      "derive_de": "cortex-fin",
+      "octets": 56506,
+      "sha256": "ea73c62d5e0715f88b182b04d930c762259764e5ceb7885db793f0dc1d7f4252",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-1 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-2",
+      "fichier": "assets/legere/cortex-couche-2.webp",
+      "derive_de": "cortex-fin",
+      "octets": 78812,
+      "sha256": "8e680dc531b55bda2e7a1439464803abef55b2888205fb9a483604af54656bc1",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-2 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-3",
+      "fichier": "assets/legere/cortex-couche-3.webp",
+      "derive_de": "cortex-fin",
+      "octets": 102412,
+      "sha256": "a79626d42bdee5214fc89d1f8dae0dfcea58d3322525802cfa539ccc1bfda964",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-3 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-4",
+      "fichier": "assets/legere/cortex-couche-4.webp",
+      "derive_de": "cortex-fin",
+      "octets": 96064,
+      "sha256": "1908556e49f5dd8108cc57fbb54977e7456a884c772358e0c965bfe81d7e06f2",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-4 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-5",
+      "fichier": "assets/legere/cortex-couche-5.webp",
+      "derive_de": "cortex-fin",
+      "octets": 93468,
+      "sha256": "254a39569bf138be1aafb56799dbe7c6c2a45c2fb291838ff109e9273f9dee90",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-5 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-6",
+      "fichier": "assets/legere/cortex-couche-6.webp",
+      "derive_de": "cortex-fin",
+      "octets": 70684,
+      "sha256": "e0f4d1189d6eb60755969582716e8138fcdf3460cf86fa4568577fcc742fa05c",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-6 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-substance-blanche",
+      "fichier": "assets/legere/cortex-substance-blanche.webp",
+      "derive_de": "cortex-fin",
+      "octets": 74382,
+      "sha256": "00aa0343e3f5f36589794cf64be38cd90251a443da90e76339fd51d50c9e13d3",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « substance-blanche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-1-etroite",
+      "fichier": "assets/legere/cortex-couche-1-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 53218,
+      "sha256": "efa32ba93fb1c0d52ece0bfd8afbfcf4e7206e3f8bb278d44a02307a6ce3c816",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-1 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-2-etroite",
+      "fichier": "assets/legere/cortex-couche-2-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 64210,
+      "sha256": "d1fc9f0d2a7623ef6f9de20baf48ae684552d0233e263582bdaa2891c124e25a",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-2 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-3-etroite",
+      "fichier": "assets/legere/cortex-couche-3-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 79786,
+      "sha256": "b943162b1bb0a9ca75af05a08e029d5ec8746e7ac8f6b522096fbdc9d3672107",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-3 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-4-etroite",
+      "fichier": "assets/legere/cortex-couche-4-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 83500,
+      "sha256": "05442fbb470e968d4d776aca493ba6e5b11581a0ca30b2482fae7c1478c46f2b",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-4 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-5-etroite",
+      "fichier": "assets/legere/cortex-couche-5-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 86426,
+      "sha256": "fad233ceb2be5b4158f50e6c85ccbda5e11a8b45c80687624f2806f11e3c75b4",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-5 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-couche-6-etroite",
+      "fichier": "assets/legere/cortex-couche-6-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 68554,
+      "sha256": "75a59337d1853fe6534fe44843dcf34eae59d3609ebca6cc783b5f5d3769e01a",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « couche-6 » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cortex-substance-blanche-etroite",
+      "fichier": "assets/legere/cortex-substance-blanche-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 69082,
+      "sha256": "a68da06752ad8f2246d92f108494265eda8001545dd82759a6266229f01cfbb2",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « substance-blanche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "affiche-cortex",
+      "fichier": "assets/affiches/cortex/affiche.webp",
+      "derive_de": "cortex-fin",
+      "octets": 63640,
+      "sha256": "327c110853fb641877fad388d8f6ec96e3a26ea5d894aeb2b95e1473f53ed86d",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couches du cortex, un signal dans la couche 5, sans interface"
+      ],
+      "statut": "affichée avant la 3D du cortex"
+    },
+    {
+      "id": "affiche-cortex-machine",
+      "fichier": "assets/affiches/cortex/machine.webp",
+      "derive_de": "cortex-fin",
+      "octets": 46936,
+      "sha256": "1fd0300c02ce74320f0580348d59ea8c37da5ad22727b408c290854656f6c2d8",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "réseau à couches, sans interface"
+      ],
+      "statut": "affichée avant la 3D du cortex"
+    },
+    {
+      "id": "affiche-cortex-etroite",
+      "fichier": "assets/affiches/cortex/affiche-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 156844,
+      "sha256": "671594003799787df804152cf87f0b40ca49b15716c30d639fb9414bb2f19f95",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "couches du cortex, un signal dans la couche 5, sans interface"
+      ],
+      "statut": "affichée avant la 3D du cortex"
+    },
+    {
+      "id": "affiche-cortex-machine-etroite",
+      "fichier": "assets/affiches/cortex/machine-etroite.webp",
+      "derive_de": "cortex-fin",
+      "octets": 70304,
+      "sha256": "3f689054ac8d495f7f6088006038329e82fd36162e096f3ea57f2b8338fa36e2",
+      "licence": "CC BY 4.0 (relevé H01) ; Angie-Reyna Leddycia Saint-Vil (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "réseau à couches, sans interface"
+      ],
+      "statut": "affichée avant la 3D du cortex"
     }
   ]
 }

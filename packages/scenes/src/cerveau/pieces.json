@@ -21,5 +21,18 @@
   {"id": "hemisphere-droit", "famille": "externe", "volumeCm3": 473.15, "couleur": "#e58f86"},
   {"id": "cervelet-gauche", "famille": "externe", "volumeCm3": 52.28, "couleur": "#df8478"},
   {"id": "cervelet-droit", "famille": "externe", "volumeCm3": 49.74, "couleur": "#df8478"},
-  {"id": "tronc-cerebral", "famille": "externe", "volumeCm3": 19.72, "couleur": "#f0b9a0"}
+  {"id": "tronc-cerebral", "famille": "externe", "volumeCm3": 19.72, "couleur": "#f0b9a0"},
+  {"id": "corps-calleux", "famille": "faisceau", "couleur": "#ffe3bd"},
+  {"id": "voie-motrice-gauche", "famille": "faisceau", "couleur": "#9be8a6"},
+  {"id": "voie-motrice-droite", "famille": "faisceau", "couleur": "#9be8a6"},
+  {"id": "faisceau-arque-gauche", "famille": "faisceau", "couleur": "#ffd23f"},
+  {"id": "faisceau-arque-droit", "famille": "faisceau", "couleur": "#ffd23f"},
+  {"id": "cingulum-gauche", "famille": "faisceau", "couleur": "#d8b4ff"},
+  {"id": "cingulum-droit", "famille": "faisceau", "couleur": "#d8b4ff"},
+  {"id": "arteres", "famille": "artere", "couleur": "#ff3b24"},
+  {"id": "arteres-cerebrales-anterieures", "famille": "artere", "couleur": "#ff3b24"},
+  {"id": "artere-cerebrale-moyenne-gauche", "famille": "artere", "couleur": "#ff3b24"},
+  {"id": "artere-cerebrale-moyenne-droite", "famille": "artere", "couleur": "#ff3b24"},
+  {"id": "artere-cerebrale-posterieure-gauche", "famille": "artere", "couleur": "#ff3b24"},
+  {"id": "artere-cerebrale-posterieure-droite", "famille": "artere", "couleur": "#ff3b24"}
 ]

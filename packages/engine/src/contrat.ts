@@ -90,6 +90,7 @@ export interface DefinitionScene {
   readonly fichiers: Readonly<Record<Niveau, readonly string[]>>;
   readonly distances: { readonly min: number; readonly max: number };
   readonly portee?: number; // jusqu'où la caméra voit, si la portée habituelle ne suffit pas
+  readonly balancement?: number; // radians : une scène mince ne fait pas le tour, elle va et vient de part et d'autre de ses faces
   readonly peutEntrer: boolean;
   readonly aMiroir: boolean; // la scène a une face « machine »
   readonly entree?: DefinitionEntree;

@@ -47,8 +47,8 @@ export function Carte({ id, nom, phrase, details, volets = [], titreSources, fer
       <button type="button" className="carte-fermer" aria-label={fermer} onClick={surFermer}>×</button>
       <p>{phrase}</p>
       {details.map((d) => <p key={d} className="carte-detail">{d}</p>)}
-      {volets.map((v) => <VoletCarte key={`${id} ${v.cle}`} volet={v} titreSources={titreSources} />)}
       {children}
+      {volets.map((v) => <VoletCarte key={`${id} ${v.cle}`} volet={v} titreSources={titreSources} />)}
     </section>
   );
 }

@@ -1,5 +1,5 @@
 // Les images fixes d'une scène (assets/affiches/<scene>/*.webp), prises depuis le site construit, puis inscrites au manifeste.
-// Appelé par pipeline/{neurone,synapse,canaux}/affiches.mjs, à lancer depuis la racine après la construction du site.
+// Appelé par pipeline/{cortex,neurone,synapse,canaux}/affiches.mjs, à lancer depuis la racine après la construction du site.
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';

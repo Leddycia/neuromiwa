@@ -11,5 +11,7 @@ export { suitePour, VERDICTS_SUITE } from './approfondir';
 export type { Suite, VerdictSuite } from './approfondir';
 export { eclairagesPour, lireEclairages } from './eclairages';
 export type { Eclairage } from './eclairages';
+export { lireGroupes } from './groupes';
+export type { Etude, Groupes } from './groupes';
 export { lireSources, referencesPour } from './sources';
 export type { Reference, Source } from './sources';

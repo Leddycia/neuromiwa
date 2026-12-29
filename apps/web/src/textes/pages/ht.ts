@@ -14,7 +14,7 @@ export const ht: Pages = {
           'Ak klavye: touch Tab la pase soti nan yon bouton ale nan yon lòt, Enter aktive l, epi Esc fèmen sa ki louvri. Sou sèvo a, bouton tankou « {dessus} » oswa « {avant} » chanje ang vi a.',
         ],
       },
-      { titre: 'Pase soti nan sèvo a rive nan molekil yo', lignes: ['Kat bouton, « {cerveau} », « {neurone} », « {synapse} » ak « {canaux} », la pandan tout vizit la. Sou sèvo a, « {entrer} » fè w pase anndan l. Ou ka zoume tou: lè w pi pre, ou plonje nan vi ki vin apre a; lè w pi lwen, ou remonte.'] },
+      { titre: 'Pase soti nan sèvo a rive nan molekil yo', lignes: ['Senk bouton, « {cerveau} », « {cortex} », « {neurone} », « {synapse} » ak « {canaux} », la pandan tout vizit la. Sou sèvo a, « {entrer} » fè w pase anndan l. Ou ka zoume tou: lè w pi pre, ou plonje nan vi ki vin apre a; lè w pi lwen, ou remonte.'] },
       { titre: 'Konnen kote ou ye', lignes: ['Chemen ki anlè paj la, pa egzanp « {accueil} › {cerveau} › Ipokanp goch », montre kote ou ye. Chak non mennen w nan paj pa l, epi bouton Retounen navigatè a mache tou.'] },
       { titre: 'Li enfòmasyon yo', lignes: ['Touche yon pati nan modèl la, oswa chwazi l dapre non li ak « {structures} ». Sou telefòn, ikòn enfòmasyon an louvri kat li apre sa.'] },
       { titre: 'Konpare sèvo a ak IA', lignes: ['« {miroir} » mete yon imaj IA a bò kote sèvo a. Glise manch lan pou w wè plis nan youn oswa nan lòt. « {fermerMiroir} » kite sèvo a poukont li.'] },

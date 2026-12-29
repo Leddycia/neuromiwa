@@ -16,6 +16,7 @@ import { detailsDe } from './details';
 import { Echelles } from './Echelles';
 import { useEcran } from './ecran';
 import { EnTete } from './EnTete';
+import { GraphiqueGroupes } from './GraphiqueGroupes';
 import { Guide, InvitationGuide } from './Guide';
 import { Cadre, Image, ImageFixe } from './ImageFixe';
 import { LiensInformation } from './LiensInformation';
@@ -54,6 +55,7 @@ const AVIS_MS = 9000;
 const TITRE_MS = 3000; // le temps que la caméra arrive
 const AUCUN: readonly Repere[] = [];
 const VUES = ['droite', 'gauche', 'avant', 'dessus', 'dessous'] as const satisfies readonly Vue[];
+const MINCES: readonly string[] = ['cortex']; // de côté ou de dessus, une scène mince ne montre que sa tranche
 
 export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }: ProprietesVisite): ReactNode {
   const chemin = usePathname();
@@ -278,7 +280,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
             <button type="button" onClick={activerInclinaison}>{textes.boutons.incliner}</button>
           ) : null}
         </div>
-        {prete && !action && !enPassage ? (
+        {prete && !action && !enPassage && !MINCES.includes(scene) ? (
           <div className="rang vues" role="group" aria-label={textes.vues.titre}>
             {VUES.map((v) => <button key={v} type="button" onClick={() => { moteur.regarder(v); }}>{textes.vues[v]}</button>)}
           </div>
@@ -292,7 +294,10 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, preversion }
         ) : null}
         {eclairageLu ? (
           <Carte id={eclairageLu.id} nom={eclairageLu.nom} phrase={eclairageLu.phrase} details={[eclairageLu.detail]} titreSources={textes.carte.sources} fermer={textes.boutons.fermerCarte} surFermer={fermerCarte}
-            volets={[{ cle: 'plus', titre: textes.carte.savoirPlus, texte: eclairageLu.savoirPlus, sources: eclairageLu.sources }]} />
+            volets={[{ cle: 'plus', titre: textes.carte.savoirPlus, texte: eclairageLu.savoirPlus, sources: eclairageLu.sources },
+              ...(eclairageLu.graphique ? [{ cle: 'etudes', titre: textes.groupes.etudes, texte: textes.groupes.origine, sources: eclairageLu.graphique.sources }] : [])]}>
+            {eclairageLu.graphique ? <GraphiqueGroupes groupes={eclairageLu.graphique.groupes} langue={langue} textes={textes.groupes} /> : null}
+          </Carte>
         ) : null}
         {comparaison ? (
           <Comparaison id={comparaison.id} cerveau={comparaison.cerveau} machine={comparaison.machine} verdict={textes.miroir.verdicts[comparaison.verdict]}

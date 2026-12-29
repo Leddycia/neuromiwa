@@ -1,6 +1,6 @@
 # Lot 10 : des canaux jusqu'aux atomes
 
-**28/12/2026. Réussi sur ordinateur, pas encore mesuré sur le vrai Galaxy A16.** Le critère du plan est atteint : depuis le cerveau entier, on descend jusqu'aux atomes.
+**28/12/2026. Réussi sur ordinateur, puis sur le vrai Galaxy A16 le 29/12/2026** : 60 images par seconde devant les canaux, 56 pendant la plongée ([mesures](../../tests/telephone/RESULTAT.md)). Le critère du plan est atteint : depuis le cerveau entier, on descend jusqu'aux atomes.
 
 ![Trois canaux dans la membrane d'un neurone, les atomes du filtre à potassium, et la même scène au format téléphone](preuves/lot10-molecules.jpg)
 
@@ -51,7 +51,3 @@ Les sources portent les numéros S125 à S133 dans la [bibliothèque](../../docs
 | Les atomes du filtre pâlissaient quand on choisissait le canal à potassium | Ils restent nets. Trouvé par une relecture indépendante du code |
 | Au clavier, changer de vue avec une partie choisie menait sur le bouton de la liste, pas sur la visite | Le clavier arrive sur la visite, une fois la page affichée. Vérifié par un essai |
 | La carte du miroir proposait d'en « voir une autre (1 sur 1) » alors que cette vue n'en a qu'une | Le bouton n'apparaît que s'il y a une autre comparaison. Vérifié par un essai |
-
-## Ce qui reste
-
-- **Mesurer sur le vrai A16**, téléphone froid, d'abord devant les canaux, puis après la descente complète : les quatre échelles visitées restent alors en mémoire.

@@ -11,6 +11,11 @@ const IMAGES = ['auto', 'legere', 'fine', 'texte'] as const satisfies readonly C
 
 // Les liens demandés par la licence du modèle (CC BY 4.0 : auteur, source, licence).
 const ORIGINES: Readonly<Record<string, readonly { readonly texte: string; readonly lien: string }[]>> = {
+  cortex: [
+    { texte: 'H01', lien: 'https://h01-release.storage.googleapis.com/landing.html' },
+    { texte: 'Shapson-Coe et al., 2024', lien: 'https://doi.org/10.1126/science.adk4858' },
+    { texte: 'CC BY 4.0', lien: 'https://creativecommons.org/licenses/by/4.0/' },
+  ],
   neurone: [
     { texte: 'NeuroMorpho.Org', lien: 'https://neuromorpho.org/neuron_info.jsp?neuron_name=Fig1b_140312-1rm6_pyr' },
     { texte: 'Molnár et al., 2016', lien: 'https://doi.org/10.7554/eLife.18167' },

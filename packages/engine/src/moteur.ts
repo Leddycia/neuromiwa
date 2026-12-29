@@ -4,6 +4,7 @@ import {
 } from 'three/webgpu';
 import { uniform } from 'three/tsl';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { sensDuTour, type SensDuTour } from './balancement';
 import { distancePour, metresParPixel } from './cadrage';
 import type { Cadre, Contexte, DefinitionScene, Etat, SceneActive, Vue } from './contrat';
 import { creerEntree, type Entree } from './entree';
@@ -22,6 +23,7 @@ const TOUR_DEDANS = 0.12; // plus doux au milieu du tissu
 const POLE = 0.05;
 const PAS_MAX_S = 0.1; // après une pause, l'animation reprend sans saut
 const REPOS_S = 4; // après un geste ou un trajet, le cerveau laisse le temps de regarder, puis se remet à tourner
+const VITESSE_DU_TOUR = 0.5; // un tour complet en deux minutes
 const LIMITE_ENTREE_MS = 12_000;
 const PRET_S = 0.8; // une fois posé dans le tissu, on prépare l'échelle suivante : la plongée n'attendra pas
 const PORTEE = 4; // ce que voit la caméra, sauf si la scène demande plus loin
@@ -71,6 +73,9 @@ export interface Moteur {
   readonly couper: (part: number) => void; // place du miroir : 1, tout le cerveau ; 0, toute la machine
   readonly infos: () => { readonly scene: string; readonly enPassage: boolean; readonly rendu: 'WebGPU' | 'WebGL 2'; readonly triangles: number; readonly finesse: number; readonly inclinaison: Inclinaison; readonly part: number; readonly azimut: number; readonly eloignement: number }; // éloignement : 1 à la vue générale
 }
+
+// Rend la main au navigateur, le temps d'afficher une image.
+const imageSuivante = (): Promise<void> => new Promise((suite) => { requestAnimationFrame(() => { setTimeout(suite, 0); }); });
 
 // Les lampes suivent le regard : chaque vue reste lisible.
 function creerLampes(): Group {
@@ -149,6 +154,8 @@ export async function creerMoteur(definition: DefinitionScene, options: OptionsM
     signal.throwIfAborted();
     const { moteur, installer } = animer(definition, contexte, rendu, options, nettoyages, entree, async (suivante) => {
       const tableau = await monter(suivante);
+      await imageSuivante(); // le montage et l'envoi à la carte graphique ne tombent pas dans la même image
+      signal.throwIfAborted();
       tableau.active.couper?.(0.5); // les deux faces du miroir sont préparées, même si l'une est encore cachée
       await rendu.compileAsync(tableau.scene, camera);
       signal.throwIfAborted();
@@ -217,6 +224,7 @@ function animer(
   let tenu = false; // un doigt ou la souris tient le cerveau
   let repos = 0;
   let recul = 0;
+  let tour: SensDuTour = 1;
 
   const controles = new OrbitControls(camera, toile);
   const limiter = (): void => {
@@ -224,7 +232,7 @@ function animer(
     camera.far = definition.portee ?? PORTEE;
     camera.updateProjectionMatrix();
   };
-  Object.assign(controles, { enablePan: false, enableDamping: true, zoomSpeed: 1.4, autoRotateSpeed: 0.5 });
+  Object.assign(controles, { enablePan: false, enableDamping: true, zoomSpeed: 1.4, autoRotateSpeed: VITESSE_DU_TOUR });
   limiter();
   const vol = creerVol(camera, controles);
   controles.addEventListener('start', () => { tenu = true; vol.arreter(); });
@@ -260,6 +268,8 @@ function animer(
   const tourner = (pas: number): void => {
     repos = tenu ? REPOS_S : Math.max(0, repos - pas);
     controles.autoRotate = !calme && !(point && lecture) && repos === 0 && controles.getDistance() >= recul * LOIN;
+    tour = definition.balancement === undefined ? 1 : sensDuTour(controles.getAzimuthalAngle(), definition.balancement, tour);
+    controles.autoRotateSpeed = VITESSE_DU_TOUR * tour;
     controles.update(pas); // en temps réel : même vitesse sur un appareil lent
   };
   // Les lampes suivent le regard, dans la scène affichée.

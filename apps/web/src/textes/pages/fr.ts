@@ -14,7 +14,7 @@ export const fr: Pages = {
           'Au clavier : la touche Tab passe d’un bouton à l’autre, Entrée l’active et Échap referme ce qui est ouvert. Sur le cerveau, des boutons comme « {dessus} » ou « {avant} » changent l’angle de vue.',
         ],
       },
-      { titre: 'Passer du cerveau aux molécules', lignes: ['Quatre boutons, « {cerveau} », « {neurone} », « {synapse} » et « {canaux} », accompagnent toute la visite. Sur le cerveau, « {entrer} » vous fait passer à l’intérieur. Vous pouvez aussi zoomer : au plus près, vous plongez vers la vue suivante ; au plus loin, vous remontez.'] },
+      { titre: 'Passer du cerveau aux molécules', lignes: ['Cinq boutons, « {cerveau} », « {cortex} », « {neurone} », « {synapse} » et « {canaux} », accompagnent toute la visite. Sur le cerveau, « {entrer} » vous fait passer à l’intérieur. Vous pouvez aussi zoomer : au plus près, vous plongez vers la vue suivante ; au plus loin, vous remontez.'] },
       { titre: 'Savoir où vous êtes', lignes: ['Le chemin en haut de la page, par exemple « {accueil} › {cerveau} › Hippocampe gauche », indique votre place. Chaque nom ramène à sa page, et le bouton Retour du navigateur fonctionne aussi.'] },
       { titre: 'Lire les informations', lignes: ['Touchez une partie du modèle, ou choisissez-la par son nom avec « {structures} ». Sur téléphone, son icône d’information ouvre ensuite sa carte.'] },
       { titre: 'Comparer le cerveau à l’IA', lignes: ['« {miroir} » place une image de l’IA à côté du cerveau. Faites glisser la poignée pour voir plus de l’un ou de l’autre. « {fermerMiroir} » ramène au cerveau seul.'] },

@@ -14,7 +14,7 @@ export interface Monde {
 }
 export type Mondes = Readonly<Record<string, Monde>>;
 
-const COMPARAISONS: Readonly<Record<string, readonly string[]>> = { cerveau: ['neurone', 'synapse', 'dopamine', 'attention'], neurone: ['neurone', 'impulsion'], synapse: ['synapse', 'plasticite'], canaux: ['transistor'] };
+const COMPARAISONS: Readonly<Record<string, readonly string[]>> = { cerveau: ['neurone', 'synapse', 'dopamine', 'attention'], cortex: ['couche'], neurone: ['neurone', 'impulsion'], synapse: ['synapse', 'plasticite'], canaux: ['transistor'] };
 const AVEC_ENTREE = 'cerveau';
 const A_PART = 'temoin'; // scène d'essai : aucune échelle voisine
 

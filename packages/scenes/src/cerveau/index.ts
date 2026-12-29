@@ -1,11 +1,14 @@
-// Échelle 1 : le cerveau entier, ses 23 structures, et l'entrée dans le tissu.
+// Échelle 1 : le cerveau entier, ses 23 structures, ses grands faisceaux de fibres, ses grandes artères, et l'entrée dans le tissu.
 import { Vector3, type Box3, type Group } from 'three/webgpu';
 import { distancePour, telecharger, type Cadre, type Contexte, type DefinitionScene, type Face, type Fidelite, type Presence, type SceneActive, type Vue } from '@neuromiwa/engine';
 import { entree } from '../entree';
 import { DOSSIER_CERVEAU, FICHIERS_CERVEAU, MODELES } from '../fichiers';
 import { lireModele } from '../lireModele';
 import { rendrePanorama } from '../panorama';
+import { decoderArteres, type FichierArteres, type Morceau } from './arteres';
 import { chargerImages, creerDecor, type Decor } from './decor';
+import { decoderFaisceaux, type Faisceau, type FichierFaisceaux } from './faisceaux';
+import { creerFils } from './fils';
 import { creerOndesSurface, creerOndeTouchee, pointTouche } from './ondes';
 import { auFond, decoderProximite, immersion, lieu, lireProximite, LIEUX, rayonOuverture, type Carte, type FichierProximite } from './penetration';
 import { creerPieces } from './pieces';
@@ -20,27 +23,36 @@ const SENS: Readonly<Record<Exclude<Vue, 'retour'>, Vector3>> = {
   depart: new Vector3(0.9, 0.32, -0.6), entree: new Vector3(0.66, 0.30, -0.69),
   droite: new Vector3(1, 0.12, 0), gauche: new Vector3(-1, 0.12, 0), avant: new Vector3(0, 0.12, -1), dessus: new Vector3(0, 1, 0.01), dessous: new Vector3(0, -1, 0.01),
 };
+// Certaines artères se comprennent mieux de face et d'un peu plus bas, ou d'en haut : le cervelet cache les postérieures.
+const ANGLES: Readonly<Record<string, Vector3>> = {
+  arteres: new Vector3(0.34, -0.2, -0.92), 'arteres-cerebrales-anterieures': new Vector3(0.62, -0.08, -0.78),
+  'artere-cerebrale-posterieure-gauche': new Vector3(-0.42, 0.78, 0.46), 'artere-cerebrale-posterieure-droite': new Vector3(0.42, 0.78, 0.46),
+};
 const ENTREE: Cadre = { cible: new Vector3(0.010, -0.002, 0.002), sens: SENS.entree, distance: 0.046, duree: 5200 };
 
 const piedDe = (boite: Box3): Vector3 => boite.getCenter(new Vector3()).setY(boite.min.y);
 
-async function lireCarte(adresse: string): Promise<Carte> {
+// La forme de chaque fichier est contrôlée par sa fonction de décodage.
+async function lireDonnees<Fichier, Lu>(adresse: string, decoder: (fichier: Fichier) => Lu): Promise<Lu> {
   const fichier = await telecharger(adresse);
-  return decoderProximite(JSON.parse(await fichier.text()) as FichierProximite); // la forme est contrôlée ici
+  return decoder(JSON.parse(await fichier.text()) as Fichier);
 }
 
 // Tous les fichiers partent en même temps. Le décor se fabrique pendant que le modèle, le plus lourd, finit d'arriver.
-async function preparer(contexte: Contexte): Promise<readonly [Carte, Decor, Group]> {
+async function preparer(contexte: Contexte): Promise<readonly [Carte, readonly Faisceau[], readonly Morceau[], Decor, Group]> {
   const modele = lireModele(contexte.adresse(MODELES[contexte.niveau]));
   modele.catch(() => undefined); // si le décor manque aussi, une seule erreur suffit
   const images = chargerImages(contexte);
-  const [carte, panoramas] = await Promise.all([lireCarte(contexte.adresse('proximite.json')), images]).catch((erreur: unknown) => {
+  const cartes = lireDonnees<FichierProximite, Carte>(contexte.adresse('proximite.json'), decoderProximite);
+  const fibres = lireDonnees<FichierFaisceaux, readonly Faisceau[]>(contexte.adresse('faisceaux.json'), decoderFaisceaux);
+  const vaisseaux = lireDonnees<FichierArteres, readonly Morceau[]>(contexte.adresse('arteres.json'), decoderArteres);
+  const [carte, faisceaux, arteres, panoramas] = await Promise.all([cartes, fibres, vaisseaux, images]).catch((erreur: unknown) => {
     images.then((pretes) => { pretes.forEach(rendrePanorama); }, () => undefined); // rien ne reste en mémoire d'un chargement manqué
     throw erreur;
   });
   const decor = creerDecor(contexte, carte, panoramas);
   try {
-    return [carte, decor, await modele];
+    return [carte, faisceaux, arteres, decor, await modele];
   } catch (erreur) {
     decor.liberer();
     throw erreur;
@@ -49,12 +61,14 @@ async function preparer(contexte: Contexte): Promise<readonly [Carte, Decor, Gro
 
 async function charger(contexte: Contexte): Promise<SceneActive> {
   const { camera } = contexte;
-  const [carte, decor, modele] = await preparer(contexte);
+  const [carte, faisceaux, arteres, decor, modele] = await preparer(contexte);
   const proximite = lireProximite(carte);
   const pieces = creerPieces(contexte, decor, modele);
+  const fils = creerFils(contexte, decor, faisceaux, arteres);
+  const boiteDe = (id: string | null): Box3 => fils.boite(id) ?? pieces.boite(id);
   const ondesSurface = creerOndesSurface(proximite);
   const toucher = creerOndeTouchee();
-  const demi = (id: string | null): number => pieces.boite(id).getSize(new Vector3()).length() / 2;
+  const demi = (id: string | null): number => boiteDe(id).getSize(new Vector3()).length() / 2;
   const rayon = demi(null);
   const recul = (taille: number, marge = 1): number => distancePour(camera.fov, camera.aspect, taille, marge);
   let choix: string | null = null;
@@ -72,12 +86,15 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
 
   // De près, une structure se regarde par son côté du cerveau, avec le contour entier comme repère.
   const cadrerPiece = (id: string): Cadre => {
-    const centre = pieces.boite(id).getCenter(new Vector3());
+    const centre = boiteDe(id).getCenter(new Vector3());
     const cote = Math.sign(centre.x) || 1;
-    return { cible: centre, sens: new Vector3(cote * 0.86, 0.32, -0.45), distance: recul(Math.max(demi(id), rayon * (camera.aspect < 1 ? 0.92 : 0.62))) };
+    return { cible: centre, sens: ANGLES[id] ?? new Vector3(cote * 0.86, 0.32, -0.45), distance: recul(Math.max(demi(id), rayon * (camera.aspect < 1 ? 0.92 : 0.62))) };
   };
+  // Sur téléphone, préparer le cortex pendant la plongée la faisait saccader : il se prépare dès qu'on regarde le cerveau (1,3 Mo).
+  // Sur ordinateur, il pèse 3,4 Mo et la plongée est fluide : on attend que le visiteur soit entré.
+  const cortexDAvance = contexte.niveau === 'mobile';
   return {
-    triangles: pieces.triangles,
+    triangles: pieces.triangles + fils.triangles,
     suivre: () => {
       const distance = proximite(camera.position);
       const { reglages, fibres } = decor;
@@ -87,9 +104,9 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
       fibres.visible = presence === 'tout' && distance < FIBRES_VISIBLES_MM;
       decor.ondes.placer([...ondesSurface(contexte.temps.value, camera.position), toucher.lire(contexte.temps.value)]);
       pieces.situer(auFond(distance));
-      return { lieu: lieu(distance), dedans: distance < 0 };
+      return { lieu: lieu(distance), dedans: distance < 0, pret: distance < 0 || cortexDAvance };
     },
-    choisir: (id) => { choix = id; piedChoisi = id ? piedDe(pieces.boite(id)) : null; pieces.isoler(id); },
+    choisir: (id) => { choix = id; piedChoisi = id ? piedDe(boiteDe(id)) : null; pieces.isoler(id); fils.isoler(id); },
     reperer: (id, face) => (id === choix ? piedChoisi : surLeModele(id, face)),
     couper: decor.couper,
     montrer: (nouvelle) => {
@@ -104,17 +121,17 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
         return null;
       }
       const bulle = decor.reglages.rayon.value;
-      return pieces.viser(ligne, bulle, proximite(ligne.ray.at(bulle, new Vector3())));
+      return fils.viser(ligne.ray) ?? pieces.viser(ligne, bulle, proximite(ligne.ray.at(bulle, new Vector3())));
     },
     cadrer: (vue, id) => {
       if (vue === 'entree') return ENTREE;
       if (id && vue === 'depart') return cadrerPiece(id);
-      const cible = id ? pieces.boite(id).getCenter(new Vector3()) : CENTRE;
+      const cible = id ? boiteDe(id).getCenter(new Vector3()) : CENTRE;
       const distance = recul(rayon, MARGE);
       if (vue === 'retour') return { cible, distance };
       return { cible, sens: SENS[vue], distance, ...(vue === 'depart' ? { duree: DUREE_SORTIE_MS } : {}) };
     },
-    liberer: () => { pieces.liberer(); decor.liberer(); },
+    liberer: () => { pieces.liberer(); fils.liberer(); decor.liberer(); },
   };
 }
 
@@ -125,9 +142,9 @@ export const cerveau: DefinitionScene = {
   dossier: DOSSIER_CERVEAU,
   points: LISTE.map((p) => p.id),
   lieux: LIEUX,
-  // La forme extérieure vient de l'IRM. Les contours internes sont calculés à partir d'elle.
+  // La forme extérieure vient de l'IRM. Les contours internes sont calculés à partir d'elle, les faisceaux et les artères à partir des images de deux autres personnes.
   fidelite: { ...Object.fromEntries(LISTE.map((p): [string, Fidelite] => [p.id, p.famille === 'externe' ? 'mesure' : 'reconstruit'])), decor: 'schematique' },
-  budgets: { mobile: { octets: 2e6, triangles: 151_000 }, bureau: { octets: 4e6, triangles: 301_000 } },
+  budgets: { mobile: { octets: 2e6, triangles: 213_000 }, bureau: { octets: 4e6, triangles: 371_000 } },
   fichiers: FICHIERS_CERVEAU,
   distances: { min: 0.012, max: 0.75 },
   peutEntrer: true,

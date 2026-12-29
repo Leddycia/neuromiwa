@@ -23,6 +23,40 @@ La découpe en structures utilise [SynthSeg](https://github.com/BBillot/SynthSeg
 
 Un modèle du [NIH 3D](https://3d.nih.gov/entries/20960) a servi de repère interne pendant les essais. Il n'est ni dans ce dépôt, ni dans le site.
 
+## Les faisceaux de fibres
+
+La direction des fibres vient de l'IRM de diffusion d'une autre personne, vivante et en bonne santé, publiée sous licence CC0 1.0 :
+
+> Collection AOMIC, jeu PIOP1, sujet `sub-0001` : Snoek et al., 2021, *Scientific Data*, [doi 10.1038/s41597-021-00870-6](https://doi.org/10.1038/s41597-021-00870-6). Données : [OpenNeuro ds002785](https://openneuro.org/datasets/ds002785).
+
+Pour Neuromiwa, le trajet des fibres a été calculé, puis placé dans le cerveau montré ; leur nombre, leur épaisseur et leurs couleurs sont choisis pour l'image (`pipeline/faisceaux/`).
+
+## Les grandes artères
+
+Elles viennent de l'IRM d'une troisième personne, vivante et sans anévrisme, publiée sous licence CC0 1.0 :
+
+> Lausanne TOF-MRA Aneurysm Cohort, sujet `sub-001` : Di Noto et al., 2023, *Neuroinformatics*, [doi 10.1007/s12021-022-09597-0](https://doi.org/10.1007/s12021-022-09597-0). Données : [OpenNeuro ds003949](https://openneuro.org/datasets/ds003949).
+
+Pour Neuromiwa, l'axe et l'épaisseur des artères ont été relevés, deux courts passages complétés par calcul, puis l'ensemble placé dans le cerveau montré ; les couleurs et le mouvement du sang sont choisis pour l'image (`pipeline/arteres/`).
+
+## Le cortex
+
+Le fragment est un vrai morceau de cortex temporal humain, retiré pendant une opération de l'épilepsie et relevé au microscope électronique. Il est publié sous licence CC BY 4.0 :
+
+> Jeu de données [H01](https://h01-release.storage.googleapis.com/landing.html), Google et Harvard, version `20210601` : corps cellulaires, couches et 104 neurones corrigés à la main. Étude : Shapson-Coe et al., 2024, *Science*, [doi 10.1126/science.adk4858](https://doi.org/10.1126/science.adk4858).
+
+Pour Neuromiwa, les morceaux des 104 neurones ont été réunis, leurs branches adoucies et épaissies, et chaque autre cellule est montrée par une boule de la taille de son corps cellulaire ; les couleurs et le signal sont choisis pour l'image (`pipeline/cortex/`).
+
+## Les volumes du cerveau, femmes et hommes
+
+Les courbes de la carte « Cerveaux de femmes et d'hommes » viennent de deux études publiées sous licence CC0 1.0 :
+
+> Collection AOMIC, jeu ID1000 : Snoek et al., 2021, *Scientific Data*, [doi 10.1038/s41597-021-00870-6](https://doi.org/10.1038/s41597-021-00870-6). Données : [OpenNeuro ds003097](https://openneuro.org/datasets/ds003097), version 1.2.1.
+>
+> Dallas Lifespan Brain Study : Park et al., 2025, *Scientific Data*, [doi 10.1038/s41597-025-04847-7](https://doi.org/10.1038/s41597-025-04847-7). Données : [OpenNeuro ds004856](https://openneuro.org/datasets/ds004856), version 1.3.0.
+
+Pour Neuromiwa, les volumes ont été réunis en groupes, puis lissés. Le site ne contient aucune donnée par personne (`pipeline/groupes/`).
+
 ## Le neurone
 
 La forme vient d'un neurone pyramidal humain réel, relevé dans une tranche de cortex et publié sous licence CC BY 4.0 :
