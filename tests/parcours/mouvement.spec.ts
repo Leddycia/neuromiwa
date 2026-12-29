@@ -43,7 +43,7 @@ test('après un geste ou une vue, le cerveau se remet à tourner', async ({ page
   await attendre3D(page);
   await page.mouse.click(fond(page).x, fond(page).y);
   await expect.poll(() => vitesse(page), { timeout: 15_000 }).toBeGreaterThan(TOURNE);
-  await page.getByRole('button', { name: 'Côté droit' }).click();
+  await page.locator('.versAngle').click();
   await expect.poll(() => vitesse(page), { timeout: 15_000 }).toBeLessThan(0.1); // arrivé, il laisse le temps de regarder
   await expect.poll(() => vitesse(page), { timeout: 15_000 }).toBeGreaterThan(TOURNE);
 });
@@ -86,14 +86,14 @@ test('mouvement réduit : le cerveau ne tourne pas seul', async ({ page }) => {
   expect(await vitesse(page)).toBeLessThan(0.1);
 });
 
-test('accueil : les Réglages calment l’onde, au clavier aussi, et le choix est gardé', async ({ page }) => {
+test('accueil : le menu calme l’onde, au clavier aussi, et le choix est gardé', async ({ page }) => {
   const erreurs = await ouvrir(page, '/fr/');
   const largeur = (): Promise<number> => page.locator('.onde').evaluate((c) => (c as HTMLCanvasElement).width);
   await expect.poll(largeur).toBeGreaterThan(100);
-  const bouton = page.getByRole('button', { name: 'Réglages' });
+  const bouton = page.locator('.versMenu');
   await bouton.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog', { name: 'Réglages' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
   await page.getByRole('radio', { name: 'Réduit' }).check();
   await expect.poll(largeur).toBe(1); // l'onde est effacée, l'image fixe reste

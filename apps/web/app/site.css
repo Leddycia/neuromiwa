@@ -1,14 +1,18 @@
 .entete { position: absolute; inset: 0 0 auto; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; align-items: start; column-gap: 12px; padding: 14px 16px 40px; background: linear-gradient(#1a0709e0, #1a0709a6 55%, #1a070900); text-shadow: 0 1px 3px #1a0709; pointer-events: none; }
 .entete a, .entete button, .entete .menu { pointer-events: auto; }
-.entete h1, .entete p { margin: 0; }
-.entete h1 { font-size: 1.05rem; font-weight: 650; }
+.entete p { margin: 0; }
 .entete [role="status"] { color: var(--doux); }
-.marque { display: inline-flex; align-items: center; min-height: 24px; color: var(--texte); font-weight: 700; text-decoration: none; }
+.marque { display: inline-flex; align-items: center; min-height: 44px; color: var(--texte); font-weight: 700; text-decoration: none; }
 .marque img { display: block; width: auto; height: 26px; }
 @media (max-width: 480px) { .marque img { height: 21px; } }
-@media (max-width: 389px) { .marque img { height: 30px; } } /* petit téléphone : le symbole seul, pour laisser la place aux réglages */
 .outils { grid-area: 1 / 2 / span 4; display: flex; align-items: center; gap: 8px; }
-/* Le chemin depuis l'accueil : une seule ligne, la dernière étape se raccourcit s'il manque de la place. */
+.versMenu { gap: 10px; }
+.versMenu svg { flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.menu-pages { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.menu-pages .bouton { width: 100%; padding: 0 8px; }
+.menu-gestes { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-gestes button { padding: 0 12px; }
+/* Le chemin : une seule ligne, la dernière étape se raccourcit s'il manque de la place. */
 .fil { max-width: 100%; }
 .fil ol { display: flex; margin: 0; padding: 0; list-style: none; font-size: .9rem; white-space: nowrap; }
 .fil li { display: flex; align-items: center; min-height: 32px; }
@@ -26,19 +30,16 @@
 .echelles [aria-current] { background: #ffb07229; color: var(--accent); font-weight: 650; }
 @media (min-width: 1001px), (min-width: 740px) and (max-height: 480px) {
   .echelles { left: 50%; bottom: auto; top: 14px; transform: translateX(-50%); }
-  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 264px); } /* jamais sous les cinq boutons du centre */
+  .visite .fil, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 264px); } /* jamais sous les cinq boutons du centre */
 }
-@media (min-width: 740px) and (max-width: 1000px) and (max-height: 480px) { /* téléphone couché : la barre se resserre pour laisser le titre et les Réglages de chaque côté */
+@media (min-width: 740px) and (max-width: 1000px) and (max-height: 480px) { /* téléphone couché : la barre se resserre pour laisser le chemin et le menu de chaque côté */
   .echelles a, .echelles span { padding: 0 9px; }
-  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 219px); }
-  .outils { gap: 6px; }
-  .outils .bouton, .outils button { min-width: 44px; padding: 0 8px; }
+  .visite .fil, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 219px); }
 }
 @media (min-width: 740px) and (max-width: 820px) and (max-height: 480px) { /* les plus petits téléphones couchés */
   .echelles a, .echelles span { padding: 0 5px; font-size: .92em; }
-  .visite .fil, .visite .entete h1, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 188px); }
-  .outils { gap: 4px; }
-  .outils .bouton, .outils button { padding: 0 5px; }
+  .visite .fil, .visite .entete [role="status"], .infos .fil { max-width: calc(50vw - 188px); }
+  .versMenu { padding: 0 12px; }
 }
 @media (min-width: 740px) and (max-height: 480px) { /* téléphone couché : les boutons descendent, le modèle reste visible, et l’échelle garde son coin */
   .visite .commandes { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -80,7 +81,7 @@
 .guide-rang { display: flex; justify-content: space-between; gap: 12px; color: var(--accent); font-size: .85rem; font-weight: 650; }
 .guide-boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .guide-fait:not(:empty)::before { content: "✓ " / ""; }
-.visite[data-guide="partie"] .versStructures, .visite[data-guide="comparer"] .versMachine, .visite[data-guide="explorer"] .echelles ul, .visite[data-guide="fin"] .versAide { box-shadow: 0 0 0 3px var(--accent); }
+.visite[data-guide="partie"] .versStructures, .visite[data-guide="comparer"] .versMachine, .visite[data-guide="explorer"] .echelles ul, .visite[data-guide="fin"] .versMenu { box-shadow: 0 0 0 3px var(--accent); }
 .invitation { display: flex; width: fit-content; border: 1px solid var(--accent); border-radius: 999px; background: var(--plein); }
 .invitation button { border-color: transparent; background: none; }
 .invitation button:first-child { padding-right: 4px; color: var(--accent); font-weight: 650; }
@@ -119,7 +120,7 @@
 .toile canvas { display: block; touch-action: none; }
 .toile .voile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* la dernière image de l'échelle quittée, qui grandit et s'efface */
 .toile { overflow: hidden; }
-.commandes { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 16px 16px calc(56px + env(safe-area-inset-bottom, 0px)); pointer-events: none; background: linear-gradient(#1a070900 62%, #1a0709c7 86%); }
+.commandes { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 16px 16px calc(62px + env(safe-area-inset-bottom, 0px)); pointer-events: none; background: linear-gradient(#1a070900 62%, #1a0709c7 86%); }
 .commandes > * { pointer-events: auto; }
 .commandes > .regle { align-self: flex-end; pointer-events: none; }
 @media (min-width: 641px) { .commandes > .regle { position: absolute; right: 16px; bottom: 12px; } } /* téléphone couché */
@@ -180,7 +181,7 @@
 .reglage-ia .reglage-ia-calcul { margin: 0; font-size: clamp(.78rem, 3.9vw, .92rem); } /* le plus long calcul tient sur une ligne, dès 320 pixels */
 .reglage-ia .reglage-ia-resultat { margin: 2px 0; font-size: 1.15rem; font-weight: 650; }
 @media (min-width: 641px) { .carte.reglage-ia { left: 16px; right: auto; top: 132px; max-height: calc(100dvh - 240px); } }
-@media (min-width: 641px) and (max-height: 640px) { .carte.reglage-ia { top: 72px; max-height: calc(100dvh - 84px); background: var(--plein); } .visite[data-ia="true"] .rang { display: none; } .visite[data-ia="true"] .entete :is(h1, [role="status"]) { visibility: hidden; } .visite[data-ia="true"] :is(.toile, .etiquettes) { transform: translateY(7dvh); } } /* écran bas : la carte prend la place du titre et des boutons, et l'image descend sous la barre des vues */
+@media (min-width: 641px) and (max-height: 640px) { .carte.reglage-ia { top: 72px; max-height: calc(100dvh - 84px); background: var(--plein); } .visite[data-ia="true"] .rang { display: none; } .visite[data-ia="true"] .entete [role="status"] { visibility: hidden; } .visite[data-ia="true"] :is(.toile, .etiquettes) { transform: translateY(7dvh); } } /* écran bas : la carte prend la place du titre et des boutons, et l'image descend sous la barre des vues */
 @media (max-width: 640px) { .carte.reglage-ia { max-height: 44dvh; } .reglage-ia h2 { font-size: 1.05rem; } .visite[data-ia="true"] :is(.toile, .etiquettes) { transform: translateY(-10dvh); } } /* l'image remonte : la somme et le résultat restent au-dessus de la carte */
 @media (max-width: 640px), (max-height: 640px) { .visite[data-ia="true"] .miroir-nom { visibility: hidden; } .reglage-ia input { height: 32px; } .reglage-ia input::-webkit-slider-runnable-track { height: 32px; } .reglage-ia input::-webkit-slider-thumb { margin-top: 4px; } }
 .etiquettes { position: absolute; inset: 0; z-index: 1; container-type: size; overflow: hidden; pointer-events: none; }
@@ -215,7 +216,6 @@
 .traversee .couche-nom span { margin-left: 8px; color: var(--accent); font-size: 1.05rem; font-weight: 650; white-space: nowrap; }
 .traversee .couche-note { color: var(--doux); font-size: .85rem; }
 .traversee button { min-width: 112px; }
-.vues button { padding: 0 12px; font-size: .9rem; }
 .pied { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: flex-end; padding: 0 16px 12px; pointer-events: none; }
 .visite[data-liste="true"] .regle { display: none; } /* la liste ouverte prend sa place */
 
@@ -278,26 +278,22 @@
 @media (min-width: 641px) { .accueil main { padding-inline: 48px; } .introuvable main { padding-inline: 48px; } .bas { padding-inline: 48px; } }
 @media (max-width: 640px) {
   .traversee::before { right: -16px; mask-image: none; }
-  .vues { flex-wrap: nowrap; gap: 6px; width: 100%; }
-  .visite[data-dedans="true"] .vues { display: none; } /* à l'intérieur, la place revient à la plongée */
-  .vues button { flex: 1 1 auto; padding: 0 4px; font-size: .85rem; }
   .accueil .rang .bouton { padding: 0 14px; }
   .comparaison p { font-size: .92rem; }
   .visite { --haut-noms: 150px; } /* sous le chemin et la phrase qui dit où l'on est */
   .visite .fil, .visite .entete [role="status"], .infos .fil { grid-column: 1 / -1; }
   .outils { grid-row-end: auto; }
-  .visite .entete h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* le chemin dit déjà le nom de la vue */
   .echelles { left: 12px; right: 12px; }
   .page .accueil { min-height: calc(100dvh - 44px); } /* le cerveau garde sa place ; la première ligne du pied annonce la suite */
   .echelles li { flex: 1 1 auto; } /* chaque nom prend sa place : le même écart entre tous */
   .echelles a, .echelles span { padding: 0 6px; }
-  .visite[data-guide] .vues, .visite[data-guide] .regle, .visite[data-carte="true"] .guide, .visite[data-carte="true"] .invitation { display: none; }
+  .visite[data-guide] .versAngle, .visite[data-guide] .regle, .visite[data-carte="true"] .guide, .visite[data-carte="true"] .invitation { display: none; }
   .visite[data-carte="true"] .rang, .visite[data-carte="true"] .regle { display: none; }
-  .visite[data-miroir="true"] .vues { display: none; } /* miroir ouvert : la place revient à la comparaison et à ses icônes */
 }
+@media (max-width: 350px) { .commandes .rang > button { padding: 0 11px; font-size: .92em; } } /* les plus petits téléphones : deux rangées, pas trois */
 @media (max-width: 380px) { .echelles a, .echelles span { padding: 0 3px; font-size: .94em; } } /* téléphones étroits : les cinq vues tiennent sur une ligne */
 @media (max-width: 345px) { .echelles a, .echelles span { padding: 0 2px; font-size: .84em; } }
-@media (max-height: 480px) and (pointer: coarse) { .vues { display: none; } } /* au doigt, on tourne le modèle ; au clavier, ces boutons restent la seule façon de le faire */
+@media (max-height: 480px) and (pointer: coarse) { .versAngle { display: none; } } /* téléphone couché : au doigt, on tourne le modèle, et la place lui revient */
 @media (max-height: 480px) { .guide { position: absolute; right: 16px; top: 66px; width: min(21rem, 48vw); gap: 4px; padding: 8px 12px; } } /* écran bas : à côté du modèle, pas dessus */
 @media (min-width: 641px) and (max-width: 739px), (min-width: 641px) and (max-width: 1000px) and (min-height: 481px) { .visite .liste { max-height: calc(100dvh - 140px); } } /* au-dessus des trois boutons du bas */
 @media (prefers-reduced-motion: reduce) { .toile, .fixe > div { transition: none; } }
@@ -315,7 +311,7 @@
 @keyframes montrer { to { visibility: visible; } }
 /* Sans script : une page de texte ordinaire, la carte d'abord, puis la liste. */
 @media (scripting: none) {
-  .entete, .accueil .entete { z-index: 4; } /* la langue s'y choisit : les Réglages demandent le script */
+  .entete, .accueil .entete { z-index: 4; } /* la langue s'y choisit : le menu demande le script */
   .entete .menu { width: 230px; margin: 0; }
   .visite .echelles { position: static; width: fit-content; margin-bottom: 16px; transform: none; }
   .visite { position: relative; min-height: 100dvh; padding: 120px 16px 72px; }
@@ -324,5 +320,5 @@
   .visite .commandes { position: static; flex-direction: column-reverse; padding: 0; background: none; }
   .visite[data-carte="true"] .rang { display: flex; } /* le lien vers l'autre échelle reste là */
   .visite .carte, .visite .liste { display: block; position: static; width: min(440px, 100%); max-height: none; }
-  .accueil .miroir, .accueil .onde, .outils button, .effacer, .quiz, .visite .miroir, .visite button, .visite .toile, .visite [role="status"] { display: none; }
+  .accueil .miroir, .accueil .onde, .effacer, .quiz, .visite .miroir, .visite button, .visite .toile, .visite [role="status"] { display: none; }
 }

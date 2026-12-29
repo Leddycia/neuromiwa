@@ -18,11 +18,11 @@ const textes = (langue: typeof LANGUES[number]): readonly string[] => [
 
 describe('chemin depuis l’accueil', () => {
   const nav = NAVIGATION.fr;
-  it('l’échelle affichée est la dernière étape, sans lien', () => {
-    expect(filVisite('fr', nav, { id: 'neurone', nom: 'Neurone' }, undefined)).toEqual([{ nom: nav.accueil, adresse: '/fr/' }, { nom: 'Neurone' }]);
+  it('dans une vue entière, aucun chemin', () => {
+    expect(filVisite('fr', { id: 'neurone', nom: 'Neurone' }, undefined)).toBeUndefined(); // la barre des vues le dit déjà
   });
   it('une partie choisie s’ajoute, et son échelle devient un lien', () => {
-    expect(filVisite('ht', NAVIGATION.ht, { id: 'neurone', nom: 'Newòn' }, 'Aksòn')).toEqual([{ nom: 'Akèy', adresse: '/ht/' }, { nom: 'Newòn', adresse: '/ht/neurone/' }, { nom: 'Aksòn' }]);
+    expect(filVisite('ht', { id: 'neurone', nom: 'Newòn' }, 'Aksòn')).toEqual([{ nom: 'Newòn', adresse: '/ht/neurone/' }, { nom: 'Aksòn' }]);
   });
   it('chaque page d’information part de l’accueil', () => {
     for (const p of PAGES_INFORMATION) expect(filInformation('en', NAVIGATION.en, p)).toEqual([{ nom: 'Home', adresse: '/en/' }, { nom: NAVIGATION.en.pages[p] }]);

@@ -14,7 +14,7 @@ const rendreLeClavier = (): void => {
 // Une étape à la fois, au-dessus des boutons : le modèle reste visible, et le visiteur essaie pour de vrai.
 export function Guide({ guide, textes, noms, tactile, parIcone }: Proprietes): ReactNode {
   const boite = useRef<HTMLElement>(null);
-  useEffect(() => { // la fenêtre d'aide se referme d'abord et rend le clavier au bouton « Aide »
+  useEffect(() => { // la fenêtre d'aide se referme d'abord et rend le clavier au bouton « Menu »
     const image = requestAnimationFrame(() => { boite.current?.focus({ preventScroll: true }); });
     return () => { cancelAnimationFrame(image); rendreLeClavier(); };
   }, []);
@@ -33,12 +33,12 @@ export function Guide({ guide, textes, noms, tactile, parIcone }: Proprietes): R
 }
 
 // À la première visite seulement : une ligne, jamais une carte ouverte d'office.
-export function InvitationGuide({ guide, textes }: Pick<Proprietes, 'guide' | 'textes'>): ReactNode {
+export function InvitationGuide({ surSuivre, surMasquer, textes }: { readonly surSuivre: () => void; readonly surMasquer: () => void; readonly textes: Navigation['guide'] }): ReactNode {
   useEffect(() => rendreLeClavier, []);
   return (
     <div className="invitation">
-      <button type="button" onClick={guide.commencer}>{textes.invitation}</button>
-      <button type="button" className="fermer" aria-label={textes.masquer} onClick={guide.quitter}>×</button>
+      <button type="button" onClick={surSuivre}>{textes.invitation}</button>
+      <button type="button" className="fermer" aria-label={textes.masquer} onClick={surMasquer}>×</button>
     </div>
   );
 }

@@ -64,7 +64,7 @@ test('miroir ouvert, la carte prend la place de la comparaison, puis la rend', a
 
 test('sans 3D ou sans script, la carte se lit en entier', async ({ page, browser }) => {
   await ouvrir(page, CHEMIN);
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.locator('.versMenu').click();
   await page.getByRole('radio', { name: 'Sans 3D' }).check();
   await page.getByRole('button', { name: 'Fermer', exact: true }).click();
   await expect(visite(page)).toHaveAttribute('data-phase', 'texte');

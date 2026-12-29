@@ -82,10 +82,10 @@ test('téléphone couché, l’explication ne couvre ni le titre ni les boutons'
     await expect(page.locator('.explication')).toContainText('Quelques petites bulles', { timeout: 15_000 }); // le texte le plus long
     const couverts = await page.evaluate(() => {
       const e = document.querySelector('.explication')?.getBoundingClientRect() ?? new DOMRect();
-      return [...document.querySelectorAll('.rang > *, .outils button, .entete h1, .entete [role="status"]')].filter((b) => {
+      return [...document.querySelectorAll('.rang > *, .outils > *, .entete [role="status"]')].filter((b) => {
         const texte = document.createRange(); // les mots, pas la place vide à côté
         texte.selectNodeContents(b);
-        const r = b.matches('h1, [role]') && !b.matches('.rang > *') ? texte.getBoundingClientRect() : b.getBoundingClientRect();
+        const r = b.matches('[role]') && !b.matches('.rang > *') ? texte.getBoundingClientRect() : b.getBoundingClientRect();
         return r.left < e.right && r.right > e.left && r.top < e.bottom && r.bottom > e.top;
       }).map((b) => b.textContent);
     });
@@ -198,8 +198,7 @@ test('téléphone couché : les boutons laissent voir la fente, et rien ne passe
   const geste = await cadre(page.getByRole('button', { name: 'Envoyer une impulsion' }));
   expect(await hauteurDeLaFente(page)).toBeLessThan(geste.y);
   expect((await cadre(page.getByRole('group', { name: /^Force de la synapse/ }))).y).toBeCloseTo(geste.y, 0);
-  const [barre, chemin, outils, titre] = [await cadre(page.locator('.echelles')), await cadre(page.locator('.fil')), await cadre(page.locator('.outils')), await cadre(page.getByRole('heading', { level: 1 }))];
-  expect(chemin.x + chemin.width).toBeLessThanOrEqual(barre.x);
+  const [barre, outils, lieu] = [await cadre(page.locator('.echelles')), await cadre(page.locator('.outils')), await cadre(page.locator('.entete [role="status"]'))];
   expect(barre.x + barre.width).toBeLessThanOrEqual(outils.x);
-  expect(titre.y >= barre.y + barre.height || titre.x + titre.width <= barre.x).toBe(true);
+  expect(lieu.y >= barre.y + barre.height || lieu.x + lieu.width <= barre.x).toBe(true);
 });

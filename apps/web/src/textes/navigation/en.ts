@@ -2,6 +2,7 @@ import type { Navigation } from './fr';
 
 export const en: Navigation = {
   accueil: 'Home',
+  menu: 'Menu',
   fil: 'Breadcrumb',
   explorer: 'Explore',
   echelles: { cerveau: 'Brain', cortex: 'Cortex', neurone: 'Neuron', synapse: 'Synapse', canaux: 'Molecules' },
@@ -19,7 +20,7 @@ export const en: Navigation = {
       partie: { doigt: 'Tap a part of the model, or pick it from “{structures}”.', souris: 'Click a part of the model, or pick it from “{structures}”, to read its card.' },
       comparer: { doigt: 'Tap “{miroir}”: an image of the AI appears next to the brain. The same button closes it.', souris: 'Click “{miroir}”: an image of the AI appears next to the brain. The same button closes it.' },
       explorer: { doigt: 'Go from the brain to the cortex, to the neuron, to the synapse, then to the molecules, with these five buttons.', souris: 'Go from the brain to the cortex, to the neuron, to the synapse, then to the molecules, with these five buttons.' },
-      fin: { doigt: 'You know the essentials. “{aide}” stays at the top of every page.', souris: 'You know the essentials. “{aide}” stays at the top of every page.' },
+      fin: { doigt: 'You know the essentials. To read the help again, open “{menu}”, then “{aide}”.', souris: 'You know the essentials. To read the help again, open “{menu}”, then “{aide}”.' },
     },
   },
   introuvable: { texte: 'This page does not exist, or its address has changed. Check the address, or pick up the tour from here.' },

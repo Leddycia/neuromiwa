@@ -27,22 +27,22 @@ test('le choix fait dans le menu est gardé à la visite suivante', async ({ pag
   await expect(page).toHaveURL(/\/ht\/$/);
 });
 
-test('la langue est dans les Réglages, avec son icône, et plus dans l’en-tête', async ({ page }) => {
+test('la langue est dans le menu, avec son icône, et plus dans l’en-tête', async ({ page }) => {
   for (const chemin of ['/fr/', '/fr/cerveau/']) {
     await ouvrir(page, chemin);
     await expect(page.locator('.entete .menu')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Réglages' }).click();
+    await page.locator('.versMenu').click();
     await expect(page.getByRole('dialog').locator('.menu-icone svg')).toBeVisible();
     await expect(bouton(page)).toHaveText('LangueFrançais');
   }
 });
 
-test('Échap et un appui ailleurs ferment le menu, sans fermer les Réglages ni la carte', async ({ page }) => {
+test('Échap et un appui ailleurs ferment la liste des langues, sans fermer le menu ni la carte', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/thalamus-droit/');
   await attendre3D(page);
   await ouvrirCarte(page);
-  const reglages = page.getByRole('dialog', { name: 'Réglages' });
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  const reglages = page.getByRole('dialog', { name: 'Menu' });
+  await page.locator('.versMenu').click();
   await bouton(page).focus();
   await page.keyboard.press('Enter');
   await expect(menu(page)).toHaveAttribute('open', '');
@@ -53,7 +53,7 @@ test('Échap et un appui ailleurs ferment le menu, sans fermer les Réglages ni 
   await expect(bouton(page)).toBeFocused();
   await expect(reglages).toBeVisible();
   await bouton(page).click();
-  await reglages.getByRole('heading', { name: 'Réglages' }).click();
+  await reglages.getByRole('heading', { name: 'Menu' }).click();
   await expect(menu(page)).not.toHaveAttribute('open');
   await page.keyboard.press('Escape');
   await expect(reglages).toHaveCount(0);
@@ -63,7 +63,7 @@ test('Échap et un appui ailleurs ferment le menu, sans fermer les Réglages ni 
 test('menu ouvert : accessible, dans l’écran, et rien ne le recouvre', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/hippocampe-gauche/');
   await attendre3D(page);
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.locator('.versMenu').click();
   await bouton(page).click();
   for (const nom of ['Français', 'Kreyòl', 'English']) await page.getByRole('link', { name: nom, exact: true }).click({ trial: true });
   const boite = await page.locator('.menu ul').boundingBox();
@@ -86,7 +86,7 @@ test('sans script, l’adresse de départ mène au site et le menu marche', asyn
   const page = await contexte.newPage();
   await page.goto('/');
   await expect(page).toHaveURL(/\/en\/$/);
-  await page.locator('.entete .menu summary').click(); // sans script, les Réglages ne s'ouvrent pas : le menu revient dans l'en-tête
+  await page.locator('.entete .menu summary').click(); // sans script, le menu ne s'ouvre pas : la liste des langues revient dans l'en-tête
   await page.getByRole('link', { name: 'Français' }).click();
   await expect(page).toHaveURL(/\/fr\/$/);
   await contexte.close();

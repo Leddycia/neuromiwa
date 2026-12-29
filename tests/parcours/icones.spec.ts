@@ -110,12 +110,13 @@ test.describe('sur téléphone', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // aucune rotation : seule la vue compte
     await ouvrir(page, '/fr/cerveau/hippocampe-gauche/');
     await attendre3D(page);
-    const hauteur = async (vue: string): Promise<number> => {
-      await page.getByRole('button', { name: vue, exact: true }).click();
+    const vues = new Map<string, number>();
+    for (let i = 0; i < 3; i += 1) { // un seul bouton : de face, à droite, de dessus
+      await page.locator('.versAngle').click();
       await page.waitForTimeout(500);
-      return (await centre(page, '.repere')).y;
-    };
-    const [dessus, avant] = [await hauteur('De dessus'), await hauteur('De face')];
+      vues.set(await page.locator('.versAngle + [aria-live]').innerText(), (await centre(page, '.repere')).y);
+    }
+    const [dessus = 0, avant = 0] = [vues.get('De dessus'), vues.get('De face')];
     expect(avant - dessus).toBeGreaterThan(8); // posée au pied de la structure : de face, il est plus bas que son centre ; de dessus, il est derrière lui
   });
 

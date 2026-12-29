@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { NAVIGATION } from '../../apps/web/src/textes/navigation';
-import { attendre3D, ouvrir, versEchelle, visite } from './outils';
+import { attendre3D, ouvrir, ouvrirDuMenu, versEchelle, visite } from './outils';
 
 const { guide } = NAVIGATION.fr;
 const boite = (page: Page): ReturnType<Page['locator']> => page.locator('.guide');
@@ -80,7 +80,7 @@ test('on peut refuser la proposition, et retrouver le guide dans l’aide', asyn
   await page.reload();
   await attendre3D(page);
   await expect(page.locator('.invitation')).toHaveCount(0);
-  await page.locator('.versAide').click();
+  await ouvrirDuMenu(page, 'Aide');
   await page.getByRole('dialog').getByRole('button', { name: guide.suivre }).click();
   await expect(boite(page)).toBeFocused();
   await boite(page).getByRole('button', { name: guide.quitter }).click();
@@ -88,6 +88,31 @@ test('on peut refuser la proposition, et retrouver le guide dans l’aide', asyn
   await page.goto('/fr/aide/');
   await page.getByRole('link', { name: guide.suivre }).click();
   await expect(boite(page)).toBeVisible({ timeout: 40_000 });
+});
+
+test('la proposition s’efface dès que le visiteur explore seul', async ({ page }) => {
+  await nouveauVenu(page);
+  await ouvrir(page, '/fr/cerveau/');
+  await attendre3D(page);
+  await expect(page.locator('.invitation')).toBeVisible();
+  await versEchelle(page, 'neurone');
+  await expect(page.locator('.invitation')).toHaveCount(0);
+  await page.reload();
+  await attendre3D(page);
+  await expect(page.locator('.invitation'), 'et elle ne revient pas').toHaveCount(0);
+});
+
+test('accepté pendant une comparaison, le guide la ferme : chaque bouton dont il parle est à l’écran', async ({ page }) => {
+  await nouveauVenu(page);
+  await ouvrir(page, '/fr/cerveau/#miroir');
+  await attendre3D(page);
+  await page.getByRole('button', { name: guide.invitation }).click();
+  await expect(visite(page)).toHaveAttribute('data-miroir', 'false');
+  await expect(visite(page)).toHaveAttribute('data-guide', 'tourner');
+  await suivant(page);
+  await suivant(page);
+  await expect(visite(page)).toHaveAttribute('data-guide', 'partie');
+  await expect(page.locator('.versStructures')).toBeVisible();
 });
 
 test('sans 3D, le guide ne demande que ce qui est possible', async ({ page }) => {
@@ -101,7 +126,7 @@ test('la 3D coupée pendant le guide : il reprend à une étape possible', async
   await ouvrir(page, '/fr/cerveau/#guide');
   await attendre3D(page);
   await expect(visite(page)).toHaveAttribute('data-guide', 'tourner');
-  await page.locator('.outils button').click();
+  await page.locator('.versMenu').click();
   await page.getByRole('radio', { name: 'Sans 3D' }).check();
   await page.keyboard.press('Escape');
   await expect(visite(page)).toHaveAttribute('data-guide', 'partie');
@@ -113,7 +138,7 @@ test('relancer le guide depuis l’aide le reprend au début, et y ramène le cl
   await attendre3D(page);
   await suivant(page);
   await expect(boite(page)).toContainText('Étape 2 sur 5');
-  await page.locator('.versAide').click();
+  await ouvrirDuMenu(page, 'Aide');
   await page.getByRole('dialog').getByRole('button', { name: guide.suivre }).click();
   await expect(boite(page)).toContainText('Étape 1 sur 5');
   await expect(boite(page)).toBeFocused();

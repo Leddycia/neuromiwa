@@ -141,7 +141,7 @@ test('sans 3D sur un petit écran, l’explication ne couvre ni les boutons ni l
       const e = document.querySelector('.explication')?.getBoundingClientRect() ?? new DOMRect();
       const croise = (r: DOMRect): boolean => r.left < e.right && r.right > e.left && r.top < e.bottom && r.bottom > e.top;
       const hauteur = 832 * Math.max(innerWidth / 384, innerHeight / 832); // l'image étroite, calée en bas
-      return { couverts: [...document.querySelectorAll('.rang > *, .outils button')].filter((b) => croise(b.getBoundingClientRect())).length, haut: e.top, canaux: innerHeight - hauteur * 0.51 }; // ils finissent à 49 % de l'image
+      return { couverts: [...document.querySelectorAll('.rang > *, .outils > *')].filter((b) => croise(b.getBoundingClientRect())).length, haut: e.top, canaux: innerHeight - hauteur * 0.51 }; // ils finissent à 49 % de l'image
     });
     expect(place.couverts, `${width}x${height}`).toBe(0);
     if (height > width) expect(place.haut).toBeGreaterThan(place.canaux);

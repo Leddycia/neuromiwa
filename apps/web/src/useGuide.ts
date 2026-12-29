@@ -1,6 +1,6 @@
 'use client';
 // Le guide de prise en main : il montre un bouton ou un geste à la fois, et voit quand le visiteur l'a fait. Il n'oblige à rien.
-import { useCallback, useEffect, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { ANCRE_GUIDE } from './ancreGuide';
 import { estFaite, etapesPour, suivante, suivreGestes, type Etape, type Vue } from './etapesGuide';
 import { changer, usePreferences } from './preferences';
@@ -50,6 +50,15 @@ export function useGuide({ point, miroir, scene, en3D, avecMiroir, pret, toile }
     if (etape === 'approcher') zone.addEventListener('wheel', reussir, ecouter);
     return () => { arret.abort(); };
   }, [etape, toile]);
+
+  // Qui explore déjà seul n'a pas besoin du guide : la proposition s'efface, et le guide reste dans l'aide.
+  const arrivee = useRef<string | null>(null);
+  useEffect(() => {
+    if (!pret || guideVu || etape) return;
+    const ici = `${scene} ${point ?? ''} ${miroir}`;
+    arrivee.current ??= ici;
+    if (arrivee.current !== ici) changer({ guideVu: true });
+  }, [etape, guideVu, miroir, point, pret, scene]);
 
   const commencer = (): void => { setDeparts((n) => n + 1); ouvrir(etapes[0] ?? 'fin'); };
   useEffect(() => { // venu de la page d'aide : le guide s'ouvre dès que la vue est là

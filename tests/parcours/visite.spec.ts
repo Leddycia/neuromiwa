@@ -56,10 +56,10 @@ test('la carte et la liste se ferment au clavier', async ({ page, isMobile }) =>
   await expect(bouton).toBeFocused();
 });
 
-test('Réglages et liste : la croix reste à l’écran, et la gauche et la droite se répondent', async ({ page }) => {
+test('Menu et liste : la croix reste à l’écran, et la gauche et la droite se répondent', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.locator('.versMenu').click();
   const fermer = page.getByRole('button', { name: 'Fermer', exact: true });
   await expect(fermer).toBeInViewport({ ratio: 1 });
   await page.locator('.panneau[open] .panneau-corps').evaluate((e) => { e.scrollTop = e.scrollHeight; });
@@ -103,7 +103,7 @@ test('entrer dans le cerveau, puis ressortir', async ({ page }) => {
 
 test('sans 3D, les cartes restent lisibles, et le choix est gardé', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/');
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.locator('.versMenu').click();
   await page.getByRole('radio', { name: 'Sans 3D' }).check();
   await page.getByRole('button', { name: 'Fermer', exact: true }).click();
   await expect(visite(page)).toHaveAttribute('data-phase', 'texte');
@@ -157,7 +157,7 @@ for (const [scene, premier] of [['cerveau', /proximite\.json$/], ['cortex', /tis
     const attendu = page.waitForRequest(premier);
     await page.goto(`/fr/${scene}/`);
     await attendu;
-    await page.getByRole('button', { name: 'Réglages' }).click();
+    await page.locator('.versMenu').click();
     await page.getByRole('radio', { name: 'Sans 3D' }).check();
     const demandes: string[] = [];
     page.on('request', (r) => { if (r.url().includes('/3d/')) demandes.push(r.url()); });
@@ -215,7 +215,8 @@ test('quand le téléphone bouge, le cerveau bouge, et le réglage « Mouvement 
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
   const activer = page.getByRole('button', { name: 'Activer l’inclinaison' });
-  if (infos.project.name === 'ordinateur') { await expect(activer).toHaveCount(0); return; }
+  await expect(activer, 'rien à l’écran : l’inclinaison est dans le menu').toHaveCount(0);
+  if (infos.project.name === 'ordinateur') { await page.locator('.versMenu').click(); await expect(activer).toHaveCount(0); return; }
   const incliner = (gamma: number): Promise<void> => page.evaluate((g) => { dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, beta: 50, gamma: g })); }, gamma);
   const lire = (): Promise<number> => page.evaluate(() => (window as unknown as { neuromiwa: Moteur }).neuromiwa.infos().inclinaison.x);
   await incliner(20);
@@ -225,13 +226,15 @@ test('quand le téléphone bouge, le cerveau bouge, et le réglage « Mouvement 
     const b = await bouton.boundingBox();
     expect(regle && b && (regle.y + regle.height <= b.y || b.y + b.height <= regle.y || regle.x + regle.width <= b.x || b.x + b.width <= regle.x), 'la règle ne couvre aucun bouton').toBe(true);
   }
+  await page.locator('.versMenu').click();
   await activer.click();
-  await expect(activer).toHaveCount(0); // une fois activé, plus aucun bouton
+  await expect(page.getByRole('dialog')).toHaveCount(0); // le menu se referme : on voit tout de suite l'effet
+  await expect(page.locator('dialog button', { hasText: 'Activer l’inclinaison' })).toHaveCount(0); // une fois activé, plus aucun bouton
   await page.evaluate(() => new Promise((r) => { requestAnimationFrame(() => { requestAnimationFrame(r); }); })); // la page écoute à partir d'ici
   await incliner(0);
   await incliner(20);
   await expect.poll(lire).toBeLessThan(-0.3);
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.locator('.versMenu').click();
   await page.getByRole('radio', { name: 'Réduit' }).check();
   await expect.poll(async () => Math.abs(await lire())).toBeLessThan(0.02);
 });

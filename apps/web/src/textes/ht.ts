@@ -20,8 +20,7 @@ export const ht: Textes = {
     'plongee-cortex': 'N ap pwoche sou kòtèks la…', 'plongee-neurone': 'N ap pwoche sou yon newòn…', 'plongee-synapse': 'N ap pwoche sou yon sinaps…', 'plongee-canaux': 'N ap pwoche sou molekil yo…', 'remontee-cortex': 'N ap tounen nan kòtèks la…', 'remontee-synapse': 'N ap tounen nan sinaps la…', 'remontee-cerveau': 'N ap tounen nan sèvo a…', 'remontee-neurone': 'N ap tounen nan newòn nan…',
     vide: 'Sèn vid, pou tès', attente: '3D a ap chaje…', texte: 'Vèsyon san 3D', panne: '3D a pa chaje. Tèks yo toujou disponib.',
   },
-  boutons: { information: 'Enfòmasyon', entrer: 'Antre nan sèvo a', sortir: 'Soti nan sèvo a', structures: 'Lis pati yo', fermerListe: 'Fèmen lis la', fermerCarte: 'Fèmen kat la', reglages: 'Reglaj', fermer: 'Fèmen', charger3d: 'Montre an 3D', incliner: 'Limen mouvman telefòn nan', miroir: 'Konpare ak IA', fermerMiroir: 'Fèmen konparezon an' },
-  passages: { 'cerveau-cortex': 'Wè kòtèks la', 'cerveau-neurone': 'Wè yon newòn', 'neurone-synapse': 'Wè yon sinaps' },
+  boutons: { information: 'Enfòmasyon', entrer: 'Antre nan sèvo a', sortir: 'Soti nan sèvo a', structures: 'Lis pati yo', fermerListe: 'Fèmen lis la', fermerCarte: 'Fèmen kat la', angle: 'Chanje ang', fermer: 'Fèmen', charger3d: 'Montre an 3D', incliner: 'Limen mouvman telefòn nan', miroir: 'Konpare ak IA', fermerMiroir: 'Fèmen konparezon an' },
   actions: { neurone: 'Voye yon siyal', synapse: 'Voye yon enpilsyon', canaux: 'Voye yon enpilsyon' },
   explications: {
     somme: 'Yon sèl siyal efase vit. Lè siyal yo rapwoche, yo adisyone: nan similasyon sa a, twa siyal sifi pou rive nan limit la, nivo kote newòn nan reponn.',
@@ -42,7 +41,7 @@ export const ht: Textes = {
     },
   },
   traversee: { titre: 'Entwodiksyon', avertissement: 'Ou pral travèse tèt la, depi po a jiska sèvo a.', entrer: 'Antre', passer: 'Sote entwodiksyon an', revoir: 'Revwa entwodiksyon an', schematique: 'Desen chematik', mesure: 'Vrè fòm, ki soti nan yon IRM', source: 'Sous', charge: 'Sèvo a ap chaje…', suivante: 'Pwochen kouch', visiter: 'Vizite sèvo a' },
-  vues: { titre: 'Kote pou gade', droite: 'Bò dwat', gauche: 'Bò goch', avant: 'Devan', dessus: 'Anwo', dessous: 'Anba' },
+  vues: { droite: 'Bò dwat', gauche: 'Bò goch', avant: 'Devan', dessus: 'Anwo', dessous: 'Anba' },
   essai: { titre: 'Tansyon elektrik newòn nan', repos: 'Repo', entrees: 'Siyal ki rive', duree: '1 ms', note: 'Koub sa a kalkile, li pa mezire sou newòn sa a. Li swiv ekwasyon Hodgkin ak Huxley te pibliye an 1952, ki soti nan aksòn jeyan kalma a.' },
   images: { cerveau: 'Kote li ye nan sèvo a: {nom}', cortex: 'Kote li ye nan kòtèks la: {nom}', neurone: 'Kote li ye nan newòn nan: {nom}', synapse: 'Kote li ye nan sinaps la: {nom}', canaux: 'Kote li ye nan manbràn nan: {nom}' },
   langues: 'Lang',

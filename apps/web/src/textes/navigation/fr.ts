@@ -1,5 +1,6 @@
 export const fr = {
   accueil: 'Accueil',
+  menu: 'Menu',
   fil: 'Fil d’Ariane',
   explorer: 'Explorer',
   echelles: { cerveau: 'Cerveau', cortex: 'Cortex', neurone: 'Neurone', synapse: 'Synapse', canaux: 'Molécules' } as Readonly<Record<string, string>>,
@@ -18,7 +19,7 @@ export const fr = {
       partie: { doigt: 'Touchez une partie du modèle, ou choisissez-la avec « {structures} ».', souris: 'Cliquez sur une partie du modèle, ou choisissez-la avec « {structures} », pour lire sa carte.' },
       comparer: { doigt: 'Touchez « {miroir} » : une image de l’IA apparaît à côté du cerveau. Le même bouton la referme.', souris: 'Cliquez sur « {miroir} » : une image de l’IA apparaît à côté du cerveau. Le même bouton la referme.' },
       explorer: { doigt: 'Passez du cerveau au cortex, au neurone, à la synapse, puis aux molécules, avec ces cinq boutons.', souris: 'Passez du cerveau au cortex, au neurone, à la synapse, puis aux molécules, avec ces cinq boutons.' },
-      fin: { doigt: 'Vous connaissez l’essentiel. « {aide} » reste en haut de chaque page.', souris: 'Vous connaissez l’essentiel. « {aide} » reste en haut de chaque page.' },
+      fin: { doigt: 'Vous connaissez l’essentiel. Pour relire l’aide, ouvrez « {menu} », puis « {aide} ».', souris: 'Vous connaissez l’essentiel. Pour relire l’aide, ouvrez « {menu} », puis « {aide} ».' },
     },
   },
   introuvable: { texte: 'Cette page n’existe pas, ou son adresse a changé. Vérifiez l’adresse, ou reprenez la visite ici.' },

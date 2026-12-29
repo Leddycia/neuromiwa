@@ -5,7 +5,7 @@ import type { FicheQuestion } from '../../packages/content/src/quiz';
 import { LANGUES } from '../../packages/content/src/langues';
 import { TEXTES } from '../../apps/web/src/textes';
 import { NAVIGATION } from '../../apps/web/src/textes/navigation';
-import { attendre3D, ouvrir, ouvrirCarte, visite } from './outils';
+import { attendre3D, ouvrir, ouvrirCarte, ouvrirDuMenu, visite } from './outils';
 
 const [nav, t] = [NAVIGATION.fr, TEXTES.fr.quiz];
 const fiches = JSON.parse(readFileSync('packages/content/quiz/quiz.json', 'utf8')) as readonly FicheQuestion[];
@@ -73,7 +73,7 @@ test('dans la visite, le quiz s’ouvre sur la vue affichée, puis montre où li
   const erreurs = await ouvrir(page, '/fr/neurone/');
   await attendre3D(page);
   await page.evaluate(() => { Object.assign(window, { memePage: true }); });
-  await page.locator('.versQuiz').click();
+  await ouvrirDuMenu(page, 'Quiz');
   const panneau = page.getByRole('dialog', { name: nav.pages.quiz });
   await expect(panneau.locator('h3')).toHaveText(laQuestion('seuil').question);
   await reponses(page).nth(laQuestion('seuil').juste).click();
@@ -83,7 +83,7 @@ test('dans la visite, le quiz s’ouvre sur la vue affichée, puis montre où li
   await expect(page).toHaveURL(/\/fr\/neurone\/corps-cellulaire\/$/);
   await expect(page.locator('.carte h2')).toHaveText('Corps cellulaire'); // demandée d'un geste : elle s'ouvre aussi sur téléphone
   await expect(page.locator('.carte h2')).toBeFocused();
-  await page.locator('.versQuiz').click();
+  await ouvrirDuMenu(page, 'Quiz');
   await vue(page, 'Synapse').click();
   await reponses(page).nth(0).click();
   await page.getByRole('link', { name: t.voir }).click(); // une autre vue
@@ -92,10 +92,10 @@ test('dans la visite, le quiz s’ouvre sur la vue affichée, puis montre où li
   await expect(visite(page)).toHaveAttribute('data-scene', 'synapse');
   await page.goBack();
   await expect(page).toHaveURL(/\/fr\/neurone\/corps-cellulaire\/$/);
-  await page.locator('.versQuiz').click();
+  await ouvrirDuMenu(page, 'Quiz');
   await page.keyboard.press('Escape');
   await expect(panneau).toHaveCount(0);
-  await expect(page.locator('.versQuiz')).toBeFocused();
+  await expect(page.locator('.versMenu')).toBeFocused();
   await expect(page, 'Échap ne ferme que le quiz').toHaveURL(/\/fr\/neurone\/corps-cellulaire\/$/);
   expect(await page.evaluate(() => 'memePage' in window)).toBe(true);
   expect(erreurs).toEqual([]);
@@ -112,18 +112,18 @@ test('une question sur l’IA mène à la bonne comparaison, depuis la page comm
   if (await visite(page).getAttribute('data-ecran') === 'large') await expect(page.locator('.comparaison h2')).toContainText('Attention');
   await page.getByRole('button', { name: TEXTES.fr.boutons.fermerMiroir }).click();
   await expect(page).toHaveURL(/\/fr\/cerveau\/$/);
-  await page.locator('.versQuiz').click();
+  await ouvrirDuMenu(page, 'Quiz');
   await reponses(page).nth(0).click();
   await page.getByRole('link', { name: t.voir }).click();
   await expect(page.locator('.comparaison h2')).toContainText('Attention');
 });
 
-test('l’en-tête garde sa place pour le quiz, dans les trois langues et sur les petits écrans', async ({ page }) => {
+test('l’en-tête garde sa place, dans les trois langues et sur les petits écrans', async ({ page }) => {
   await sans3D(page);
   for (const [width, height] of [[320, 568], [360, 740], [740, 360], [832, 384], [915, 412], [1024, 700]] as const) {
     await page.setViewportSize({ width, height });
     for (const langue of LANGUES) {
-      await page.goto(`/${langue}/cerveau/`);
+      await page.goto(`/${langue}/cerveau/hippocampe-gauche/`); // avec un chemin affiché
       await expect(visite(page)).toHaveAttribute('data-ecran', /etroit|large/);
       const { croisements, largeur, petits } = await page.evaluate(() => {
         const outils = [...document.querySelectorAll<HTMLElement>('.outils > *')].filter((e) => e.offsetWidth > 0).map((e) => e.getBoundingClientRect());
@@ -144,7 +144,7 @@ test('sur un petit téléphone, l’explication et la suite sont à l’écran d
   await sans3D(page);
   await page.setViewportSize({ width: 320, height: 568 });
   await ouvrir(page, '/en/neurone/');
-  await page.locator('.versQuiz').click();
+  await ouvrirDuMenu(page, 'Quiz');
   await reponses(page).nth(0).click();
   await expect(page.locator('.quiz-suite')).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => { const c = document.querySelector('.panneau[open] .panneau-corps'); return c ? c.scrollWidth - c.clientWidth : -1; }), 'rien ne dépasse en largeur').toBe(0);

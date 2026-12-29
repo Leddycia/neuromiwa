@@ -6,7 +6,7 @@ import type { Navigation } from './textes/navigation';
 
 interface Proprietes { readonly langue: Langue; readonly nav: Navigation; readonly actuelle?: PageInformation | undefined }
 
-// Le plan du site et les pages légales : en pied de page, ou au bas des réglages pendant la visite.
+// Le plan du site et les pages légales : en pied de page, ou au bas du menu pendant la visite.
 export function LiensInformation({ langue, nav, actuelle }: Proprietes): ReactNode {
   return (
     <nav className="liens" aria-label={nav.informations}>

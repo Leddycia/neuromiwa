@@ -20,8 +20,7 @@ export const en: Textes = {
     'plongee-cortex': 'Zooming in on the cortex…', 'plongee-neurone': 'Zooming in on a neuron…', 'plongee-synapse': 'Zooming in on a synapse…', 'plongee-canaux': 'Zooming in on molecules…', 'remontee-cortex': 'Going back to the cortex…', 'remontee-synapse': 'Going back to the synapse…', 'remontee-cerveau': 'Going back to the brain…', 'remontee-neurone': 'Going back to the neuron…',
     vide: 'Empty scene, for testing', attente: 'Loading the 3D view…', texte: 'Version without 3D', panne: 'The 3D view could not be loaded. All the text is still available.',
   },
-  boutons: { information: 'Information', entrer: 'Enter the brain', sortir: 'Leave the brain', structures: 'List of parts', fermerListe: 'Close the list', fermerCarte: 'Close the card', reglages: 'Settings', fermer: 'Close', charger3d: 'View in 3D', incliner: 'Turn on phone tilt', miroir: 'Compare with AI', fermerMiroir: 'Close the comparison' },
-  passages: { 'cerveau-cortex': 'See the cortex', 'cerveau-neurone': 'See a neuron', 'neurone-synapse': 'See a synapse' },
+  boutons: { information: 'Information', entrer: 'Enter the brain', sortir: 'Leave the brain', structures: 'List of parts', fermerListe: 'Close the list', fermerCarte: 'Close the card', angle: 'Change angle', fermer: 'Close', charger3d: 'View in 3D', incliner: 'Turn on phone tilt', miroir: 'Compare with AI', fermerMiroir: 'Close the comparison' },
   actions: { neurone: 'Send a signal', synapse: 'Send an impulse', canaux: 'Send an impulse' },
   explications: {
     somme: 'A single signal fades quickly. Signals that arrive close together add up: in this simulation, three are enough to reach the threshold, the level at which the neuron responds.',
@@ -42,7 +41,7 @@ export const en: Textes = {
     },
   },
   traversee: { titre: 'Introduction', avertissement: 'You are about to travel through the head, from the skin to the brain.', entrer: 'Enter', passer: 'Skip the introduction', revoir: 'Replay the introduction', schematique: 'Schematic drawing', mesure: 'Real shape, from an MRI scan', source: 'Source', charge: 'Loading the brain…', suivante: 'Next layer', visiter: 'Explore the brain' },
-  vues: { titre: 'Viewing angle', droite: 'Right side', gauche: 'Left side', avant: 'Front', dessus: 'Top', dessous: 'Bottom' },
+  vues: { droite: 'Right side', gauche: 'Left side', avant: 'Front', dessus: 'Top', dessous: 'Bottom' },
   essai: { titre: 'Voltage of the neuron', repos: 'Rest', entrees: 'Signals received', duree: '1 ms', note: 'This curve is calculated, not measured in this neuron. It follows the equations published by Hodgkin and Huxley in 1952, based on the squid giant axon.' },
   images: { cerveau: 'Location in the brain: {nom}', cortex: 'Location in the cortex: {nom}', neurone: 'Location in the neuron: {nom}', synapse: 'Location in the synapse: {nom}', canaux: 'Location in the membrane: {nom}' },
   langues: 'Language',

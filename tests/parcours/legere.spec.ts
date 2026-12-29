@@ -191,7 +191,7 @@ test('après une panne de la 3D, l’introduction se revoit quand même en image
   await page.route('**/*.glb', (route) => route.abort());
   await page.goto('/fr/cerveau/');
   await sansModele(page, 'panne');
-  await page.locator('.outils button').click();
+  await page.locator('.versMenu').click();
   await page.getByRole('button', { name: 'Revoir l’introduction' }).click();
   await page.getByRole('button', { name: 'Entrer', exact: true }).click();
   await expect.poll(() => nomImage(page)).toMatch(/^entree-peau/);
@@ -218,7 +218,7 @@ test('l’introduction se revoit en images, une couche à la fois', async ({ pag
   await preferer(page, TEXTE);
   const erreurs = await ouvrir(page, '/fr/cerveau/');
   await sansModele(page);
-  await page.locator('.outils button').click();
+  await page.locator('.versMenu').click();
   await page.getByRole('button', { name: 'Revoir l’introduction' }).click();
   await expect(page.getByText('Vous allez traverser la tête, de la peau jusqu’au cerveau.')).toBeVisible();
   await page.getByRole('button', { name: 'Entrer', exact: true }).click();

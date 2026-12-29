@@ -147,7 +147,7 @@ test('le miroir ouvert suit le visiteur d’une échelle à l’autre', async ({
 
 test('sans 3D ou sans script, on va quand même d’une échelle à l’autre', async ({ page, browser }) => {
   await ouvrir(page, '/fr/cerveau/');
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.locator('.versMenu').click();
   await page.getByRole('radio', { name: 'Sans 3D' }).check();
   const fichiers: string[] = [];
   page.on('request', (r) => { fichiers.push(r.url()); });

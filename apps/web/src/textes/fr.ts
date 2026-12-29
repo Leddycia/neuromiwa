@@ -21,8 +21,7 @@ export const fr = {
     'plongee-cortex': 'Zoom sur le cortex…', 'plongee-neurone': 'Zoom sur un neurone…', 'plongee-synapse': 'Zoom sur une synapse…', 'plongee-canaux': 'Zoom sur des molécules…', 'remontee-cortex': 'Retour au cortex…', 'remontee-synapse': 'Retour à la synapse…', 'remontee-cerveau': 'Retour au cerveau…', 'remontee-neurone': 'Retour au neurone…', // l’échelle où l’on va
     vide: 'Scène vide, pour les essais', attente: 'Chargement de la 3D…', texte: 'Version sans 3D', panne: 'La 3D n’a pas pu être chargée. Les textes restent disponibles.',
   } as Readonly<Record<string, string>>,
-  boutons: { information: 'Informations', entrer: 'Entrer dans le cerveau', sortir: 'Sortir du cerveau', structures: 'Liste des parties', fermerListe: 'Fermer la liste', fermerCarte: 'Fermer la carte', reglages: 'Réglages', fermer: 'Fermer', charger3d: 'Afficher en 3D', incliner: 'Activer l’inclinaison', miroir: 'Comparer à l’IA', fermerMiroir: 'Fermer la comparaison' },
-  passages: { 'cerveau-cortex': 'Voir le cortex', 'cerveau-neurone': 'Voir un neurone', 'neurone-synapse': 'Voir une synapse' } as Readonly<Record<string, string>>,
+  boutons: { information: 'Informations', entrer: 'Entrer dans le cerveau', sortir: 'Sortir du cerveau', structures: 'Liste des parties', fermerListe: 'Fermer la liste', fermerCarte: 'Fermer la carte', angle: 'Changer d’angle', fermer: 'Fermer', charger3d: 'Afficher en 3D', incliner: 'Activer l’inclinaison', miroir: 'Comparer à l’IA', fermerMiroir: 'Fermer la comparaison' },
   actions: { neurone: 'Envoyer un signal', synapse: 'Envoyer une impulsion', canaux: 'Envoyer une impulsion' } as Readonly<Record<string, string>>,
   // Affichée quand le visiteur vient d’agir, puis quand la cellule répond. Trois : la valeur de la simulation (packages/sim).
   explications: {
@@ -45,7 +44,7 @@ export const fr = {
     },
   },
   traversee: { titre: 'Introduction', avertissement: 'Vous allez traverser la tête, de la peau jusqu’au cerveau.', entrer: 'Entrer', passer: 'Passer l’introduction', revoir: 'Revoir l’introduction', schematique: 'Dessin schématique', mesure: 'Forme réelle, tirée d’une IRM', source: 'Source', charge: 'Chargement du cerveau…', suivante: 'Couche suivante', visiter: 'Explorer le cerveau' },
-  vues: { titre: 'Angle de vue', droite: 'Côté droit', gauche: 'Côté gauche', avant: 'De face', dessus: 'De dessus', dessous: 'De dessous' },
+  vues: { droite: 'Côté droit', gauche: 'Côté gauche', avant: 'De face', dessus: 'De dessus', dessous: 'De dessous' },
   // Sans 3D : la courbe du neurone et l’image de la structure choisie.
   essai: { titre: 'Tension électrique du neurone', repos: 'Repos', entrees: 'Signaux reçus', duree: '1 ms', note: 'Courbe calculée, et non mesurée sur ce neurone. Elle suit les équations publiées en 1952 par Hodgkin et Huxley, établies sur l’axone géant du calmar.' },
   images: { cerveau: 'Emplacement dans le cerveau : {nom}', cortex: 'Emplacement dans le cortex : {nom}', neurone: 'Emplacement dans le neurone : {nom}', synapse: 'Emplacement dans la synapse : {nom}', canaux: 'Emplacement dans la membrane : {nom}' } as Readonly<Record<string, string>>,

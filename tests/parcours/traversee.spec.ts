@@ -150,10 +150,10 @@ test('si le cerveau ne se charge pas, l’entrée s’arrête et on peut réessa
   await expect(bouton(page, 'Entrer dans le cerveau')).toBeVisible();
 });
 
-test('« Revoir l’introduction » est dans les réglages, même miroir ouvert', async ({ page }) => {
+test('« Revoir l’introduction » est dans le menu, même miroir ouvert', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/#miroir');
   await attendre3D(page);
-  await bouton(page, 'Réglages').click();
+  await page.locator('.versMenu').click();
   await bouton(page, 'Revoir l’introduction').click();
   await etat(page, 'avant');
   await expect(page.locator('dialog[open]')).toHaveCount(0);

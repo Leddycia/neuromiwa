@@ -63,7 +63,7 @@ test('un fragment mince se regarde de face : aucun bouton ne propose de le voir 
   await ouvrir(page, '/fr/cortex/');
   await attendre3D(page);
   await expect(page.getByRole('button', { name: 'Liste des parties' })).toBeVisible();
-  await expect(page.locator('.vues')).toHaveCount(0);
+  await expect(page.locator('.versAngle')).toHaveCount(0);
 });
 
 test('le miroir compare la couche du cortex à la couche d’un réseau', async ({ page }) => {

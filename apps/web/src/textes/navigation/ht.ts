@@ -2,6 +2,7 @@ import type { Navigation } from './fr';
 
 export const ht: Navigation = {
   accueil: 'Akèy',
+  menu: 'Meni',
   fil: 'Kote ou ye',
   explorer: 'Eksplore',
   echelles: { cerveau: 'Sèvo', cortex: 'Kòtèks', neurone: 'Newòn', synapse: 'Sinaps', canaux: 'Molekil' },
@@ -19,7 +20,7 @@ export const ht: Navigation = {
       partie: { doigt: 'Touche yon pati nan modèl la, oswa chwazi l ak « {structures} ».', souris: 'Klike sou yon pati nan modèl la, oswa chwazi l ak « {structures} », pou w li kat li.' },
       comparer: { doigt: 'Touche « {miroir} »: yon imaj IA a parèt bò kote sèvo a. Menm bouton an fèmen l.', souris: 'Klike sou « {miroir} »: yon imaj IA a parèt bò kote sèvo a. Menm bouton an fèmen l.' },
       explorer: { doigt: 'Pase soti nan sèvo a rive nan kòtèks la, nan newòn nan, nan sinaps la, epi nan molekil yo, ak senk bouton sa yo.', souris: 'Pase soti nan sèvo a rive nan kòtèks la, nan newòn nan, nan sinaps la, epi nan molekil yo, ak senk bouton sa yo.' },
-      fin: { doigt: 'Ou konnen sa ki pi enpòtan. « {aide} » toujou anlè chak paj.', souris: 'Ou konnen sa ki pi enpòtan. « {aide} » toujou anlè chak paj.' },
+      fin: { doigt: 'Ou konnen sa ki pi enpòtan. Pou w reli èd la, louvri « {menu} », epi « {aide} ».', souris: 'Ou konnen sa ki pi enpòtan. Pou w reli èd la, louvri « {menu} », epi « {aide} ».' },
     },
   },
   introuvable: { texte: 'Paj sa a pa egziste, oswa adrès li chanje. Verifye adrès la, oswa kontinye vizit la isit la.' },

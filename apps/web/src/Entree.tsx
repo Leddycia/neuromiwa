@@ -110,9 +110,6 @@ export function Entree({ langue, textes, comparaisons }: Proprietes): ReactNode 
         <div className="rang" onPointerEnter={preparer} onFocus={preparer}>
           <a className="bouton principal" href={adresse(langue, 'cerveau') + ANCRE_MIROIR}>{accueil.traverser}</a>
           <a className="bouton" href={adresse(langue, 'cerveau')}>{accueil.commencer}</a>
-          <a className="bouton" href={adresse(langue, 'cortex')}>{textes.passages['cerveau-cortex']}</a>
-          <a className="bouton" href={adresse(langue, 'neurone')}>{textes.passages['cerveau-neurone']}</a>
-          <a className="bouton" href={adresse(langue, 'synapse')}>{textes.passages['neurone-synapse']}</a>
         </div>
         <p className="limite">{miroir.illustration}</p>
       </main>

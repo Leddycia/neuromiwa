@@ -67,14 +67,12 @@ test('le clavier n’est jamais perdu quand une carte ou le miroir se ferme', as
   if (isMobile) { // la carte se ferme sur son icône, puis la structure, puis le miroir
     await expect(page.locator('.repere[data-id="hippocampe-gauche"][data-face="cerveau"]')).toBeFocused();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: 'Liste des parties' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Fermer la comparaison' })).toBeFocused(); // la liste n'a pas de bouton pendant la comparaison
   } else await expect(page.locator('#comparaison-nom')).toBeFocused();
   await page.keyboard.press('Escape');
   const bouton = page.getByRole('button', { name: 'Comparer à l’IA' });
   if (isMobile) { // aucune carte n'était ouverte : le clavier n'a pas bougé
     await expect(bouton).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Liste des parties' })).toBeFocused();
-    await bouton.focus();
   }
   await expect(bouton).toBeFocused();
   await page.keyboard.press('Enter');

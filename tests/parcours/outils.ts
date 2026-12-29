@@ -25,9 +25,14 @@ export async function ouvrirCarte(page: Page, id?: string, face: 'cerveau' | 'ma
   }), { timeout: 40_000 }).toBe(true);
   await icone.click({ force: true }); // le modèle tourne lentement : elle n'est jamais tout à fait immobile
 }
-// La langue se change dans les Réglages.
+// Les autres pages, la langue et l'affichage sont dans le menu.
+export async function ouvrirDuMenu(page: Page, nom: string): Promise<void> {
+  await page.locator('.versMenu').click();
+  await page.getByRole('dialog').getByRole('link', { name: nom, exact: true }).click();
+}
+// La langue se change dans le menu.
 export async function changerLangue(page: Page, nom: string): Promise<void> {
-  await page.locator('.outils button').click();
+  await page.locator('.versMenu').click();
   await page.locator('.menu summary').click();
   await page.getByRole('link', { name: nom, exact: true }).click();
 }

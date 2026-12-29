@@ -2,7 +2,7 @@
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Langue, Question } from '@neuromiwa/content';
-import type { Demande, Vue } from '@neuromiwa/engine';
+import type { Demande } from '@neuromiwa/engine';
 import { demanderInclinaison, ecouterInclinaison, NEUTRE } from '@neuromiwa/engine/inclinaison';
 import { aSonImage } from '@neuromiwa/scenes/fixes';
 import { JEU as OUVERTURE } from '@neuromiwa/scenes/ouverture';
@@ -10,6 +10,7 @@ import { JEUX as TRANSMISSIONS } from '@neuromiwa/scenes/transmission';
 import { Carte, Comparaison, Liste, Miroir, Regle, Reperes, type Repere } from '@neuromiwa/ui';
 import { adresse, ANCRE_MIROIR, lirePoint, lireScene } from './adresses';
 import { allerA, basculerMiroir, comparaisonVoulue, useMiroir } from './ancre';
+import { BoutonAngle } from './BoutonAngle';
 import { nomsDesBoutons } from './Contenu';
 import { Courbe } from './Courbe';
 import { detailsDe } from './details';
@@ -26,8 +27,8 @@ import type { Mondes } from './mondes';
 import { filVisite } from './navigation';
 import { nombre } from './nombre';
 import { PanneauAide } from './PanneauAide';
+import { PanneauMenu } from './PanneauMenu';
 import { PanneauQuiz } from './PanneauQuiz';
-import { PanneauReglages } from './PanneauReglages';
 import { changer, useCalme, usePenchable, usePreferences, useTactile } from './preferences';
 import { adresseReponse } from './etapesQuiz';
 import { ReglageForce } from './ReglageForce';
@@ -61,7 +62,6 @@ export interface ProprietesVisite {
 const AVIS_MS = 9000;
 const TITRE_MS = 3000; // le temps que la caméra arrive
 const AUCUN: readonly Repere[] = [];
-const VUES = ['droite', 'gauche', 'avant', 'dessus', 'dessous'] as const satisfies readonly Vue[];
 const MINCES: readonly string[] = ['cortex']; // de côté ou de dessus, une scène mince ne montre que sa tranche
 
 export function Visite({ langue, depart, mondes, textes, nav, aide, questions, preversion }: ProprietesVisite): ReactNode {
@@ -84,7 +84,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
   const [rang, setRang] = useState(0);
   const miroir = useMiroir() && comparaisons.length > 0;
   const [listeOuverte, setListeOuverte] = useState(false);
-  const [reglagesOuverts, setReglagesOuverts] = useState(false);
+  const [menuOuvert, setMenuOuvert] = useState(false);
   const [aideOuverte, setAideOuverte] = useState(false);
   const [quizOuvert, setQuizOuvert] = useState(false);
   const tactile = useTactile();
@@ -100,6 +100,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
     if (demandee) aLire.current = null;
     setLue(demandee ? affiche : null);
   }, [affiche]);
+  useEffect(() => { if (miroir) setListeOuverte(false); }, [miroir]); // la comparaison peut aussi s'ouvrir avec Retour : la liste laisse sa place
   useEffect(() => { // une adresse peut demander une comparaison précise
     const voulue = miroir ? comparaisons.findIndex((c) => c.id === comparaisonVoulue()) : -1;
     if (voulue >= 0) setRang(voulue);
@@ -137,7 +138,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
   const sansModele = phase === 'texte' || phase === 'panne';
   const enPassage = lieu === 'plongee' || lieu === 'remontee';
   const guide = useGuide({ point, miroir, scene, en3D: !sansModele, avecMiroir: comparaisons.length > 0, pret: ecran !== null && !enTraversee && (sansModele || phase === 'prete'), toile: conteneur });
-  const suivreGuide = (): void => { setAideOuverte(false); setListeOuverte(false); if (enTraversee) finir(); guide.commencer(); };
+  const suivreGuide = (): void => { setAideOuverte(false); setListeOuverte(false); if (enTraversee) finir(); basculerMiroir(false); guide.commencer(); }; // comparaison fermée : le guide montre comment l'ouvrir
   const entreeFixe = useEntreeFixe(couches, sansModele && traversee === 'cours', finir);
   useFond(conteneur, scene, sansModele && traversee !== 'inconnue');
   const essai = useEssai(sansModele && scene === 'neurone');
@@ -157,7 +158,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
     sceneAvant.current = scene;
     return apresAffichage(() => { if (document.activeElement === document.body) commandes.current?.focus({ preventScroll: true }); });
   }, [scene]);
-  const revoirEntree = (): void => { setReglagesOuverts(false); setListeOuverte(false); choisir(null); basculerMiroir(false); revoir(); if (!sansModele) relancer(); };
+  const revoirEntree = (): void => { setMenuOuvert(false); setListeOuverte(false); choisir(null); basculerMiroir(false); revoir(); if (!sansModele) relancer(); };
   const partirVers = (id: string): void => { if (enTraversee) abandonner(); choisirScene(id); }; // l'introduction quittée en route sera proposée à la prochaine visite
   const eclairage = eclairages.find((e) => e.id === point);
   const piece = eclairage ? null : point; // un éclairage parle du cerveau entier : aucune pièce n'est isolée
@@ -175,7 +176,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
     return () => { arreter(); moteur.incliner(NEUTRE); };
   }, [moteur, penche]);
   const activerInclinaison = (): void => {
-    void demanderInclinaison().then((permis) => { if (permis) changer({ inclinaison: true }); });
+    void demanderInclinaison().then((permis) => { if (permis) { changer({ inclinaison: true }); setMenuOuvert(false); } });
   };
 
   const fermerCarte = useCallback(() => { if (parIcone) setLue(null); else choisir(null); }, [choisir, parIcone]); // sur téléphone, la structure reste choisie, avec son icône
@@ -203,18 +204,18 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
     const versIcone = !montrerCarte && (point ? point !== ancien || montree : miroir && montree);
     const icone = versIcone ? Array.from(calque.current?.querySelectorAll<HTMLElement>(`[data-id="${point ?? comparaisonActuelle?.id}"]`) ?? []).find((i) => i.style.visibility === 'visible') : null; // une icône hors de l'écran ne reçoit pas le clavier
     const bouton = ouvert && !miroir || versIcone && !point ? boutonMiroir : versIcone || ancien && !point ? boutonListe : null;
-    (icone ?? bouton?.current)?.focus({ preventScroll: true });
+    (icone ?? (bouton && (bouton.current ?? boutonMiroir.current)))?.focus({ preventScroll: true }); // pendant la comparaison, la liste n'a pas de bouton
   }, [point, miroir, montrerCarte, ecran, scene]);
   const fermerListe = useCallback(() => { setListeOuverte(false); boutonListe.current?.focus(); }, []);
   const { etape: guideOuvert, quitter: quitterGuide } = guide;
   useEffect(() => {
     const surTouche = (e: KeyboardEvent): void => {
-      if (e.key !== 'Escape' || reglagesOuverts || aideOuverte || quizOuvert) return;
+      if (e.key !== 'Escape' || menuOuvert || aideOuverte || quizOuvert) return;
       if (enTraversee) finir(); else if (listeOuverte) fermerListe(); else if (iaOuverte) fermerIA(); else if (parIcone && lue === affiche) setLue(null); else if (point) choisir(null); else if (miroir) fermerMiroir(); else if (guideOuvert) quitterGuide();
     };
     addEventListener('keydown', surTouche);
     return () => { removeEventListener('keydown', surTouche); };
-  }, [affiche, aideOuverte, choisir, enTraversee, fermerIA, fermerListe, fermerMiroir, finir, guideOuvert, iaOuverte, listeOuverte, lue, miroir, parIcone, point, quitterGuide, quizOuvert, reglagesOuverts]);
+  }, [affiche, aideOuverte, choisir, enTraversee, fermerIA, fermerListe, fermerMiroir, finir, guideOuvert, iaOuverte, listeOuverte, lue, menuOuvert, miroir, parIcone, point, quitterGuide, quizOuvert]);
 
   const elements = useMemo(() => [
     ...eclairages.map((e) => ({ id: e.id, nom: e.nom, adresse: adresse(langue, scene, e.id) })),
@@ -271,7 +272,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
   const echelle = prete && regle && !enPassage ? <Regle pixels={regle.pixels} titre={textes.regle} note={calme && !reponse ? undefined : textes.signaux[scene]} texte={`${nombre(langue, regle.valeur)} ${regle.unite}`} /> : null;
 
   return (
-    <div className="visite" data-phase={phase} data-ecran={ecran ?? undefined} data-miroir={miroir} data-carte={enLecture || iaOuverte || comparaison !== undefined} data-ia={iaOuverte} data-liste={listeOuverte} data-inclinable={resteAActiver} data-scene={scene} data-dedans={dedans} data-face={comparaisons.length > 0} data-traversee={traversee ?? undefined} data-moteur={moteur !== null} data-guide={guide.etape ?? undefined}>
+    <div className="visite" data-phase={phase} data-ecran={ecran ?? undefined} data-miroir={miroir} data-carte={enLecture || iaOuverte || comparaison !== undefined} data-ia={iaOuverte} data-liste={listeOuverte} data-scene={scene} data-dedans={dedans} data-face={comparaisons.length > 0} data-traversee={traversee ?? undefined} data-moteur={moteur !== null} data-guide={guide.etape ?? undefined}>
       {entreeFixe ? <ImageFixe nom={`entree-${entreeFixe.couche.id}`} texte="" /> : transmission.image ? <ImageFixe nom={transmission.image} texte="" /> : sansModele && fiche && aSonImage(scene, fiche.id) ? <ImageFixe nom={`${scene}-${fiche.id}`} texte={texteImage} titre={textes.reglages.source} /> : transmission.repos ? <ImageFixe nom={transmission.repos} texte="" /> : null}
       {fiche && aSonImage(scene, fiche.id) ? <noscript><Cadre titre={textes.reglages.source}><Image nom={`${scene}-${fiche.id}`} texte={texteImage} /></Cadre></noscript> : null}
       <div className="face-machine" aria-hidden="true" />
@@ -279,9 +280,9 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
       {comparaisons.length > 0 && !enTraversee ? <Miroir ouvert={miroir} calme={calme} nom={textes.miroir.poignee} valeur={textes.miroir.valeur} cerveau={textes.miroir.cerveau} machine={textes.miroir.machine} surChanger={deplacerMiroir} /> : null}
       {reperes.length > 0 ? <Reperes cadre={calque} reperes={reperes} information={textes.boutons.information} surOuvrir={ouvrirCarte} /> : null}
       {iaOuverte && prete ? <Etiquettes moteur={moteur} etiquettes={etiquettes} part={part} /> : null}
-      <EnTete langue={langue} textes={textes} nav={nav} chemin={chemin} titre={textes.scenes[scene] ?? scene} surQuiz={suivreIci(() => { setQuizOuvert(true); })} surAide={suivreIci(() => { setAideOuverte(true); })}
-        miettes={filVisite(langue, nav, { id: scene, nom: nav.echelles[scene] ?? textes.scenes[scene] ?? scene }, fiche?.nom ?? eclairage?.nom)} surMonter={() => { choisir(null); }}
-        lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : enPassage ? `${lieu}-${scene}` : lieu ?? 'attente') : phase] ?? ''} surReglages={() => { setReglagesOuverts(true); }} />
+      <EnTete langue={langue} textes={textes} nav={nav} chemin={chemin} titre={textes.scenes[scene] ?? scene}
+        miettes={filVisite(langue, { id: scene, nom: nav.echelles[scene] ?? textes.scenes[scene] ?? scene }, fiche?.nom ?? eclairage?.nom)} surMonter={() => { choisir(null); }}
+        lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : enPassage ? `${lieu}-${scene}` : lieu ?? 'attente') : phase] ?? ''} surMenu={suivreIci(() => { setMenuOuvert(true); })} />
       {connues.length > 1 ? <Echelles langue={langue} nav={nav} actuelle={scene} surChoisir={partirVers} /> : null}
       <main className="commandes" ref={commandes} tabIndex={-1}>
         {enTraversee ? (
@@ -290,14 +291,14 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
         {action ? <div className="explication" aria-live="polite">{explication ? <p>{explication}</p> : null}{explication && transmission.lieu ? <p className="note">{textes.signaux[scene]}.</p> : null}</div> : null}
         {essai.serie && essai.reponse && placeLibre ? <Courbe serie={essai.serie} reponse={essai.reponse} textes={textes.essai} ralenti={textes.signaux[scene]} /> : null}
         {parIcone ? echelle : null}
-        {guide.etape ? <Guide key={guide.depart} guide={guide} textes={nav.guide} noms={noms} tactile={tactile} parIcone={parIcone} /> : guide.propose ? <InvitationGuide guide={guide} textes={nav.guide} /> : null}
+        {guide.etape ? <Guide key={guide.depart} guide={guide} textes={nav.guide} noms={noms} tactile={tactile} parIcone={parIcone} /> : guide.propose ? <InvitationGuide surSuivre={suivreGuide} surMasquer={guide.quitter} textes={nav.guide} /> : null}
         <div className="rang">
           {action && agir ? <button type="button" className="principal" onClick={() => { oublier(); fermerIA(); agir(); }}>{action}</button> : null}
           {reglable ? <ReglageForce langue={langue} textes={textes.force} force={force} miroir={miroir} surChanger={reglerForce} /> : null}
           {miroir && sourcesIA.length > 0 && (prete || sansModele) && !enPassage ? (
             <button type="button" className="versMachine reglerIA" ref={ia.bouton} aria-expanded={iaOuverte} onClick={iaOuverte ? fermerIA : ouvrirIA}>{textes.neuroneIA.bouton}</button>
           ) : null}
-          {prete && !action && moteur.peutEntrer() ? (
+          {prete && !action && !miroir && moteur.peutEntrer() ? (
             <button type="button" className="principal" onClick={() => { if (point) choisir(null); moteur.choisir(null); moteur.regarder(dedans ? 'depart' : 'entree'); }}>
               {dedans ? textes.boutons.sortir : textes.boutons.entrer}
             </button>
@@ -308,18 +309,11 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
           {comparaisons.length > 0 ? (
             <button type="button" className="versMachine" ref={boutonMiroir} aria-expanded={miroir} onClick={miroir ? fermerMiroir : ouvrirMiroir}>{miroir ? textes.boutons.fermerMiroir : textes.boutons.miroir}</button>
           ) : null}
-          {elements.length > 0 ? (
+          {elements.length > 0 && !miroir ? (
             <button type="button" className="versStructures" ref={boutonListe} aria-expanded={listeOuverte} aria-controls="liste" onClick={() => { setListeOuverte(!listeOuverte); }}>{textes.boutons.structures}</button>
           ) : null}
-          {prete && resteAActiver ? (
-            <button type="button" onClick={activerInclinaison}>{textes.boutons.incliner}</button>
-          ) : null}
+          {prete && !action && !miroir && !enPassage && !MINCES.includes(scene) ? <BoutonAngle textes={textes} surRegarder={moteur.regarder} /> : null}
         </div>
-        {prete && !action && !enPassage && !MINCES.includes(scene) ? (
-          <div className="rang vues" role="group" aria-label={textes.vues.titre}>
-            {VUES.map((v) => <button key={v} type="button" onClick={() => { moteur.regarder(v); }}>{textes.vues[v]}</button>)}
-          </div>
-        ) : null}
         {elements.length > 0 ? (
           <Liste id="liste" titre={textes.boutons.structures} fermer={textes.boutons.fermerListe} elements={elements} choix={point} ouverte={listeOuverte} surChoisir={choisir} surFermer={fermerListe} />
         ) : null}
@@ -348,9 +342,11 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
         </>}
       </main>
       {echelle && !parIcone ? <footer className="pied">{echelle}</footer> : null}
-      <PanneauReglages langue={langue} scene={scene} chemin={chemin} ancre={miroir ? ANCRE_MIROIR : ''} textes={textes} ouvert={reglagesOuverts} surFermer={() => { setReglagesOuverts(false); }} surRevoir={couches.length > 0 ? revoirEntree : undefined}>
+      <PanneauMenu langue={langue} scene={scene} chemin={chemin} ancre={miroir ? ANCRE_MIROIR : ''} textes={textes} nav={nav} ouvert={menuOuvert} surFermer={() => { setMenuOuvert(false); }}
+        surQuiz={suivreIci(() => { setMenuOuvert(false); setQuizOuvert(true); })} surAide={suivreIci(() => { setMenuOuvert(false); setAideOuverte(true); })}
+        surIncliner={prete && resteAActiver ? activerInclinaison : undefined} surRevoir={couches.length > 0 ? revoirEntree : undefined}>
         <LiensInformation langue={langue} nav={nav} />
-      </PanneauReglages>
+      </PanneauMenu>
       <PanneauQuiz langue={langue} questions={questions} textes={textes} nav={nav} depart={scene} ouvert={quizOuvert} surFermer={() => { setQuizOuvert(false); }} surVoir={voirReponse} />
       <PanneauAide textes={textes} nav={nav} aide={aide} noms={noms} ouvert={aideOuverte} surFermer={() => { setAideOuverte(false); }} surGuide={suivreGuide} />
     </div>

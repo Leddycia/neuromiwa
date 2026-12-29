@@ -1,10 +1,11 @@
 'use client';
-// L'en-tête des pages sans 3D, avec les mêmes réglages que la visite : le mouvement se réduit dès la première page.
+// L'en-tête des pages sans 3D, avec le même menu que la visite : le mouvement se réduit dès la première page.
 import { useCallback, useState, type ReactNode } from 'react';
 import type { Langue } from '@neuromiwa/content/langues';
 import { EnTete } from './EnTete';
 import type { Miette } from './navigation';
-import { PanneauReglages } from './PanneauReglages';
+import { PanneauMenu } from './PanneauMenu';
+import { suivreIci } from './suivreIci';
 import type { Textes } from './textes';
 import type { Navigation } from './textes/navigation';
 
@@ -15,8 +16,8 @@ export function EnTeteAccueil({ langue, textes, nav, chemin, miettes, scene }: P
   const fermer = useCallback(() => { setOuvert(false); }, []);
   return (
     <>
-      <EnTete langue={langue} textes={textes} nav={nav} chemin={chemin} miettes={miettes} surReglages={() => { setOuvert(true); }} />
-      <PanneauReglages scene={scene} langue={langue} chemin={chemin} textes={textes} ouvert={ouvert} surFermer={fermer} />
+      <EnTete langue={langue} textes={textes} nav={nav} chemin={chemin} miettes={miettes} surMenu={suivreIci(() => { setOuvert(true); })} />
+      <PanneauMenu scene={scene} langue={langue} chemin={chemin} textes={textes} nav={nav} ouvert={ouvert} surFermer={fermer} />
     </>
   );
 }
