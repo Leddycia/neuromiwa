@@ -106,6 +106,7 @@ Les sources portent les numéros S134 à S155 dans la [bibliothèque](../../docs
 | Aller au cortex sans avoir attendu arrêtait l'image de 150 à 200 ms | Les pièces du réseau artificiel sont des copies de deux modèles, et la préparation est répartie sur plusieurs images : 33 ms. Les autres vues en profitent |
 | L'accueil et la page « introuvable » ne menaient pas au cortex | Un bouton « Voir le cortex » |
 | À cinq boutons, la barre des vues couvrait « Réglages » sur les petits téléphones couchés | Barre resserrée, titres moins larges |
+| À cinq boutons, la barre dépassait aussi sur les téléphones étroits tenus debout : « Molécules » était coupé en français à 360 pixels de large | Mots un peu plus petits sous 380 pixels, même écart entre tous. Vérifié par un essai à 320, 360 et 384 pixels, dans les trois langues |
 
 ## Ce qui reste
 

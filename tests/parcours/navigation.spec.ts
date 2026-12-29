@@ -192,3 +192,18 @@ test('changer de vue avec une structure choisie : le clavier arrive sur la visit
   await page.waitForTimeout(500);
   await expect(page.locator('.commandes'), 'il y reste').toBeFocused();
 });
+
+test('la barre des vues tient en entier sur les téléphones étroits, dans les trois langues', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', '{"image":"texte"}'); });
+  for (const largeur of [320, 360, 384]) {
+    await page.setViewportSize({ width: largeur, height: 660 });
+    for (const [langue, vue] of [['fr', 'cortex'], ['fr', 'canaux'], ['ht', 'canaux'], ['en', 'canaux']] as const) {
+      await page.goto(`/${langue}/${vue}/`);
+      const deborde = await page.locator('.echelles').evaluate((barre) => {
+        const { left, right } = barre.getBoundingClientRect();
+        return [...barre.querySelectorAll('a, [aria-current]')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < left || b.right > right || e.scrollWidth > e.clientWidth; }).map((e) => e.textContent);
+      });
+      expect(deborde, `${langue}, ${vue}, ${largeur} pixels`).toEqual([]);
+    }
+  }
+});

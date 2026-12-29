@@ -234,11 +234,14 @@
   .visite .entete h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* le chemin dit déjà le nom de la vue */
   .echelles { left: 12px; right: 12px; }
   .page .accueil { min-height: calc(100dvh - 44px); } /* le cerveau garde sa place ; la première ligne du pied annonce la suite */
+  .echelles li { flex: 1 1 auto; } /* chaque nom prend sa place : le même écart entre tous */
   .echelles a, .echelles span { padding: 0 6px; }
   .visite[data-guide] .vues, .visite[data-guide] .regle, .visite[data-carte="true"] .guide, .visite[data-carte="true"] .invitation { display: none; }
   .visite[data-carte="true"] .rang, .visite[data-carte="true"] .regle { display: none; }
   .visite[data-miroir="true"] .vues { display: none; } /* miroir ouvert : la place revient à la comparaison et à ses icônes */
 }
+@media (max-width: 380px) { .echelles a, .echelles span { padding: 0 3px; font-size: .94em; } } /* téléphones étroits : les cinq vues tiennent sur une ligne */
+@media (max-width: 345px) { .echelles a, .echelles span { padding: 0 2px; font-size: .84em; } }
 @media (max-height: 480px) and (pointer: coarse) { .vues { display: none; } } /* au doigt, on tourne le modèle ; au clavier, ces boutons restent la seule façon de le faire */
 @media (max-height: 480px) { .guide { position: absolute; right: 16px; top: 66px; width: min(21rem, 48vw); gap: 4px; padding: 8px 12px; } } /* écran bas : à côté du modèle, pas dessus */
 @media (min-width: 641px) and (max-width: 739px), (min-width: 641px) and (max-width: 1000px) and (min-height: 481px) { .visite .liste { max-height: calc(100dvh - 140px); } } /* au-dessus des trois boutons du bas */
