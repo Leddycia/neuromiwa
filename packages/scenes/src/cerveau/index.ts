@@ -1,14 +1,15 @@
-// Échelle 1 : le cerveau entier, ses 23 structures, ses grands faisceaux de fibres, ses grandes artères, et l'entrée dans le tissu.
+// Échelle 1 : le cerveau entier, ses 23 structures, ses lobes, ses grands faisceaux de fibres, ses grandes artères, et l'entrée dans le tissu.
 import { Vector3, type Box3, type Group } from 'three/webgpu';
 import { distancePour, telecharger, type Cadre, type Contexte, type DefinitionScene, type Face, type Fidelite, type Presence, type SceneActive, type Vue } from '@neuromiwa/engine';
 import { entree } from '../entree';
-import { DOSSIER_CERVEAU, FICHIERS_CERVEAU, MODELES } from '../fichiers';
+import { DOSSIER_CERVEAU, FICHIERS_CERVEAU, LOBES, MODELES } from '../fichiers';
 import { lireModele } from '../lireModele';
 import { rendrePanorama } from '../panorama';
 import { decoderArteres, type FichierArteres, type Morceau } from './arteres';
 import { chargerImages, creerDecor, type Decor } from './decor';
 import { decoderFaisceaux, type Faisceau, type FichierFaisceaux } from './faisceaux';
 import { creerFils } from './fils';
+import { decoderLobes, ENSEMBLE_LOBES, estUnLobe, type Etiquettes, type FichierLobes } from './lobes';
 import { creerOndesSurface, creerOndeTouchee, pointTouche } from './ondes';
 import { auFond, decoderProximite, immersion, lieu, lireProximite, LIEUX, rayonOuverture, type Carte, type FichierProximite } from './penetration';
 import { creerPieces } from './pieces';
@@ -28,6 +29,9 @@ const ANGLES: Readonly<Record<string, Vector3>> = {
   arteres: new Vector3(0.34, -0.2, -0.92), 'arteres-cerebrales-anterieures': new Vector3(0.62, -0.08, -0.78),
   'artere-cerebrale-posterieure-gauche': new Vector3(-0.42, 0.78, 0.46), 'artere-cerebrale-posterieure-droite': new Vector3(0.42, 0.78, 0.46),
 };
+// Un lobe se regarde de son côté, avec presque tout le cerveau autour. Vues du côté droit ; à gauche, en miroir.
+const ANGLES_LOBES: Readonly<Record<string, Vector3>> = { frontal: new Vector3(0.74, 0.3, -0.62), parietal: new Vector3(0.66, 0.62, 0.42), temporal: new Vector3(0.97, -0.06, -0.24), occipital: new Vector3(0.6, 0.22, 0.77) };
+const VERS_LE_LOBE = 0.3; // part du chemin entre le milieu du cerveau et celui du lobe
 const ENTREE: Cadre = { cible: new Vector3(0.010, -0.002, 0.002), sens: SENS.entree, distance: 0.046, duree: 5200 };
 
 const piedDe = (boite: Box3): Vector3 => boite.getCenter(new Vector3()).setY(boite.min.y);
@@ -39,20 +43,21 @@ async function lireDonnees<Fichier, Lu>(adresse: string, decoder: (fichier: Fich
 }
 
 // Tous les fichiers partent en même temps. Le décor se fabrique pendant que le modèle, le plus lourd, finit d'arriver.
-async function preparer(contexte: Contexte): Promise<readonly [Carte, readonly Faisceau[], readonly Morceau[], Decor, Group]> {
+async function preparer(contexte: Contexte): Promise<readonly [Carte, readonly Faisceau[], readonly Morceau[], Etiquettes, Decor, Group]> {
   const modele = lireModele(contexte.adresse(MODELES[contexte.niveau]));
   modele.catch(() => undefined); // si le décor manque aussi, une seule erreur suffit
   const images = chargerImages(contexte);
   const cartes = lireDonnees<FichierProximite, Carte>(contexte.adresse('proximite.json'), decoderProximite);
   const fibres = lireDonnees<FichierFaisceaux, readonly Faisceau[]>(contexte.adresse('faisceaux.json'), decoderFaisceaux);
   const vaisseaux = lireDonnees<FichierArteres, readonly Morceau[]>(contexte.adresse('arteres.json'), decoderArteres);
-  const [carte, faisceaux, arteres, panoramas] = await Promise.all([cartes, fibres, vaisseaux, images]).catch((erreur: unknown) => {
+  const regions = lireDonnees<FichierLobes, Etiquettes>(contexte.adresse(LOBES[contexte.niveau]), decoderLobes);
+  const [carte, faisceaux, arteres, lobes, panoramas] = await Promise.all([cartes, fibres, vaisseaux, regions, images]).catch((erreur: unknown) => {
     images.then((pretes) => { pretes.forEach(rendrePanorama); }, () => undefined); // rien ne reste en mémoire d'un chargement manqué
     throw erreur;
   });
   const decor = creerDecor(contexte, carte, panoramas);
   try {
-    return [carte, faisceaux, arteres, decor, await modele];
+    return [carte, faisceaux, arteres, lobes, decor, await modele];
   } catch (erreur) {
     decor.liberer();
     throw erreur;
@@ -61,9 +66,9 @@ async function preparer(contexte: Contexte): Promise<readonly [Carte, readonly F
 
 async function charger(contexte: Contexte): Promise<SceneActive> {
   const { camera } = contexte;
-  const [carte, faisceaux, arteres, decor, modele] = await preparer(contexte);
+  const [carte, faisceaux, arteres, lobes, decor, modele] = await preparer(contexte);
   const proximite = lireProximite(carte);
-  const pieces = creerPieces(contexte, decor, modele);
+  const pieces = creerPieces(contexte, decor, modele, lobes);
   const fils = creerFils(contexte, decor, faisceaux, arteres);
   const boiteDe = (id: string | null): Box3 => fils.boite(id) ?? pieces.boite(id);
   const ondesSurface = creerOndesSurface(proximite);
@@ -73,6 +78,7 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
   const recul = (taille: number, marge = 1): number => distancePour(camera.fov, camera.aspect, taille, marge);
   let choix: string | null = null;
   let presence: Exclude<Presence, 'rien'> = 'tout';
+  let vuDeLoin = true; // le cerveau est entier devant le visiteur
   let piedChoisi: Vector3 | null = null; // le bas de la structure choisie : son icône s'y pose sans la cacher
 
   // Une comparaison ne vise pas une pièce : le cortex et le réseau sont partout. Son icône reste donc devant le modèle pendant qu'il tourne.
@@ -84,6 +90,11 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
     return new Vector3(place.x * demi, place.y * demi, -profondeur).applyMatrix4(camera.matrixWorld);
   };
 
+  const cadrerLobe = (id: string): Cadre => {
+    const centre = boiteDe(id).getCenter(new Vector3());
+    const angle = Object.entries(ANGLES_LOBES).find(([nom]) => id.includes(nom))?.[1] ?? SENS.depart;
+    return { cible: centre.clone().multiplyScalar(id === ENSEMBLE_LOBES ? 0 : VERS_LE_LOBE), sens: angle.clone().setX(angle.x * (Math.sign(centre.x) || 1)), distance: recul(rayon, MARGE) };
+  };
   // De près, une structure se regarde par son côté du cerveau, avec le contour entier comme repère.
   const cadrerPiece = (id: string): Cadre => {
     const centre = boiteDe(id).getCenter(new Vector3());
@@ -98,6 +109,7 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
     suivre: () => {
       const distance = proximite(camera.position);
       const { reglages, fibres } = decor;
+      vuDeLoin = lieu(distance) === 'crane';
       reglages.rayon.value = rayonOuverture(distance);
       reglages.immersion.value = immersion(distance);
       reglages.brume.value = choix ? immersion(distance) : 1;
@@ -108,6 +120,10 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
     },
     choisir: (id) => { choix = id; piedChoisi = id ? piedDe(boiteDe(id)) : null; pieces.isoler(id); fils.isoler(id); },
     reperer: (id, face) => (id === choix ? piedChoisi : surLeModele(id, face)),
+    situer: () => {
+      const partie = vuDeLoin ? null : pieces.proche(camera.position);
+      return partie ? { place: camera.position, partie } : null;
+    },
     couper: decor.couper,
     montrer: (nouvelle) => {
       if (nouvelle === presence) return;
@@ -125,7 +141,7 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
     },
     cadrer: (vue, id) => {
       if (vue === 'entree') return ENTREE;
-      if (id && vue === 'depart') return cadrerPiece(id);
+      if (id && vue === 'depart') return estUnLobe(id) ? cadrerLobe(id) : cadrerPiece(id);
       const cible = id ? boiteDe(id).getCenter(new Vector3()) : CENTRE;
       const distance = recul(rayon, MARGE);
       if (vue === 'retour') return { cible, distance };
@@ -142,7 +158,7 @@ export const cerveau: DefinitionScene = {
   dossier: DOSSIER_CERVEAU,
   points: LISTE.map((p) => p.id),
   lieux: LIEUX,
-  // La forme extérieure vient de l'IRM. Les contours internes sont calculés à partir d'elle, les faisceaux et les artères à partir des images de deux autres personnes.
+  // La forme extérieure vient de l'IRM. Les contours internes sont calculés à partir d'elle, les faisceaux, les lobes et les artères à partir des images de deux autres personnes.
   fidelite: { ...Object.fromEntries(LISTE.map((p): [string, Fidelite] => [p.id, p.famille === 'externe' ? 'mesure' : 'reconstruit'])), decor: 'schematique' },
   budgets: { mobile: { octets: 2e6, triangles: 213_000 }, bureau: { octets: 4e6, triangles: 371_000 } },
   fichiers: FICHIERS_CERVEAU,

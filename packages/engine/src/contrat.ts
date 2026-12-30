@@ -28,6 +28,9 @@ export interface Etat {
   readonly pret?: boolean; // vrai quand on peut déjà plonger plus loin : l'échelle suivante se prépare. Sans lui, « dedans » décide
 }
 
+// Où se trouve le visiteur dans le modèle : sa place, et la partie la plus proche de lui.
+export interface Situation { readonly place: Vector3; readonly partie: string }
+
 // Les deux côtés du miroir.
 export type Face = 'cerveau' | 'machine';
 
@@ -42,6 +45,7 @@ export interface SceneActive {
   readonly couper?: (part: number) => void; // miroir : part de l'écran donnée au cerveau, de 1 (tout) à 0
   readonly montrer?: (presence: Exclude<Presence, 'rien'>) => void; // à la fin de l'entrée, le modèle paraît d'abord seul
   readonly reperer?: (id: string, face: Face) => Vector3 | null; // où se trouve cet élément maintenant : la page y pose son icône d'information
+  readonly situer?: () => Situation | null; // null : le visiteur voit le modèle entier, de l'extérieur
   readonly cadrer: (vue: Vue, point: string | null) => Cadre;
   readonly liberer: () => void;
 }

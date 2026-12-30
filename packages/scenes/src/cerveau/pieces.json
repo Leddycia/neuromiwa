@@ -1,4 +1,13 @@
 [
+  {"id": "lobes", "famille": "lobe", "couleur": "#f5a83d"},
+  {"id": "lobe-frontal-gauche", "famille": "lobe", "couleur": "#f5a83d"},
+  {"id": "lobe-frontal-droit", "famille": "lobe", "couleur": "#f5a83d"},
+  {"id": "lobe-parietal-gauche", "famille": "lobe", "couleur": "#62cf8c"},
+  {"id": "lobe-parietal-droit", "famille": "lobe", "couleur": "#62cf8c"},
+  {"id": "lobe-temporal-gauche", "famille": "lobe", "couleur": "#58a6f5"},
+  {"id": "lobe-temporal-droit", "famille": "lobe", "couleur": "#58a6f5"},
+  {"id": "lobe-occipital-gauche", "famille": "lobe", "couleur": "#c98bff"},
+  {"id": "lobe-occipital-droit", "famille": "lobe", "couleur": "#c98bff"},
   {"id": "hippocampe-gauche", "famille": "interne", "volumeCm3": 3.54, "couleur": "#ffc65c"},
   {"id": "hippocampe-droit", "famille": "interne", "volumeCm3": 3.79, "couleur": "#ffc65c"},
   {"id": "amygdale-gauche", "famille": "interne", "volumeCm3": 1.6, "couleur": "#ff7a59"},

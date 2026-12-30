@@ -6,7 +6,7 @@ const infos = (page: Page): Promise<ReturnType<Moteur['infos']>> => page.evaluat
 const statut = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('status');
 async function entrerDansLeCerveau(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Entrer dans le cerveau' }).click();
-  await expect(statut(page)).toHaveText('Au centre du cerveau', { timeout: 20_000 });
+  await expect(statut(page)).toHaveText('Sous le cortex, à l’intérieur du cerveau', { timeout: 20_000 });
 }
 async function regleSansBouton(page: Page): Promise<void> {
   const regle = await page.locator('.regle').boundingBox();

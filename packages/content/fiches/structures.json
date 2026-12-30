@@ -754,6 +754,206 @@
     }
   },
   {
+    "id": "lobes",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S157"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Lobes du cortex",
+        "phrase": "Dans chaque hémisphère, le cortex se divise en quatre lobes : frontal (orange), pariétal (vert), temporal (bleu) et occipital (violet).",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Lòb kòtèks yo",
+        "phrase": "Nan chak emisfè, kòtèks la divize an kat lòb: fwontal (zoranj), paryetal (vèt), tanporal (ble) ak oksipital (vyolèt).",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Lobes of the cortex",
+        "phrase": "In each hemisphere, the cortex is divided into four lobes: frontal (orange), parietal (green), temporal (blue), and occipital (purple).",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-frontal",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S160"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Lobe frontal gauche",
+          "droite": "Lobe frontal droit"
+        },
+        "phrase": {
+          "gauche": "À l’avant du cerveau. Il aide à préparer les actions et commande surtout les mouvements du côté droit du corps.",
+          "droite": "À l’avant du cerveau. Il aide à préparer les actions et commande surtout les mouvements du côté gauche du corps."
+        },
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Lòb fwontal goch",
+          "droite": "Lòb fwontal dwat"
+        },
+        "phrase": {
+          "gauche": "Devan sèvo a. Li ede prepare aksyon yo, epi li kòmande sitou mouvman bò dwat kò a.",
+          "droite": "Devan sèvo a. Li ede prepare aksyon yo, epi li kòmande sitou mouvman bò goch kò a."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left frontal lobe",
+          "droite": "Right frontal lobe"
+        },
+        "phrase": {
+          "gauche": "At the front of the brain. It helps plan actions and mainly controls movement on the right side of the body.",
+          "droite": "At the front of the brain. It helps plan actions and mainly controls movement on the left side of the body."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-parietal",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Lobe pariétal gauche",
+          "droite": "Lobe pariétal droit"
+        },
+        "phrase": {
+          "gauche": "En haut du cerveau, derrière le lobe frontal. Il traite surtout le toucher et la position du côté droit du corps.",
+          "droite": "En haut du cerveau, derrière le lobe frontal. Il traite surtout le toucher et la position du côté gauche du corps."
+        },
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Lòb paryetal goch",
+          "droite": "Lòb paryetal dwat"
+        },
+        "phrase": {
+          "gauche": "Anwo sèvo a, dèyè lòb fwontal la. Li trete sitou enfòmasyon sou touche ak pozisyon bò dwat kò a.",
+          "droite": "Anwo sèvo a, dèyè lòb fwontal la. Li trete sitou enfòmasyon sou touche ak pozisyon bò goch kò a."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left parietal lobe",
+          "droite": "Right parietal lobe"
+        },
+        "phrase": {
+          "gauche": "At the top of the brain, behind the frontal lobe. It mainly processes touch and position for the right side of the body.",
+          "droite": "At the top of the brain, behind the frontal lobe. It mainly processes touch and position for the left side of the body."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-temporal",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Lobe temporal gauche",
+          "droite": "Lobe temporal droit"
+        },
+        "phrase": "Sur le côté du cerveau, au niveau de l’oreille. Il traite les sons et participe à la mémoire.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Lòb tanporal goch",
+          "droite": "Lòb tanporal dwat"
+        },
+        "phrase": "Sou kote sèvo a, nan nivo zòrèy la. Li trete son yo epi li patisipe nan memwa.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left temporal lobe",
+          "droite": "Right temporal lobe"
+        },
+        "phrase": "On the side of the brain, at ear level. It processes sounds and plays a role in memory.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-occipital",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Lobe occipital gauche",
+          "droite": "Lobe occipital droit"
+        },
+        "phrase": {
+          "gauche": "À l’arrière du cerveau. Il analyse surtout ce qui se trouve à droite du point que vous regardez.",
+          "droite": "À l’arrière du cerveau. Il analyse surtout ce qui se trouve à gauche du point que vous regardez."
+        },
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Lòb oksipital goch",
+          "droite": "Lòb oksipital dwat"
+        },
+        "phrase": {
+          "gauche": "Dèyè sèvo a. Li analize sitou sa ki adwat pwen w ap gade a.",
+          "droite": "Dèyè sèvo a. Li analize sitou sa ki agoch pwen w ap gade a."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left occipital lobe",
+          "droite": "Right occipital lobe"
+        },
+        "phrase": {
+          "gauche": "At the back of the brain. It mainly analyzes what lies to the right of the point you are looking at.",
+          "droite": "At the back of the brain. It mainly analyzes what lies to the left of the point you are looking at."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
     "id": "corps-cellulaire",
     "niveau": "decouverte",
     "revision": 2,

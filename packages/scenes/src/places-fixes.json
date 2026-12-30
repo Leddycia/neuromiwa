@@ -1,5 +1,95 @@
 {
  "cerveau": {
+  "lobes": {
+   "large": {
+    "x": 0.5003,
+    "y": 0.7392
+   },
+   "etroite": {
+    "x": 0.5005,
+    "y": 0.6205
+   }
+  },
+  "lobe-frontal-gauche": {
+   "large": {
+    "x": 0.484,
+    "y": 0.7176
+   },
+   "etroite": {
+    "x": 0.4735,
+    "y": 0.6041
+   }
+  },
+  "lobe-frontal-droit": {
+   "large": {
+    "x": 0.5117,
+    "y": 0.7398
+   },
+   "etroite": {
+    "x": 0.5193,
+    "y": 0.6139
+   }
+  },
+  "lobe-parietal-gauche": {
+   "large": {
+    "x": 0.5019,
+    "y": 0.627
+   },
+   "etroite": {
+    "x": 0.5032,
+    "y": 0.5615
+   }
+  },
+  "lobe-parietal-droit": {
+   "large": {
+    "x": 0.4948,
+    "y": 0.6497
+   },
+   "etroite": {
+    "x": 0.4913,
+    "y": 0.572
+   }
+  },
+  "lobe-temporal-gauche": {
+   "large": {
+    "x": 0.5492,
+    "y": 0.7396
+   },
+   "etroite": {
+    "x": 0.5794,
+    "y": 0.6114
+   }
+  },
+  "lobe-temporal-droit": {
+   "large": {
+    "x": 0.45,
+    "y": 0.7497
+   },
+   "etroite": {
+    "x": 0.4191,
+    "y": 0.6166
+   }
+  },
+  "lobe-occipital-gauche": {
+   "large": {
+    "x": 0.5334,
+    "y": 0.6392
+   },
+   "etroite": {
+    "x": 0.5526,
+    "y": 0.5632
+   }
+  },
+  "lobe-occipital-droit": {
+   "large": {
+    "x": 0.4662,
+    "y": 0.6944
+   },
+   "etroite": {
+    "x": 0.4466,
+    "y": 0.5887
+   }
+  },
   "hippocampe-gauche": {
    "large": {
     "x": 0.5,

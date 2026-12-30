@@ -298,6 +298,54 @@
       "citation": "Snoek et al., 2021, Scientific Data, doi 10.1038/s41597-021-00870-6 ; données OpenNeuro ds002785"
     },
     {
+      "id": "neuromiwa-lobes-300k",
+      "fichier": "essais/l3-cerveau-complet/modeles/lobes-300k.json",
+      "octets": 12720,
+      "sha256": "8cbd80025e40a28203d7bce260207c804e740594697b4dbd199284d911e6a6da",
+      "source": "pipeline/lobes/lobes.py, pipeline/lobes/porter.mjs",
+      "derive_de": "irm-aomic-regions, irm-edlow-500um, neuromiwa-cerveau-v2-300k",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (données : CC0, Snoek et al., 2021)",
+      "etiquette_fidelite": "Reconstruit",
+      "description": "un lobe pour chaque sommet des deux hémisphères, modèle pour ordinateur",
+      "modifications": [
+        "régions du cortex rangées en quatre lobes",
+        "mise en place dans notre cerveau",
+        "limite entre les lobes frontal et pariétal placée au fond de notre sillon central"
+      ],
+      "statut": "affichés quand le visiteur les choisit",
+      "limites": [
+        "une seule personne, différente de celle du cerveau montré",
+        "seule la limite entre les lobes frontal et pariétal suit nos plis",
+        "le cortex cingulaire est partagé entre les lobes frontal et pariétal",
+        "l’insula reste à part"
+      ],
+      "citation": "Snoek et al., 2021, Scientific Data, doi 10.1038/s41597-021-00870-6 ; données OpenNeuro ds002785 ; régions : Desikan et al., 2006, doi 10.1016/j.neuroimage.2006.01.021"
+    },
+    {
+      "id": "neuromiwa-lobes-150k",
+      "fichier": "essais/l3-cerveau-complet/modeles/lobes-150k.json",
+      "octets": 7284,
+      "sha256": "422bf875a120998739c28f3204853eb8c23db08f9a75ce0a99f773d714cb1ee1",
+      "source": "pipeline/lobes/lobes.py, pipeline/lobes/porter.mjs",
+      "derive_de": "irm-aomic-regions, irm-edlow-500um, neuromiwa-cerveau-v2-150k",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (données : CC0, Snoek et al., 2021)",
+      "etiquette_fidelite": "Reconstruit",
+      "description": "un lobe pour chaque sommet des deux hémisphères, modèle pour téléphone",
+      "modifications": [
+        "régions du cortex rangées en quatre lobes",
+        "mise en place dans notre cerveau",
+        "limite entre les lobes frontal et pariétal placée au fond de notre sillon central"
+      ],
+      "statut": "affichés quand le visiteur les choisit",
+      "limites": [
+        "une seule personne, différente de celle du cerveau montré",
+        "seule la limite entre les lobes frontal et pariétal suit nos plis",
+        "le cortex cingulaire est partagé entre les lobes frontal et pariétal",
+        "l’insula reste à part"
+      ],
+      "citation": "Snoek et al., 2021, Scientific Data, doi 10.1038/s41597-021-00870-6 ; données OpenNeuro ds002785 ; régions : Desikan et al., 2006, doi 10.1016/j.neuroimage.2006.01.021"
+    },
+    {
       "id": "neuromiwa-arteres",
       "fichier": "essais/l3-cerveau-complet/modeles/arteres.json",
       "octets": 12168,
@@ -440,6 +488,22 @@
       "etiquette_fidelite": "Schematique",
       "description": "interieur du tissu : faisceaux de fibres",
       "statut": "essai"
+    },
+    {
+      "id": "situation-cerveau",
+      "fichier": "assets/situation/cerveau.webp",
+      "octets": 9932,
+      "sha256": "5aadfd710520c2f960bf129dd6e84d200f8f63f82167bafcef321912b807f666",
+      "source": "pipeline/situation/dessiner.mjs",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "licence": "Angie-Reyna Leddycia Saint-Vil (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Mesure",
+      "description": "petit cerveau du repère « Vous êtes ici », vu du côté droit",
+      "modifications": [
+        "vue de côté, sans perspective",
+        "couleur et lumière choisies pour l’image"
+      ],
+      "statut": "affiche dans le cerveau de pres, et dans les quatre autres vues"
     },
     {
       "id": "affiche-cerveau",
@@ -2442,6 +2506,240 @@
       "etiquette_fidelite": "Reconstruit",
       "modifications": [
         "structure « artere-cerebrale-posterieure-droite » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobes",
+      "fichier": "assets/legere/cerveau-lobes.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 32052,
+      "sha256": "ace04ffaeae30d0276b7e36bb9bce84867414222d737fdcb6552bdec4f5be1b4",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobes » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-frontal-gauche",
+      "fichier": "assets/legere/cerveau-lobe-frontal-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 28508,
+      "sha256": "b025c90b190fb059cea558d5f779a8e5f7a17984dc900624f5c657806d0c8d7e",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-frontal-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-frontal-droit",
+      "fichier": "assets/legere/cerveau-lobe-frontal-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26460,
+      "sha256": "40f20cb05490c43f17fd63effef2e953ff88b911a1d2197f9b02bc3c133fdd30",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-frontal-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-parietal-gauche",
+      "fichier": "assets/legere/cerveau-lobe-parietal-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 25832,
+      "sha256": "0e28c543b11971c32a4372e6581af4a331fda348137e16a4294fcea70d13d6e8",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-parietal-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-parietal-droit",
+      "fichier": "assets/legere/cerveau-lobe-parietal-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 26124,
+      "sha256": "8e8fe81c1746bd333a02792ba5ba11657a9eecb7afa9b569e61dd7ece24dfb80",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-parietal-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-temporal-gauche",
+      "fichier": "assets/legere/cerveau-lobe-temporal-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 27624,
+      "sha256": "f69171d105483edd43617449599eed19198bdf4cd532034bdcc1dc941f0b2c59",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-temporal-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-temporal-droit",
+      "fichier": "assets/legere/cerveau-lobe-temporal-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 24922,
+      "sha256": "dd60d5cd815f718aa129cfccd0973a733fdb7b5e4fc7d14cc4a0185988559da0",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-temporal-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-occipital-gauche",
+      "fichier": "assets/legere/cerveau-lobe-occipital-gauche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 25622,
+      "sha256": "9ad4e2bccd243ab97136118b7a14c9e34f4fee2073cfb5c698cfd7fc4605d6a2",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-occipital-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-occipital-droit",
+      "fichier": "assets/legere/cerveau-lobe-occipital-droit.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 24470,
+      "sha256": "9cace892f7165f578b6c7b2a76c5a6ec361a9ec5964cc3931549e493a370a526",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-occipital-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobes-etroite",
+      "fichier": "assets/legere/cerveau-lobes-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 23188,
+      "sha256": "9f82e4c01fa7903ff7400a592874b10ce2404a8612c2f96aefde431934382d6a",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobes » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-frontal-gauche-etroite",
+      "fichier": "assets/legere/cerveau-lobe-frontal-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 19586,
+      "sha256": "f0b3b5078b2a48c7a2edd861c713826feb5fd672a61c51c12ab3522e83699112",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-frontal-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-frontal-droit-etroite",
+      "fichier": "assets/legere/cerveau-lobe-frontal-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 18194,
+      "sha256": "c54c3aca4f7fce64447e40a777002e7e4688678082661428e68af9b37ee6f85e",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-frontal-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-parietal-gauche-etroite",
+      "fichier": "assets/legere/cerveau-lobe-parietal-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 18034,
+      "sha256": "919793d3caef8554bbcc6c9d2f9485efabe5b0f816fa26e65117a65df0424272",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-parietal-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-parietal-droit-etroite",
+      "fichier": "assets/legere/cerveau-lobe-parietal-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 18520,
+      "sha256": "a24c9865a89082e49eef9fbff3bd71cc4d6074e1f4fe73b6f22994d728670dd3",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-parietal-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-temporal-gauche-etroite",
+      "fichier": "assets/legere/cerveau-lobe-temporal-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 17806,
+      "sha256": "8e7709d120a6ba78705461d7dde83ab6d3d816382342fb02ad78a9ca3853ca03",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-temporal-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-temporal-droit-etroite",
+      "fichier": "assets/legere/cerveau-lobe-temporal-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 17188,
+      "sha256": "58bc6239ded84d4b09566ae5c09eecf6b6a22983d402d424794a332e292cc58c",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-temporal-droit » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-occipital-gauche-etroite",
+      "fichier": "assets/legere/cerveau-lobe-occipital-gauche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 17224,
+      "sha256": "faf6ea7789ed0660259cd004d33fcf4754cbc02ac10c503af654712f5374d4e9",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-occipital-gauche » isolée, image fixe sans interface"
+      ],
+      "statut": "affichée dans la version sans 3D"
+    },
+    {
+      "id": "legere-cerveau-lobe-occipital-droit-etroite",
+      "fichier": "assets/legere/cerveau-lobe-occipital-droit-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 15812,
+      "sha256": "36f85c1a9d3e9f4a69c1a95e3e2c234b836f87bedfd29a1172eb004f51e0de17",
+      "licence": "Angie-Reyna Leddycia Saint-Vil",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "structure « lobe-occipital-droit » isolée, image fixe sans interface"
       ],
       "statut": "affichée dans la version sans 3D"
     },

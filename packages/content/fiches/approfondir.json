@@ -720,6 +720,176 @@
     }
   },
   {
+    "id": "lobes",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S158"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S159",
+        "S80"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "De grands sillons servent de repères. Le sillon central sépare les lobes frontal et pariétal. Le sillon latéral sépare le lobe temporal de ceux du dessus. Un troisième, visible sur la face interne, sépare les lobes pariétal et occipital. Sur le côté, en revanche, le lobe occipital n’a pas de limite nette. Une partie du cortex, l’insula, est cachée au fond du sillon latéral. Elle n’appartient ici à aucun lobe et reste sans couleur.",
+        "ia": "Des chercheurs ont entraîné un même réseau de neurones artificiels à reconnaître des visages et des objets. Sans consigne particulière, ce réseau a séparé les deux tâches : une partie servait surtout aux visages, une autre aux objets. Le cortex a lui aussi des régions spécialisées. La différence : un lobe réunit de nombreuses fonctions. Et une même fonction, comme la vision, fait travailler plusieurs lobes.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Gwo siyon yo sèvi kòm repè. Siyon santral la separe lòb fwontal la ak lòb paryetal la. Siyon lateral la separe lòb tanporal la ak sa ki anwo l yo. Yon twazyèm, ki parèt sou fas anndan an, separe lòb paryetal la ak lòb oksipital la. Sou kote a, lòb oksipital la pa gen limit klè. Yon pati nan kòtèks la, ensula a, kache nan fon siyon lateral la. Isit la, li pa nan okenn lòb epi li san koulè.",
+        "ia": "Chèchè yo te antrene yon sèl rezo newòn atifisyèl pou l rekonèt ni figi ni objè. San yo pa mande l sa, rezo a te separe de travay yo: yon pati te sèvi sitou pou figi, yon lòt pou objè. Kòtèks la gen zòn espesyalize tou. Diferans lan: yon lòb gen anpil fonksyon. Epi yon sèl fonksyon, tankou vizyon, fè plizyè lòb travay.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Large grooves, called sulci, serve as landmarks. The central sulcus separates the frontal and parietal lobes. The lateral sulcus separates the temporal lobe from those above it. A third, visible on the inner surface, separates the parietal and occipital lobes. On the side, however, the occipital lobe has no clear boundary. One part of the cortex, the insula, is hidden deep in the lateral sulcus. Here it belongs to no lobe and has no color.",
+        "ia": "Researchers trained a single artificial neural network to recognize both faces and objects. Without being told to, the network separated the two tasks: one part was used mainly for faces, another for objects. The cortex also has specialized regions. The difference: a lobe brings together many functions. And a single function, such as vision, involves several lobes.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-frontal",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S160"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S161"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Sa partie arrière, juste devant le sillon central, commande les mouvements volontaires. Sa partie avant s’appelle le cortex préfrontal. Selon une théorie publiée en 2001, des neurones y restent actifs pour représenter un but, et orientent le travail du reste du cerveau vers ce but. À gauche, chez la plupart des personnes, une autre région du lobe frontal, l’aire de Broca, participe à la production de la parole.",
+        "ia": "En 2018, une équipe de DeepMind a proposé une théorie : à force d’apprendre des tâches, le cortex préfrontal deviendrait capable d’en apprendre de nouvelles par sa seule activité, sans modifier ses synapses. Elle l’a testée avec un réseau de neurones artificiels entraîné sur de nombreuses tâches proches. Ce réseau apprenait ensuite une tâche nouvelle sans changer ses réglages. Limite de l’analogie : ce résultat montre que c’est possible, pas que le cerveau procède ainsi.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Pati dèyè l, jis devan siyon santral la, kòmande mouvman volontè yo. Pati devan l rele kòtèks prefwontal. Dapre yon teyori ki pibliye an 2001, gen newòn ladan l ki rete aktif pou reprezante yon objektif, epi yo oryante travay rès sèvo a nan direksyon objektif sa a. Agoch, kay pifò moun, yon lòt zòn nan lòb fwontal la, zòn Broca a, ede pwodui lapawòl.",
+        "ia": "An 2018, yon ekip DeepMind te pwopoze yon teyori: apre li fin aprann anpil travay, kòtèks prefwontal la ta ka aprann lòt ak aktivite l sèlman, san l pa chanje sinaps li yo. Yo te teste l ak yon rezo newòn atifisyèl ki te antrene sou anpil travay ki sanble. Rezo a te ka aprann yon nouvo travay san l pa chanje reglaj li. Limit konparezon an: rezilta sa a montre sa posib, li pa montre sèvo a travay konsa.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Its back part, just in front of the central sulcus, controls voluntary movement. Its front part is called the prefrontal cortex. According to a theory published in 2001, neurons there stay active to represent a goal, and steer the work of the rest of the brain toward it. On the left, in most people, another region of the frontal lobe, Broca’s area, helps produce speech.",
+        "ia": "In 2018, a DeepMind team proposed a theory: after learning many tasks, the prefrontal cortex could learn new ones through its activity alone, without changing its synapses. They tested it with an artificial neural network trained on many related tasks. The network could then learn a new task without changing its settings. Limits of the analogy: this result shows that it is possible, not that the brain works this way.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-parietal",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S162"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S162",
+        "S10"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Juste derrière le sillon central, une bande de cortex reçoit les informations sur le toucher, la douleur et la position du corps. Chaque partie du corps y a sa place, et l’ensemble forme une carte. Cette carte est déformée : les doigts et le bas du visage, très sensibles, y occupent plus de place que le dos ou les épaules. Plus en arrière, le lobe pariétal aide à situer les objets autour de soi.",
+        "ia": "En 1988, deux chercheurs ont entraîné un réseau de neurones artificiels à calculer la place d’un objet dans l’espace à partir de deux informations : son image dans l’œil et la direction du regard. Une partie du réseau répondait ensuite comme des neurones du cortex pariétal de macaques. Limite de l’analogie : ce réseau apprenait par rétropropagation, une méthode de calcul. Rien ne prouve que le cerveau l’utilise telle quelle.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Jis dèyè siyon santral la, yon bann kòtèks resevwa enfòmasyon sou touche, doulè ak pozisyon kò a. Chak pati nan kò a gen plas li ladan l, epi tout ansanm fòme yon kat. Kat sa a defòme: dwèt yo ak anba figi a, ki sansib anpil, pran plis plas pase do a oswa zèpòl yo. Pi dèyè, lòb paryetal la ede konnen kote objè yo ye bò kote nou.",
+        "ia": "An 1988, de chèchè te antrene yon rezo newòn atifisyèl pou l kalkile plas yon objè nan espas la ak de enfòmasyon: imaj li nan je a ak direksyon rega a. Apre sa, yon pati nan rezo a te reponn tankou newòn nan kòtèks paryetal makak. Limit konparezon an: rezo sa a te aprann ak retwopwopagasyon, yon metòd kalkil. Anyen pa pwouve sèvo a sèvi ak li jan l ye a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Just behind the central sulcus, a strip of cortex receives information about touch, pain, and body position. Each part of the body has its place there, forming a map. This map is distorted: the fingers and lower face, which are very sensitive, take up more space than the back or shoulders. Farther back, the parietal lobe helps locate objects around us.",
+        "ia": "In 1988, two researchers trained an artificial neural network to work out an object’s position in space from two pieces of information: its image in the eye and the direction of gaze. Part of the network then responded like neurons in the parietal cortex of macaques. Limits of the analogy: this network learned by backpropagation, a calculation method. Nothing proves that the brain uses it in this form.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-temporal",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S38",
+      "S164"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S163",
+        "S7"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Sa partie haute, au bord du sillon latéral, reçoit les informations venues des oreilles. L’hippocampe et l’amygdale se trouvent à l’intérieur de ce lobe. Sa face inférieure contient une région qui réagit davantage aux visages qu’aux objets : une étude de 1997 l’a observée chez 12 personnes sur 15. Le lobe temporal poursuit donc aussi l’analyse des images, commencée dans le lobe occipital.",
+        "ia": "Des chercheurs ont entraîné un réseau de neurones artificiels à reconnaître la parole et la musique. Il réussissait aussi bien que des humains et faisait des erreurs semblables. Il prédisait aussi une partie de l’activité du cortex auditif, mieux que des modèles plus anciens. Dans la version la plus performante, la parole et la musique suivaient deux chemins séparés. Limite de l’analogie : une bonne prédiction ne prouve pas que le mécanisme est le même.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Pati anwo l, sou bò siyon lateral la, resevwa enfòmasyon ki soti nan zòrèy yo. Ipokanp lan ak amigdal la anndan lòb sa a. Anba l gen yon zòn ki reyaji plis ak figi pase ak objè: yon etid 1997 te wè l kay 12 moun sou 15. Kidonk, lòb tanporal la kontinye tou analiz imaj ki kòmanse nan lòb oksipital la.",
+        "ia": "Chèchè yo te antrene yon rezo newòn atifisyèl pou l rekonèt lapawòl ak mizik. Li te reyisi menm jan ak moun, epi li te fè erè ki sanble ak pa yo. Li te predi tou yon pati nan aktivite kòtèks oditif la, pi byen pase modèl ki pi ansyen. Nan vèsyon ki te pi bon an, lapawòl ak mizik te suiv de chemen separe. Limit konparezon an: predi byen pa pwouve mekanis la se menm.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Its upper part, along the lateral sulcus, receives information from the ears. The hippocampus and amygdala lie inside this lobe. Its underside contains a region that responds more to faces than to objects: a 1997 study observed it in 12 of 15 people. The temporal lobe therefore also continues the analysis of images that begins in the occipital lobe.",
+        "ia": "Researchers trained an artificial neural network to recognize speech and music. It performed as well as humans and made similar errors. It also predicted part of the activity of the auditory cortex, better than older models. In the best-performing version, speech and music followed two separate paths. Limits of the analogy: good predictions do not prove that the mechanism is the same.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "lobe-occipital",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S165"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S67",
+        "S165"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le cortex visuel contient plusieurs cartes de l’image vue : deux points voisins dans l’image activent des neurones voisins. L’IRM en a montré plusieurs dans le lobe occipital, et d’autres dans le lobe pariétal. L’analyse des images se poursuit ensuite dans les lobes temporal et pariétal. Sur le côté du cerveau, aucun grand sillon ne marque la limite de ce lobe : celle montrée ici est approximative.",
+        "ia": "Dans beaucoup de réseaux qui reconnaissent des images, chaque neurone artificiel des premières couches n’examine qu’un petit morceau de l’image, et ses voisins examinent les morceaux voisins. Les premières régions visuelles du cerveau sont organisées de façon semblable. La différence : ces réseaux appliquent le même calcul à toute l’image. Dans le cerveau, le centre du regard occupe bien plus de place que les bords.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Kòtèks vizyèl la gen plizyè kat imaj nou wè a: de pwen ki youn bò kote lòt nan imaj la aktive newòn ki youn bò kote lòt. IRM te montre plizyè nan lòb oksipital la, ak lòt nan lòb paryetal la. Apre sa, analiz imaj yo kontinye nan lòb tanporal ak paryetal yo. Sou kote sèvo a, pa gen gwo siyon ki make limit lòb sa a: sa nou montre isit la apwoksimatif.",
+        "ia": "Nan anpil rezo ki rekonèt imaj, chak newòn atifisyèl nan premye kouch yo egzamine yon ti moso nan imaj la sèlman, epi vwazen l yo egzamine moso ki bò kote l yo. Premye zòn vizyèl sèvo a òganize nan yon fason ki sanble. Diferans lan: rezo sa yo fè menm kalkil la sou tout imaj la. Nan sèvo a, mitan rega a pran anpil plis plas pase bò yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "The visual cortex contains several maps of the image seen: two neighboring points in the image activate neighboring neurons. MRI has revealed several in the occipital lobe, and others in the parietal lobe. The analysis of images then continues in the temporal and parietal lobes. On the side of the brain, no major groove marks the boundary of this lobe, so the one shown here is approximate.",
+        "ia": "In many networks that recognize images, each artificial neuron in the first layers examines only a small piece of the image, and its neighbors examine the neighboring pieces. The first visual regions of the brain are organized in a similar way. The difference: these networks apply the same calculation to the whole image. In the brain, the center of gaze takes up far more space than the edges.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
     "id": "corps-cellulaire",
     "revision": 2,
     "sources": [

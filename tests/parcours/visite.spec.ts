@@ -96,7 +96,7 @@ test('entrer dans le cerveau, puis ressortir', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
   await page.getByRole('button', { name: 'Entrer dans le cerveau' }).click();
-  await expect(page.getByRole('status')).toHaveText('Au centre du cerveau', { timeout: 20_000 });
+  await expect(page.getByRole('status')).toHaveText('Sous le cortex, à l’intérieur du cerveau', { timeout: 20_000 });
   await page.getByRole('button', { name: 'Sortir du cerveau' }).click();
   await expect(page.getByRole('status')).toHaveText('Vu de l’extérieur', { timeout: 20_000 });
 });

@@ -2,6 +2,19 @@
 .entete a, .entete button, .entete .menu { pointer-events: auto; }
 .entete p { margin: 0; }
 .entete [role="status"] { color: var(--doux); }
+/* « Vous êtes ici » : un petit cerveau, sous la phrase du lieu. */
+.ici { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.ici svg { flex: none; display: block; width: 92px; height: auto; overflow: visible; }
+.ici path { fill: var(--accent); fill-opacity: .55; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
+.ici circle { fill: #fff; stroke: #1a0709; stroke-width: 2.5; }
+.ici .ici-onde { fill: none; stroke: #fff; animation: ici 2.4s ease-out infinite; }
+.ici[data-point="fixe"] g { transition: transform .9s ease; }
+.ici[data-point="aucun"] g { visibility: hidden; }
+.ici p { color: var(--doux); font-size: .85rem; line-height: 1.3; }
+.ici strong { display: block; color: var(--texte); font-size: 1rem; }
+@keyframes ici { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+.ici[data-calme="true"] .ici-onde { animation: none; opacity: 0; }
+.ici[data-calme="true"] g { transition: none; }
 .marque { display: inline-flex; align-items: center; min-height: 44px; color: var(--texte); font-weight: 700; text-decoration: none; }
 .marque img { display: block; width: auto; height: 26px; }
 @media (max-width: 480px) { .marque img { height: 21px; } }
@@ -282,6 +295,9 @@
   .comparaison p { font-size: .92rem; }
   .visite { --haut-noms: 150px; } /* sous le chemin et la phrase qui dit où l'on est */
   .visite .fil, .visite .entete [role="status"], .infos .fil { grid-column: 1 / -1; }
+  .ici { grid-column: 1 / -1; margin-top: 4px; }
+  .ici svg { width: 68px; }
+  .visite[data-carte="true"] .ici { display: none; } /* la carte lue prend le bas : le modèle garde le haut */
   .outils { grid-row-end: auto; }
   .echelles { left: 12px; right: 12px; }
   .page .accueil { min-height: calc(100dvh - 44px); } /* le cerveau garde sa place ; la première ligne du pied annonce la suite */

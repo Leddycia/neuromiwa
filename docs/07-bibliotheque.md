@@ -1,6 +1,6 @@
 # Bibliothèque
 
-156 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
+165 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
 
 Ce fichier est fabriqué à partir de `packages/content/sources/sources.json` : ne pas le modifier à la main. Pour le refaire : `node packages/content/scripts/bibliotheque.mjs`.
 
@@ -59,7 +59,7 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S60.** [Neuroanatomy, Brainstem](https://pubmed.ncbi.nlm.nih.gov/31335017/). Basinger, Hogg, 2023, StatPearls Publishing. Fiche pour soignants : le tronc cérébral. (étudiant, anglais, résumé lu)
 - **S106.** [Neuroanatomy, Cranial Meninges](https://pubmed.ncbi.nlm.nih.gov/30969704/). Ghannam, Al Kharazi, 2023, StatPearls Publishing. Fiche pour soignants : les trois membranes du cerveau, de la dure-mère à la pie-mère. (étudiant, anglais, résumé lu)
 
-## Articles : le cerveau (87)
+## Articles : le cerveau (92)
 
 - **S1.** [Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled‐up primate brain](https://doi.org/10.1002/cne.21974). Azevedo et al., 2009, Journal of Comparative Neurology. Compte les neurones du cerveau humain : environ 86 milliards. *Quatre cerveaux d'hommes seulement.* (étudiant, anglais, résumé lu)
 - **S2.** [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858). Shapson-Coe et al., 2024, Science. Reconstruit un millimètre cube de cortex humain : 57 000 cellules, 150 millions de synapses. *Tissu prélevé lors d'une opération de l'épilepsie.* (étudiant, anglais, résumé lu)
@@ -148,8 +148,13 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S154.** [Enhanced Dendritic Compartmentalization in Human Cortical Neurons](https://doi.org/10.1016/j.cell.2018.08.045). Beaulieu-Laroche et al., 2018, Cell. Mesure les signaux dans les longues branches des neurones humains de la couche 5 : ils arrivent plus faibles que chez le rat. (expert, anglais, résumé lu)
 - **S155.** [Neocortical layer 6, a review](https://doi.org/10.3389/fnana.2010.00013). Thomson, 2010, Frontiers in Neuroanatomy. Fait le point sur la couche 6 et ses échanges avec le thalamus. (expert, anglais, résumé lu)
 - **S156.** [The Dallas Lifespan Brain Study: A Comprehensive Adult Lifespan Data Set of Brain and Cognitive Aging](https://doi.org/10.1038/s41597-025-04847-7). Park et al., 2025, Scientific Data. Fournit les volumes du cerveau de 464 adultes de 21 à 89 ans. *Seul le premier examen de chaque personne est utilisé.* (expert, anglais, résumé lu)
+- **S157.** [An automated labeling system for subdividing the human cerebral cortex on MRI scans into gyral based regions of interest](https://doi.org/10.1016/j.neuroimage.2006.01.021). Desikan et al., 2006, NeuroImage. Décrit le découpage du cortex en 34 régions par hémisphère, à partir duquel les lobes du site sont calculés. (expert, anglais, résumé lu)
+- **S158.** [Structure and Function of the Human Insula](https://doi.org/10.1097/WNP.0000000000000377). Uddin et al., 2017, Journal of Clinical Neurophysiology. Présente l'insula, une partie du cortex cachée au fond du sillon latéral. (expert, anglais, résumé lu)
+- **S160.** [An Integrative Theory of Prefrontal Cortex Function](https://doi.org/10.1146/annurev.neuro.24.1.167). Miller, Cohen, 2001, Annual Review of Neuroscience. Propose que le cortex préfrontal maintient une activité qui représente les buts et oriente le reste du cerveau. *C'est une théorie : d'autres explications existent.* (expert, anglais, résumé lu)
+- **S164.** [The Fusiform Face Area: A Module in Human Extrastriate Cortex Specialized for Face Perception](https://doi.org/10.1523/JNEUROSCI.17-11-04302.1997). Kanwisher, McDermott, Chun, 1997, The Journal of Neuroscience. Trouve, chez 12 personnes sur 15, une région du cortex plus active devant des visages que devant des objets. (expert, anglais, résumé lu)
+- **S165.** [Visual Field Maps in Human Cortex](https://doi.org/10.1016/j.neuron.2007.10.012). Wandell, Dumoulin, Brewer, 2007, Neuron. Fait le point sur les cartes de l'image vue, dans les lobes occipital et pariétal. (expert, anglais, résumé lu)
 
-## Articles : cerveau et IA comparés (30)
+## Articles : cerveau et IA comparés (34)
 
 - **S3.** [Single cortical neurons as deep artificial neural networks](https://doi.org/10.1016/j.neuron.2021.07.002). Beniaguev et al., 2021, Neuron. Imite un neurone pyramidal détaillé avec un réseau de 5 à 8 couches. *C'est un modèle du neurone qui est imité, pas un neurone vivant.* (expert, anglais, résumé lu)
 - **S4.** [A Neural Substrate of Prediction and Reward](https://doi.org/10.1126/science.275.5306.1593). Schultz et al., 1997, Science. Relie la dopamine à l'erreur de prédiction de la récompense. (étudiant, anglais, résumé lu)
@@ -181,6 +186,10 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S78.** [Prediction, syntax and semantic grounding in the brain and large language models](https://doi.org/10.1038/s41598-026-41532-0). Kölbl et al., 2026, Scientific Reports. Suit la prédiction des mots dans le cerveau et dans un modèle de langage. *29 participants.* (expert, anglais, résumé lu)
 - **S111.** [Dendritic action potentials and computation in human layer 2/3 cortical neurons](https://doi.org/10.1126/science.aax6239). Gidon et al., 2020, Science. Découvre des impulsions propres aux dendrites humaines, capables de trier des entrées comme le ferait un réseau à plusieurs couches. *Sur tissu étudié hors du corps.* (expert, anglais, résumé lu)
 - **S133.** [Neuromorphic electronic systems](https://doi.org/10.1109/5.58356). Mead, 1990, Proceedings of the IEEE. Compare le courant d'une membrane nerveuse et celui d'un transistor : tous deux augmentent très vite avec la tension. *Page 1631 et figure 1 lues. L'auteur précise qu'un transistor ne se compare pas directement à une synapse.* (expert, anglais, extraits lus)
+- **S159.** [Brain-like functional specialization emerges spontaneously in deep neural networks](https://doi.org/10.1126/sciadv.abl8913). Dobs et al., 2022, Science Advances. Montre qu'un réseau entraîné à reconnaître des visages et des objets sépare de lui-même les deux tâches. (expert, anglais, résumé lu)
+- **S161.** [Prefrontal cortex as a meta-reinforcement learning system](https://doi.org/10.1038/s41593-018-0147-8). Wang et al., 2018, Nature Neuroscience. Propose que le cortex préfrontal devient lui-même un système d'apprentissage, entraîné par la dopamine. *Théorie appuyée par des simulations, pas par une preuve directe.* (expert, anglais, résumé lu)
+- **S162.** [A back-propagation programmed network that simulates response properties of a subset of posterior parietal neurons](https://doi.org/10.1038/331679a0). Zipser, Andersen, 1988, Nature. Un réseau entraîné à situer un objet dans l'espace répond comme des neurones du cortex pariétal de singes. *Une partie des neurones de cette région seulement.* (expert, anglais, résumé lu)
+- **S163.** [A Task-Optimized Neural Network Replicates Human Auditory Behavior, Predicts Brain Responses, and Reveals a Cortical Processing Hierarchy](https://doi.org/10.1016/j.neuron.2018.03.044). Kell et al., 2018, Neuron. Un réseau entraîné sur la parole et la musique réussit comme des humains et prédit une partie de l'activité du cortex auditif. (expert, anglais, résumé lu)
 
 ## Articles : l'IA (7)
 

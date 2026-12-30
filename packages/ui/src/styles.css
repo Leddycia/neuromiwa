@@ -85,6 +85,7 @@ button:hover, .bouton:hover { border-color: var(--trait-vif); }
 .liste a:hover, .liste a[aria-current] { background: #ffffff1c; }
 .liste-tete { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 8px; padding: 4px 6px 4px 18px; border-bottom: 1px solid var(--trait); background: var(--plein); font-weight: 650; }
 .liste li[data-general] { grid-column: 1 / -1; padding-bottom: 4px; border-bottom: 1px solid var(--trait); }
+.liste li[data-cote="gauche"] { grid-column: 1; } /* la droite est en face, même après une partie seule */
 .liste-information { flex: none; margin: 0 -4px; } /* la même place qu’une pastille : les noms restent alignés */
 .liste-information circle { fill: var(--accent); }
 .liste-information path { fill: none; stroke: #16080a; stroke-width: 3; stroke-linecap: round; }

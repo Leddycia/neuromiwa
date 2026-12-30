@@ -5,6 +5,7 @@ import type { Langue, Question } from '@neuromiwa/content';
 import type { Demande } from '@neuromiwa/engine';
 import { demanderInclinaison, ecouterInclinaison, NEUTRE } from '@neuromiwa/engine/inclinaison';
 import { aSonImage } from '@neuromiwa/scenes/fixes';
+import { ORIGINES } from '@neuromiwa/scenes/situation';
 import { JEU as OUVERTURE } from '@neuromiwa/scenes/ouverture';
 import { JEUX as TRANSMISSIONS } from '@neuromiwa/scenes/transmission';
 import { Carte, Comparaison, Liste, Miroir, Regle, Reperes, type Repere } from '@neuromiwa/ui';
@@ -20,6 +21,7 @@ import { EnTete } from './EnTete';
 import { Etiquettes, type Etiquette } from './Etiquettes';
 import { GraphiqueGroupes } from './GraphiqueGroupes';
 import { Guide, InvitationGuide } from './Guide';
+import { Ici, type Place } from './Ici';
 import { Cadre, Image, ImageFixe } from './ImageFixe';
 import { useFond } from './images';
 import { LiensInformation } from './LiensInformation';
@@ -46,6 +48,7 @@ import { useGuide } from './useGuide';
 import { useMoteur } from './useMoteur';
 import { useReglageIA } from './useReglageIA';
 import { useReperes } from './useReperes';
+import { useSituation } from './useSituation';
 import { useTransmission } from './useTransmission';
 import { useTraversee } from './useTraversee';
 
@@ -134,6 +137,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
   const { phase, lieu, dedans, regle, moteur, etape, relancer } = useMoteur(conteneur, {
     scene, image, calme, essais: preversion, entree: traversee === 'inconnue' ? traversee : enTraversee, surToucher: toucher, surEchec: resterIci, surSeuil: choisirScene, surFinEntree: finir,
   });
+  const { partie, visiteur } = useSituation(moteur, scene);
   useEffect(() => { if (traversee === 'cours') moteur?.commencer(); else if (traversee === null) moteur?.passer(); }, [moteur, traversee]);
   const sansModele = phase === 'texte' || phase === 'panne';
   const enPassage = lieu === 'plongee' || lieu === 'remontee';
@@ -269,6 +273,11 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
     { cle: 'ia', titre: textes.carte.ia, texte: suite.ia.texte, verdict: textes.miroir.verdicts[suite.ia.verdict], sources: suite.ia.sources, ouvert: miroir }, // miroir ouvert : la comparaison d'abord
   ] : [];
   // Sur téléphone, la règle se range au-dessus des boutons, quel que soit leur nombre de rangées.
+  // De loin, le cerveau entier est devant le visiteur ; pendant la comparaison, la place manque : pas de repère.
+  const origine = ORIGINES[scene];
+  const nomIci = fiches.find((f) => f.id === partie)?.nom;
+  const place: Place | undefined = origine ? { partie: origine.partie, nom: textes.ici[scene] ?? '', point: origine.precise ? 'fixe' : 'aucun' } : partie && nomIci ? { partie, nom: nomIci, point: 'vif' } : undefined;
+  const ici = place && !miroir && !enTraversee ? <Ici place={place} titre={textes.ici.titre ?? ''} calme={calme} visiteur={visiteur} /> : null;
   const echelle = prete && regle && !enPassage ? <Regle pixels={regle.pixels} titre={textes.regle} note={calme && !reponse ? undefined : textes.signaux[scene]} texte={`${nombre(langue, regle.valeur)} ${regle.unite}`} /> : null;
 
   return (
@@ -282,7 +291,7 @@ export function Visite({ langue, depart, mondes, textes, nav, aide, questions, p
       {iaOuverte && prete ? <Etiquettes moteur={moteur} etiquettes={etiquettes} part={part} /> : null}
       <EnTete langue={langue} textes={textes} nav={nav} chemin={chemin} titre={textes.scenes[scene] ?? scene}
         miettes={filVisite(langue, { id: scene, nom: nav.echelles[scene] ?? textes.scenes[scene] ?? scene }, fiche?.nom ?? eclairage?.nom)} surMonter={() => { choisir(null); }}
-        lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : enPassage ? `${lieu}-${scene}` : lieu ?? 'attente') : phase] ?? ''} surMenu={suivreIci(() => { setMenuOuvert(true); })} />
+        lieu={enTraversee ? '' : textes.lieux[prete ? (avis ? 'echec' : enPassage ? `${lieu}-${scene}` : lieu ?? 'attente') : phase] ?? ''} ici={ici} surMenu={suivreIci(() => { setMenuOuvert(true); })} />
       {connues.length > 1 ? <Echelles langue={langue} nav={nav} actuelle={scene} surChoisir={partirVers} /> : null}
       <main className="commandes" ref={commandes} tabIndex={-1}>
         {enTraversee ? (

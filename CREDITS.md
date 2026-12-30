@@ -31,6 +31,12 @@ La direction des fibres vient de l'IRM de diffusion d'une autre personne, vivant
 
 Pour Neuromiwa, le trajet des fibres a été calculé, puis placé dans le cerveau montré ; leur nombre, leur épaisseur et leurs couleurs sont choisis pour l'image (`pipeline/faisceaux/`).
 
+## Les lobes
+
+Leur place vient de l'IRM de la même personne que les faisceaux (collection AOMIC, licence CC0 1.0), découpée en régions selon Desikan et al., 2006, *NeuroImage*, [doi 10.1016/j.neuroimage.2006.01.021](https://doi.org/10.1016/j.neuroimage.2006.01.021).
+
+Pour Neuromiwa, ces régions ont été rangées en quatre lobes, puis placées dans le cerveau montré ; la limite entre les lobes frontal et pariétal suit son sillon central, relevé à la main ; les couleurs sont choisies pour l'image (`pipeline/lobes/`).
+
 ## Les grandes artères
 
 Elles viennent de l'IRM d'une troisième personne, vivante et sans anévrisme, publiée sous licence CC0 1.0 :

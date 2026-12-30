@@ -34,6 +34,8 @@ Neuromiwa est un travail personnel d'Angie-Reyna Leddycia Saint-Vil, né de ses 
 | [Des canaux jusqu'aux atomes](apps/web/RESULTAT-LOT10.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
 | [Les faisceaux de fibres, les grandes artères et les couches du cortex](apps/web/RESULTAT-LOT11.md) | Contrôlé sur ordinateur, pas encore mesuré sur le téléphone de référence |
 | [Femmes et hommes : le graphique à curseur](apps/web/RESULTAT-LOT12.md) | Contrôlé sur ordinateur, pas encore essayé sur le téléphone de référence |
+| [Les lobes du cortex](pipeline/lobes/README.md), à gauche et à droite | Contrôlé sur ordinateur, pas encore essayé sur le téléphone de référence |
+| [Le repère « Vous êtes ici »](pipeline/situation/README.md), dans le cerveau et dans les quatre autres vues | Contrôlé sur ordinateur, pas encore essayé sur le téléphone de référence |
 
 La suite : la première version complète.
 

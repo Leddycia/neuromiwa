@@ -6,7 +6,7 @@ import { uniform } from 'three/tsl';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sensDuTour, type SensDuTour } from './balancement';
 import { distancePour, metresParPixel } from './cadrage';
-import type { Cadre, Contexte, DefinitionScene, Etat, SceneActive, Vue } from './contrat';
+import type { Cadre, Contexte, DefinitionScene, Etat, SceneActive, Situation, Vue } from './contrat';
 import { creerEntree, type Entree } from './entree';
 import { glisser, NEUTRE, type Inclinaison } from './inclinaison';
 import { creerGardien, FINESSE_MAX, type Niveau } from './qualite';
@@ -65,6 +65,7 @@ export interface Moteur {
   readonly lire: (oui: boolean) => void; // une carte parle d'une partie précise du modèle : il ne tourne pas pendant la lecture
   readonly regarder: (vue: Vue) => void;
   readonly suivre: (demandes: readonly Demande[], poser: (places: readonly (Place | null)[]) => void) => () => void; // dit à chaque image où sont ces éléments, jusqu'à l'appel de la fonction rendue
+  readonly situer: (dire: (situation: Situation | null) => void) => () => void; // dit à chaque image où est le visiteur, jusqu'à l'appel de la fonction rendue
   readonly calmer: (calme: boolean) => void;
   readonly incliner: (inclinaison: Inclinaison) => void;
   readonly figer: (secondes: number, veille?: number) => void; // arrête la boucle et affiche cet instant, après « veille » secondes d'attente devant l'entrée, pour les contrôles
@@ -220,6 +221,7 @@ function animer(
   const reglages = new Map<string, string>(); // un par échelle
   let part = 1;
   let lecture = false;
+  let situer: ((situation: Situation | null) => void) | null = null;
   let suivi: { readonly demandes: readonly Demande[]; readonly poser: (places: readonly (Place | null)[]) => void } | null = null;
   let tenu = false; // un doigt ou la souris tient le cerveau
   let repos = 0;
@@ -390,6 +392,7 @@ function animer(
     const etat = active.suivre();
     dedans = etat.dedans;
     surEtat(etat);
+    situer?.(active.situer?.() ?? null);
     const distance = camera.position.distanceTo(controles.target);
     surRegle(calculerRegle(metresParPixel(CHAMP_DEGRES, distance, conteneur.clientHeight || 1, definition.metresParUnite)));
     rendre(courant);
@@ -471,6 +474,10 @@ function animer(
       const nouveau = { demandes, poser };
       suivi = nouveau;
       return () => { if (suivi === nouveau) suivi = null; };
+    },
+    situer: (dire) => {
+      situer = dire;
+      return () => { if (situer === dire) situer = null; };
     },
     regarder: (vue) => {
       if (!active || passage || entree?.enCours()) return;

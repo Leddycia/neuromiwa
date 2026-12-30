@@ -29,7 +29,7 @@ export function Liste({ id, titre, fermer, elements, choix, ouverte, surChoisir,
       </div>
       <ul>
         {elements.map((e) => (
-          <li key={e.id} data-general={e.couleur ? undefined : true}>
+          <li key={e.id} data-general={e.couleur ? undefined : true} data-cote={e.id.endsWith('-gauche') ? 'gauche' : undefined}>
             <a href={e.adresse} aria-current={e.id === choix ? 'true' : undefined} onClick={(clic) => {
               if (nouvelOnglet(clic)) return;
               clic.preventDefault();

@@ -85,8 +85,8 @@ describe('scènes et textes', () => {
     expect(detailsDe('neurone', axone, 'fr', TEXTES.fr)).toEqual([TEXTES.fr.carte.longueur.replace('{v}', '23,9'), TEXTES.fr.carte.releve.neurone]);
     expect(detailsDe('neurone', epines, 'en', TEXTES.en)).toEqual([TEXTES.en.carte.schematique.neurone]);
     expect(['bouton', 'fente'].map((id) => detailsDe('synapse', { id, couleur: '#fff', fidelite: 'reconstruit' }, 'fr', TEXTES.fr))).toEqual([[TEXTES.fr.carte.releve.synapse], [TEXTES.fr.carte.releve['synapse-fente']]]); // la largeur de la fente n'est pas relevée
-    const origines = ['corps-calleux', 'arteres', 'artere-cerebrale-moyenne-gauche'].map((id) => STRUCTURES.cerveau?.filter((s) => s.id === id).flatMap((s) => detailsDe('cerveau', s, 'fr', TEXTES.fr)));
-    expect(origines).toEqual([[TEXTES.fr.carte.releve.cerveau], [TEXTES.fr.carte.releve['cerveau-artere']], [TEXTES.fr.carte.releve['cerveau-artere']]]);
+    const origines = ['corps-calleux', 'arteres', 'artere-cerebrale-moyenne-gauche', 'lobes', 'lobe-temporal-droit'].map((id) => STRUCTURES.cerveau?.filter((s) => s.id === id).flatMap((s) => detailsDe('cerveau', s, 'fr', TEXTES.fr)));
+    expect(origines).toEqual([[TEXTES.fr.carte.releve.cerveau], [TEXTES.fr.carte.releve['cerveau-artere']], [TEXTES.fr.carte.releve['cerveau-artere']], [TEXTES.fr.carte.releve['cerveau-lobe']], [TEXTES.fr.carte.releve['cerveau-lobe']]]);
     expect(STRUCTURES.canaux?.map((s) => detailsDe('canaux', s, 'fr', TEXTES.fr))).toEqual([...Array.from({ length: 3 }, () => [TEXTES.fr.carte.releve.canaux]), [TEXTES.fr.carte.releve['canaux-filtre']], [TEXTES.fr.carte.schematique.canaux]]);
     expect(detailsDe('cerveau', thalamus, 'ht', TEXTES.ht)).toHaveLength(2);
     expect(detailsDe('cerveau', thalamus, 'ht', TEXTES.ht)[1]).toBe(TEXTES.ht.carte.reconstruit);

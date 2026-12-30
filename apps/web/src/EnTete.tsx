@@ -16,11 +16,12 @@ interface Proprietes {
   readonly surMonter?: (() => void) | undefined;
   readonly titre?: string;
   readonly lieu?: string;
+  readonly ici?: ReactNode; // le repère « Vous êtes ici », dans une vue
   readonly surMenu: (e: MouseEvent) => void;
 }
 
 // Le même en-tête partout : le logo, qui ramène à l'accueil, et un seul bouton. Sans script, il mène au plan du site.
-export function EnTete({ langue, textes, nav, chemin, miettes, surMonter, titre, lieu, surMenu }: Proprietes): ReactNode {
+export function EnTete({ langue, textes, nav, chemin, miettes, surMonter, titre, lieu, ici, surMenu }: Proprietes): ReactNode {
   return (
     <header className="entete">
       <a className="marque" href={adresse(langue)}>
@@ -29,6 +30,7 @@ export function EnTete({ langue, textes, nav, chemin, miettes, surMonter, titre,
       {miettes ? <FilAriane nom={nav.fil} miettes={miettes} surMonter={surMonter} /> : null}
       {titre ? <h1 className="lu-seulement">{titre}</h1> : null}{/* la barre des vues le montre déjà */}
       {lieu === undefined ? null : <p role="status">{lieu}</p>}
+      {ici}
       <div className="outils">
         <noscript><ChoixLangue langue={langue} titre={textes.langues} chemin={chemin} /></noscript>{/* avec le script, la langue est dans le menu */}
         <a className="bouton versMenu" href={adresse(langue, 'plan')} aria-haspopup="dialog" onClick={surMenu}>
