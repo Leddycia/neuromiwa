@@ -4,7 +4,7 @@ import { adresse } from './adresses';
 import type { Navigation } from './textes/navigation';
 
 export const ECHELLES = ['cerveau', 'cortex', 'neurone', 'synapse', 'canaux'] as const; // du plus grand au plus petit
-export const PAGES_INFORMATION = ['quiz', 'aide', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite'] as const;
+export const PAGES_INFORMATION = ['quiz', 'aide', 'projet', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite'] as const;
 export type PageInformation = typeof PAGES_INFORMATION[number];
 export const PAGES_EN_PIED = PAGES_INFORMATION.filter((p) => p !== 'quiz' && p !== 'aide'); // déjà dans le menu
 

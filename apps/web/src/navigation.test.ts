@@ -13,6 +13,7 @@ const textes = (langue: typeof LANGUES[number]): readonly string[] => [
   ...sections(langue).flatMap((s) => (s.titre ? [s.titre] : [])),
   ...morceaux(langue).map((m) => (typeof m === 'string' ? m : m.texte)),
   ...PAGES_INFORMATION.map((p) => PAGES[langue][p].description),
+  PAGES[langue].projet.sources.titre, PAGES[langue].projet.sources.phrase, ...Object.values(PAGES[langue].projet.sources.themes),
   ...Object.values(NAVIGATION[langue].guide.etapes).flatMap((e) => [e.doigt, e.souris]),
 ];
 
@@ -37,7 +38,7 @@ describe('remplir un texte', () => {
 });
 
 describe('textes des pages', () => {
-  it('le quiz et l’aide ne sont pas répétés en pied de page : ils sont déjà en haut', () => { expect(PAGES_EN_PIED).toEqual(['plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite']); });
+  it('le quiz et l’aide ne sont pas répétés en pied de page : ils sont déjà en haut', () => { expect(PAGES_EN_PIED).toEqual(['projet', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite']); });
   it.each(LANGUES)('%s : chaque bouton cité existe et porte un nom', (langue) => {
     const noms = nomsDesBoutons(TEXTES[langue], NAVIGATION[langue]);
     expect(Object.values(noms).filter((nom) => nom === '')).toEqual([]);

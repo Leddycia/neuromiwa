@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { attendre3D, ouvrir } from './outils';
 
-const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/ht/cortex/couche-3/', '/en/cortex/#miroir', '/fr/neurone/', '/ht/neurone/#miroir', '/en/neurone/gaine/', '/fr/synapse/', '/en/synapse/#miroir', '/fr/canaux/', '/ht/canaux/filtre/', '/en/canaux/#miroir', '/en/temoin/', '/page-absente/', '/fr/aide/', '/ht/quiz/', '/ht/plan/', '/en/mentions-legales/', '/ht/confidentialite/', '/fr/cookies/', '/en/accessibilite/'];
+const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/ht/cortex/couche-3/', '/en/cortex/#miroir', '/fr/neurone/', '/ht/neurone/#miroir', '/en/neurone/gaine/', '/fr/synapse/', '/en/synapse/#miroir', '/fr/canaux/', '/ht/canaux/filtre/', '/en/canaux/#miroir', '/en/temoin/', '/page-absente/', '/fr/aide/', '/fr/projet/', '/ht/projet/', '/en/projet/', '/ht/quiz/', '/ht/plan/', '/en/mentions-legales/', '/ht/confidentialite/', '/fr/cookies/', '/en/accessibilite/'];
 const sansDebordement = (page: Page): Promise<boolean> => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 for (const chemin of PAGES) {

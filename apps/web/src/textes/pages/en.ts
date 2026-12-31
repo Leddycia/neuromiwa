@@ -26,6 +26,78 @@ export const en: Pages = {
       { titre: 'If the 3D view is slow or does not appear', lignes: ['In “{menu}”, choose the “{legere}” display, or “{texte}” to read everything without 3D. You can also change the language and reduce animations there.'] },
     ],
   },
+  projet: {
+    description: 'Why Neuromiwa exists, how the site is made, where its data comes from, what its limits are, and all of its sources.',
+    sections: [
+      {
+        lignes: [
+          'What do the brain and artificial intelligence (AI) really have in common? Neuromiwa starts from this question. The site shows a human brain, from the whole brain down to the atoms, and compares several stages with their counterparts in an AI.',
+          'Each comparison gives a verdict, such as “Probably the same principle” or “Misleading similarity”, and cites its sources.',
+        ],
+      },
+      {
+        titre: 'Who makes Neuromiwa',
+        lignes: [
+          ['Neuromiwa is a personal project by Angie-Reyna Leddycia Saint-Vil, born from personal research and first steps into neurotechnology. It connects with two themes of ', { texte: 'the portfolio', lien: 'https://svarl.dev/index.html' }, ': modeling neuronal activity and studying perception in immersive environments.'],
+          'Angie-Reyna Leddycia Saint-Vil defines the project, chooses the data, and decides what is published.',
+          ['To ask a question or report an error, use the ', contact, '.'],
+        ],
+      },
+      {
+        titre: 'How a view is made',
+        liste: [
+          'Choose the data: it is public, its license allows us to use it (CC0 or CC BY), and its origin is recorded.',
+          'Prepare the model: Python programs and Blender software turn the data into a 3D model light enough for a phone.',
+          'Animate: the site displays this model with Three.js, a 3D tool for the web. The neuron’s impulses follow the equations published by Hodgkin and Huxley in 1952.',
+          'Explain: every card exists in French, Haitian Creole, and English, and cites its sources.',
+          'Check: automated tests verify the calculations, the texts, and the display.',
+        ],
+      },
+      {
+        titre: 'What is made for the project, and what comes from elsewhere',
+        liste: [
+          'Made for Neuromiwa: the 3D scenes, the program that calculates the neuron’s activity, the comparisons, the texts, and the site.',
+          'Software from elsewhere: Next.js, React, Three.js, meshoptimizer, and Zod for the site; Blender, Python, and SynthSeg to prepare the models.',
+          'Data from elsewhere: everything in the next list.',
+        ],
+      },
+      {
+        titre: 'Where the data comes from',
+        liste: [
+          'Brain: MRI of the brain of a 58-year-old woman, preserved after her death (Edlow et al., 2019).',
+          'Fiber bundles and lobes: MRI of another person, in good health (Snoek et al., 2021).',
+          'Major arteries: MRI of a third person (Di Noto et al., 2023).',
+          'Cortex and synapse: a fragment of cortex from a person who had surgery for epilepsy, photographed with an electron microscope (Shapson-Coe et al., 2024).',
+          'Neuron: a cell from the cortex of an adult woman, traced from a tissue slice (Molnár et al., 2016).',
+          'Molecules: three human proteins from the Protein Data Bank, a public database (Pan et al., 2019; Mandala and MacKinnon, 2025; Wang et al., 2021).',
+          'Chart of women and men: brain volumes from two studies, AOMIC ID1000 (Snoek et al., 2021) and the Dallas Lifespan Brain Study (Park et al., 2025).',
+          'Head in the introduction: a 3D body from the free software MakeHuman, reworked for the site.',
+          ['Details of every file and its license are in the ', { texte: 'list of credits', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/CREDITS.md' }, '.'],
+        ],
+      },
+      {
+        titre: 'What has been checked',
+        liste: [
+          'The neuron calculation: in the squid giant axon, the long fiber studied in 1952, our program finds an impulse traveling at 18.7 meters per second. Hodgkin and Huxley had calculated 18.8.',
+          'The comparisons: the site cannot be published if any of them lacks a verdict or a source.',
+          'Smoothness: on a Galaxy A16 phone, every view averages at least 42 frames per second (measured on December 29, 2026, before the lobes and the “You are here” marker were added). When this phone is very hot, the synapse drops below 30.',
+        ],
+      },
+      {
+        titre: 'The limits',
+        liste: [
+          'The views do not all come from the same person. This is not a single brain followed from start to finish.',
+          'The neuron’s equations come from squid, not from humans. The number of signals that triggers an impulse was chosen for the demonstration.',
+          'The paths of the fibers are calculated. They are sometimes wrong, especially where bundles cross.',
+          'The boundaries of the lobes are approximate, except between the frontal lobe and the parietal lobe.',
+          'The signals, ions, vesicles, and colors are drawn, not measured. Each view states what is drawn.',
+          'Most of the sources were read through their abstracts, a few in excerpts, and none in full.',
+        ],
+      },
+      { titre: 'See the code', lignes: [['The code is public: you can read it on ', { texte: 'GitHub', lien: 'https://github.com/Leddycia/neuromiwa' }, ', but reusing it requires written permission.']] },
+    ],
+    sources: { titre: 'All sources', phrase: 'The articles, books, and courses consulted to prepare the site, sorted by topic.', themes: { cerveau: 'The brain', ia: 'AI', pont: 'The brain compared with AI' } },
+  },
   plan: { description: 'Every page of Neuromiwa, from the whole brain to atoms.' },
   'mentions-legales': {
     description: 'Who publishes Neuromiwa, who hosts it and what you may do with its content.',

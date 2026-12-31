@@ -6,7 +6,7 @@ import { attendre3D, lienEchelle, ouvrir, ouvrirDuMenu, versEchelle, visite } fr
 
 const nav = NAVIGATION.fr;
 const VUES = ['/fr/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/fr/neurone/', '/fr/neurone/axone/', '/fr/synapse/', '/fr/synapse/#miroir'];
-const TEXTE = ['/fr/quiz/', '/fr/aide/', '/fr/plan/', '/fr/mentions-legales/', '/fr/confidentialite/', '/fr/cookies/', '/fr/accessibilite/'];
+const TEXTE = ['/fr/quiz/', '/fr/aide/', '/fr/projet/', '/fr/plan/', '/fr/mentions-legales/', '/fr/confidentialite/', '/fr/cookies/', '/fr/accessibilite/'];
 
 interface Commande { readonly nom: string; readonly vers: string | null; readonly marque: boolean } // marque : le logo, ou le menu, dont le lien ne sert que sans script
 // Ce qu'un visiteur voit et peut toucher : un nom, et l'adresse où il mène.

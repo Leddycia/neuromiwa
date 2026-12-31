@@ -8,7 +8,7 @@ export const ht: Navigation = {
   echelles: { cerveau: 'Sèvo', cortex: 'Kòtèks', neurone: 'Newòn', synapse: 'Sinaps', canaux: 'Molekil' },
   niveaux: { cerveau: 'Tout ògàn nan', cortex: 'Sis kouch selil', neurone: 'Yon sèl selil', synapse: 'Kontak ant de selil', canaux: 'Pwoteyin, iyon ak atòm yo' },
   informations: 'Enfòmasyon',
-  pages: { quiz: 'Quiz', aide: 'Èd', plan: 'Plan sit la', 'mentions-legales': 'Avi legal', confidentialite: 'Vi prive', cookies: 'Cookies', accessibilite: 'Aksè pou tout moun' },
+  pages: { quiz: 'Quiz', aide: 'Èd', projet: 'Pwojè ak metòd', plan: 'Plan sit la', 'mentions-legales': 'Avi legal', confidentialite: 'Vi prive', cookies: 'Cookies', accessibilite: 'Aksè pou tout moun' },
   droits: '© 2026 Angie-Reyna Leddycia Saint-Vil. Tout dwa rezève.',
   miseAJour: 'Dènye mizajou: 29 desanm 2026',
   guide: {

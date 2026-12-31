@@ -26,6 +26,78 @@ export const fr: Pages = {
       { titre: 'Si la 3D est lente ou ne s’affiche pas', lignes: ['Dans « {menu} », choisissez l’affichage « {legere} », ou « {texte} » pour tout lire sans 3D. Vous pouvez y changer la langue et réduire les animations.'] },
     ],
   },
+  projet: {
+    description: 'Pourquoi Neuromiwa existe, comment le site est fait, d’où viennent ses données, quelles sont ses limites et toutes ses sources.',
+    sections: [
+      {
+        lignes: [
+          'Qu’est-ce que le cerveau et l’intelligence artificielle (IA) partagent vraiment ? Neuromiwa part de cette question. Le site montre un cerveau humain, du cerveau entier jusqu’aux atomes, et compare plusieurs étapes à ce qui leur correspond dans une IA.',
+          'Chaque comparaison donne un verdict, par exemple « Probablement le même principe » ou « Ressemblance trompeuse », et cite ses sources.',
+        ],
+      },
+      {
+        titre: 'Qui fait Neuromiwa',
+        lignes: [
+          ['Neuromiwa est un projet personnel d’Angie-Reyna Leddycia Saint-Vil, né de ses recherches et de ses débuts vers la neurotechnologie. Il rejoint deux axes de ', { texte: 'son portfolio', lien: 'https://svarl.dev/fr/index.html' }, ' : modéliser l’activité neuronale et étudier la perception en environnement immersif.'],
+          'Angie-Reyna Leddycia Saint-Vil définit le projet, choisit les données et décide de ce qui est publié.',
+          ['Pour poser une question ou signaler une erreur, utilisez la ', contact, '.'],
+        ],
+      },
+      {
+        titre: 'Comment une vue est faite',
+        liste: [
+          'Choisir les données : elles sont publiques, leur licence permet de les utiliser (CC0 ou CC BY), et leur origine est notée.',
+          'Préparer le modèle : des programmes en Python et le logiciel Blender en font un modèle 3D assez léger pour un téléphone.',
+          'Animer : le site affiche ce modèle avec Three.js, un outil de 3D pour le web. Les impulsions du neurone suivent les équations publiées par Hodgkin et Huxley en 1952.',
+          'Expliquer : chaque carte existe en français, en créole haïtien et en anglais, et cite ses sources.',
+          'Contrôler : des essais automatiques vérifient les calculs, les textes et l’affichage.',
+        ],
+      },
+      {
+        titre: 'Ce qui est fait pour le projet, ce qui vient d’ailleurs',
+        liste: [
+          'Fait pour Neuromiwa : les scènes 3D, le programme qui calcule l’activité du neurone, les comparaisons, les textes et le site.',
+          'Logiciels venus d’ailleurs : Next.js, React, Three.js, meshoptimizer et Zod pour le site ; Blender, Python et SynthSeg pour préparer les modèles.',
+          'Données venues d’ailleurs : celles de la liste suivante.',
+        ],
+      },
+      {
+        titre: 'D’où viennent les données',
+        liste: [
+          'Cerveau : IRM du cerveau d’une femme de 58 ans, conservé après sa mort (Edlow et al., 2019).',
+          'Faisceaux de fibres et lobes : IRM d’une autre personne, en bonne santé (Snoek et al., 2021).',
+          'Grandes artères : IRM d’une troisième personne (Di Noto et al., 2023).',
+          'Cortex et synapse : fragment du cortex d’une personne opérée de l’épilepsie, photographié au microscope électronique (Shapson-Coe et al., 2024).',
+          'Neurone : cellule du cortex d’une femme adulte, tracée à partir d’une tranche de tissu (Molnár et al., 2016).',
+          'Molécules : trois protéines humaines de la Protein Data Bank, une base de données publique (Pan et al., 2019 ; Mandala et MacKinnon, 2025 ; Wang et al., 2021).',
+          'Graphique des femmes et des hommes : volumes du cerveau tirés de deux études, AOMIC ID1000 (Snoek et al., 2021) et Dallas Lifespan Brain Study (Park et al., 2025).',
+          'Tête de l’introduction : corps en 3D du logiciel libre MakeHuman, retravaillé pour le site.',
+          ['Le détail de chaque fichier et de sa licence est dans la ', { texte: 'liste des crédits', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/CREDITS.md' }, '.'],
+        ],
+      },
+      {
+        titre: 'Ce qui a été vérifié',
+        liste: [
+          'Le calcul du neurone : dans l’axone géant du calmar, la longue fibre étudiée en 1952, notre programme trouve une impulsion à 18,7 mètres par seconde. Hodgkin et Huxley avaient calculé 18,8.',
+          'Les comparaisons : le site ne peut pas être publié s’il manque un verdict ou une source à l’une d’elles.',
+          'La fluidité : sur un téléphone Galaxy A16, chaque vue affiche en moyenne au moins 42 images par seconde (mesures du 29 décembre 2026, avant l’ajout des lobes et du repère « Vous êtes ici »). Quand ce téléphone est très chaud, la synapse passe sous 30.',
+        ],
+      },
+      {
+        titre: 'Les limites',
+        liste: [
+          'Les vues ne viennent pas toutes de la même personne. Ce n’est pas un seul cerveau suivi du début à la fin.',
+          'Les équations du neurone viennent du calmar, pas de l’être humain. Le nombre de signaux qui déclenche une impulsion est choisi pour la démonstration.',
+          'Le trajet des fibres est calculé. Il est parfois faux, surtout là où les faisceaux se croisent.',
+          'Les limites des lobes sont approximatives, sauf entre le lobe frontal et le lobe pariétal.',
+          'Les signaux, les ions, les vésicules et les couleurs sont dessinés, pas mesurés. Chaque vue précise ce qui est dessiné.',
+          'La plupart des sources ont été lues par leur résumé, quelques-unes par extraits, aucune en entier.',
+        ],
+      },
+      { titre: 'Voir le code', lignes: [['Le code est public : il se consulte sur ', { texte: 'GitHub', lien: 'https://github.com/Leddycia/neuromiwa' }, ', mais sa réutilisation demande une autorisation écrite.']] },
+    ],
+    sources: { titre: 'Toutes les sources', phrase: 'Les articles, livres et cours consultés pour préparer le site, classés par sujet.', themes: { cerveau: 'Le cerveau', ia: 'L’IA', pont: 'Le cerveau comparé à l’IA' } },
+  },
   plan: { description: 'Toutes les pages de Neuromiwa, du cerveau entier aux atomes.' },
   'mentions-legales': {
     description: 'Qui publie Neuromiwa, qui l’héberge et ce que vous pouvez faire de son contenu.',

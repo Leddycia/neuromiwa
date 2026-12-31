@@ -26,6 +26,78 @@ export const ht: Pages = {
       { titre: 'Si 3D a lan oswa li pa parèt', lignes: ['Nan « {menu} », chwazi afichaj « {legere} », oswa « {texte} » pou w li tout bagay san 3D. Ou ka chanje lang lan epi redui animasyon yo tou.'] },
     ],
   },
+  projet: {
+    description: 'Poukisa Neuromiwa egziste, kijan sit la fèt, kote done yo soti, ki limit li genyen ak tout sous li yo.',
+    sections: [
+      {
+        lignes: [
+          'Kisa sèvo a ak entèlijans atifisyèl (IA) genyen an komen tout bon? Neuromiwa soti nan kesyon sa a. Sit la montre yon sèvo moun, depi sèvo antye a rive nan atòm yo, epi li konpare plizyè etap ak sa ki koresponn ak yo nan yon IA.',
+          'Chak konparezon bay yon konklizyon, pa egzanp « Pwobableman menm prensip » oswa « Resanblans ki ka twonpe », epi li site sous li yo.',
+        ],
+      },
+      {
+        titre: 'Kiyès ki fè Neuromiwa',
+        lignes: [
+          ['Neuromiwa se yon pwojè pèsonèl Angie-Reyna Leddycia Saint-Vil, ki soti nan rechèch pèsonèl ak premye pa nan newoteknoloji. Li mache ak de tèm nan ', { texte: 'pòtfolyo a', lien: 'https://svarl.dev/ht/index.html' }, ': modelize aktivite newòn yo epi etidye pèsepsyon nan yon anviwònman imèsif.'],
+          'Angie-Reyna Leddycia Saint-Vil defini pwojè a, chwazi done yo epi deside sa ki pibliye.',
+          ['Pou w poze yon kesyon oswa siyale yon erè, sèvi ak ', contact, '.'],
+        ],
+      },
+      {
+        titre: 'Kijan yon vi fèt',
+        liste: [
+          'Chwazi done yo: yo piblik, lisans yo pèmèt nou sèvi ak yo (CC0 oswa CC BY), epi nou note kote yo soti.',
+          'Prepare modèl la: pwogram Python ak lojisyèl Blender fè yo tounen yon modèl 3D ki lejè ase pou yon telefòn.',
+          'Anime l: sit la montre modèl sa a ak Three.js, yon zouti 3D pou entènèt. Enpilsyon newòn nan swiv ekwasyon Hodgkin ak Huxley te pibliye an 1952.',
+          'Esplike l: chak kat egziste an franse, an kreyòl ayisyen ak an anglè, epi li site sous li yo.',
+          'Kontwole l: tès otomatik verifye kalkil yo, tèks yo ak jan paj yo parèt.',
+        ],
+      },
+      {
+        titre: 'Sa ki fèt pou pwojè a, sa ki soti lòt kote',
+        liste: [
+          'Sa ki fèt pou Neuromiwa: sèn 3D yo, pwogram ki kalkile aktivite newòn nan, konparezon yo, tèks yo ak sit la.',
+          'Lojisyèl ki soti lòt kote: Next.js, React, Three.js, meshoptimizer ak Zod pou sit la; Blender, Python ak SynthSeg pou prepare modèl yo.',
+          'Done ki soti lòt kote: sa ki nan lis ki vini apre a.',
+        ],
+      },
+      {
+        titre: 'Kote done yo soti',
+        liste: [
+          'Sèvo: IRM sèvo yon fanm 58 an, yo te konsève apre lanmò li (Edlow et al., 2019).',
+          'Fèso fib ak lòb: IRM yon lòt moun, ki an sante (Snoek et al., 2021).',
+          'Gwo atè: IRM yon twazyèm moun (Di Noto et al., 2023).',
+          'Kòtèks ak sinaps: yon moso nan kòtèks yon moun ki te fè operasyon pou epilepsi, yo te pran foto l ak yon mikwoskòp elektwonik (Shapson-Coe et al., 2024).',
+          'Newòn: yon selil nan kòtèks yon fanm granmoun, yo te trase l apati yon tranch tisi (Molnár et al., 2016).',
+          'Molekil: twa pwoteyin moun ki soti nan Protein Data Bank, yon baz done piblik (Pan et al., 2019; Mandala ak MacKinnon, 2025; Wang et al., 2021).',
+          'Grafik fanm ak gason: volim sèvo ki soti nan de etid, AOMIC ID1000 (Snoek et al., 2021) ak Dallas Lifespan Brain Study (Park et al., 2025).',
+          'Tèt nan entwodiksyon an: yon kò 3D ki soti nan lojisyèl lib MakeHuman, nou retravay li pou sit la.',
+          ['Detay sou chak fichye ak lisans li nan ', { texte: 'lis kredi yo', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/CREDITS.md' }, '.'],
+        ],
+      },
+      {
+        titre: 'Sa nou verifye',
+        liste: [
+          'Kalkil newòn nan: nan aksòn jeyan kalma a, gwo fib yo te etidye an 1952, pwogram nou an jwenn yon enpilsyon ki fè 18,7 mèt pa segonn. Hodgkin ak Huxley te kalkile 18,8.',
+          'Konparezon yo: nou pa ka pibliye sit la si gen yonn ladan yo ki manke yon konklizyon oswa yon sous.',
+          'Jan imaj yo koule: sou yon telefòn Galaxy A16, chak vi montre omwen 42 imaj pa segonn an mwayèn (nou mezire sa 29 desanm 2026, anvan nou te ajoute lòb yo ak ti sèvo « Ou la a »). Lè telefòn sa a cho anpil, sinaps la desann anba 30.',
+        ],
+      },
+      {
+        titre: 'Limit yo',
+        liste: [
+          'Se pa tout vi yo ki soti nan menm moun nan. Se pa yon sèl sèvo nou swiv depi nan kòmansman rive nan fen.',
+          'Ekwasyon newòn nan soti nan kalma, yo pa soti nan moun. Kantite siyal ki fè yon enpilsyon pati, se nou ki chwazi l pou demonstrasyon an.',
+          'Se òdinatè ki kalkile chemen fib yo. Li konn twonpe l, sitou kote fèso yo kwaze.',
+          'Limit lòb yo apwoksimatif, sof ant lòb fwontal la ak lòb paryetal la.',
+          'Siyal yo, iyon yo, vezikil yo ak koulè yo desine, yo pa mezire. Chak vi di sa ki desine.',
+          'Pou pifò sous yo, se rezime a nou li. Pou kèk ladan yo, nou li moso. Nou pa li okenn nan nèt.',
+        ],
+      },
+      { titre: 'Gade kòd la', lignes: [['Kòd la piblik: ou ka li l sou ', { texte: 'GitHub', lien: 'https://github.com/Leddycia/neuromiwa' }, ', men ou bezwen yon otorizasyon ekri pou w sèvi ak li.']] },
+    ],
+    sources: { titre: 'Tout sous yo', phrase: 'Atik, liv ak kou nou konsilte pou prepare sit la, klase pa sijè.', themes: { cerveau: 'Sèvo a', ia: 'IA', pont: 'Sèvo a konpare ak IA' } },
+  },
   plan: { description: 'Tout paj Neuromiwa yo, soti nan tout sèvo a rive nan atòm yo.' },
   'mentions-legales': {
     description: 'Ki moun ki pibliye Neuromiwa, ki moun ki ebèje l ak sa ou ka fè ak sa ki ladan l.',

@@ -275,6 +275,11 @@
 .infos main ul { display: grid; gap: 8px; margin: 0 0 10px; padding-left: 20px; }
 .infos main .plan { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0 16px; padding: 0; list-style: none; }
 .infos .plan a { display: flex; align-items: center; min-height: 36px; }
+.infos .toutes-sources details { max-width: 40rem; border-top: 1px solid var(--trait); }
+.infos .toutes-sources details:last-of-type { border-bottom: 1px solid var(--trait); }
+.infos .toutes-sources summary { min-height: 44px; padding: 10px 0; font-weight: 650; cursor: pointer; }
+.infos .toutes-sources .references { gap: 12px; padding: 0 0 16px; font-size: .92rem; list-style: none; }
+.infos .toutes-sources .references span { display: block; color: var(--doux); overflow-wrap: anywhere; }
 .infos .date { margin-top: 32px; color: var(--doux); font-size: .85rem; }
 .infos main .bouton, .infos .effacer button { margin-top: 12px; }
 .effacer p { min-height: 1.5em; margin-top: 10px; color: var(--accent); }
