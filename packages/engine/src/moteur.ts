@@ -7,8 +7,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sensDuTour, type SensDuTour } from './balancement';
 import { distancePour, metresParPixel } from './cadrage';
 import type { Cadre, Contexte, DefinitionScene, Etat, SceneActive, Situation, Vue } from './contrat';
+import { ecouterMarche } from './ecouterMarche';
 import { creerEntree, type Entree } from './entree';
 import { glisser, NEUTRE, type Inclinaison } from './inclinaison';
+import { creerMarche, placeDevant } from './marche';
 import { creerGardien, FINESSE_MAX, type Niveau } from './qualite';
 import { ELAN_S, elan, reculArrivee, sensVers, voiler, type Sens } from './passage';
 import { calculerRegle, type Regle } from './regle';
@@ -31,6 +33,7 @@ const BORD = 1.06; // au plus près ou au plus loin, à six pour cent près
 const ARRIVEE_MS = 2600;
 const ATTENTE_MAX_S = 30; // une échelle qui n'arrive pas ne retient pas le visiteur
 const VERS_LA_PORTE = 3.5; // par seconde : en plongeant, le regard glisse vers l'échelle suivante
+const VERS_LE_CENTRE = 2.5; // par seconde : une fois ressorti, le regard revient sur le modèle entier
 const LOIN = 0.7; // plus près que cette part du recul de départ, il ne tourne pas seul : les plis défileraient trop vite
 
 export interface Evenements {
@@ -72,7 +75,7 @@ export interface Moteur {
   readonly toile: HTMLCanvasElement;
   readonly peutEntrer: () => boolean; // la scène affichée a un intérieur
   readonly couper: (part: number) => void; // place du miroir : 1, tout le cerveau ; 0, toute la machine
-  readonly infos: () => { readonly scene: string; readonly enPassage: boolean; readonly rendu: 'WebGPU' | 'WebGL 2'; readonly triangles: number; readonly finesse: number; readonly inclinaison: Inclinaison; readonly part: number; readonly azimut: number; readonly eloignement: number }; // éloignement : 1 à la vue générale
+  readonly infos: () => { readonly scene: string; readonly enPassage: boolean; readonly rendu: 'WebGPU' | 'WebGL 2'; readonly triangles: number; readonly finesse: number; readonly inclinaison: Inclinaison; readonly part: number; readonly azimut: number; readonly eloignement: number; readonly place: readonly number[]; readonly libre: boolean; readonly bute: boolean }; // éloignement : 1 à la vue générale ; libre : le visiteur se déplace à l'intérieur ; bute : il pousse contre la paroi
 }
 
 // Rend la main au navigateur, le temps d'afficher une image.
@@ -227,6 +230,7 @@ function animer(
   let repos = 0;
   let recul = 0;
   let tour: SensDuTour = 1;
+  let libre = false; // à l'intérieur, on se déplace ; dehors, on tourne autour du modèle
 
   const controles = new OrbitControls(camera, toile);
   const limiter = (): void => {
@@ -240,6 +244,26 @@ function animer(
   controles.addEventListener('start', () => { tenu = true; vol.arreter(); });
   controles.addEventListener('end', () => { tenu = false; repos = REPOS_S; });
   camera.position.set(0, 0, 1);
+  const marche = creerMarche();
+  const pixel = (): number => (2 * Math.tan((camera.getEffectiveFOV() * Math.PI) / 360)) / Math.max(1, conteneur.clientHeight);
+  const gestes = ecouterMarche(toile, window, () => {
+    const interieur = libre && !passage && !entree?.enCours() ? active?.interieur : undefined;
+    return interieur ? { pas: interieur.pas, parPixel: pixel() } : null;
+  }, { ...marche, surGeste: () => { vol.arreter(); repos = REPOS_S; } });
+  // La scène peut demander un champ plus large que d'habitude. « zoom » laisse « fov » intact : les cadrages n'en dépendent pas.
+  const ouvrirChamp = (champ = CHAMP_DEGRES): void => {
+    const zoom = Math.tan((CHAMP_DEGRES * Math.PI) / 360) / Math.tan((champ * Math.PI) / 360);
+    if (Math.abs(camera.zoom - zoom) < 1e-6) return;
+    camera.zoom = zoom;
+    camera.updateProjectionMatrix();
+  };
+  // Un geste commencé garde son sens jusqu'au bout, même si l'on passe la surface pendant ce temps.
+  const changerDeMode = (oui: boolean): void => {
+    if (oui === libre || tenu || gestes.enGeste()) return;
+    libre = oui;
+    marche.arreter();
+    Object.assign(controles, { enableRotate: !libre, enableZoom: !libre });
+  };
 
   const dimensionner = (): void => {
     const l = Math.max(1, conteneur.clientWidth);
@@ -269,7 +293,9 @@ function animer(
     inclinaison.x || inclinaison.y ? pencher(camera, controles.target, inclinaison, dedans ? TOUR_DEDANS : TOUR_DEHORS) : null;
   const tourner = (pas: number): void => {
     repos = tenu ? REPOS_S : Math.max(0, repos - pas);
-    controles.autoRotate = !calme && !lecture && repos === 0 && controles.getDistance() >= recul * LOIN;
+    if (libre && active?.interieur && !vol.enCours()) marche.avancer(pas, camera.position, controles.target, active.interieur);
+    else if (active?.interieur && !point && !tenu && !vol.enCours()) controles.target.lerp(active.cadrer('retour', null).cible ?? controles.target, 1 - Math.exp(-pas * VERS_LE_CENTRE));
+    controles.autoRotate = !calme && !lecture && !libre && repos === 0 && controles.getDistance() >= recul * LOIN;
     tour = definition.balancement === undefined ? 1 : sensDuTour(controles.getAzimuthalAngle(), definition.balancement, tour);
     controles.autoRotateSpeed = VITESSE_DU_TOUR * tour;
     controles.update(pas); // en temps réel : même vitesse sur un appareil lent
@@ -283,6 +309,8 @@ function animer(
   const reprendre = (tableau: Tableau): void => {
     [courant, active, definition] = [tableau, tableau.active, tableau.definition];
     prets.set(definition.id, tableau);
+    ouvrirChamp();
+    changerDeMode(false);
     limiter();
     active.couper?.(part);
     const reglage = reglages.get(definition.id);
@@ -322,6 +350,11 @@ function animer(
     const suivante = options.scenes.find((s) => s.id === id);
     if (!suivante) throw new Error(`Échelle inconnue : ${id}`);
     vol.arreter();
+    marche.arreter();
+    if (libre && active?.interieur) { // la plongée part de là où il est, sans percer la paroi
+      const sens = controles.target.clone().sub(camera.position);
+      controles.target.copy(camera.position).addScaledVector(sens.clone().normalize(), placeDevant(camera.position, sens.clone().normalize(), sens.length(), active.interieur));
+    }
     passage = { vers: id, sens: sensVers(definition.echelle, suivante.echelle), age: 0, distance: camera.position.distanceTo(controles.target) };
     controles.enabled = false;
     surEtat({ lieu: passage.sens === 'descendre' ? 'plongee' : 'remontee', dedans: false });
@@ -341,7 +374,7 @@ function animer(
       camera.position.copy(controles.target).addScaledVector(ecart, distance * elan(sens, age));
       if (porte) camera.lookAt(controles.target);
     }
-    courant.active.suivre();
+    ouvrirChamp(courant.active.suivre().champ);
     rendre(courant);
     const suite = prets.get(vers);
     if (!suite && age > ATTENTE_MAX_S) { renoncer(); return; }
@@ -384,17 +417,25 @@ function animer(
     rendre(courant);
     return true;
   };
+  const plonger = (): void => {
+    marche.arreter(); // une seule demande
+    const suivante = voisine('descendre');
+    if (suivante) options.surSeuil(suivante.id);
+  };
   const afficher = (pas: number): void => {
     if (traverser() || !courant || !active) return;
     if (passage) { franchir(pas); return; }
     tourner(pas);
+    if (libre && marche.insiste()) plonger();
     const redresser = incliner();
     const etat = active.suivre();
     dedans = etat.dedans;
+    ouvrirChamp(etat.champ);
+    changerDeMode(etat.libre === true);
     surEtat(etat);
     situer?.(active.situer?.() ?? null);
     const distance = camera.position.distanceTo(controles.target);
-    surRegle(calculerRegle(metresParPixel(CHAMP_DEGRES, distance, conteneur.clientHeight || 1, definition.metresParUnite)));
+    surRegle(calculerRegle(metresParPixel(camera.getEffectiveFOV(), distance, conteneur.clientHeight || 1, definition.metresParUnite)));
     rendre(courant);
     suivi?.poser(suivi.demandes.map(({ id, face }) => projeter(active?.reperer?.(id, face) ?? null, camera))); // avant de redresser : l'icône suit aussi l'inclinaison
     redresser?.();
@@ -403,6 +444,7 @@ function animer(
   };
   const auBord = (): Sens | null => {
     if (!courant || passage || entree?.enCours()) return null;
+    if (libre) return marche.bloquee() ? 'descendre' : null; // contre le cortex, avancer encore y fait plonger
     const distance = controles.getDistance();
     return distance <= definition.distances.min * BORD ? 'descendre' : distance >= definition.distances.max / BORD ? 'monter' : null;
   };
@@ -433,8 +475,8 @@ function animer(
     void rendu.setAnimationLoop(null);
     options.surPanne(new Error('La carte graphique a cessé de répondre'));
   };
-  const oublierSeuil = ecouterSeuil(toile, auBord, (sens) => { const autre = voisine(sens); if (autre) options.surSeuil(autre.id); });
-  nettoyages.push(oublierToucher, oublierSeuil, () => { observateur.disconnect(); controles.dispose(); });
+  const oublierSeuil = ecouterSeuil(toile, auBord, (sens) => { const autre = voisine(sens); if (autre) options.surSeuil(autre.id); }, () => !libre); // à l'intérieur, on bute d'abord, puis on insiste
+  nettoyages.push(oublierToucher, oublierSeuil, gestes.oublier, () => { observateur.disconnect(); controles.dispose(); });
   controles.enabled = entree === null;
   void rendu.setAnimationLoop(boucle);
 
@@ -497,7 +539,7 @@ function animer(
       vol.avancer(secondes * 1000);
       afficher(passage ? ecoule : 0);
     },
-    infos: () => ({ scene: definition.id, enPassage: passage !== null, rendu: 'isWebGPUBackend' in rendu.backend ? 'WebGPU' : 'WebGL 2', triangles: active?.triangles ?? 0, finesse: rendu.getPixelRatio(), inclinaison, part, azimut: controles.getAzimuthalAngle(), eloignement: recul ? controles.getDistance() / recul : 1 }),
+    infos: () => ({ scene: definition.id, enPassage: passage !== null, rendu: 'isWebGPUBackend' in rendu.backend ? 'WebGPU' : 'WebGL 2', triangles: active?.triangles ?? 0, finesse: rendu.getPixelRatio(), inclinaison, part, azimut: controles.getAzimuthalAngle(), eloignement: recul ? controles.getDistance() / recul : 1, place: camera.position.toArray(), libre, bute: libre && marche.bloquee() }),
   };
   return { moteur, installer: (tableau) => { [courant, active] = [tableau, tableau.active]; accueillir(); } };
 }

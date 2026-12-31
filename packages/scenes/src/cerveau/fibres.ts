@@ -91,6 +91,7 @@ export function creerFibres({ temps, vivant }: Contexte, proximite: Proximite, c
   const coeur = normalView.dot(positionViewDirection).abs();
   const portee = recul.div(PORTEE_DU_REGARD).negate().exp();
   const fil = vec3(0.30, 0.20, 0.155).mul(coeur.mul(0.8).add(0.2)).mul(repos.mul(-0.6).add(1));
-  matiere.colorNode = fil.add(COULEUR_ONDE.mul(onde)).mul(portee);
+  const deTropPres = smoothstep(0.009, 0.02, recul); // elle s'efface avant de disparaître : aucun bout coupé net quand on avance
+  matiere.colorNode = fil.add(COULEUR_ONDE.mul(onde)).mul(portee).mul(deTropPres);
   return new Mesh(creerGeometrie(proximite, hasard), matiere);
 }

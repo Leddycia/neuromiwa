@@ -18,6 +18,15 @@ export const ht: Pages = {
           'Ak klavye: touch Tab la pase soti nan yon bouton ale nan yon lòt, Enter aktive l, epi Esc fèmen sa ki louvri. Sou sèvo a, « {angle} » montre modèl la devan, sou kote, anwo, epi anba.',
         ],
       },
+      {
+        titre: 'Deplase anndan sèvo a',
+        liste: [
+          'Ak dwèt: glise yon dwèt pou w gade toutotou w, ekate de dwèt pou w avanse, rapwoche yo pou w fè bak. Glise de dwèt ansanm pou w ale sou kote, anwo oswa anba.',
+          'Ak sourit: peze bouton an epi glise pou w gade toutotou w, vire woulèt la pou w avanse oswa fè bak. Ak bouton dwat la, oswa touch Shift la, glise pou w ale sou kote.',
+          'Ak klavye: flèch anwo ak anba yo fè w avanse epi fè bak, flèch goch ak dwat yo vire vi a. Ak touch Shift la, yo deplase w sou kote, anwo oswa anba.',
+          'Kòtèks la kanpe w: kontinye avanse sou li pou w pase nan vi « {cortex} ». Pou w wè tout sèvo a ankò, fè bak jiskaske w soti, oswa chwazi « {sortir} ».',
+        ],
+      },
       { titre: 'Pase soti nan sèvo a rive nan molekil yo', lignes: ['Senk bouton, « {cerveau} », « {cortex} », « {neurone} », « {synapse} » ak « {canaux} », la pandan tout vizit la. Sou sèvo a, « {entrer} » fè w pase anndan l. Ou ka zoume tou: lè w pi pre, ou plonje nan vi ki vin apre a; lè w pi lwen, ou remonte.'] },
       { titre: 'Konnen kote ou ye', lignes: ['Ba ki gen senk vi yo montre nan kilès ou ye. Lè ou chwazi yon pati, chemen ki anlè paj la, pa egzanp « {cerveau} › Ipokanp goch », mennen w tounen nan vi a. Logo a mennen w nan akèy la, epi bouton Retounen navigatè a mache tou.'] },
       { titre: 'Li enfòmasyon yo', lignes: ['Touche yon pati nan modèl la, oswa chwazi l dapre non li ak « {structures} ». Sou telefòn, ikòn enfòmasyon an louvri kat li apre sa.'] },

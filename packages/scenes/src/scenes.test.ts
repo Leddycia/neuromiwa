@@ -3,7 +3,7 @@ import { verifierScene, type DefinitionScene } from '@neuromiwa/engine';
 import { describe, expect, it } from 'vitest';
 import { cerveau, temoin } from './index';
 import { creerGeometrie, creerHasard } from './cerveau/fibres';
-import { auFond, decoderProximite, immersion, lieu, lireProximite, rayonOuverture, type FichierProximite } from './cerveau/penetration';
+import { auFond, champDeVision, decoderProximite, immersion, lieu, lireProximite, MARGE_PAROI_MM, rayonOuverture, rayonPassage, type FichierProximite } from './cerveau/penetration';
 import { STRUCTURES } from './structures';
 
 const dossier = new URL('../../../essais/l3-cerveau-complet/', import.meta.url);
@@ -53,6 +53,17 @@ describe('entrer dans le cerveau', () => {
     expect([immersion(20), immersion(-20), immersion(-12.5)]).toEqual([0, 1, 1]);
     expect([80, 10, -4, -30].map(lieu)).toEqual(cerveau.lieux);
     expect([80, 0, -8, -13, -30].map(auFond)).toEqual([false, false, false, true, true]);
+  });
+  it('le champ de vision s’élargit en entrant, davantage en portrait, et reste celui du site dehors', () => {
+    expect([1.6, 0.46].map((p) => champDeVision(60, 44, p))).toEqual([44, 44]);
+    expect(champDeVision(-20, 44, 1.6)).toBeGreaterThan(60);
+    expect(champDeVision(-20, 44, 0.46)).toBeGreaterThan(champDeVision(-20, 44, 1.6));
+    for (let d = 40; d > -20; d -= 0.5) expect(Math.abs(champDeVision(d, 44, 0.46) - champDeVision(d - 0.5, 44, 0.46)), 'sans saut').toBeLessThan(1);
+  });
+  it('à l’intérieur, une structure trop proche s’ouvre ; à la surface, rien ne change', () => {
+    expect([10, 0].map(rayonPassage)).toEqual([0, 0]);
+    expect(rayonPassage(-MARGE_PAROI_MM)).toBeCloseTo(0.007, 9);
+    expect(lieu(-MARGE_PAROI_MM)).toBe('coeur'); // la paroi garde le visiteur dans le tissu
   });
   it('une carte tronquée est refusée', () => {
     expect(() => decoderProximite({ ...carte, forme: [3, 3, 3] })).toThrow(/incomplète/);

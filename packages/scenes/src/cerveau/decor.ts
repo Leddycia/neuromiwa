@@ -24,11 +24,13 @@ const ONDES = ONDES_SURFACE + 1; // la dernière est celle du toucher
 type Reel = Node<'float'>;
 type Vecteur = Node<'vec3'>;
 type Reglage = UniformNode<'float', number>;
-export interface Reglages { readonly rayon: Reglage; readonly immersion: Reglage; readonly brume: Reglage }
+export interface Reglages { readonly rayon: Reglage; readonly passage: Reglage; readonly immersion: Reglage; readonly brume: Reglage }
 export interface Decor {
   readonly reglages: Reglages;
   readonly visible: Node<'bool'>;
   readonly devant: Node<'bool'>;
+  readonly ecarte: Node<'bool'>; // vrai où une structure interne reste pleine : trop près de l'œil, elle s'ouvre
+  readonly bordDuPassage: Reel;
   readonly chairDuBord: (couleur: Vecteur) => Vecteur;
   readonly lueurDuBord: Vecteur;
   readonly ondes: { readonly force: (place: Vecteur) => Reel; readonly placer: (ondes: readonly OndeSurface[]) => void };
@@ -101,7 +103,7 @@ export function creerDecor(contexte: Contexte, carte: Carte, [cavite, tissu, cir
   if (!cavite || !tissu || !circuits) throw new Error('Décor incomplet');
   const coupe = uniform(1);
   const chair = screenUV.x.lessThan(coupe);
-  const reglages: Reglages = { rayon: uniform(0), immersion: uniform(0), brume: uniform(1) };
+  const reglages: Reglages = { rayon: uniform(0), passage: uniform(0), immersion: uniform(0), brume: uniform(1) };
   const versLeFond = lireTissu(tissu);
 
   // Où mène un regard au bout de la bulle ? Négatif : il est passé par le trou, on voit le tissu. Positif : on voit encore le crâne.
@@ -129,6 +131,8 @@ export function creerDecor(contexte: Contexte, carte: Carte, [cavite, tissu, cir
   const devant = visible.and(ouvert.not().or(auBoutDeLaBulle(regard).greaterThan(PROFONDEUR_DU_TROU_MM)));
   const bord = smoothstep(LARGEUR_BORD, 0, auBord).mul(ouvert.select(float(1), float(0)));
 
+  const auPassage = eloignement.sub(reglages.passage).sub(grain.mul(0.0003));
+
   const hasard = creerHasard(20261223);
   const proximite = lireProximite(carte);
   const fibres = creerFibres(contexte, proximite, chair, hasard);
@@ -141,6 +145,8 @@ export function creerDecor(contexte: Contexte, carte: Carte, [cavite, tissu, cir
     reglages, fibres, grains, ondes, chair,
     visible: visible.and(chair),
     devant: devant.and(chair),
+    ecarte: chair.and(reglages.passage.lessThanEqual(0).or(auPassage.greaterThan(0))),
+    bordDuPassage: smoothstep(LARGEUR_BORD, 0, auPassage).mul(reglages.passage.greaterThan(0).select(float(1), float(0))),
     part: () => coupe.value,
     couper: (part) => { coupe.value = part; machine.groupe.visible = part < 1; }, // miroir fermé : la face machine ne coûte rien
     chairDuBord: (couleur) => mix(couleur, vec3(0.30, 0.012, 0.016), bord.pow(0.7)),

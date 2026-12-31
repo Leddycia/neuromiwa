@@ -1,6 +1,7 @@
 export { distancePour } from './cadrage';
 export { verifierScene } from './contrat';
 export type { Budget, Cadre, Contexte, DefinitionEntree, DefinitionScene, EntreeActive, Etape, Etat, Face, Fidelite, Presence, Prise, SceneActive, Situation, Vue } from './contrat';
+export type { Interieur } from './marche';
 export { creerMoteur } from './moteur';
 export type { Inclinaison } from './inclinaison';
 export type { Moteur, OptionsMoteur } from './moteur';

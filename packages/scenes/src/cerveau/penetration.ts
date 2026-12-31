@@ -53,6 +53,17 @@ export function rayonOuverture(distanceMm: number): number {
 // 0 : dans le crâne, 1 : entouré de tissu.
 export const immersion = (distanceMm: number): number => lisse(6, -8, distanceMm);
 
+// Angle de vue vertical, en degrés. Dehors, celui de tout le site ; dedans, il s'élargit : on voit autour de soi. En portrait, l'image est étroite, il en faut plus.
+const [CHAMP_LARGE, CHAMP_LARGE_PORTRAIT] = [70, 84];
+export const champDeVision = (distanceMm: number, habituel: number, proportion: number): number =>
+  habituel + ((proportion < 1 ? CHAMP_LARGE_PORTRAIT : CHAMP_LARGE) - habituel) * lisse(DEBUT_OUVERTURE_MM, -8, distanceMm);
+
+// Une structure trop proche s'ouvre devant le visiteur, comme le cortex : rayon en mètres.
+const RAYON_PASSAGE_MM = 7;
+export const rayonPassage = (distanceMm: number): number => (RAYON_PASSAGE_MM * lisse(0, -8, distanceMm)) / MM;
+
+export const MARGE_PAROI_MM = 9; // on se déplace dans le tissu, jamais dans l'épaisseur du cortex
+
 // Assez profond, plus aucun regard ne ressort de la bulle : le cortex n'a plus besoin d'être dessiné.
 export const auFond = (distanceMm: number): boolean => distanceMm + RAYON_OUVERTURE_MM <= -PROFONDEUR_DU_TROU_MM;
 

@@ -1,6 +1,6 @@
 // Le repère « Vous êtes ici » : absent quand le cerveau entier se voit déjà, présent dès qu'on y entre et dans les quatre autres vues.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { attendre3D, ouvrir, versEchelle } from './outils';
+import { attendre3D, avancer, ouvrir, versEchelle } from './outils';
 
 const ici = (page: Page): Locator => page.locator('.ici');
 const nom = (page: Page): Locator => page.locator('.ici strong');
@@ -43,7 +43,7 @@ test('en entrant dans le cerveau, un point montre où l’on est ; en sortant, i
   expect(erreurs).toEqual([]);
 });
 
-test('le point et le nom suivent le visiteur quand il se tourne', async ({ page }) => {
+test('le point et le nom suivent le visiteur quand il avance', async ({ page }, { project }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); // le modèle ne tourne pas seul
   await ouvrir(page, '/fr/cerveau/');
   await attendre3D(page);
@@ -51,13 +51,7 @@ test('le point et le nom suivent le visiteur quand il se tourne', async ({ page 
   await expect(ici(page)).toBeVisible({ timeout: 20_000 });
   await page.waitForTimeout(400);
   const [depart, nomDepart] = [centre(await boite(point(page))), await nom(page).innerText()];
-  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
-  for (let tour = 0; tour < 3; tour += 1) { // un demi-tour environ
-    await page.mouse.move(width * 0.25, height * 0.55);
-    await page.mouse.down();
-    await page.mouse.move(width * 0.75, height * 0.55, { steps: 8 });
-    await page.mouse.up();
-  }
+  for (let geste = 0; geste < 2; geste += 1) { await avancer(page, 1, project.name === 'telephone'); await page.waitForTimeout(500); } // jusqu'à l'autre côté du cerveau
   await expect.poll(async () => { const [x, y] = centre(await boite(point(page))); return Math.hypot(x - depart[0], y - depart[1]); }).toBeGreaterThan(3);
   await expect(nom(page)).not.toHaveText(nomDepart);
 });

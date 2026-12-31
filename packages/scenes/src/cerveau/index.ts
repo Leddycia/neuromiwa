@@ -11,14 +11,16 @@ import { decoderFaisceaux, type Faisceau, type FichierFaisceaux } from './faisce
 import { creerFils } from './fils';
 import { decoderLobes, ENSEMBLE_LOBES, estUnLobe, type Etiquettes, type FichierLobes } from './lobes';
 import { creerOndesSurface, creerOndeTouchee, pointTouche } from './ondes';
-import { auFond, decoderProximite, immersion, lieu, lireProximite, LIEUX, rayonOuverture, type Carte, type FichierProximite } from './penetration';
+import { auFond, champDeVision, decoderProximite, immersion, lieu, lireProximite, LIEUX, MARGE_PAROI_MM, rayonOuverture, rayonPassage, type Carte, type FichierProximite } from './penetration';
 import { creerPieces } from './pieces';
 import LISTE from './pieces.json';
 import { PLACES } from '../places';
 
 const CENTRE = new Vector3(0, 0, 0);
 const MARGE = 0.86;
+const PLUS_PRES = 0.03;
 const FIBRES_VISIBLES_MM = 40;
+const PAS_M = 0.005; // un cran de molette, à l'intérieur
 const DUREE_SORTIE_MS = 4000; // plus vite, les plis défilent à trois flashs par seconde, la limite
 const SENS: Readonly<Record<Exclude<Vue, 'retour'>, Vector3>> = {
   depart: new Vector3(0.9, 0.32, -0.6), entree: new Vector3(0.66, 0.30, -0.69),
@@ -85,8 +87,8 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
   const surLeModele = (id: string, face: Face): Vector3 | null => {
     const place = PLACES.cerveau?.[id]?.[face];
     if (!place) return null;
-    const profondeur = camera.position.distanceTo(CENTRE);
-    const demi = Math.min(profondeur, recul(rayon, MARGE)) * Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect);
+    const profondeur = Math.max(PLUS_PRES, camera.position.distanceTo(CENTRE)); // à l'intérieur, on peut se trouver au centre même
+    const demi = Math.min(profondeur, recul(rayon, MARGE)) * Math.tan((camera.getEffectiveFOV() * Math.PI) / 360) * Math.min(1, camera.aspect);
     return new Vector3(place.x * demi, place.y * demi, -profondeur).applyMatrix4(camera.matrixWorld);
   };
 
@@ -111,13 +113,15 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
       const { reglages, fibres } = decor;
       vuDeLoin = lieu(distance) === 'crane';
       reglages.rayon.value = rayonOuverture(distance);
+      reglages.passage.value = choix ? 0 : rayonPassage(distance);
       reglages.immersion.value = immersion(distance);
       reglages.brume.value = choix ? immersion(distance) : 1;
       fibres.visible = presence === 'tout' && distance < FIBRES_VISIBLES_MM;
       decor.ondes.placer([...ondesSurface(contexte.temps.value, camera.position), toucher.lire(contexte.temps.value)]);
       pieces.situer(auFond(distance));
-      return { lieu: lieu(distance), dedans: distance < 0, pret: distance < 0 || cortexDAvance };
+      return { lieu: lieu(distance), dedans: distance < 0, libre: distance < 0 && !choix, champ: champDeVision(distance, camera.fov, camera.aspect), pret: distance < 0 || cortexDAvance };
     },
+    interieur: { distance: (place) => proximite(place) / 1000, marge: MARGE_PAROI_MM / 1000, pas: PAS_M },
     choisir: (id) => { choix = id; piedChoisi = id ? piedDe(boiteDe(id)) : null; pieces.isoler(id); fils.isoler(id); },
     reperer: (id, face) => (id === choix ? piedChoisi : surLeModele(id, face)),
     situer: () => {
@@ -137,7 +141,7 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
         return null;
       }
       const bulle = decor.reglages.rayon.value;
-      return fils.viser(ligne.ray) ?? pieces.viser(ligne, bulle, proximite(ligne.ray.at(bulle, new Vector3())));
+      return fils.viser(ligne.ray) ?? pieces.viser(ligne, bulle, proximite(ligne.ray.at(bulle, new Vector3())), decor.reglages.passage.value);
     },
     cadrer: (vue, id) => {
       if (vue === 'entree') return ENTREE;

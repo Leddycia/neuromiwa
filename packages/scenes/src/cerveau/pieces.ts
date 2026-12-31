@@ -37,7 +37,7 @@ export interface Pieces {
   readonly triangles: number;
   readonly isoler: (id: string | null) => void;
   readonly situer: (auFond: boolean) => void;
-  readonly viser: (ligne: Raycaster, bulle: number, distanceAuBout: number) => string | null;
+  readonly viser: (ligne: Raycaster, bulle: number, distanceAuBout: number, passage: number) => string | null;
   readonly boite: (id: string | null) => Box3;
   readonly proche: (place: Vector3) => string | null; // la partie extérieure la plus proche : un lobe, le cervelet, le tronc cérébral
   readonly liberer: () => void;
@@ -68,8 +68,8 @@ function interne(reglages: Reglages, { temps, vivant }: Contexte, decor: Decor):
   const eclat = uniform(0).onObjectUpdate(({ object }) => (reglages.get(object) ?? NEUTRE).eclat);
   const etendue = uniform(1).onObjectUpdate(({ object }) => (reglages.get(object) ?? NEUTRE).etendue);
   const coin = uniform(new Vector3()).onObjectUpdate(({ object }, soi) => { soi.value.copy((reglages.get(object) ?? NEUTRE).coin); });
-  matiere.colorNode = couleur;
-  matiere.maskNode = decor.chair;
+  matiere.colorNode = mix(couleur, couleur.mul(0.25), decor.bordDuPassage);
+  matiere.maskNode = decor.ecarte;
   const course = temps.div(PASSAGE_S).fract().mul(1.7).sub(0.1).mul(etendue);
   const onde = profil(positionWorld.distance(coin).sub(course), etendue.mul(0.04), etendue.mul(0.12)).mul(vivant);
   matiere.emissiveNode = COULEUR_ONDE.mul(onde.mul(3)).add(couleur).mul(eclat);
@@ -156,14 +156,14 @@ export function creerPieces(contexte: Contexte, decor: Decor, racine: Group, eti
       habiller();
     },
     // La pièce que le visiteur voit au bout du rayon. Le cortex écarté par l'ouverture ne compte pas.
-    viser: (ligne, bulle, distanceAuBout) => {
+    viser: (ligne, bulle, distanceAuBout, passage) => {
       const pleines = pieces.filter((p) => p.maille.visible && p.maille.material === p.matiere);
       const touches = (externe: boolean, depuis: number): Intersection[] => {
         ligne.near = depuis;
         return ligne.intersectObjects(pleines.filter((p) => p.externe === externe).map((p) => p.maille), false);
       };
       const parLeTrou = bulle > 0 && distanceAuBout <= PROFONDEUR_DU_TROU_MM;
-      const [touche] = [...touches(false, 0), ...(parLeTrou ? [] : touches(true, bulle))].sort((a, b) => a.distance - b.distance);
+      const [touche] = [...touches(false, passage), ...(parLeTrou ? [] : touches(true, bulle))].sort((a, b) => a.distance - b.distance);
       const id: unknown = touche?.object.userData.piece;
       if (typeof id !== 'string') return null;
       return estUnLobe(choix) && etiquettes.has(id) ? lobeDe(id, etiquettes, touche?.face?.a ?? -1) ?? choix : id; // d'un lobe à l'autre, sans repasser par l'hémisphère

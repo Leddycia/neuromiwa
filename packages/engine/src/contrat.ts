@@ -1,5 +1,6 @@
 // Le contrat d'une scène. Ajouter une échelle, c'est ajouter un dossier dans packages/scenes et une ligne dans la liste du site.
 import type { PerspectiveCamera, Raycaster, Scene, UniformNode, Vector3 } from 'three/webgpu';
+import type { Interieur } from './marche';
 import type { Niveau } from './qualite';
 
 export type Fidelite = 'mesure' | 'reconstruit' | 'schematique';
@@ -25,6 +26,8 @@ export interface Cadre {
 export interface Etat {
   readonly lieu: string; // clé de texte, traduite par le site
   readonly dedans: boolean;
+  readonly libre?: boolean; // vrai quand on se déplace dans le modèle au lieu de tourner autour ; il faut alors un « interieur »
+  readonly champ?: number; // angle de vue vertical, en degrés, si la scène en veut un plus large que d'habitude
   readonly pret?: boolean; // vrai quand on peut déjà plonger plus loin : l'échelle suivante se prépare. Sans lui, « dedans » décide
 }
 
@@ -41,6 +44,7 @@ export interface SceneActive {
   readonly viser: (ligne: Raycaster) => string | null;
   readonly agir?: () => void; // le geste que la scène propose : sur le neurone, envoyer une entrée
   readonly regler?: (reglage: string) => void; // ce que le visiteur peut régler dans la scène : la force de la synapse, le neurone artificiel
+  readonly interieur?: Interieur; // où l'on peut se déplacer, une fois entré
   readonly porte?: () => Vector3; // où se trouve l'échelle suivante : on plonge vers ce point
   readonly couper?: (part: number) => void; // miroir : part de l'écran donnée au cerveau, de 1 (tout) à 0
   readonly montrer?: (presence: Exclude<Presence, 'rien'>) => void; // à la fin de l'entrée, le modèle paraît d'abord seul

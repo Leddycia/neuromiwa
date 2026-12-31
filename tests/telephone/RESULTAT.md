@@ -8,6 +8,29 @@ Mesuré le 23/12/2026 sur le vrai téléphone : SM-A165M, Android 16, Chrome 159
 
 Les captures de cette page ont été refaites le 27/12/2026 : elles montrent le site de ce jour.
 
+## Se déplacer à l'intérieur du cerveau
+
+Mesuré le 31/12/2026, même téléphone, Android 17, Chrome 159, WebGL 2, finesse 1,25, téléphone tiède et branché : batterie de 34 à 34,5 °C, surface de 40,4 à 43,6 °C. Gestes envoyés par Chrome, pas de vrais doigts.
+
+| Geste | Images par seconde | Pire image |
+|---|---|---|
+| Entrer dans le cerveau | 49,3 | 117 ms |
+| Immobile à l'intérieur | 51,2 | 50 ms |
+| Regarder autour de soi | 58,8 | 50 ms |
+| Avancer | 57 | 50 ms |
+| Aller de côté | 60 | 17 ms |
+| Reculer et sortir | 51,9 | 50 ms |
+| Pousser contre le cortex, puis plonger | 51,4 | 217 ms, une seule fois |
+| Une minute de déplacement continu | 58,7 | 50 ms |
+
+Ce tableau a été mesuré avant la dernière correction des gestes, qui ne change pas l'image. Trois écartements de doigts traversent le cerveau, du lobe frontal droit au cervelet gauche.
+
+**Un défaut trouvé grâce au téléphone, corrigé : une plongée surprise vers le cortex.** Buter contre le cortex, aller de côté, puis avancer une fois faisait changer de vue. Le site lisait les deux doigts l'un après l'autre : en glissant ensemble, ils semblaient un instant s'écarter. Version corrigée, sur le même téléphone : aucune plongée surprise en 8 essais, et insister contre le cortex y mène en 6 écartements.
+
+**Première plongée vers le cortex, remesurée** en imitant une première visite, surface à 41 °C : aucune image longue pendant la plongée, 67 ms au pire à l'arrivée. Environ 3,5 s plus tard, il reste 5 à 7 images de 67 à 117 ms, à la première visite seulement.
+
+Pas essayé : de vrais doigts, l'inclinaison et le mode paysage.
+
 ## Lots 9 à 12, batterie sous 37 °C
 
 Mesuré le 29/12/2026, même téléphone, Android 17, réglage automatique : WebGL 2, finesse 1,25. La synapse est passée en premier, batterie à 34,7 °C au départ. Surface de 40 °C au début à 44 °C à la fin, batterie à 36,4 °C au plus. **Critère : 30 images par seconde partout.** Obtenu, en moyenne : 42 au plus bas, sur la synapse. Les autres vues tiennent 53 à 60. Les passages vers la synapse et la fin de l'entrée sont entre 43 et 47.

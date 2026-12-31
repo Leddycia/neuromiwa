@@ -18,6 +18,15 @@ export const en: Pages = {
           'Keyboard: Tab moves from one button to the next, Enter activates it and Esc closes whatever is open. On the brain, “{angle}” shows the model from the front, the sides, the top, then the bottom.',
         ],
       },
+      {
+        titre: 'Move around inside the brain',
+        liste: [
+          'Touch: drag one finger to look around, spread two fingers to move forward, pinch them to move back. Drag two fingers together to move sideways, up or down.',
+          'Mouse: hold the button and drag to look around, scroll the wheel to move forward or back. With the right button, or the Shift key, drag to move sideways.',
+          'Keyboard: the up and down arrows move forward and back, the left and right arrows turn your view. With the Shift key, they move you sideways, up or down.',
+          'The cortex stops you: keep moving against it to go to the “{cortex}” view. To see the whole brain again, move back until you are outside, or choose “{sortir}”.',
+        ],
+      },
       { titre: 'Go from the brain to the molecules', lignes: ['Five buttons, “{cerveau}”, “{cortex}”, “{neurone}”, “{synapse}” and “{canaux}”, stay with you throughout the tour. On the brain, “{entrer}” takes you inside. You can also zoom: all the way in, you dive to the next view; all the way out, you go back up.'] },
       { titre: 'Know where you are', lignes: ['The bar with the five views shows which one you are in. When a part is selected, the path at the top of the page, such as “{cerveau} › Left hippocampus”, takes you back to the whole view. The logo takes you to the home page, and your browser’s Back button works too.'] },
       { titre: 'Read the information', lignes: ['Tap or click a part of the model, or pick it by name from “{structures}”. On a phone, its information icon then opens its card.'] },

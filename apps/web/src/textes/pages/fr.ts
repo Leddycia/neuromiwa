@@ -18,6 +18,15 @@ export const fr: Pages = {
           'Au clavier : la touche Tab passe d’un bouton à l’autre, Entrée l’active et Échap referme ce qui est ouvert. Sur le cerveau, « {angle} » montre le modèle de face, de côté, de dessus, puis de dessous.',
         ],
       },
+      {
+        titre: 'Se déplacer à l’intérieur du cerveau',
+        liste: [
+          'Au doigt : faites glisser un doigt pour regarder autour de vous, écartez deux doigts pour avancer, rapprochez-les pour reculer. Deux doigts qui glissent ensemble vous déplacent de côté, vers le haut ou vers le bas.',
+          'À la souris : faites glisser avec le bouton enfoncé pour regarder autour de vous, tournez la molette pour avancer ou reculer. Avec le bouton droit, ou la touche Maj, faites glisser pour aller de côté.',
+          'Au clavier : les flèches haut et bas font avancer et reculer, les flèches gauche et droite tournent le regard. Avec la touche Maj, elles vous déplacent de côté, vers le haut ou vers le bas.',
+          'Le cortex vous arrête : avancez encore contre lui pour passer à la vue « {cortex} ». Pour revoir le cerveau entier, reculez jusqu’à en sortir, ou choisissez « {sortir} ».',
+        ],
+      },
       { titre: 'Passer du cerveau aux molécules', lignes: ['Cinq boutons, « {cerveau} », « {cortex} », « {neurone} », « {synapse} » et « {canaux} », accompagnent toute la visite. Sur le cerveau, « {entrer} » vous fait passer à l’intérieur. Vous pouvez aussi zoomer : au plus près, vous plongez vers la vue suivante ; au plus loin, vous remontez.'] },
       { titre: 'Savoir où vous êtes', lignes: ['La barre des cinq vues indique celle où vous êtes. Quand une partie est choisie, le chemin en haut de la page, par exemple « {cerveau} › Hippocampe gauche », ramène à la vue entière. Le logo ramène à l’accueil, et le bouton Retour du navigateur fonctionne aussi.'] },
       { titre: 'Lire les informations', lignes: ['Touchez une partie du modèle, ou choisissez-la par son nom avec « {structures} ». Sur téléphone, son icône d’information ouvre ensuite sa carte.'] },

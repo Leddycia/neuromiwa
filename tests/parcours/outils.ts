@@ -49,3 +49,24 @@ export async function changerLangue(page: Page, nom: string): Promise<void> {
 // D'une vue à l'autre, par les boutons « Cerveau, Cortex, Neurone… », présents partout.
 export const lienEchelle = (page: Page, scene: string): ReturnType<Page['locator']> => page.locator(`.echelles a[href$="/${scene}/"]`);
 export const versEchelle = (page: Page, scene: string): Promise<void> => lienEchelle(page, scene).click();
+// De vrais doigts, du premier point au second.
+export async function glisserDoigts(page: Page, doigts: readonly { readonly de: readonly [number, number]; readonly a: readonly [number, number] }[]): Promise<void> {
+  const cdp = await page.context().newCDPSession(page);
+  const points = (part: number): { x: number; y: number; id: number }[] => doigts.map(({ de, a }, id) => ({ x: de[0] + (a[0] - de[0]) * part, y: de[1] + (a[1] - de[1]) * part, id }));
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points(0) });
+  for (let i = 1; i <= 10; i += 1) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: points(i / 10) }); await page.waitForTimeout(16); }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+}
+// Un geste vers l'avant (1) ou vers l'arrière (-1) : la molette sur ordinateur, deux doigts sur téléphone.
+export async function avancer(page: Page, sens: 1 | -1, tactile: boolean): Promise<void> {
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+  const [x, y] = [width / 2, height * 0.45];
+  if (tactile) {
+    const [avant, apres] = sens > 0 ? [30, 100] : [100, 30];
+    await glisserDoigts(page, [{ de: [x - avant, y], a: [x - apres, y] }, { de: [x + avant, y], a: [x + apres, y] }]);
+    return;
+  }
+  await page.mouse.move(x, y);
+  for (let i = 0; i < 4; i += 1) { await page.mouse.wheel(0, -120 * sens); await page.waitForTimeout(40); }
+}
