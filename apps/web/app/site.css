@@ -36,7 +36,7 @@
 .fil a:hover { text-decoration-color: var(--accent); }
 .fil span { overflow: hidden; text-overflow: ellipsis; color: var(--doux); }
 /* Les cinq vues, du cerveau aux molécules : en haut au centre sur grand écran, sous le pouce ailleurs. */
-.echelles { position: absolute; z-index: 3; left: 16px; bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
+.echelles { position: absolute; z-index: 3; left: 16px; bottom: calc(5px + env(safe-area-inset-bottom, 0px)); font-size-adjust: ch-width .539; } /* une police large (Verdana) est ramenée à la largeur de celle de Windows : la barre tient avec toutes */
 .echelles ul { display: flex; margin: 0; padding: 0; border: 1px solid var(--trait-vif); border-radius: 999px; background: var(--plein); list-style: none; }
 .echelles li { flex: 1; }
 .echelles a, .echelles span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: var(--texte); text-decoration: none; }
@@ -395,6 +395,7 @@
   .visite[data-carte="true"] .rang, .visite[data-carte="true"] .regle { display: none; }
 }
 @media (max-width: 350px) { .commandes .rang > button { padding: 0 11px; font-size: .92em; } } /* les plus petits téléphones : deux rangées, pas trois */
+@media (max-width: 400px) { .echelles a, .echelles span { padding: 0 4px; } }
 @media (max-width: 380px) { .echelles a, .echelles span { padding: 0 3px; font-size: .94em; } } /* téléphones étroits : les cinq vues tiennent sur une ligne */
 @media (max-width: 345px) { .echelles a, .echelles span { padding: 0 2px; font-size: .84em; } }
 @media (max-height: 480px) and (pointer: coarse) { .versAngle { display: none; } } /* téléphone couché : au doigt, on tourne le modèle, et la place lui revient */

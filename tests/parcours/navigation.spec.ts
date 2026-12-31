@@ -231,28 +231,21 @@ test('changer de vue avec une structure choisie : le clavier arrive sur la visit
   await expect(page.locator('.commandes'), 'il y reste').toBeFocused();
 });
 
-// Le site prend la police de l'appareil, et la barre est réglée au plus juste pour celle de Windows : ces cinq noms y font 311 pixels.
-// Limite connue : avec une police plus large, elle dépasse un peu (Arial, 321 : de 11 pixels à 384 de large ; Verdana, 355 : de 45).
-const LARGEUR_REGLEE = 315;
-const largeurDesNoms = (page: Page): Promise<number> => page.evaluate(() => {
-  const dessin = document.createElement('canvas').getContext('2d');
-  if (!dessin) throw new Error('mesure impossible');
-  dessin.font = '16px system-ui';
-  return dessin.measureText('Cerveau Cortex Neurone Synapse Molécules').width;
-});
-
-test('la barre des vues tient en entier sur les téléphones étroits, dans les trois langues', async ({ page }) => {
+// Le site prend la police de l'appareil : la barre doit tenir avec une police ordinaire comme avec une large (Verdana).
+test('la barre des vues tient en entier sur les téléphones étroits, avec trois polices, dans les trois langues', async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', '{"image":"texte"}'); });
-  test.skip(await largeurDesNoms(page) > LARGEUR_REGLEE, 'police plus large que celle pour laquelle la barre est réglée : limite connue');
-  for (const largeur of [320, 360, 384]) {
-    await page.setViewportSize({ width: largeur, height: 660 });
-    for (const [langue, vue] of [['fr', 'cortex'], ['fr', 'canaux'], ['ht', 'canaux'], ['en', 'canaux']] as const) {
-      await page.goto(`/${langue}/${vue}/`);
-      const deborde = await page.locator('.echelles').evaluate((barre) => {
-        const { left, right } = barre.getBoundingClientRect();
-        return [...barre.querySelectorAll('a, [aria-current]')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < left || b.right > right || e.scrollWidth > e.clientWidth; }).map((e) => e.textContent);
-      });
-      expect(deborde, `${langue}, ${vue}, ${largeur} pixels`).toEqual([]);
+  for (const [langue, vue] of [['fr', 'cortex'], ['fr', 'canaux'], ['ht', 'canaux'], ['en', 'canaux']] as const) {
+    await page.goto(`/${langue}/${vue}/`);
+    for (const largeur of [320, 346, 360, 381, 384, 401, 412]) {
+      await page.setViewportSize({ width: largeur, height: 660 });
+      for (const police of ['system-ui', 'Arial', 'Verdana']) {
+        const deborde = await page.locator('.echelles').evaluate((barre: HTMLElement, famille) => {
+          barre.style.fontFamily = famille;
+          const { left, right } = barre.getBoundingClientRect();
+          return [...barre.querySelectorAll('a, [aria-current]')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < left || b.right > right || e.scrollWidth > e.clientWidth; }).map((e) => e.textContent);
+        }, police);
+        expect.soft(deborde, `${langue}, ${vue}, ${largeur} pixels, ${police}`).toEqual([]);
+      }
     }
   }
 });
