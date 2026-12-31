@@ -52,3 +52,5 @@ Pour mesurer les flashs, il faut la moyenne de tous les points d'une zone. Rédu
 | Tout contrôler | `pnpm controler` |
 
 En ligne, la construction demande `NEUROMIWA_MODE=en-ligne` et `NEUROMIWA_ADRESSE`.
+
+Les moteurs de recherche montrent le site dès que `NEUROMIWA_ADRESSE` est donnée, quel que soit le mode. Sans elle, chaque page porte `noindex`. La construction écrit toujours `robots.txt`, et `sitemap.xml` seulement pour un site public.

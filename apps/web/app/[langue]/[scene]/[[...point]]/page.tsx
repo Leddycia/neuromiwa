@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { eclairagesPour, LANGUES, quizPour } from '@neuromiwa/content';
 import { STRUCTURES } from '@neuromiwa/scenes/structures';
 import { adresse } from '../../../../src/adresses';
+import { consigne } from '../../../../src/indexation';
 import { autresLangues, langueConnue } from '../../../../src/langue';
 import { cartesDe, mondesPour } from '../../../../src/mondes';
-import { MODE } from '../../../../src/reglages';
+import { MODE, PUBLIQUE } from '../../../../src/reglages';
 import { textesPour } from '../../../../src/textes';
 import { NAVIGATION } from '../../../../src/textes/navigation';
 import { PAGES } from '../../../../src/textes/pages';
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Proprietes): Promise<Metadata
   const { langue, scene, point: [id] = [] } = await params;
   const fiche = fichesDe(scene, langue).find((f) => f.id === id);
   const textes = textesPour(langueConnue(langue), MODE);
-  return { title: fiche?.nom ?? textes.scenes[scene], description: fiche?.phrase ?? textes.accueil.description, alternates: autresLangues(adresse(langue, scene, fiche?.id)) };
+  return { title: fiche?.nom ?? textes.scenes[scene], description: fiche?.phrase ?? textes.accueil.description, alternates: autresLangues(adresse(langue, scene, fiche?.id)), robots: consigne(PUBLIQUE, scene) };
 }
 
 export default async function Page({ params }: Proprietes): Promise<ReactNode> {

@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { LANGUES } from '@neuromiwa/content/langues';
 import '@neuromiwa/ui/styles.css';
 import '../site.css';
+import { consigne } from '../../src/indexation';
 import { langueConnue } from '../../src/langue';
 import { partage } from '../../src/partage';
-import { ADRESSE, MODE } from '../../src/reglages';
+import { ADRESSE, MODE, PUBLIQUE } from '../../src/reglages';
 import { textesPour } from '../../src/textes';
 
 interface Proprietes { readonly children: ReactNode; readonly params: Promise<{ langue: string }> }
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Proprietes): Promise<Metadata
   const { accueil } = textesPour(langue, MODE);
   return {
     metadataBase: ADRESSE, title: { default: accueil.onglet, template: '%s | Neuromiwa' }, description: accueil.description, ...partage(langue, accueil.titre),
-    robots: MODE === 'en-ligne' ? undefined : { index: false, follow: false }, // un brouillon ne doit pas apparaître dans un moteur de recherche
+    robots: consigne(PUBLIQUE),
   };
 }
 

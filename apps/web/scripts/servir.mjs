@@ -10,7 +10,7 @@ const RACINE = path.resolve(import.meta.dirname, '../out');
 const PORT = Number(process.argv[2] ?? 4180);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
-  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.xml': 'application/xml',
 };
 const COMPRESSIBLES = new Set(['.html', '.js', '.css', '.json', '.txt', '.svg']); // comme chez un hébergeur ; les modèles et les images le sont déjà
 const existe = async (f) => (await stat(f).catch(() => null))?.isFile() ?? false;
