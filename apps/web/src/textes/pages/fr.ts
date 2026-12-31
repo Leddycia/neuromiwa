@@ -26,6 +26,37 @@ export const fr: Pages = {
       { titre: 'Si la 3D est lente ou ne s’affiche pas', lignes: ['Dans « {menu} », choisissez l’affichage « {legere} », ou « {texte} » pour tout lire sans 3D. Vous pouvez y changer la langue et réduire les animations.'] },
     ],
   },
+  'neurone-reglable': {
+    description: 'Réglez le courant et les canaux d’un neurone, et voyez aussitôt s’il envoie des impulsions, d’après les équations de Hodgkin et Huxley.',
+    sections: [
+      {
+        lignes: [
+          'Un neurone répond à un courant électrique : si ce courant est assez fort et dure assez longtemps, une impulsion part.',
+          'Sa réponse dépend de ses canaux, des passages dans la membrane qui laissent entrer le sodium ou sortir le potassium.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'Ce que change chaque réglage',
+        liste: [
+          'Force du courant : à partir d’une certaine force, une impulsion part. Un courant plus fort rapproche les impulsions, mais ne les rend presque pas plus hautes.',
+          'Durée du courant : un courant bref ne déclenche qu’une impulsion. Un courant long et assez fort en déclenche plusieurs.',
+          'Canaux sodium : ils laissent entrer le sodium, et la tension monte. S’il en manque trop, aucune impulsion ne part.',
+          'Canaux potassium : ils laissent sortir le potassium, et la tension redescend. S’il en manque trop, des impulsions partent sans courant.',
+        ],
+      },
+      {
+        titre: 'Ce que ce calcul représente',
+        lignes: [
+          'Le calcul suit les équations publiées en 1952 par Hodgkin et Huxley, établies sur l’axone géant du calmar, ici à 6,3 °C. Un neurone humain a d’autres sortes de canaux et fonctionne à environ 37 °C : ses valeurs sont différentes.',
+          'La force du courant est donnée en microampères par centimètre carré de membrane (µA/cm²). À 100 %, tous les canaux fonctionnent ; à 50 %, la moitié.',
+          'Cette page explique un mécanisme. Elle ne décrit ni une maladie ni l’effet d’un médicament.',
+        ],
+      },
+      { titre: 'Le même calcul en Python', lignes: [['Le site fait ce calcul en TypeScript, le langage de ses pages. Un ', { texte: 'second programme, en Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', résout les mêmes équations par une autre méthode. Un essai automatique compare les deux sur 14 réglages : ils donnent le même nombre d’impulsions, aux mêmes instants à moins d’un dixième de milliseconde près.']] },
+    ],
+  },
   projet: {
     description: 'Pourquoi Neuromiwa existe, comment le site est fait, d’où viennent ses données, quelles sont ses limites et toutes ses sources.',
     sections: [
@@ -50,7 +81,7 @@ export const fr: Pages = {
           'Préparer le modèle : des programmes en Python et le logiciel Blender en font un modèle 3D assez léger pour un téléphone.',
           'Animer : le site affiche ce modèle avec Three.js, un outil de 3D pour le web. Les impulsions du neurone suivent les équations publiées par Hodgkin et Huxley en 1952.',
           'Expliquer : chaque carte existe en français, en créole haïtien et en anglais, et cite ses sources.',
-          'Contrôler : des essais automatiques vérifient les calculs, les textes et l’affichage.',
+          'Contrôler : des essais automatiques vérifient les calculs, les textes et l’affichage. Le calcul du neurone à régler existe aussi en Python, et les deux versions sont comparées.',
         ],
       },
       {

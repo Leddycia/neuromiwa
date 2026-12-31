@@ -5,6 +5,7 @@ import { Choix, Panneau } from '@neuromiwa/ui';
 import type { Langue } from '@neuromiwa/content/langues';
 import { adresse } from './adresses';
 import { ChoixLangue } from './ChoixLangue';
+import { PAGES_DU_MENU } from './navigation';
 import { changer, usePreferences, type Mouvement } from './preferences';
 import type { Textes } from './textes';
 import type { Navigation } from './textes/navigation';
@@ -57,7 +58,8 @@ export function PanneauMenu({ langue, scene, chemin, ancre, textes, nav, ouvert,
   const { image, mouvement } = usePreferences();
   const t = textes.reglages;
   const origine = scene ? ORIGINES[scene] : undefined;
-  const pages = [{ nom: nav.accueil, vers: adresse(langue) }, { nom: nav.pages.quiz, vers: adresse(langue, 'quiz'), suivre: surQuiz }, { nom: nav.pages.aide, vers: adresse(langue, 'aide'), suivre: surAide }].filter((p) => p.vers !== chemin);
+  const surPlace: Readonly<Partial<Record<typeof PAGES_DU_MENU[number], (e: MouseEvent) => void>>> = { ...(surQuiz && { quiz: surQuiz }), ...(surAide && { aide: surAide }) };
+  const pages = [{ nom: nav.accueil, vers: adresse(langue), suivre: undefined }, ...PAGES_DU_MENU.map((p) => ({ nom: nav.pages[p], vers: adresse(langue, p), suivre: surPlace[p] }))].filter((p) => p.vers !== chemin);
   return (
     <Panneau titre={nav.menu} fermer={textes.boutons.fermer} ouvert={ouvert} surFermer={surFermer}>
       <ul className="menu-pages">{pages.map((p) => <li key={p.vers}><a className="bouton" href={p.vers} onClick={p.suivre}>{p.nom}</a></li>)}</ul>

@@ -23,6 +23,7 @@ Neuromiwa est un travail personnel d'Angie-Reyna Leddycia Saint-Vil, né de ses 
 - Cinq vues en 3D : le cerveau, le cortex, un neurone, une synapse et des molécules.
 - 48 cartes d'information et 8 comparaisons entre le cerveau et l'IA, avec leurs sources et un verdict pour chaque comparaison.
 - Un quiz de 15 questions.
+- Un [neurone à régler](https://neuromiwa.vercel.app/fr/neurone-reglable/) : le visiteur change le courant et les canaux, et voit la réponse. Le même calcul existe [en Python](calculs/neurone/README.md), et un essai compare les deux.
 - Trois langues, français, créole haïtien et anglais, et une version sans 3D.
 - Une page [Projet et méthode](https://neuromiwa.vercel.app/fr/projet/) : qui fait le site, comment il est fait, d'où viennent les données, les limites et toutes les sources.
 
@@ -58,6 +59,7 @@ La première version complète est en ligne. Restent à mesurer sur le télépho
 | `apps/web` | Le site |
 | `packages` | Moteur, scènes, simulations, fiches, composants |
 | `pipeline` | De l'IRM au modèle 3D léger |
+| `calculs` | Les calculs scientifiques en Python, comparés à ceux du site |
 | `assets` | Manifeste des origines et licences |
 | `essais` | Un dossier par essai |
 | `tests` | Parcours, téléphone, flashs, dépendances |

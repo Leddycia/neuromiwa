@@ -21,8 +21,9 @@
 .outils { grid-area: 1 / 2 / span 4; display: flex; align-items: center; gap: 8px; }
 .versMenu { gap: 10px; }
 .versMenu svg { flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
-.menu-pages { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
-.menu-pages .bouton { width: 100%; padding: 0 8px; }
+.menu-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.menu-pages .bouton { width: 100%; padding: 0 8px; line-height: 1.15; text-align: center; }
+.menu-pages li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .menu-gestes { display: flex; flex-wrap: wrap; gap: 8px; }
 .menu-gestes button { padding: 0 12px; }
 /* Le chemin : une seule ligne, la dernière étape se raccourcit s'il manque de la place. */
@@ -178,19 +179,19 @@
 /* Le neurone artificiel à régler. Sur grand écran, la carte se pose du côté du cerveau : le neurone artificiel reste visible en entier. */
 .reglage-ia h2, .reglage-ia-resultat { color: var(--froid); }
 .reglage-ia-entrees { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; margin: 10px 0 6px; }
-.reglage-ia-entrees span { display: flex; justify-content: space-between; font-size: .9rem; }
-.reglage-ia-entrees b, .reglage-ia-calcul, .reglage-ia-resultat { font-variant-numeric: tabular-nums; }
+:is(.reglage-ia-entrees, .reglable-curseurs) span { display: flex; justify-content: space-between; font-size: .9rem; }
+.reglage-ia-entrees b, .reglable-curseurs b, .reglage-ia-calcul, .reglage-ia-resultat { font-variant-numeric: tabular-nums; }
 .reglage-ia-entrees [data-negatif="true"] b { color: #d9a6ff; }
-.reglage-ia input { display: block; width: 100%; height: 36px; margin: 0; appearance: none; background: linear-gradient(var(--trait-vif), var(--trait-vif)) center / 100% 4px no-repeat; cursor: ew-resize; outline: none; }
+:is(.reglage-ia, .reglable-curseurs) input { display: block; width: 100%; height: 36px; margin: 0; appearance: none; background: linear-gradient(var(--trait-vif), var(--trait-vif)) center / 100% 4px no-repeat; cursor: ew-resize; outline: none; }
 .reglage-ia [data-cle="poids"] input { background: linear-gradient(var(--doux), var(--doux)) center / 2px 14px no-repeat, linear-gradient(var(--trait-vif), var(--trait-vif)) center / 100% 4px no-repeat; } /* un repère au milieu : le poids 0 */
-.reglage-ia input::-webkit-slider-runnable-track { height: 36px; background: none; }
-.reglage-ia input::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: 6px; border: 2px solid var(--fond); border-radius: 50%; background: var(--froid); }
-.reglage-ia input::-moz-range-track { height: 36px; background: none; }
-.reglage-ia input::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--fond); border-radius: 50%; background: var(--froid); }
+:is(.reglage-ia, .reglable-curseurs) input::-webkit-slider-runnable-track { height: 36px; background: none; }
+:is(.reglage-ia, .reglable-curseurs) input::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: 6px; border: 2px solid var(--fond); border-radius: 50%; background: var(--froid); }
+:is(.reglage-ia, .reglable-curseurs) input::-moz-range-track { height: 36px; background: none; }
+:is(.reglage-ia, .reglable-curseurs) input::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--fond); border-radius: 50%; background: var(--froid); }
 .reglage-ia [data-negatif="true"] input::-webkit-slider-thumb { background: #d9a6ff; }
 .reglage-ia [data-negatif="true"] input::-moz-range-thumb { background: #d9a6ff; }
-.reglage-ia input:focus-visible::-webkit-slider-thumb { outline: 3px solid #fff; outline-offset: 2px; }
-.reglage-ia input:focus-visible::-moz-range-thumb { outline: 3px solid #fff; outline-offset: 2px; }
+:is(.reglage-ia, .reglable-curseurs) input:focus-visible::-webkit-slider-thumb { outline: 3px solid #fff; outline-offset: 2px; }
+:is(.reglage-ia, .reglable-curseurs) input:focus-visible::-moz-range-thumb { outline: 3px solid #fff; outline-offset: 2px; }
 .reglage-ia .reglage-ia-calcul { margin: 0; font-size: clamp(.78rem, 3.9vw, .92rem); } /* le plus long calcul tient sur une ligne, dès 320 pixels */
 .reglage-ia .reglage-ia-resultat { margin: 2px 0; font-size: 1.15rem; font-weight: 650; }
 @media (min-width: 641px) { .carte.reglage-ia { left: 16px; right: auto; top: 132px; max-height: calc(100dvh - 240px); } }
@@ -200,6 +201,31 @@
 .etiquettes { position: absolute; inset: 0; z-index: 1; container-type: size; overflow: hidden; pointer-events: none; }
 .etiquettes span { position: absolute; left: 0; top: 0; visibility: hidden; color: var(--froid); font-size: .85rem; font-weight: 650; white-space: nowrap; text-shadow: 0 0 6px #050a14, 0 1px 2px #050a14; }
 @media (scripting: none) { .groupes input, .groupes .choix { display: none; } } /* sans script, le graphique reste sur son volume de départ */
+.reglable { max-width: 40rem; margin: 20px 0 28px; }
+@media (min-width: 641px) { .reglable .choix-options { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.infos main .reglable-constat { min-height: 3.2em; margin: 16px 0 14px; }
+.reglable-constat span { color: var(--doux); }
+.infos main .reglable h2 { margin: 0; font-size: 1rem; }
+.infos main .reglable-lecture { margin: 0 0 10px; color: var(--doux); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.reglable-dessin { margin: 0 0 44px 34px; scroll-margin-bottom: 100px; cursor: crosshair; touch-action: pan-y; } /* à gauche, la place des millivolts */
+.infos main .reglable-dessin p { margin: 8px 0 4px; color: var(--doux); font-size: .85rem; line-height: 1.2; }
+.reglable-tension { position: relative; height: 210px; }
+.reglable-tension input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.reglable-tension:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+.reglable-courant { position: relative; height: 26px; }
+.reglable-dessin svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.reglable-dessin path { fill: none; stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.reglable-dessin .grille { stroke: var(--trait); stroke-width: 1px; }
+.reglable-dessin .tension { stroke: var(--froid); animation: decouvrir 1.6s linear; }
+.reglable-dessin .courant { stroke: var(--accent); }
+.reglable-dessin text { fill: var(--doux); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.reglable-dessin line { stroke: var(--trait-vif); stroke-width: 1px; }
+.reglable-dessin circle { fill: var(--froid); stroke: var(--fond); stroke-width: 2px; }
+.reglable-curseurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 6px 24px; }
+.reglable[data-calme="true"] .tension { animation: none; }
+@keyframes decouvrir { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% 0 -5% 0); } }
+@media (prefers-reduced-motion: reduce) { .reglable-dessin .tension { animation: none; } }
+@media (scripting: none) { .reglable .choix, .reglable-consigne, .reglable-curseurs, .reglable-lecture, .reglable-tension input { display: none; } } /* sans script, la courbe reste sur son essai de départ */
 .courbe { width: min(30rem, 100%); margin: 0; padding: 10px 14px; border: 1px solid var(--trait); border-radius: 14px; background: var(--verre); pointer-events: none; }
 .courbe figcaption { font-size: .9rem; font-weight: 650; }
 .courbe p { margin: 0; color: var(--doux); font-size: .8rem; }

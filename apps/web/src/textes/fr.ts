@@ -65,6 +65,23 @@ export const fr = {
     positif: 'La somme dépasse 0 : elle devient le résultat.', nul: 'La somme ne dépasse pas 0 : le résultat est 0.',
     note: 'Exemple simplifié. D’habitude, un nombre fixe, le biais, s’ajoute à la somme. La règle utilisée s’appelle ReLU ; il en existe d’autres. Dans une vraie IA, les poids sont réglés pendant l’apprentissage.',
   },
+  reglable: {
+    consigne: 'Choisissez un essai ou déplacez les curseurs : la courbe montre la réponse du neurone.',
+    essai: 'Choisir un essai', essais: { faible: 'Courant faible', bref: 'Courant bref', long: 'Courant long', sodium: 'Peu de canaux sodium', potassium: 'Peu de canaux potassium' },
+    noms: { courant: 'Force du courant', duree: 'Durée du courant', sodium: 'Canaux sodium actifs', potassium: 'Canaux potassium actifs' },
+    unites: { courant: '{v} µA/cm²', duree: '{v} ms', sodium: '{v} %', potassium: '{v} %' },
+    constats: {
+      repos: 'Sans courant, aucune impulsion ne part.',
+      faible: 'Le courant est trop faible ou trop bref : aucune impulsion ne part.',
+      bloque: 'Il reste trop peu de canaux sodium actifs : aucune impulsion ne part.',
+      une: 'Une seule impulsion part.',
+      plusieurs: '{n} impulsions partent, environ une toutes les {i} ms.',
+      seul: 'Il reste trop peu de canaux potassium actifs : des impulsions partent même sans courant.',
+    },
+    sommet: 'Tension la plus haute : {v} mV.', titre: 'Tension électrique du neurone, en millivolts (mV)', envoye: 'Courant envoyé',
+    curseur: 'Lire un instant de la courbe',
+    lire: 'Touchez ou survolez la courbe pour lire une valeur.', lecture: 'À {t} ms : {v} mV',
+  },
   groupes: {
     titre: 'Volume du cerveau, mesuré par IRM', etude: 'Choisir un groupe d’âge', ages: '{a} à {b} ans', femmes: 'Femmes', hommes: 'Hommes', curseur: 'Choisir un volume',
     phrase: 'Un cerveau de {v} cm³ est plus volumineux que {f} % des cerveaux de femmes et {h} % des cerveaux d’hommes de cette étude.',

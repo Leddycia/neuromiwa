@@ -2,6 +2,6 @@
   "name": "@neuromiwa/scenes",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./structures": "./src/structures.ts", "./places": "./src/places.ts", "./fichiers": "./src/fichiers.ts", "./fixes": "./src/fixes.ts", "./situation": "./src/situation.ts", "./essai": "./src/neurone/essai.ts", "./transmission": "./src/synapse/essai.ts", "./ouverture": "./src/canaux/essai.ts", "./suite": "./src/suite.ts", "./force": "./src/synapse/force.ts", "./calcul": "./src/neurone/calcul.ts" },
+  "exports": { ".": "./src/index.ts", "./structures": "./src/structures.ts", "./places": "./src/places.ts", "./fichiers": "./src/fichiers.ts", "./fixes": "./src/fixes.ts", "./situation": "./src/situation.ts", "./essai": "./src/neurone/essai.ts", "./transmission": "./src/synapse/essai.ts", "./ouverture": "./src/canaux/essai.ts", "./suite": "./src/suite.ts", "./force": "./src/synapse/force.ts", "./calcul": "./src/neurone/calcul.ts", "./reglable": "./src/neurone/reglable.ts" },
   "dependencies": { "@neuromiwa/engine": "workspace:*", "@neuromiwa/sim": "workspace:*", "three": "0.188.0" }
 }

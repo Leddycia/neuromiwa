@@ -26,6 +26,37 @@ export const ht: Pages = {
       { titre: 'Si 3D a lan oswa li pa parèt', lignes: ['Nan « {menu} », chwazi afichaj « {legere} », oswa « {texte} » pou w li tout bagay san 3D. Ou ka chanje lang lan epi redui animasyon yo tou.'] },
     ],
   },
+  'neurone-reglable': {
+    description: 'Regle kouran an ak kanal yon newòn, epi wè touswit si li voye enpilsyon, dapre ekwasyon Hodgkin ak Huxley yo.',
+    sections: [
+      {
+        lignes: [
+          'Yon newòn reponn ak yon kouran elektrik: si kouran an ase fò epi li dire ase, yon enpilsyon pati.',
+          'Repons li depann de kanal li yo, pasaj nan manbràn nan ki kite sodyòm antre oswa potasyòm soti.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'Sa chak reglaj chanje',
+        liste: [
+          'Fòs kouran an: apati yon sèten fòs, yon enpilsyon pati. Yon kouran ki pi fò rapwoche enpilsyon yo, men li prèske pa fè yo pi wo.',
+          'Dire kouran an: yon kouran kout deklannche yon sèl enpilsyon. Yon kouran ki long epi ki ase fò deklannche plizyè.',
+          'Kanal sodyòm: yo kite sodyòm antre, epi tansyon an monte. Si twòp ladan yo manke, okenn enpilsyon pa pati.',
+          'Kanal potasyòm: yo kite potasyòm soti, epi tansyon an desann. Si twòp ladan yo manke, enpilsyon pati san kouran.',
+        ],
+      },
+      {
+        titre: 'Sa kalkil sa a reprezante',
+        lignes: [
+          'Kalkil la swiv ekwasyon Hodgkin ak Huxley te pibliye an 1952, ki soti nan aksòn jeyan kalma a, isit la a 6,3 °C. Yon newòn moun gen lòt kalite kanal epi li travay a anviwon 37 °C: valè li yo diferan.',
+          'Fòs kouran an ekri an mikwoanpè pa santimèt kare manbràn (µA/cm²). A 100 %, tout kanal yo mache; a 50 %, mwatye.',
+          'Paj sa a eksplike yon mekanis. Li pa dekri ni yon maladi ni efè yon medikaman.',
+        ],
+      },
+      { titre: 'Menm kalkil la an Python', lignes: [['Sit la fè kalkil sa a an TypeScript, langaj paj li yo. Yon ', { texte: 'dezyèm pwogram, an Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', rezoud menm ekwasyon yo ak yon lòt metòd. Yon tès otomatik konpare toude sou 14 reglaj: yo bay menm kantite enpilsyon, nan menm moman yo, ak mwens pase yon dizyèm milisgond diferans.']] },
+    ],
+  },
   projet: {
     description: 'Poukisa Neuromiwa egziste, kijan sit la fèt, kote done yo soti, ki limit li genyen ak tout sous li yo.',
     sections: [
@@ -50,7 +81,7 @@ export const ht: Pages = {
           'Prepare modèl la: pwogram Python ak lojisyèl Blender fè yo tounen yon modèl 3D ki lejè ase pou yon telefòn.',
           'Anime l: sit la montre modèl sa a ak Three.js, yon zouti 3D pou entènèt. Enpilsyon newòn nan swiv ekwasyon Hodgkin ak Huxley te pibliye an 1952.',
           'Esplike l: chak kat egziste an franse, an kreyòl ayisyen ak an anglè, epi li site sous li yo.',
-          'Kontwole l: tès otomatik verifye kalkil yo, tèks yo ak jan paj yo parèt.',
+          'Kontwole l: tès otomatik verifye kalkil yo, tèks yo ak jan paj yo parèt. Kalkil newòn pou regle a egziste an Python tou, epi yo konpare toude vèsyon yo.',
         ],
       },
       {

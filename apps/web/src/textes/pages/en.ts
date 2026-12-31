@@ -26,6 +26,37 @@ export const en: Pages = {
       { titre: 'If the 3D view is slow or does not appear', lignes: ['In “{menu}”, choose the “{legere}” display, or “{texte}” to read everything without 3D. You can also change the language and reduce animations there.'] },
     ],
   },
+  'neurone-reglable': {
+    description: 'Adjust the current and the channels of a neuron, and see at once whether it fires impulses, based on the Hodgkin and Huxley equations.',
+    sections: [
+      {
+        lignes: [
+          'A neuron responds to an electric current: if the current is strong enough and lasts long enough, an impulse fires.',
+          'Its response depends on its channels, passages in the membrane that let sodium in or potassium out.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'What each setting changes',
+        liste: [
+          'Current strength: above a certain strength, an impulse fires. A stronger current brings the impulses closer together but makes them hardly any taller.',
+          'Current duration: a short current triggers only one impulse. A long, strong enough current triggers several.',
+          'Sodium channels: they let sodium in, and the voltage rises. If too many are missing, no impulse fires.',
+          'Potassium channels: they let potassium out, and the voltage falls again. If too many are missing, impulses fire without a current.',
+        ],
+      },
+      {
+        titre: 'What this calculation represents',
+        lignes: [
+          'The calculation follows the equations published by Hodgkin and Huxley in 1952, based on the squid giant axon, here at 6.3 °C. A human neuron has other kinds of channels and works at about 37 °C: its values are different.',
+          'The current strength is given in microamperes per square centimeter of membrane (µA/cm²). At 100%, all the channels work; at 50%, half of them do.',
+          'This page explains a mechanism. It does not describe a disease or the effect of a drug.',
+        ],
+      },
+      { titre: 'The same calculation in Python', lignes: [['The site does this calculation in TypeScript, the language of its pages. A ', { texte: 'second program, in Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', solves the same equations with another method. An automatic test compares the two on 14 settings: they give the same number of impulses, at the same times to within a tenth of a millisecond.']] },
+    ],
+  },
   projet: {
     description: 'Why Neuromiwa exists, how the site is made, where its data comes from, what its limits are, and all of its sources.',
     sections: [
@@ -50,7 +81,7 @@ export const en: Pages = {
           'Prepare the model: Python programs and Blender software turn the data into a 3D model light enough for a phone.',
           'Animate: the site displays this model with Three.js, a 3D tool for the web. The neuron’s impulses follow the equations published by Hodgkin and Huxley in 1952.',
           'Explain: every card exists in French, Haitian Creole, and English, and cites its sources.',
-          'Check: automated tests verify the calculations, the texts, and the display.',
+          'Check: automated tests verify the calculations, the texts, and the display. The calculation of the adjustable neuron also exists in Python, and the two versions are compared.',
         ],
       },
       {

@@ -60,6 +60,23 @@ export const ht: Textes = {
     positif: 'Sòm nan depase 0: li tounen rezilta a.', nul: 'Sòm nan pa depase 0: rezilta a se 0.',
     note: 'Egzanp senplifye. Dabitid, yo ajoute yon chif fiks sou sòm nan: yo rele l biais. Règ yo itilize a rele ReLU; gen lòt. Nan yon vrè IA, pwa yo regle pandan aprantisaj la.',
   },
+  reglable: {
+    consigne: 'Chwazi yon esè oswa deplase kisè yo: koub la montre repons newòn nan.',
+    essai: 'Chwazi yon esè', essais: { faible: 'Kouran fèb', bref: 'Kouran kout', long: 'Kouran long', sodium: 'Mwens kanal sodyòm', potassium: 'Mwens kanal potasyòm' },
+    noms: { courant: 'Fòs kouran an', duree: 'Dire kouran an', sodium: 'Kanal sodyòm aktif', potassium: 'Kanal potasyòm aktif' },
+    unites: { courant: '{v} µA/cm²', duree: '{v} ms', sodium: '{v} %', potassium: '{v} %' },
+    constats: {
+      repos: 'San kouran, okenn enpilsyon pa pati.',
+      faible: 'Kouran an twò fèb oswa twò kout: okenn enpilsyon pa pati.',
+      bloque: 'Pa rete ase kanal sodyòm aktif: okenn enpilsyon pa pati.',
+      une: 'Yon sèl enpilsyon pati.',
+      plusieurs: '{n} enpilsyon pati, anviwon youn chak {i} ms.',
+      seul: 'Pa rete ase kanal potasyòm aktif: enpilsyon pati menm san kouran.',
+    },
+    sommet: 'Tansyon ki pi wo a: {v} mV.', titre: 'Tansyon elektrik newòn nan, an milivòl (mV)', envoye: 'Kouran ki voye a',
+    curseur: 'Li yon moman sou koub la',
+    lire: 'Touche koub la oswa pase sourit la sou li pou li yon valè.', lecture: 'A {t} ms: {v} mV',
+  },
   groupes: {
     titre: 'Volim sèvo a, mezire ak IRM', etude: 'Chwazi yon gwoup laj', ages: '{a} a {b} an', femmes: 'Fanm', hommes: 'Gason', curseur: 'Chwazi yon volim',
     phrase: 'Yon sèvo ki gen {v} cm³ pi gwo pase {f} % sèvo fanm yo ak {h} % sèvo gason yo nan etid sa a.',

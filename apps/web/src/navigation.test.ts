@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUES } from '@neuromiwa/content/langues';
+import reference from '../../../calculs/neurone/reference.json';
 import { nomsDesBoutons } from './Contenu';
 import { ECHELLES, filInformation, filVisite, PAGES_EN_PIED, PAGES_INFORMATION, remplir } from './navigation';
 import { TEXTES } from './textes';
 import { NAVIGATION } from './textes/navigation';
 import { PAGES, type Ligne, type Section } from './textes/pages';
 
-const sections = (langue: typeof LANGUES[number]): readonly Section[] => PAGES_INFORMATION.flatMap((p) => (p === 'plan' ? [] : PAGES[langue][p].sections));
+const sections = (langue: typeof LANGUES[number]): readonly Section[] => PAGES_INFORMATION.flatMap((p) => (p === 'plan' ? [] : [...PAGES[langue][p].sections, ...(p === 'neurone-reglable' ? PAGES[langue][p].suite : [])]));
 const lignes = (s: Section): readonly Ligne[] => [...(s.lignes ?? []), ...(s.liste ?? [])];
 const morceaux = (langue: typeof LANGUES[number]): readonly (string | { readonly texte: string; readonly lien: string })[] => sections(langue).flatMap(lignes).flat();
 const textes = (langue: typeof LANGUES[number]): readonly string[] => [
@@ -38,7 +39,7 @@ describe('remplir un texte', () => {
 });
 
 describe('textes des pages', () => {
-  it('le quiz et l’aide ne sont pas répétés en pied de page : ils sont déjà en haut', () => { expect(PAGES_EN_PIED).toEqual(['projet', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite']); });
+  it('les pages du menu ne sont pas répétées en pied de page', () => { expect(PAGES_EN_PIED).toEqual(['projet', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite']); });
   it.each(LANGUES)('%s : chaque bouton cité existe et porte un nom', (langue) => {
     const noms = nomsDesBoutons(TEXTES[langue], NAVIGATION[langue]);
     expect(Object.values(noms).filter((nom) => nom === '')).toEqual([]);
@@ -54,6 +55,9 @@ describe('textes des pages', () => {
     const forme = (langue: typeof LANGUES[number]): unknown => sections(langue).map((s) => [Boolean(s.titre), lignes(s).map((l) => (typeof l === 'string' ? 0 : l.filter((m) => typeof m !== 'string').length))]);
     expect(forme('ht')).toEqual(forme('fr'));
     expect(forme('en')).toEqual(forme('fr'));
+  });
+  it.each(LANGUES)('%s : la page du neurone annonce le vrai nombre de réglages comparés au calcul en Python', (langue) => {
+    expect(JSON.stringify(PAGES[langue]['neurone-reglable'].suite.at(-1))).toContain(` ${reference.length} `);
   });
   it('le français garde ses espaces insécables et ses apostrophes courbes', () => {
     for (const t of textes('fr')) { expect(t).not.toMatch(/ [:;?!»]|« /); expect(t).not.toContain('\''); }

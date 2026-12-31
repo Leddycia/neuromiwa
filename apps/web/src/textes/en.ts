@@ -60,6 +60,23 @@ export const en: Textes = {
     positif: 'The sum is above 0: it becomes the result.', nul: 'The sum is not above 0: the result is 0.',
     note: 'Simplified example. Usually, a fixed number, the bias, is added to the sum. The rule used is called ReLU; there are others. In a real AI, the weights are set during training.',
   },
+  reglable: {
+    consigne: 'Choose a test or move the sliders: the curve shows how the neuron responds.',
+    essai: 'Choose a test', essais: { faible: 'Weak current', bref: 'Short current', long: 'Long current', sodium: 'Few sodium channels', potassium: 'Few potassium channels' },
+    noms: { courant: 'Current strength', duree: 'Current duration', sodium: 'Active sodium channels', potassium: 'Active potassium channels' },
+    unites: { courant: '{v} µA/cm²', duree: '{v} ms', sodium: '{v}%', potassium: '{v}%' },
+    constats: {
+      repos: 'Without a current, no impulse fires.',
+      faible: 'The current is too weak or too short: no impulse fires.',
+      bloque: 'Too few sodium channels are active: no impulse fires.',
+      une: 'A single impulse fires.',
+      plusieurs: '{n} impulses fire, about one every {i} ms.',
+      seul: 'Too few potassium channels are active: impulses fire even without a current.',
+    },
+    sommet: 'Highest voltage: {v} mV.', titre: 'Voltage of the neuron, in millivolts (mV)', envoye: 'Current applied',
+    curseur: 'Read a moment on the curve',
+    lire: 'Touch the curve or hover over it to read a value.', lecture: 'At {t} ms: {v} mV',
+  },
   groupes: {
     titre: 'Brain volume, measured by MRI', etude: 'Choose an age group', ages: 'Ages {a}–{b}', femmes: 'Women', hommes: 'Men', curseur: 'Choose a volume',
     phrase: 'A brain of {v} cm³ is larger than {f}% of the women’s brains and {h}% of the men’s brains in this study.',

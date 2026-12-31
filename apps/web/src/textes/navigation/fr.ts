@@ -6,7 +6,7 @@ export const fr = {
   echelles: { cerveau: 'Cerveau', cortex: 'Cortex', neurone: 'Neurone', synapse: 'Synapse', canaux: 'Molécules' } as Readonly<Record<string, string>>,
   niveaux: { cerveau: 'L’organe entier', cortex: 'Six couches de cellules', neurone: 'Une seule cellule', synapse: 'Le contact entre deux cellules', canaux: 'Des protéines, des ions et leurs atomes' } as Readonly<Record<string, string>>,
   informations: 'Informations',
-  pages: { quiz: 'Quiz', aide: 'Aide', projet: 'Projet et méthode', plan: 'Plan du site', 'mentions-legales': 'Mentions légales', confidentialite: 'Confidentialité', cookies: 'Cookies', accessibilite: 'Accessibilité' },
+  pages: { quiz: 'Quiz', 'neurone-reglable': 'Régler un neurone', aide: 'Aide', projet: 'Projet et méthode', plan: 'Plan du site', 'mentions-legales': 'Mentions légales', confidentialite: 'Confidentialité', cookies: 'Cookies', accessibilite: 'Accessibilité' },
   droits: '© 2026 Angie-Reyna Leddycia Saint-Vil. Tous droits réservés.',
   miseAJour: 'Dernière mise à jour : 29 décembre 2026',
   // « doigt » : écran tactile ; « souris » : ordinateur. Les noms des boutons viennent des boutons.
