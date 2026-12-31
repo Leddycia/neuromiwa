@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { NAVIGATION } from '../../apps/web/src/textes/navigation';
 import { TEXTES } from '../../apps/web/src/textes';
-import { ouvrir, ouvrirDuMenu } from './outils';
+import { finDuDefilement, ouvrir, ouvrirDuMenu } from './outils';
 
 const [nav, t] = [NAVIGATION.fr, TEXTES.fr.reglable];
 const ADRESSE = '/fr/neurone-reglable/';
@@ -20,6 +20,7 @@ test('le menu mène au neurone à régler, et chaque essai montre ce qu’il ann
     await page.getByRole('radio', { name: essai }).check();
     await expect(constat(page)).toContainText(phrase);
     expect(await trace(page), 'la courbe change').not.toBe(avant);
+    await finDuDefilement(page);
     await expect(page.locator('.reglable-dessin'), 'la courbe se voit en entier').toBeInViewport({ ratio: 1 });
   }
   expect(erreurs).toEqual([]);

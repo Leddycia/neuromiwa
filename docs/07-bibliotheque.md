@@ -1,6 +1,6 @@
 # Bibliothèque
 
-165 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
+169 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
 
 Ce fichier est fabriqué à partir de `packages/content/sources/sources.json` : ne pas le modifier à la main. Pour le refaire : `node packages/content/scripts/bibliotheque.mjs`.
 
@@ -59,7 +59,7 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S60.** [Neuroanatomy, Brainstem](https://pubmed.ncbi.nlm.nih.gov/31335017/). Basinger, Hogg, 2023, StatPearls Publishing. Fiche pour soignants : le tronc cérébral. (étudiant, anglais, résumé lu)
 - **S106.** [Neuroanatomy, Cranial Meninges](https://pubmed.ncbi.nlm.nih.gov/30969704/). Ghannam, Al Kharazi, 2023, StatPearls Publishing. Fiche pour soignants : les trois membranes du cerveau, de la dure-mère à la pie-mère. (étudiant, anglais, résumé lu)
 
-## Articles : le cerveau (92)
+## Articles : le cerveau (96)
 
 - **S1.** [Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled‐up primate brain](https://doi.org/10.1002/cne.21974). Azevedo et al., 2009, Journal of Comparative Neurology. Compte les neurones du cerveau humain : environ 86 milliards. *Quatre cerveaux d'hommes seulement.* (étudiant, anglais, résumé lu)
 - **S2.** [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858). Shapson-Coe et al., 2024, Science. Reconstruit un millimètre cube de cortex humain : 57 000 cellules, 150 millions de synapses. *Tissu prélevé lors d'une opération de l'épilepsie.* (étudiant, anglais, résumé lu)
@@ -153,6 +153,10 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S160.** [An Integrative Theory of Prefrontal Cortex Function](https://doi.org/10.1146/annurev.neuro.24.1.167). Miller, Cohen, 2001, Annual Review of Neuroscience. Propose que le cortex préfrontal maintient une activité qui représente les buts et oriente le reste du cerveau. *C'est une théorie : d'autres explications existent.* (expert, anglais, résumé lu)
 - **S164.** [The Fusiform Face Area: A Module in Human Extrastriate Cortex Specialized for Face Perception](https://doi.org/10.1523/JNEUROSCI.17-11-04302.1997). Kanwisher, McDermott, Chun, 1997, The Journal of Neuroscience. Trouve, chez 12 personnes sur 15, une région du cortex plus active devant des visages que devant des objets. (expert, anglais, résumé lu)
 - **S165.** [Visual Field Maps in Human Cortex](https://doi.org/10.1016/j.neuron.2007.10.012). Wandell, Dumoulin, Brewer, 2007, Neuron. Fait le point sur les cartes de l'image vue, dans les lobes occipital et pariétal. (expert, anglais, résumé lu)
+- **S166.** [Resting-state EEG data before and after cognitive activity across the adult lifespan and a 5-year follow-up](https://doi.org/10.1038/s41597-024-03797-w). Getzmann et al., 2024, Scientific Data. Publie l'EEG au repos de 608 adultes, yeux fermés puis yeux ouverts : l'EEG montré ici en vient. (expert, anglais, extraits lus)
+- **S167.** [EEG differences between eyes-closed and eyes-open resting conditions](https://doi.org/10.1016/j.clinph.2007.07.028). Barry et al., 2007, Clinical Neurophysiology. Compare l'EEG de 28 étudiants : les ondes delta, thêta, alpha et bêta sont en moyenne plus faibles yeux ouverts. (expert, anglais, résumé lu)
+- **S168.** [Scalp electrical recording during paralysis: quantitative evidence that EEG frequencies above 20 Hz are contaminated by EMG](https://doi.org/10.1016/j.clinph.2007.04.027). Whitham et al., 2007, Clinical Neurophysiology. Montre qu'au-dessus de 20 Hz, l'essentiel du signal mesuré sur la tête vient des muscles. *Deux personnes seulement.* (expert, anglais, résumé lu)
+- **S169.** [The origin of extracellular fields and currents — EEG, ECoG, LFP and spikes](https://doi.org/10.1038/nrn3241). Buzsáki, Anastassiou, Koch, 2012, Nature Reviews Neuroscience. Explique d'où vient le signal électrique du cerveau : surtout des courants aux synapses. (expert, anglais, résumé lu)
 
 ## Articles : cerveau et IA comparés (34)
 

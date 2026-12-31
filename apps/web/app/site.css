@@ -223,6 +223,20 @@
 .reglable-dessin circle { fill: var(--froid); stroke: var(--fond); stroke-width: 2px; }
 .reglable-curseurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 6px 24px; }
 .reglable[data-calme="true"] .tension { animation: none; }
+.reglable-dessin .eeg-temps { display: block; position: static; height: 24px; }
+.reglable.eeg .choix + .choix { margin-top: 12px; }
+.infos main .eeg h2:not(:first-of-type) { margin-top: 28px; }
+.infos main .eeg-legende { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 6px 0 8px; color: var(--doux); font-size: .9rem; }
+.eeg-legende span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--froid); }
+.eeg-legende [data-etat="ouverts"]::before { background: var(--accent); }
+.infos main .eeg-forces { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.eeg-forces li { padding: 8px 10px; border: 1px solid transparent; border-radius: 12px; }
+.eeg-forces [data-choisi="true"] { border-color: var(--trait-vif); }
+.infos main .eeg-forces p { margin: 0; }
+.eeg-forces span { color: var(--doux); }
+.infos main .eeg-barre { display: grid; grid-template-columns: 1fr 3.2em; align-items: center; gap: 10px; margin-top: 4px; font-size: .9rem; line-height: 1.1; text-align: right; font-variant-numeric: tabular-nums; }
+.eeg-barre svg { width: 100%; height: 12px; fill: var(--froid); }
+.eeg-barre[data-etat="ouverts"] svg { fill: var(--accent); }
 @keyframes decouvrir { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% 0 -5% 0); } }
 @media (prefers-reduced-motion: reduce) { .reglable-dessin .tension { animation: none; } }
 @media (scripting: none) { .reglable .choix, .reglable-consigne, .reglable-curseurs, .reglable-lecture, .reglable-tension input { display: none; } } /* sans script, la courbe reste sur son essai de départ */

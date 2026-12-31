@@ -57,6 +57,52 @@ export const fr: Pages = {
       { titre: 'Le même calcul en Python', lignes: [['Le site fait ce calcul en TypeScript, le langage de ses pages. Un ', { texte: 'second programme, en Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', résout les mêmes équations par une autre méthode. Un essai automatique compare les deux sur 14 réglages : ils donnent le même nombre d’impulsions, aux mêmes instants à moins d’un dixième de milliseconde près.']] },
     ],
   },
+  eeg: {
+    description: 'Regardez un véritable EEG, yeux fermés puis yeux ouverts, et séparez ses ondes lentes et rapides.',
+    sections: [
+      {
+        lignes: [
+          'Un EEG, ou électroencéphalogramme, mesure la tension électrique du cerveau avec des capteurs posés sur la tête.',
+          'Cet enregistrement est réel. Il vient d’une personne de 24 ans, assise au repos, yeux fermés puis yeux ouverts.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'Ce que montre cet EEG',
+        lignes: [
+          'Un EEG mélange des ondes lentes et des ondes rapides. Leur nombre par seconde se compte en hertz (Hz) : à 10 Hz, il y a 10 ondes par seconde. On les range en cinq bandes, de delta, les plus lentes, à gamma, les plus rapides.',
+          'Les ondes alpha changent le plus. Chez cette personne, elles sont environ 5 fois plus fortes yeux fermés (14,5 µV) que yeux ouverts (2,8 µV). Une étude de 28 étudiants trouve aussi des ondes alpha plus faibles quand les yeux sont ouverts.',
+          'La même étude trouve aussi des ondes delta et thêta plus faibles yeux ouverts. Ici, c’est l’inverse. Les clignements et les mouvements des yeux, que nous n’avons pas retirés, peuvent ajouter des ondes lentes.',
+        ],
+      },
+      {
+        titre: 'Comment lire la courbe',
+        liste: [
+          'La courbe montre 4 secondes à la fois. Un microvolt (µV) est un millionième de volt.',
+          'L’échelle est la même pour toutes les ondes : une courbe presque plate montre des ondes très faibles.',
+          'La force d’une bande est calculée sur 64 secondes. C’est sa valeur efficace, une sorte de hauteur moyenne des ondes.',
+          'Yeux fermés, un grand pic apparaît vers la 49e seconde. Il peut venir d’un mouvement. Nous l’avons laissé.',
+        ],
+      },
+      {
+        titre: 'Ce qu’un EEG ne dit pas',
+        liste: [
+          'Un EEG capte surtout les courants électriques des synapses, additionnés sur un grand nombre de neurones. Il ne montre pas un neurone seul et ne lit pas les pensées.',
+          'Les muscles de la tête produisent aussi un signal. Au-dessus de 20 Hz, il peut dépasser celui du cerveau : les ondes gamma et une partie des ondes bêta sont à lire avec prudence.',
+          'Cette page montre une seule personne et un seul capteur. Elle ne permet pas de poser un diagnostic.',
+        ],
+      },
+      {
+        titre: 'D’où vient cet EEG',
+        lignes: [
+          'Il vient d’une étude menée à Dortmund, en Allemagne, qui a publié l’EEG de 608 adultes sous licence CC0, libre d’usage. Nous avons pris la première personne de la liste qui a entre 20 et 35 ans et un enregistrement sans coupure, avant d’avoir vu son EEG.',
+          'Le capteur montré, Oz, est à l’arrière de la tête. Sa tension est mesurée par rapport à un autre capteur, FCz, placé plus en avant. L’extrait commence à la 60e seconde de chaque enregistrement. Nous avons retiré les variations très lentes et réduit le nombre de mesures par seconde de 1 000 à 128.',
+        ],
+      },
+      { titre: 'Le même calcul en Python', lignes: [['Le site sépare les ondes avec une transformée de Fourier, un calcul qui décompose un signal en ondes simples. Un ', { texte: 'second programme, en Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/eeg/eeg.py' }, ', prépare l’extrait et refait ce calcul. Un essai automatique compare les deux : pour chaque bande, l’écart est inférieur à un millième de microvolt.']] },
+    ],
+  },
   projet: {
     description: 'Pourquoi Neuromiwa existe, comment le site est fait, d’où viennent ses données, quelles sont ses limites et toutes ses sources.',
     sections: [
@@ -81,7 +127,7 @@ export const fr: Pages = {
           'Préparer le modèle : des programmes en Python et le logiciel Blender en font un modèle 3D assez léger pour un téléphone.',
           'Animer : le site affiche ce modèle avec Three.js, un outil de 3D pour le web. Les impulsions du neurone suivent les équations publiées par Hodgkin et Huxley en 1952.',
           'Expliquer : chaque carte existe en français, en créole haïtien et en anglais, et cite ses sources.',
-          'Contrôler : des essais automatiques vérifient les calculs, les textes et l’affichage. Le calcul du neurone à régler existe aussi en Python, et les deux versions sont comparées.',
+          'Contrôler : des essais automatiques vérifient les calculs, les textes et l’affichage. Les calculs du neurone à régler et de l’EEG existent aussi en Python, et les deux versions sont comparées.',
         ],
       },
       {
@@ -102,6 +148,7 @@ export const fr: Pages = {
           'Neurone : cellule du cortex d’une femme adulte, tracée à partir d’une tranche de tissu (Molnár et al., 2016).',
           'Molécules : trois protéines humaines de la Protein Data Bank, une base de données publique (Pan et al., 2019 ; Mandala et MacKinnon, 2025 ; Wang et al., 2021).',
           'Graphique des femmes et des hommes : volumes du cerveau tirés de deux études, AOMIC ID1000 (Snoek et al., 2021) et Dallas Lifespan Brain Study (Park et al., 2025).',
+          'EEG : activité électrique du cerveau d’une autre personne, en bonne santé, au repos (Getzmann et al., 2024).',
           'Tête de l’introduction : corps en 3D du logiciel libre MakeHuman, retravaillé pour le site.',
           ['Le détail de chaque fichier et de sa licence est dans la ', { texte: 'liste des crédits', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/CREDITS.md' }, '.'],
         ],

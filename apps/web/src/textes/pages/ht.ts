@@ -57,6 +57,52 @@ export const ht: Pages = {
       { titre: 'Menm kalkil la an Python', lignes: [['Sit la fè kalkil sa a an TypeScript, langaj paj li yo. Yon ', { texte: 'dezyèm pwogram, an Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', rezoud menm ekwasyon yo ak yon lòt metòd. Yon tès otomatik konpare toude sou 14 reglaj: yo bay menm kantite enpilsyon, nan menm moman yo, ak mwens pase yon dizyèm milisgond diferans.']] },
     ],
   },
+  eeg: {
+    description: 'Gade yon vrè EEG, je fèmen epi je louvri, epi separe onn lant li yo ak onn rapid li yo.',
+    sections: [
+      {
+        lignes: [
+          'Yon EEG, oswa elektwoansefalogram, mezire tansyon elektrik sèvo a ak kaptè yo mete sou tèt la.',
+          'Anrejistreman sa a reyèl. Li soti nan yon moun 24 an ki te chita ap repoze, je fèmen epi je louvri.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'Sa EEG sa a montre',
+        lignes: [
+          'Yon EEG melanje onn lant ak onn rapid. Nou konte kantite onn pa segonn an èts (Hz): a 10 Hz, gen 10 onn pa segonn. Yo ranje yo an senk gwoup, depi delta, ki pi lant, rive nan gama, ki pi rapid.',
+          'Se onn alfa yo ki chanje plis. Lakay moun sa a, yo anviwon 5 fwa pi fò je fèmen (14,5 µV) pase je louvri (2,8 µV). Yon etid sou 28 etidyan jwenn tou onn alfa ki pi fèb lè je yo louvri.',
+          'Menm etid la jwenn tou onn delta ak teta ki pi fèb je louvri. Isit la, se lekontrè. Lè moun nan bat je li oswa deplase je li, sa ka ajoute onn lant: nou pa retire yo.',
+        ],
+      },
+      {
+        titre: 'Kijan pou li koub la',
+        liste: [
+          'Koub la montre 4 segonn alafwa. Yon mikwovòl (µV) se yon milyonyèm vòl.',
+          'Echèl la menm pou tout onn yo: yon koub ki prèske plat montre onn ki fèb anpil.',
+          'Fòs yon gwoup onn kalkile sou 64 segonn. Se valè efikas li, yon kalite wotè mwayèn onn yo.',
+          'Je fèmen, gen yon gwo pik ki parèt bò 49yèm segonn nan. Li ka soti nan yon mouvman. Nou kite l.',
+        ],
+      },
+      {
+        titre: 'Sa yon EEG pa di',
+        liste: [
+          'Yon EEG kapte sitou kouran elektrik sinaps yo, adisyone sou yon gwo kantite newòn. Li pa montre yon sèl newòn, epi li pa li panse moun.',
+          'Misk tèt la pwodui yon siyal tou. Anwo 20 Hz, li ka depase siyal sèvo a: li onn gama yo ak yon pati nan onn beta yo ak prekosyon.',
+          'Paj sa a montre yon sèl moun ak yon sèl kaptè. Li pa pèmèt fè yon dyagnostik.',
+        ],
+      },
+      {
+        titre: 'Kote EEG sa a soti',
+        lignes: [
+          'Li soti nan yon etid ki fèt nan Dortmund, an Almay, ki pibliye EEG 608 granmoun ak lisans CC0, ki pèmèt tout moun sèvi avè l. Nou pran premye moun nan lis la ki gen ant 20 ak 35 an epi ki gen yon anrejistreman san koupe, anvan nou te wè EEG li.',
+          'Kaptè nou montre a, Oz, dèyè tèt la. Yo mezire tansyon li parapò ak yon lòt kaptè, FCz, ki pi devan. Moso a kòmanse nan 60yèm segonn chak anrejistreman. Nou retire varyasyon ki lant anpil yo, epi nou diminye kantite mezi pa segonn soti 1 000 rive 128.',
+        ],
+      },
+      { titre: 'Menm kalkil la an Python', lignes: [['Sit la separe onn yo ak yon transfòme Fourier, yon kalkil ki dekonpoze yon siyal an onn senp. Yon ', { texte: 'dezyèm pwogram, an Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/eeg/eeg.py' }, ', prepare moso a epi refè kalkil sa a. Yon tès otomatik konpare toude: pou chak gwoup onn, diferans lan pi piti pase yon milyèm mikwovòl.']] },
+    ],
+  },
   projet: {
     description: 'Poukisa Neuromiwa egziste, kijan sit la fèt, kote done yo soti, ki limit li genyen ak tout sous li yo.',
     sections: [
@@ -81,7 +127,7 @@ export const ht: Pages = {
           'Prepare modèl la: pwogram Python ak lojisyèl Blender fè yo tounen yon modèl 3D ki lejè ase pou yon telefòn.',
           'Anime l: sit la montre modèl sa a ak Three.js, yon zouti 3D pou entènèt. Enpilsyon newòn nan swiv ekwasyon Hodgkin ak Huxley te pibliye an 1952.',
           'Esplike l: chak kat egziste an franse, an kreyòl ayisyen ak an anglè, epi li site sous li yo.',
-          'Kontwole l: tès otomatik verifye kalkil yo, tèks yo ak jan paj yo parèt. Kalkil newòn pou regle a egziste an Python tou, epi yo konpare toude vèsyon yo.',
+          'Kontwole l: tès otomatik verifye kalkil yo, tèks yo ak jan paj yo parèt. Kalkil newòn pou regle a ak kalkil EEG a egziste an Python tou, epi yo konpare toude vèsyon yo.',
         ],
       },
       {
@@ -102,6 +148,7 @@ export const ht: Pages = {
           'Newòn: yon selil nan kòtèks yon fanm granmoun, yo te trase l apati yon tranch tisi (Molnár et al., 2016).',
           'Molekil: twa pwoteyin moun ki soti nan Protein Data Bank, yon baz done piblik (Pan et al., 2019; Mandala ak MacKinnon, 2025; Wang et al., 2021).',
           'Grafik fanm ak gason: volim sèvo ki soti nan de etid, AOMIC ID1000 (Snoek et al., 2021) ak Dallas Lifespan Brain Study (Park et al., 2025).',
+          'EEG: aktivite elektrik sèvo yon lòt moun ki an sante, pandan l ap repoze (Getzmann et al., 2024).',
           'Tèt nan entwodiksyon an: yon kò 3D ki soti nan lojisyèl lib MakeHuman, nou retravay li pou sit la.',
           ['Detay sou chak fichye ak lisans li nan ', { texte: 'lis kredi yo', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/CREDITS.md' }, '.'],
         ],

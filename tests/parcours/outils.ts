@@ -25,6 +25,16 @@ export async function ouvrirCarte(page: Page, id?: string, face: 'cerveau' | 'ma
   }), { timeout: 40_000 }).toBe(true);
   await icone.click({ force: true }); // le modèle tourne lentement : elle n'est jamais tout à fait immobile
 }
+// Après un choix, la page défile doucement. Un clic donné pendant ce temps par Playwright annule le défilement : on attend qu'il finisse, comme un visiteur.
+export const finDuDefilement = (page: Page): Promise<void> => page.evaluate(() => new Promise<void>((fin) => {
+  let [y, calmes] = [scrollY, 0];
+  const voir = (): void => {
+    calmes = scrollY === y ? calmes + 1 : 0;
+    y = scrollY;
+    if (calmes >= 10) fin(); else requestAnimationFrame(voir);
+  };
+  requestAnimationFrame(voir);
+}));
 // Les autres pages, la langue et l'affichage sont dans le menu.
 export async function ouvrirDuMenu(page: Page, nom: string): Promise<void> {
   await page.locator('.versMenu').click();

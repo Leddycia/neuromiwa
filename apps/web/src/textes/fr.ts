@@ -82,6 +82,16 @@ export const fr = {
     curseur: 'Lire un instant de la courbe',
     lire: 'Touchez ou survolez la courbe pour lire une valeur.', lecture: 'À {t} ms : {v} mV',
   },
+  eeg: {
+    consigne: 'Choisissez un enregistrement, puis les ondes à montrer : la courbe change aussitôt.',
+    etat: 'Choisir un enregistrement', etats: { fermes: 'Yeux fermés', ouverts: 'Yeux ouverts' },
+    filtre: 'Choisir les ondes à montrer', filtres: { toutes: 'Toutes', delta: 'Delta', theta: 'Thêta', alpha: 'Alpha', beta: 'Bêta', gamma: 'Gamma' },
+    constats: { toutes: '{etat}, ondes les plus fortes : {nom}, {v} µV.', une: '{nom}, de {a} à {b} Hz : {f} µV yeux fermés, {o} µV yeux ouverts.' },
+    titre: 'Tension à l’arrière de la tête, en microvolts (µV)', curseur: 'Lire un instant de la courbe',
+    lire: 'Touchez ou survolez la courbe pour lire une valeur.', lecture: 'À {t} s : {v} µV',
+    moment: 'Passage montré', passage: 'de {a} à {b} s',
+    forces: 'Force des ondes, en microvolts (µV)', bande: '{a} à {b} Hz', deuxPoints: ' : ',
+  },
   groupes: {
     titre: 'Volume du cerveau, mesuré par IRM', etude: 'Choisir un groupe d’âge', ages: '{a} à {b} ans', femmes: 'Femmes', hommes: 'Hommes', curseur: 'Choisir un volume',
     phrase: 'Un cerveau de {v} cm³ est plus volumineux que {f} % des cerveaux de femmes et {h} % des cerveaux d’hommes de cette étude.',

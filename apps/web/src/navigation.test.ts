@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUES } from '@neuromiwa/content/langues';
+import { FORCES } from '@neuromiwa/scenes/eeg';
 import reference from '../../../calculs/neurone/reference.json';
+import { nombre } from './nombre';
 import { nomsDesBoutons } from './Contenu';
 import { ECHELLES, filInformation, filVisite, PAGES_EN_PIED, PAGES_INFORMATION, remplir } from './navigation';
 import { TEXTES } from './textes';
 import { NAVIGATION } from './textes/navigation';
 import { PAGES, type Ligne, type Section } from './textes/pages';
 
-const sections = (langue: typeof LANGUES[number]): readonly Section[] => PAGES_INFORMATION.flatMap((p) => (p === 'plan' ? [] : [...PAGES[langue][p].sections, ...(p === 'neurone-reglable' ? PAGES[langue][p].suite : [])]));
+const sections = (langue: typeof LANGUES[number]): readonly Section[] => PAGES_INFORMATION.flatMap((p) => (p === 'plan' ? [] : [...PAGES[langue][p].sections, ...(p === 'neurone-reglable' || p === 'eeg' ? PAGES[langue][p].suite : [])]));
 const lignes = (s: Section): readonly Ligne[] => [...(s.lignes ?? []), ...(s.liste ?? [])];
 const morceaux = (langue: typeof LANGUES[number]): readonly (string | { readonly texte: string; readonly lien: string })[] => sections(langue).flatMap(lignes).flat();
 const textes = (langue: typeof LANGUES[number]): readonly string[] => [
@@ -55,6 +57,12 @@ describe('textes des pages', () => {
     const forme = (langue: typeof LANGUES[number]): unknown => sections(langue).map((s) => [Boolean(s.titre), lignes(s).map((l) => (typeof l === 'string' ? 0 : l.filter((m) => typeof m !== 'string').length))]);
     expect(forme('ht')).toEqual(forme('fr'));
     expect(forme('en')).toEqual(forme('fr'));
+  });
+  it.each(LANGUES)('%s : la page de l’EEG annonce les forces calculées pour les ondes alpha', (langue) => {
+    const texte = JSON.stringify(PAGES[langue].eeg.suite[0]);
+    for (const force of [FORCES.fermes.alpha, FORCES.ouverts.alpha]) expect(texte).toContain(`(${nombre(langue, force, 1)}\u00a0µV)`);
+    expect(texte).toContain(` ${Math.round(FORCES.fermes.alpha / FORCES.ouverts.alpha)} `);
+    for (const lente of ['delta', 'theta'] as const) expect(FORCES.ouverts[lente]).toBeGreaterThan(FORCES.fermes[lente]);
   });
   it.each(LANGUES)('%s : la page du neurone annonce le vrai nombre de réglages comparés au calcul en Python', (langue) => {
     expect(JSON.stringify(PAGES[langue]['neurone-reglable'].suite.at(-1))).toContain(` ${reference.length} `);

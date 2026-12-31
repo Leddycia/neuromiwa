@@ -8,7 +8,7 @@ export const en: Navigation = {
   echelles: { cerveau: 'Brain', cortex: 'Cortex', neurone: 'Neuron', synapse: 'Synapse', canaux: 'Molecules' },
   niveaux: { cerveau: 'The whole organ', cortex: 'Six layers of cells', neurone: 'A single cell', synapse: 'Where two cells meet', canaux: 'Proteins, ions, and their atoms' },
   informations: 'Information',
-  pages: { quiz: 'Quiz', 'neurone-reglable': 'Adjust a neuron', aide: 'Help', projet: 'Project and method', plan: 'Site map', 'mentions-legales': 'Legal notice', confidentialite: 'Privacy', cookies: 'Cookies', accessibilite: 'Accessibility' },
+  pages: { quiz: 'Quiz', 'neurone-reglable': 'Adjust a neuron', eeg: 'Read an EEG', aide: 'Help', projet: 'Project and method', plan: 'Site map', 'mentions-legales': 'Legal notice', confidentialite: 'Privacy', cookies: 'Cookies', accessibilite: 'Accessibility' },
   droits: '© 2026 Angie-Reyna Leddycia Saint-Vil. All rights reserved.',
   miseAJour: 'Last updated: December 29, 2026',
   guide: {

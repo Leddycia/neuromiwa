@@ -7,5 +7,5 @@ export type Ligne = string | readonly Morceau[];
 export interface Section { readonly titre?: string; readonly lignes?: readonly Ligne[]; readonly liste?: readonly Ligne[] }
 export interface Page { readonly description: string; readonly sections: readonly Section[] }
 export interface PageProjet extends Page { readonly sources: { readonly titre: string; readonly phrase: string; readonly themes: Readonly<Record<Source['theme'], string>> } }
-export interface PageReglable extends Page { readonly suite: readonly Section[] } // le texte placé sous la courbe
-export type Pages = Readonly<Record<Exclude<PageInformation, 'plan' | 'projet' | 'neurone-reglable'>, Page>> & { readonly projet: PageProjet; readonly 'neurone-reglable': PageReglable; readonly plan: Pick<Page, 'description'> };
+export interface PageCourbe extends Page { readonly suite: readonly Section[] } // le texte placé sous la courbe
+export type Pages = Readonly<Record<Exclude<PageInformation, 'plan' | 'projet' | 'neurone-reglable' | 'eeg'>, Page>> & { readonly projet: PageProjet; readonly 'neurone-reglable': PageCourbe; readonly eeg: PageCourbe; readonly plan: Pick<Page, 'description'> };

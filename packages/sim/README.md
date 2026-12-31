@@ -7,6 +7,7 @@ Simulations en TypeScript pur, testables sans 3D. Aucun autre paquet n'est impor
 | `membrane.ts` | La membrane d'un neurone, d'après les équations de Hodgkin et Huxley (1952) |
 | `neurone.ts` | Un neurone réduit à un point : il additionne ses entrées et déclenche une impulsion au seuil |
 | `experience.ts` | Un courant constant, des canaux réglables et la tension qui répond ; comparé au calcul en Python de [`calculs/neurone`](../../calculs/neurone/README.md) |
+| `ondes.ts` | Les ondes d'un signal, séparées en bandes, et leur force ; comparé au calcul en Python de [`calculs/eeg`](../../calculs/eeg/README.md) |
 | `cable.ts` | La même membrane répétée le long d'un axone ; sert à vérifier la vitesse publiée |
 
 Unités : millivolts, millisecondes, microampères par cm².

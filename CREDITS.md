@@ -63,6 +63,14 @@ Les courbes de la carte « Cerveaux de femmes et d'hommes » viennent de deux é
 
 Pour Neuromiwa, les volumes ont été réunis en groupes, puis lissés. Le site ne contient aucune donnée par personne (`pipeline/groupes/`).
 
+## L'EEG
+
+Les deux enregistrements viennent d'une étude publiée sous licence CC0 1.0 :
+
+> Dortmund Vital Study, sujet `sub-004`, première visite, yeux fermés puis yeux ouverts : Getzmann et al., 2024, *Scientific Data*, [doi 10.1038/s41597-024-03797-w](https://doi.org/10.1038/s41597-024-03797-w). Données : [OpenNeuro ds005385](https://openneuro.org/datasets/ds005385).
+
+Pour Neuromiwa, un seul capteur (Oz) et 64 secondes de chaque enregistrement ont été gardés ; les dérives lentes ont été retirées, et le nombre de mesures par seconde réduit de 1 000 à 128 (`calculs/eeg/`).
+
 ## Le neurone
 
 La forme vient d'un neurone pyramidal humain réel, relevé dans une tranche de cortex et publié sous licence CC BY 4.0 :

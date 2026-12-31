@@ -4,9 +4,9 @@ import { adresse } from './adresses';
 import type { Navigation } from './textes/navigation';
 
 export const ECHELLES = ['cerveau', 'cortex', 'neurone', 'synapse', 'canaux'] as const; // du plus grand au plus petit
-export const PAGES_INFORMATION = ['quiz', 'neurone-reglable', 'aide', 'projet', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite'] as const;
+export const PAGES_INFORMATION = ['quiz', 'neurone-reglable', 'eeg', 'aide', 'projet', 'plan', 'mentions-legales', 'confidentialite', 'cookies', 'accessibilite'] as const;
 export type PageInformation = typeof PAGES_INFORMATION[number];
-export const PAGES_DU_MENU = ['quiz', 'neurone-reglable', 'aide'] as const satisfies readonly PageInformation[];
+export const PAGES_DU_MENU = ['quiz', 'neurone-reglable', 'eeg', 'aide'] as const satisfies readonly PageInformation[];
 export const PAGES_EN_PIED = PAGES_INFORMATION.filter((p) => !PAGES_DU_MENU.some((m) => m === p)); // sans répéter celles du menu
 
 // Une étape du chemin. Sans adresse : la page où l'on est.

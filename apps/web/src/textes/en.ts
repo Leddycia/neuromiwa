@@ -77,6 +77,16 @@ export const en: Textes = {
     curseur: 'Read a moment on the curve',
     lire: 'Touch the curve or hover over it to read a value.', lecture: 'At {t} ms: {v} mV',
   },
+  eeg: {
+    consigne: 'Choose a recording, then the waves to show: the curve changes right away.',
+    etat: 'Choose a recording', etats: { fermes: 'Eyes closed', ouverts: 'Eyes open' },
+    filtre: 'Choose the waves to show', filtres: { toutes: 'All', delta: 'Delta', theta: 'Theta', alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma' },
+    constats: { toutes: '{etat}, strongest waves: {nom}, {v} µV.', une: '{nom}, {a} to {b} Hz: {f} µV with eyes closed, {o} µV with eyes open.' },
+    titre: 'Voltage at the back of the head, in microvolts (µV)', curseur: 'Read a moment on the curve',
+    lire: 'Touch the curve or hover over it to read a value.', lecture: 'At {t} s: {v} µV',
+    moment: 'Part shown', passage: '{a} to {b} s',
+    forces: 'Strength of the waves, in microvolts (µV)', bande: '{a} to {b} Hz', deuxPoints: ': ',
+  },
   groupes: {
     titre: 'Brain volume, measured by MRI', etude: 'Choose an age group', ages: 'Ages {a}–{b}', femmes: 'Women', hommes: 'Men', curseur: 'Choose a volume',
     phrase: 'A brain of {v} cm³ is larger than {f}% of the women’s brains and {h}% of the men’s brains in this study.',

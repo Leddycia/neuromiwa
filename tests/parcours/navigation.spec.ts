@@ -6,7 +6,7 @@ import { attendre3D, lienEchelle, ouvrir, ouvrirDuMenu, versEchelle, visite } fr
 
 const nav = NAVIGATION.fr;
 const VUES = ['/fr/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/fr/neurone/', '/fr/neurone/axone/', '/fr/synapse/', '/fr/synapse/#miroir'];
-const TEXTE = ['/fr/quiz/', '/fr/neurone-reglable/', '/fr/aide/', '/fr/projet/', '/fr/plan/', '/fr/mentions-legales/', '/fr/confidentialite/', '/fr/cookies/', '/fr/accessibilite/'];
+const TEXTE = ['/fr/quiz/', '/fr/neurone-reglable/', '/fr/eeg/', '/fr/aide/', '/fr/projet/', '/fr/plan/', '/fr/mentions-legales/', '/fr/confidentialite/', '/fr/cookies/', '/fr/accessibilite/'];
 
 interface Commande { readonly nom: string; readonly vers: string | null; readonly marque: boolean } // marque : le logo, ou le menu, dont le lien ne sert que sans script
 // Ce qu'un visiteur voit et peut toucher : un nom, et l'adresse où il mène.
@@ -27,7 +27,7 @@ for (const chemin of ['/fr/', ...VUES, ...TEXTE]) {
     expect(adresses, 'l’accueil est joignable').toContain('/fr/');
     expect(vues.map((c) => c.nom), 'le reste est dans le menu').toContain(nav.menu);
     await page.locator('.versMenu').click();
-    for (const c of ['/fr/', '/fr/quiz/', '/fr/neurone-reglable/', '/fr/aide/']) await expect(page.getByRole('dialog').locator(`.menu-pages a[href="${c}"]`)).toHaveCount(c === chemin ? 0 : 1);
+    for (const c of ['/fr/', '/fr/quiz/', '/fr/neurone-reglable/', '/fr/eeg/', '/fr/aide/']) await expect(page.getByRole('dialog').locator(`.menu-pages a[href="${c}"]`)).toHaveCount(c === chemin ? 0 : 1);
     expect(erreurs).toEqual([]);
   });
 }

@@ -77,6 +77,16 @@ export const ht: Textes = {
     curseur: 'Li yon moman sou koub la',
     lire: 'Touche koub la oswa pase sourit la sou li pou li yon valè.', lecture: 'A {t} ms: {v} mV',
   },
+  eeg: {
+    consigne: 'Chwazi yon anrejistreman, epi chwazi ki onn pou montre: koub la chanje touswit.',
+    etat: 'Chwazi yon anrejistreman', etats: { fermes: 'Je fèmen', ouverts: 'Je louvri' },
+    filtre: 'Chwazi ki onn pou montre', filtres: { toutes: 'Tout', delta: 'Delta', theta: 'Teta', alpha: 'Alfa', beta: 'Beta', gamma: 'Gama' },
+    constats: { toutes: '{etat}, onn ki pi fò: {nom}, {v} µV.', une: '{nom}, {a} a {b} Hz: {f} µV je fèmen, {o} µV je louvri.' },
+    titre: 'Tansyon dèyè tèt la, an mikwovòl (µV)', curseur: 'Li yon moman sou koub la',
+    lire: 'Touche koub la oswa pase sourit la sou li pou li yon valè.', lecture: 'A {t} s: {v} µV',
+    moment: 'Moso ki parèt la', passage: '{a} a {b} s',
+    forces: 'Fòs onn yo, an mikwovòl (µV)', bande: '{a} a {b} Hz', deuxPoints: ': ',
+  },
   groupes: {
     titre: 'Volim sèvo a, mezire ak IRM', etude: 'Chwazi yon gwoup laj', ages: '{a} a {b} an', femmes: 'Fanm', hommes: 'Gason', curseur: 'Chwazi yon volim',
     phrase: 'Yon sèvo ki gen {v} cm³ pi gwo pase {f} % sèvo fanm yo ak {h} % sèvo gason yo nan etid sa a.',

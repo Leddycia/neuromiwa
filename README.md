@@ -24,6 +24,7 @@ Neuromiwa est un travail personnel d'Angie-Reyna Leddycia Saint-Vil, né de ses 
 - 48 cartes d'information et 8 comparaisons entre le cerveau et l'IA, avec leurs sources et un verdict pour chaque comparaison.
 - Un quiz de 15 questions.
 - Un [neurone à régler](https://neuromiwa.vercel.app/fr/neurone-reglable/) : le visiteur change le courant et les canaux, et voit la réponse. Le même calcul existe [en Python](calculs/neurone/README.md), et un essai compare les deux.
+- Un [véritable EEG](https://neuromiwa.vercel.app/fr/eeg/), yeux fermés puis yeux ouverts : le visiteur sépare les ondes lentes et rapides et compare leur force. Calcul vérifié [en Python](calculs/eeg/README.md).
 - Trois langues, français, créole haïtien et anglais, et une version sans 3D.
 - Une page [Projet et méthode](https://neuromiwa.vercel.app/fr/projet/) : qui fait le site, comment il est fait, d'où viennent les données, les limites et toutes les sources.
 

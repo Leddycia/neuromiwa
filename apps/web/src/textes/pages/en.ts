@@ -57,6 +57,52 @@ export const en: Pages = {
       { titre: 'The same calculation in Python', lignes: [['The site does this calculation in TypeScript, the language of its pages. A ', { texte: 'second program, in Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', solves the same equations with another method. An automatic test compares the two on 14 settings: they give the same number of impulses, at the same times to within a tenth of a millisecond.']] },
     ],
   },
+  eeg: {
+    description: 'Look at a real EEG, first with eyes closed, then with eyes open, and separate its slow and fast waves.',
+    sections: [
+      {
+        lignes: [
+          'An EEG, or electroencephalogram, measures the electrical voltage of the brain with sensors placed on the head.',
+          'This recording is real. It comes from a 24-year-old person sitting at rest, first with eyes closed, then with eyes open.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'What this EEG shows',
+        lignes: [
+          'An EEG mixes slow waves and fast waves. The number of waves per second is counted in hertz (Hz): at 10 Hz, there are 10 waves per second. They are sorted into five bands, from delta, the slowest, to gamma, the fastest.',
+          'The alpha waves change the most. In this person, they are about 5 times stronger with eyes closed (14.5 µV) than with eyes open (2.8 µV). A study of 28 students also finds weaker alpha waves when the eyes are open.',
+          'The same study also finds weaker delta and theta waves with eyes open. Here, it is the opposite. Blinks and eye movements, which we did not remove, can add slow waves.',
+        ],
+      },
+      {
+        titre: 'How to read the curve',
+        liste: [
+          'The curve shows 4 seconds at a time. A microvolt (µV) is one millionth of a volt.',
+          'The scale is the same for all the waves: an almost flat curve shows very weak waves.',
+          'The strength of a band is calculated over 64 seconds. It is its root mean square, a kind of average height of the waves.',
+          'With eyes closed, a large peak appears around the 49th second. It may come from a movement. We left it in.',
+        ],
+      },
+      {
+        titre: 'What an EEG does not tell',
+        liste: [
+          'An EEG mainly picks up the electrical currents of synapses, added together over a large number of neurons. It does not show a single neuron, and it does not read thoughts.',
+          'The muscles of the head also produce a signal. Above 20 Hz, it can be stronger than the signal of the brain: read the gamma waves and part of the beta waves with caution.',
+          'This page shows one person and one sensor. It cannot be used to make a diagnosis.',
+        ],
+      },
+      {
+        titre: 'Where this EEG comes from',
+        lignes: [
+          'It comes from a study in Dortmund, Germany, which published the EEG of 608 adults under the CC0 license, free to use. We took the first person on the list who is between 20 and 35 years old and has an uninterrupted recording, before seeing their EEG.',
+          'The sensor shown, Oz, is at the back of the head. Its voltage is measured against another sensor, FCz, placed farther forward. The excerpt starts at the 60th second of each recording. We removed the very slow variations and reduced the number of measurements per second from 1,000 to 128.',
+        ],
+      },
+      { titre: 'The same calculation in Python', lignes: [['The site separates the waves with a Fourier transform, a calculation that breaks a signal down into simple waves. A ', { texte: 'second program, in Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/eeg/eeg.py' }, ', prepares the excerpt and repeats this calculation. An automatic test compares the two: for each band, the difference is less than one thousandth of a microvolt.']] },
+    ],
+  },
   projet: {
     description: 'Why Neuromiwa exists, how the site is made, where its data comes from, what its limits are, and all of its sources.',
     sections: [
@@ -81,7 +127,7 @@ export const en: Pages = {
           'Prepare the model: Python programs and Blender software turn the data into a 3D model light enough for a phone.',
           'Animate: the site displays this model with Three.js, a 3D tool for the web. The neuron’s impulses follow the equations published by Hodgkin and Huxley in 1952.',
           'Explain: every card exists in French, Haitian Creole, and English, and cites its sources.',
-          'Check: automated tests verify the calculations, the texts, and the display. The calculation of the adjustable neuron also exists in Python, and the two versions are compared.',
+          'Check: automated tests verify the calculations, the texts, and the display. The calculations for the adjustable neuron and the EEG also exist in Python, and the two versions are compared.',
         ],
       },
       {
@@ -102,6 +148,7 @@ export const en: Pages = {
           'Neuron: a cell from the cortex of an adult woman, traced from a tissue slice (Molnár et al., 2016).',
           'Molecules: three human proteins from the Protein Data Bank, a public database (Pan et al., 2019; Mandala and MacKinnon, 2025; Wang et al., 2021).',
           'Chart of women and men: brain volumes from two studies, AOMIC ID1000 (Snoek et al., 2021) and the Dallas Lifespan Brain Study (Park et al., 2025).',
+          'EEG: electrical activity of the brain of another person, healthy and at rest (Getzmann et al., 2024).',
           'Head in the introduction: a 3D body from the free software MakeHuman, reworked for the site.',
           ['Details of every file and its license are in the ', { texte: 'list of credits', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/CREDITS.md' }, '.'],
         ],
