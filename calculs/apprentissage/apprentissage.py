@@ -108,7 +108,7 @@ def main() -> None:
     if options.parse_args().reference:
         releve = relever()
         essais = ",\n  ".join(json.dumps(e) for e in releve.pop("essais"))
-        REFERENCE.write_text(json.dumps(releve)[:-1] + f', "essais": [\n  {essais}\n]}}\n', encoding="utf-8")
+        REFERENCE.write_text(json.dumps(releve)[:-1] + f', "essais": [\n  {essais}\n]}}\n', encoding="utf-8", newline="\n")
         print(f"Écrit : {REFERENCE.name}")
         return
     jamais_vues = nouvelles()
