@@ -190,6 +190,29 @@ test('quand l’écran tourne, la synapse garde la même place à l’image', as
   await expect.poll(eloignement).toBeCloseTo(1, 1);
 });
 
+// Avec la barre d'adresse, il reste 325 pixels de haut sur le Galaxy A16 couché.
+test('téléphone couché, barre d’adresse visible : la fente reste loin au-dessus des boutons', async ({ page }) => {
+  await page.setViewportSize({ width: 853, height: 325 });
+  await ouvrir(page, '/fr/synapse/');
+  await attendre3D(page);
+  for (const [width, height] of [[853, 325], [800, 304], [915, 352], [667, 331], [667, 311]] as const) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(async () => Math.round((await page.locator('.toile').boundingBox())?.height ?? 0)).toBe(height);
+    const boutons = await page.locator('.rang > *').evaluateAll((l) => l.map((e) => { const { top, right, height: haut } = e.getBoundingClientRect(); return { top, right, haut }; }));
+    const echelle = await page.locator('.regle').boundingBox();
+    if (!echelle) throw new Error('Échelle absente');
+    expect(boutons[0]?.top, `la fente se voit à ${width} × ${height}`).toBeGreaterThan(await hauteurDeLaFente(page) + 30);
+    const surLEchelle = boutons.filter(({ top, right, haut }) => right > echelle.x && top + haut > echelle.y);
+    expect(surLEchelle, 'l’échelle reste lisible').toEqual([]);
+    expect(Math.min(...boutons.map(({ haut }) => haut))).toBeGreaterThanOrEqual(44);
+  }
+  await page.setViewportSize({ width: 853, height: 325 });
+  await page.getByRole('button', { name: 'Comparer à l’IA' }).click();
+  await expect(page.getByRole('button', { name: 'Fermer la comparaison' })).toBeVisible();
+  const premier = await page.locator('.rang > *').first().boundingBox();
+  expect(premier?.y, 'la fente se voit aussi pendant la comparaison').toBeGreaterThan(await hauteurDeLaFente(page) + 30);
+});
+
 test('téléphone couché : les boutons laissent voir la fente, et rien ne passe sous la barre des trois vues', async ({ page }) => {
   await page.setViewportSize({ width: 780, height: 360 });
   await ouvrir(page, '/fr/synapse/');

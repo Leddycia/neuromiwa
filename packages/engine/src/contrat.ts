@@ -9,6 +9,7 @@ export interface Budget { readonly octets: number; readonly triangles: number }
 export interface Contexte {
   readonly scene: Scene;
   readonly camera: PerspectiveCamera;
+  readonly hauteur: () => number; // de l'écran, en pixels
   readonly niveau: Niveau;
   readonly temps: UniformNode<'float', number>; // secondes ; toute animation passe par lui, jamais par l'horloge
   readonly vivant: UniformNode<'float', number>; // 1 : animé, 0 : mouvement réduit

@@ -137,7 +137,7 @@ button:hover, .bouton:hover { border-color: var(--trait-vif); }
 .crans-barres i:nth-child(2) { height: 9px; }
 .crans-barres i:nth-child(3) { height: 14px; }
 .crans-barres [data-pleine="true"] { opacity: 1; }
-@media (max-width: 640px) { /* à droite du bouton principal : le titre au-dessus des barres, et tout le carré se touche */
+@media (max-width: 640px), (max-width: 739px) and (max-height: 480px) { /* à droite du bouton principal : le titre au-dessus des barres, et tout le carré se touche */
   .crans { position: relative; flex: 1 1 108px; max-width: 152px; padding: 0; border-radius: 16px; }
   .crans-titre { position: absolute; inset: 4px 8px auto; justify-content: space-between; gap: 4px; font-size: .72rem; line-height: 1.2; pointer-events: none; }
   .crans-long, .crans-texte { display: none; }

@@ -134,7 +134,7 @@ export async function creerMoteur(definition: DefinitionScene, options: OptionsM
     signal.throwIfAborted();
     const depart = taille();
     const camera = new PerspectiveCamera(CHAMP_DEGRES, depart.l / depart.h, 0.001, PORTEE);
-    const commun = { camera, niveau, temps: uniform(0), vivant: uniform(options.calme ? 0 : 1) } as const;
+    const commun = { camera, hauteur: () => taille().h, niveau, temps: uniform(0), vivant: uniform(options.calme ? 0 : 1) } as const;
     const decrire = ({ dossier }: DefinitionScene, scene: Scene): Contexte => ({ ...commun, scene, adresse: (fichier) => {
       signal.throwIfAborted(); // le visiteur est parti ou a choisi « Texte seul » : la suite n'est plus téléchargée
       return `${options.racine}/${dossier}/${fichier}`;

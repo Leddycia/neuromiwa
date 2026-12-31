@@ -57,7 +57,10 @@
 }
 @media (min-width: 740px) and (max-height: 480px) { /* téléphone couché : les boutons descendent, le modèle reste visible, et l’échelle garde son coin */
   .visite .commandes { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .visite:not([data-scene="synapse"]) .rang { max-width: calc(100% - 180px); } /* la synapse a déjà deux lignes : la force reste à côté du geste */
+  .visite:not([data-scene="synapse"]) .rang { max-width: calc(100% - 180px); }
+  .visite[data-scene="synapse"] .rang { row-gap: 4px; } /* toujours deux lignes : le geste et la force, puis le reste, loin de l’échelle */
+  .visite[data-scene="synapse"] .rang::before { content: ""; order: 1; flex-basis: 100%; }
+  .visite[data-scene="synapse"] .rang > :not(.principal, .crans) { order: 2; }
   .visite { --haut-noms: 66px; } /* sous la barre, loin de la poignée */
   .visite .entete { background: radial-gradient(ellipse 60vw 100% at 0 0, #1a0709e6, #1a0709a6 55%, #1a070900); } /* sous le titre seulement : les noms des deux côtés restent clairs */
 }
@@ -123,6 +126,7 @@
 .fixe img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* La synapse et les canaux sans 3D, sur téléphone : l'image est calée en bas (packages/scenes/src/fixes.ts en tient compte), donc la scène monte au-dessus de l'explication quand l'écran est court. */
 @media (max-aspect-ratio: 4/5) { .visite:is([data-scene="synapse"], [data-scene="canaux"]):is([data-phase="texte"], [data-phase="panne"]) :is(.fixe img, .face-machine) { object-position: center bottom; background-position: center bottom; } .visite:is([data-scene="synapse"], [data-scene="canaux"]):is([data-phase="texte"], [data-phase="panne"]) { background-position: center bottom; } }
+@media (min-width: 641px) and (max-height: 480px) { .visite[data-scene="synapse"], .visite[data-scene="synapse"] :is(.face-machine, .fixe img:not([src*="/synapse-"])) { object-position: center bottom; background-position: center bottom; } } /* téléphone couché : les vues générales montent, la fente reste au-dessus des boutons ; une structure choisie reste au centre */
 .toile { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
 .visite[data-phase="prete"] .toile { opacity: 1; }
 /* L'entrée : la tête attend sur la même image que la 3D ; ensuite, rien derrière la 3D. */
@@ -141,14 +145,14 @@
 .rang { display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; }
 .commandes:focus { outline: none; }
 .explication { width: min(30rem, 100%); padding: 10px 14px; border: 1px solid var(--trait); border-radius: 14px; background: var(--verre); pointer-events: none; }
-.explication:empty { position: absolute; padding: 0; border: 0; } /* gardée dans la page : le lecteur d'écran annonce ce qui y arrive */
+.explication:empty { position: absolute; padding: 0; border: 0; clip-path: inset(50%); } /* gardée dans la page, sans rien montrer : le lecteur d'écran annonce ce qui y arrive */
 .explication p { margin: 0; font-size: .95rem; }
 .explication .note { margin-top: 4px; color: var(--doux); font-size: .8rem; }
 @media (max-width: 640px) and (max-height: 700px) { .visite:is([data-scene="synapse"], [data-scene="canaux"]):is([data-phase="texte"], [data-phase="panne"]) .explication { padding: 8px 12px; } .visite:is([data-scene="synapse"], [data-scene="canaux"]):is([data-phase="texte"], [data-phase="panne"]) .explication p:not(.note) { font-size: .88rem; } } /* écran court : la scène reste visible au-dessus */
 @media (min-width: 641px) { .visite[data-carte="true"] .explication { max-width: calc(100% - 336px); } } /* à côté de la carte, jamais dessous */
 @media (max-height: 480px) { .explication { position: absolute; top: 64px; right: 16px; width: 250px; } .visite[data-carte="true"] .explication { right: 352px; } .explication p { font-size: .85rem; } } /* téléphone couché : le corps du neurone reste visible */
 @media (max-height: 480px) { .visite[data-scene="synapse"]:is([data-phase="texte"], [data-phase="panne"]) .explication { width: 340px; padding: 8px 12px; } } /* une ligne de plus que sur le neurone : plus large, elle s'arrête au-dessus des boutons */
-@media (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { .visite[data-scene="synapse"]:not([data-carte="true"]) .explication { width: calc(100vw - 350px); padding: 8px 12px; } } /* petit téléphone couché : le texte va jusqu'au titre, donc il est moins haut et ne couvre pas la force */
+@media (min-width: 641px) and (max-height: 480px) { .visite[data-scene="synapse"]:not([data-carte="true"]) .explication { width: min(100vw - 350px, 36rem); padding: 8px 12px; } } /* téléphone couché : le texte va jusqu'au titre, donc il est moins haut et ne couvre ni la fente ni la force */
 /* La réponse du neurone, sans 3D. */
 /* Les deux groupes : une couleur et un trait chacun, vérifiés pour les daltoniens. Le curseur est posé sur la ligne du bas, qui sert d'axe. */
 .groupes { --femmes: #c98500; --hommes: #199e70; margin: 12px 0; padding-top: 10px; border-top: 1px solid var(--trait); }
@@ -279,6 +283,27 @@
 .infos main .entrainer-calcul { color: var(--doux); font-size: clamp(.78rem, 3.6vw, .92rem); font-variant-numeric: tabular-nums; }
 .entrainer-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
 .entrainer-boutons [aria-disabled="true"] { opacity: .5; cursor: default; }
+@supports (grid-template-rows: subgrid) {
+@media (min-width: 641px) and (max-height: 480px) { /* téléphone couché : le résultat, le dessin et la courbe se voient ensemble */
+  .entrainer { display: grid; grid-template: repeat(4, auto) 1fr / 214px minmax(0, 1fr); column-gap: 24px; }
+  .entrainer > * { grid-column: 1 / -1; }
+  .entrainer > .entrainer-lancer { grid-row: 3; justify-self: start; }
+  .infos main .entrainer > .reglable-constat { grid-area: 4 / 2; min-height: 0; margin: 8px 0; font-size: .9rem; line-height: 1.35; }
+  .entrainer-vues { grid-row: 4 / span 2; grid-template: subgrid / subgrid; gap: 0 24px; margin: 8px 0 20px; scroll-margin: 6px 0; }
+  .entrainer-vues > :first-child { grid-row: 1 / -1; }
+  .entrainer-vues > :last-child { grid-area: 2 / 2; }
+  .infos main .entrainer-vues h2 { font-size: .95rem; line-height: 1.25; }
+  .infos main .entrainer .reglable-lecture { min-height: 2.6em; margin: 0 0 4px; font-size: .85rem; line-height: 1.3; }
+  .infos main .entrainer-legende { gap: 0 10px; margin: 2px 0 6px; font-size: .8rem; line-height: 1.4; }
+  .entrainer .reglable-tension { height: 104px; }
+  .entrainer .reglable-dessin { margin-bottom: 0; }
+}
+@media (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { /* petit téléphone couché : la barre des vues est en bas */
+  .entrainer { grid-template-columns: 172px minmax(0, 1fr); }
+  .entrainer-vues { scroll-margin-bottom: 62px; }
+  .entrainer .reglable-tension { height: 72px; }
+}
+} /* un navigateur plus ancien garde la page simple */
 @media (scripting: none) { .entrainer-lancer, .entrainer-essai, .mangues .mienne, .entrainer-legende [data-marque="mienne"] { display: none; } }
 @keyframes decouvrir { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% 0 -5% 0); } }
 @media (prefers-reduced-motion: reduce) { .reglable-dessin .tension { animation: none; } }
@@ -394,7 +419,8 @@
   .visite[data-guide] .versAngle, .visite[data-guide] .regle, .visite[data-carte="true"] .guide, .visite[data-carte="true"] .invitation { display: none; }
   .visite[data-carte="true"] .rang, .visite[data-carte="true"] .regle { display: none; }
 }
-@media (max-width: 350px) { .commandes .rang > button { padding: 0 11px; font-size: .92em; } } /* les plus petits téléphones : deux rangées, pas trois */
+@media (max-width: 350px), (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { .commandes .rang > button { padding: 0 11px; font-size: .92em; } } /* les plus petits téléphones : deux rangées, pas trois ; couchés, une seule */
+@media (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { .commandes .rang > .crans { flex: 0 0 140px; } .visite[data-scene="synapse"] .commandes { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); } } /* la rangée passe juste au-dessus de l’échelle */
 @media (max-width: 400px) { .echelles a, .echelles span { padding: 0 4px; } }
 @media (max-width: 380px) { .echelles a, .echelles span { padding: 0 3px; font-size: .94em; } } /* téléphones étroits : les cinq vues tiennent sur une ligne */
 @media (max-width: 345px) { .echelles a, .echelles span { padding: 0 2px; font-size: .84em; } }

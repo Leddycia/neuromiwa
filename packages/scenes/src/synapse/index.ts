@@ -4,6 +4,7 @@ import { distancePour, type Cadre, type Contexte, type DefinitionScene, type Fid
 import { creerDecor } from './decor';
 import { lireForce } from './force';
 import { creerForce } from './forceVivante';
+import { hauteurVisee } from './hauteur';
 import { creerMachine, SORTIE } from './machine';
 import { chargerModele, type Partie } from './modele';
 import LISTE from './pieces.json';
@@ -11,8 +12,6 @@ import { LIEUX } from './rythme';
 import { creerSignaux } from './signaux';
 
 const SENS = new Vector3(0, 0.07, -1); // de ce côté, le bouton est en haut, l'épine en bas, et la fente se voit de profil
-const CENTRE = new Vector3(0, 0.1, -0.05); // un peu plus de bouton que d'épine
-const CENTRE_ETROIT = new Vector3(0, -0.1, -0.05); // sur un écran étroit, la fente monte : le texte d'explication s'affiche au-dessus des boutons
 const RAYON_VU = 0.33; // µm : le contact, les vésicules proches et la tête de l'épine
 // Où regarder pour voir chaque partie, et d'où. Ces points sont sur le plan de coupe, vu de face.
 const CADRES: Readonly<Record<Partie, { readonly cible: Vector3; readonly rayon: number; readonly sens: Vector3 }>> = {
@@ -32,7 +31,7 @@ const COMPARAISONS: Readonly<Record<string, { readonly cerveau: Partie; readonly
 const estPartie = (id: string | null): id is Partie => id !== null && id in CADRES;
 
 async function charger(contexte: Contexte): Promise<SceneActive> {
-  const { scene, camera, niveau, temps } = contexte;
+  const { scene, camera, hauteur, niveau, temps } = contexte;
   const force = creerForce(contexte);
   const signaux = creerSignaux(contexte, force.reponse);
   const decor = await creerDecor(contexte);
@@ -43,7 +42,12 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
   const machine = creerMachine(contexte, decor.milieu.cote.not(), force.poids);
   scene.add(modele.groupe, machine.forme);
   const versLaDroite = new Vector3();
-  const centre = (): Vector3 => (camera.aspect < 1 ? CENTRE_ETROIT : CENTRE);
+  const viser = (aspect: number): { readonly aspect: number; readonly point: Vector3 } => ({ aspect, point: new Vector3(0, hauteurVisee(aspect, hauteur()), -0.05) });
+  let vise = viser(camera.aspect);
+  const centre = (): Vector3 => {
+    if (vise.aspect !== camera.aspect) vise = viser(camera.aspect); // un nouveau point : le moteur compare avec l'ancien quand l'écran tourne
+    return vise.point;
+  };
   const placerMachine = (): void => {
     const largeur = 2 * camera.position.distanceTo(centre()) * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
     versLaDroite.setFromMatrixColumn(camera.matrixWorld, 0);

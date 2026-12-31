@@ -44,6 +44,33 @@ test('chaque jeu d’exemples donne ce que la page annonce', async ({ page }) =>
   }
 });
 
+// 853 × 325 : le Galaxy A16 couché, barre d'adresse visible.
+for (const langue of ['fr', 'ht', 'en'] as const) {
+  test(`téléphone couché, en ${langue} : après un choix, le résultat, le dessin et la courbe se voient ensemble`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // la même mise en page, sans attendre quinze entraînements
+    for (const [width, height] of [[853, 325], [800, 304], [740, 360], [667, 331], [667, 311]] as const) {
+      await page.setViewportSize({ width, height });
+      await ouvrir(page, `/${langue}/entrainer-ia/`);
+      await fini(page);
+      for (const jeu of ['faux', 'deux', 'justes'] as const) {
+        await page.getByRole('radio', { name: TEXTES[langue].entrainer.jeux[jeu], exact: true }).check();
+        await fini(page);
+        await finDuDefilement(page);
+        const caches = await page.evaluate(() => {
+          const barre = document.querySelector('.echelles')?.getBoundingClientRect().top ?? 0;
+          const bas = barre > innerHeight / 2 ? barre : innerHeight; // sur un petit téléphone, la barre des vues est en bas
+          return ['.reglable-constat b', '.reglable-constat span', '.mangues-plan', '.reglable-tension'].filter((partie) => {
+            const place = document.querySelector(partie)?.getBoundingClientRect();
+            return !place || place.top < -1 || place.bottom > bas + 1;
+          });
+        });
+        expect.soft(caches, `${jeu}, ${width} × ${height}`).toEqual([]);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rien ne dépasse').toBe(true);
+    }
+  });
+}
+
 test('choisir un jeu montre d’abord le départ, jamais le résultat un instant', async ({ page }) => {
   await ouvrirEntrainee(page);
   const premiere = await page.evaluate(() => {
