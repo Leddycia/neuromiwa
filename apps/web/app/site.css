@@ -421,6 +421,17 @@
 }
 @media (max-width: 350px), (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { .commandes .rang > button { padding: 0 11px; font-size: .92em; } } /* les plus petits téléphones : deux rangées, pas trois ; couchés, une seule */
 @media (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { .commandes .rang > .crans { flex: 0 0 140px; } .visite[data-scene="synapse"] .commandes { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); } } /* la rangée passe juste au-dessus de l’échelle */
+@media (min-width: 641px) and (max-height: 480px) { /* téléphone couché : l’invitation prend la place du guide, loin de la fente, et la laisse au texte */
+  .visite[data-scene="synapse"] .invitation { position: absolute; top: 66px; right: 16px; }
+  .visite[data-scene="synapse"] .explication:not(:empty) ~ .invitation { display: none; }
+}
+@media (min-width: 641px) and (max-width: 739px) and (max-height: 480px) { /* le même, sans 3D : un bouton de plus, mais pas d’échelle */
+  .visite[data-scene="synapse"]:is([data-phase="texte"], [data-phase="panne"]) .versStructures { position: absolute; right: 16px; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); } /* à droite de la barre : une seule rangée au-dessus, et la fente se voit */
+  .visite[data-scene="synapse"]:is([data-phase="texte"], [data-phase="panne"]):not([data-carte="true"]) .explication { top: 8px; right: 124px; width: calc(100vw - 362px); padding: 5px 11px; line-height: 1.35; } /* à gauche du menu : le texte finit au-dessus de la fente */
+  .visite[data-scene="synapse"][data-phase="panne"]:has(.explication:not(:empty)) .entete [role="status"] { opacity: 0; } /* le message a été lu ; le texte prend sa place */
+  .visite { --haut-noms: min(86px, calc(46% - 54px)); } /* « Cerveau » et « IA » : au-dessus de la poignée, pas dessous */
+  .visite .entete { background: radial-gradient(ellipse 60vw 100% at 0 0, #1a0709e6, #1a0709a6 55%, #1a070900); } /* et clairs, comme sur un téléphone plus large */
+}
 @media (max-width: 400px) { .echelles a, .echelles span { padding: 0 4px; } }
 @media (max-width: 380px) { .echelles a, .echelles span { padding: 0 3px; font-size: .94em; } } /* téléphones étroits : les cinq vues tiennent sur une ligne */
 @media (max-width: 345px) { .echelles a, .echelles span { padding: 0 2px; font-size: .84em; } }
