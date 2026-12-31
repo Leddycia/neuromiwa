@@ -1,6 +1,6 @@
 # calculs/neurone
 
-Le neurone de la page [Régler un neurone](https://neuromiwa.vercel.app/fr/neurone-reglable/), calculé en Python : un courant, sa durée, la part des canaux sodium et potassium qui fonctionnent, et la tension de la membrane qui répond.
+Le neurone de la page [Régler un neurone](https://neuromiwa.svarl.dev/fr/neurone-reglable/), calculé en Python : un courant, sa durée, la part des canaux sodium et potassium qui fonctionnent, et la tension de la membrane qui répond.
 
 Les équations sont celles de Hodgkin et Huxley, publiées en 1952 (S108 dans la [bibliothèque](../../docs/07-bibliotheque.md)). Aucune donnée mesurée n'est utilisée : tout est calculé.
 

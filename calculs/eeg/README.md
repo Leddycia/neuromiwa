@@ -1,6 +1,6 @@
 # L'EEG, en Python
 
-Ce programme prépare l'EEG montré sur la page [Lire un EEG](https://neuromiwa.vercel.app/fr/eeg/) et mesure la force de ses ondes. Le site refait la mesure en TypeScript ([`packages/sim/src/ondes.ts`](../../packages/sim/src/ondes.ts)), et un essai compare les deux.
+Ce programme prépare l'EEG montré sur la page [Lire un EEG](https://neuromiwa.svarl.dev/fr/eeg/) et mesure la force de ses ondes. Le site refait la mesure en TypeScript ([`packages/sim/src/ondes.ts`](../../packages/sim/src/ondes.ts)), et un essai compare les deux.
 
 ## Les données
 
