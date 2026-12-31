@@ -90,7 +90,11 @@ def test_deux_autres_methodes_donnent_presque_la_meme_force(etat: str, nom: str)
 
 
 def test_la_reference_est_a_jour() -> None:
-    assert json.loads(REFERENCE.read_text(encoding="utf-8")) == calculer_reference()
+    ecrite, refaite = json.loads(REFERENCE.read_text(encoding="utf-8")), calculer_reference()
+    assert {etat: list(bandes) for etat, bandes in ecrite.items()} == {etat: list(bandes) for etat, bandes in refaite.items()}
+    for etat, bandes in refaite.items():
+        for nom, mesure in bandes.items():
+            assert [ecrite[etat][nom]["force"], *ecrite[etat][nom]["signal"]] == pytest.approx([mesure["force"], *mesure["signal"]], abs=2e-3)  # l'arrondi dépend du processeur
 
 
 @pytest.mark.skipif(not all(fichier_brut(e).exists() for e in ETATS), reason="fichiers d'origine absents : ils ne sont pas dans le dépôt public")

@@ -6,10 +6,10 @@ export const fr = {
     titre: 'Votre cerveau et l’IA se ressemblent‑ils vraiment ?', // trait d’union insécable
     titreMachine: 'l’IA', // la partie du titre écrite dans la couleur de l’IA
     onglet: 'Neuromiwa : comparer le cerveau humain et l’IA en 3D',
-    texte: 'Explorez un cerveau humain en 3D, jusqu’au contact entre deux neurones. Puis comparez‑le à l’intelligence artificielle : ce qui se ressemble, et ce qui diffère.',
+    texte: 'Explorez un cerveau humain en 3D, jusqu’aux molécules de ses neurones. Puis comparez‑le à l’intelligence artificielle : ce qui se ressemble, et ce qui diffère.',
     traverser: 'Comparer à l’IA',
     commencer: 'Explorer le cerveau',
-    description: 'Explorez un cerveau humain en 3D, du cerveau entier jusqu’à la synapse, et comparez‑le à l’intelligence artificielle : points communs et différences.',
+    description: 'Explorez un cerveau humain en 3D, du cerveau entier jusqu’à ses molécules, et comparez‑le à l’intelligence artificielle : points communs et différences.',
   },
   scenes: { cerveau: 'Le cerveau humain', cortex: 'Un fragment de cortex humain', neurone: 'Un neurone humain', synapse: 'Une synapse humaine', canaux: 'Des molécules humaines', temoin: 'Scène témoin' } as Readonly<Record<string, string>>,
   lieux: {
@@ -81,6 +81,29 @@ export const fr = {
     sommet: 'Tension la plus haute : {v} mV.', titre: 'Tension électrique du neurone, en millivolts (mV)', envoye: 'Courant envoyé',
     curseur: 'Lire un instant de la courbe',
     lire: 'Touchez ou survolez la courbe pour lire une valeur.', lecture: 'À {t} ms : {v} mV',
+  },
+  // Une IA d’un seul neurone apprend à reconnaître une mangue mûre.
+  entrainer: {
+    consigne: 'Choisissez des exemples : l’IA s’entraîne aussitôt à reconnaître une mangue mûre.',
+    jeu: 'Choisir les exemples', jeux: { justes: 'Douze exemples justes', deux: 'Deux exemples', faux: 'Douze exemples, dont quatre faux' },
+    lancer: 'Entraîner l’IA',
+    quand: { avant: 'Avant l’entraînement', une: 'Après 1 correction', plusieurs: 'Après {n} corrections' },
+    constat: '{quand}, l’IA répond juste pour {justes} exemples sur {total} et pour {nouvelles} nouvelles mangues sur 100.',
+    lecons: {
+      justes: 'Personne ne lui a donné la règle : elle l’a presque retrouvée à partir des exemples.',
+      deux: 'Avec si peu d’exemples, elle ne retient presque que la couleur.',
+      faux: 'Elle apprend aussi les erreurs qu’on lui donne.',
+      siens: 'Vos exemples comptent autant que les autres.',
+    },
+    plan: 'Les exemples et les réponses de l’IA', marques: { mure: 'mûre', verte: 'pas mûre', mienne: 'mangue à essayer' },
+    description: '{total} exemples, dont {mures} mangues mûres. Le fond montre la réponse de l’IA pour chaque couleur et chaque souplesse.',
+    axes: { dure: 'dure', souple: 'souple', verte: 'verte', orange: 'orange' },
+    erreur: 'Erreur de l’IA à chaque correction', curseur: 'Choisir une correction',
+    lire: 'Touchez ou survolez la courbe pour revoir une correction.', lecture: 'Correction {n} : erreur de {v}',
+    poids: { titre: 'Les trois nombres que l’IA corrige', nombre: 'Nombre', depart: 'Au départ', maintenant: 'Maintenant', couleur: 'Poids de la couleur', souplesse: 'Poids de la souplesse', biais: 'Biais' },
+    essai: 'Essayer une autre mangue', montrer: 'Touchez le dessin ou déplacez les curseurs. Puis ajoutez cette mangue aux exemples, avec la réponse de votre choix, juste ou fausse.',
+    curseurs: { couleur: 'Couleur, de verte à orange', souplesse: 'Souplesse, de dure à souple' },
+    reponse: 'Réponse de l’IA : {r}, à {v} %.', ajouter: { mure: 'Ajouter comme mûre', verte: 'Ajouter comme pas mûre' }, plein: '{n} exemples, c’est le maximum.',
   },
   eeg: {
     consigne: 'Choisissez un enregistrement, puis les ondes à montrer : la courbe change aussitôt.',

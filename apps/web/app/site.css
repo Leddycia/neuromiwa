@@ -237,6 +237,49 @@
 .infos main .eeg-barre { display: grid; grid-template-columns: 1fr 3.2em; align-items: center; gap: 10px; margin-top: 4px; font-size: .9rem; line-height: 1.1; text-align: right; font-variant-numeric: tabular-nums; }
 .eeg-barre svg { width: 100%; height: 12px; fill: var(--froid); }
 .eeg-barre[data-etat="ouverts"] svg { fill: var(--accent); }
+/* L'IA à entraîner : le carré des mangues, la courbe de l'erreur, les poids corrigés et la mangue à essayer. */
+.entrainer .tension { animation: none; } /* la courbe avance déjà avec l'entraînement */
+.entrainer .reglable-tension { height: 150px; }
+.entrainer .reglable-dessin { margin-bottom: 16px; }
+.infos main .entrainer .reglable-constat { margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.entrainer .reglable-constat b { display: block; position: relative; }
+.entrainer .reglable-constat b::before { content: attr(data-place); display: block; visibility: hidden; } /* la place de la phrase la plus longue : la page ne bouge pas pendant l'entraînement */
+.entrainer .reglable-constat i { position: absolute; inset: 0; font-style: normal; }
+.entrainer [data-attente="true"] { visibility: hidden; } /* la leçon aussi garde sa place, en attendant la fin */
+.infos main .entrainer .reglable-lecture { min-height: 3em; } /* deux lignes, que la phrase soit longue ou courte */
+.entrainer-vues { display: grid; gap: 20px 28px; margin: 16px 0; scroll-margin: 16px 0 96px; }
+@media (max-width: 640px) { .entrainer .choix-options { grid-template-columns: 1fr; } }
+@media (min-width: 641px) { .entrainer-vues { grid-template-columns: 1fr 1fr; } .entrainer .reglable-tension { height: 220px; } }
+.infos main .entrainer-legende { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 4px 0 8px; color: var(--doux); font-size: .9rem; }
+.entrainer-legende span { display: inline-flex; align-items: center; gap: 7px; }
+.entrainer-legende span::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.entrainer-legende [data-marque="verte"]::before { width: 10px; height: 10px; border-radius: 0; background: var(--froid); transform: rotate(45deg); }
+.entrainer-legende [data-marque="mienne"]::before { box-sizing: border-box; border: 2px solid #fff; background: none; }
+.mangues { display: grid; grid-template-columns: 20px 1fr; gap: 4px 6px; max-width: 340px; }
+.mangues-plan { cursor: crosshair; }
+.mangues-plan svg { display: block; width: 100%; border-radius: 10px; }
+.infos main .mangues-axe { display: flex; justify-content: space-between; margin: 0; color: var(--doux); font-size: .85rem; line-height: 1.2; }
+.mangues-axe[data-axe="souplesse"] { writing-mode: vertical-rl; transform: rotate(180deg); }
+.mangues-axe[data-axe="couleur"] { grid-column: 2; }
+.mangues .zone { fill: var(--froid); fill-opacity: .16; }
+.mangues .zone[data-reponse="mure"] { fill: var(--accent); fill-opacity: .24; }
+.mangues .frontiere { fill: none; stroke: var(--texte); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.mangues .mure, .mangues .verte { fill: var(--accent); stroke: var(--fond); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.mangues .verte { fill: var(--froid); }
+.mangues .mienne { fill: none; stroke: #fff; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.entrainer-poids { width: 100%; margin: 0 0 24px; border-collapse: collapse; font-size: .92rem; }
+.entrainer-poids caption { padding-bottom: 4px; font-size: 1rem; font-weight: 700; text-align: left; }
+.entrainer-poids :is(th, td) { padding: 6px 0; border-bottom: 1px solid var(--trait); font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.entrainer-poids :is(th, td) + :is(th, td) { padding-left: 12px; }
+.entrainer-poids th:first-child { text-align: left; }
+.entrainer-poids thead th { color: var(--doux); font-size: .85rem; }
+.entrainer-poids td:last-child { font-weight: 650; }
+.infos main .entrainer-essai > p { margin: 4px 0 10px; }
+.infos main .entrainer-essai > p:empty { margin: 0; }
+.infos main .entrainer-calcul { color: var(--doux); font-size: clamp(.78rem, 3.6vw, .92rem); font-variant-numeric: tabular-nums; }
+.entrainer-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.entrainer-boutons [aria-disabled="true"] { opacity: .5; cursor: default; }
+@media (scripting: none) { .entrainer-lancer, .entrainer-essai, .mangues .mienne, .entrainer-legende [data-marque="mienne"] { display: none; } }
 @keyframes decouvrir { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% 0 -5% 0); } }
 @media (prefers-reduced-motion: reduce) { .reglable-dessin .tension { animation: none; } }
 @media (scripting: none) { .reglable .choix, .reglable-consigne, .reglable-curseurs, .reglable-lecture, .reglable-tension input { display: none; } } /* sans script, la courbe reste sur son essai de départ */

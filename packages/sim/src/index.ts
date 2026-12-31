@@ -7,3 +7,5 @@ export type { Bande, Spectre } from './ondes';
 export { creerNeurone } from './neurone';
 export type { Entree, Historique, Neurone } from './neurone';
 export { AXONE_DU_CALMAR, vitesseImpulsion } from './cable';
+export { apprendre, corriger, erreurMoyenne, repondre, sommer } from './apprentissage';
+export type { Exemple, NeuroneAEntrainer } from './apprentissage';

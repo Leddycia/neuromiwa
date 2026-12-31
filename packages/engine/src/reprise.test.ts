@@ -55,6 +55,13 @@ describe('reprise d’un fichier coupé', () => {
     const { resultat, demandes } = jouer([coupure(), 'modèle'], 60_000);
     expect([await resultat, demandes()]).toEqual(['modèle', 2]);
   });
+  it('tant que le fichier avance, le compte des tentatives et du temps repart', async () => {
+    let demandes = 0;
+    const avances = [true, true, false, false]; // deux coupures après avoir avancé, puis plus rien
+    const resultat = avecReprise(() => { demandes += 1; return Promise.reject(coupure()); }, { attendre: () => Promise.resolve(), heure: () => demandes * 15_000, avance: () => avances[demandes - 1] ?? false });
+    await expect(resultat).rejects.toThrow('Failed to fetch');
+    expect(demandes).toBe(4); // trois au plus sans avancer, et deux seulement s'il fallait compter le temps depuis le début
+  });
   it('la vraie pause dure le temps demandé', async () => {
     vi.useFakeTimers();
     let demandes = 0;

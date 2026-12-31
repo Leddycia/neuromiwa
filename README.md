@@ -24,6 +24,7 @@ Neuromiwa est un travail personnel d'Angie-Reyna Leddycia Saint-Vil, né de ses 
 - 48 cartes d'information et 8 comparaisons entre le cerveau et l'IA, avec leurs sources et un verdict pour chaque comparaison.
 - Un quiz de 15 questions.
 - Un [neurone à régler](https://neuromiwa.svarl.dev/fr/neurone-reglable/) : le visiteur change le courant et les canaux, et voit la réponse. Le même calcul existe [en Python](calculs/neurone/README.md), et un essai compare les deux.
+- Une [IA à entraîner](https://neuromiwa.svarl.dev/fr/entrainer-ia/) : le visiteur choisit les exemples, voit l'erreur baisser et les poids changer, puis essaie une nouvelle mangue. Le même calcul existe [en Python](calculs/apprentissage/README.md), et un essai compare les deux.
 - Un [véritable EEG](https://neuromiwa.svarl.dev/fr/eeg/), yeux fermés puis yeux ouverts : le visiteur sépare les ondes lentes et rapides et compare leur force. Calcul vérifié [en Python](calculs/eeg/README.md).
 - Trois langues, français, créole haïtien et anglais, et une version sans 3D.
 - Une page [Projet et méthode](https://neuromiwa.svarl.dev/fr/projet/) : qui fait le site, comment il est fait, d'où viennent les données, les limites et toutes les sources.
@@ -87,6 +88,8 @@ pnpm controler
 ```
 
 `pnpm controler` vérifie les types, les tests, la construction et les parcours. `pnpm servir` ouvre ensuite le site construit sur http://localhost:4180. Vercel publie chaque envoi sur `main`, avec les en-têtes de sécurité de [vercel.json](vercel.json).
+
+À chaque envoi, [GitHub](.github/workflows/controles.yml) refait de son côté les types, les tests, la construction, les pages de texte dans Chrome et les calculs en Python. Les vues en 3D demandent une carte graphique : elles se contrôlent sur l'ordinateur, avec `pnpm controler`. Ces contrôles signalent un problème, ils n'empêchent pas la publication.
 
 ## Licence
 

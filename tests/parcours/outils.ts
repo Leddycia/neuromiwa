@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 export const visite = (page: Page): ReturnType<Page['locator']> => page.locator('.visite');
 export async function ouvrir(page: Page, chemin: string): Promise<string[]> {
@@ -8,7 +8,12 @@ export async function ouvrir(page: Page, chemin: string): Promise<string[]> {
   await page.goto(chemin);
   return erreurs;
 }
-export const attendre3D = (page: Page): Promise<void> => expect(visite(page)).toHaveAttribute('data-phase', 'prete', { timeout: 40_000 });
+// Sur une machine sans carte graphique (SANS_3D), un essai de la 3D s'arrête là et compte comme « sauté ».
+export const demander3D = (): void => { test.skip(Boolean(process.env.SANS_3D), 'la 3D est coupée sur cette machine'); };
+export async function attendre3D(page: Page): Promise<void> {
+  demander3D();
+  await expect(visite(page)).toHaveAttribute('data-phase', 'prete', { timeout: 40_000 });
+}
 // Sur téléphone, une carte ne s'ouvre que par son icône d'information ; sur grand écran, elle est déjà là.
 export async function ouvrirCarte(page: Page, id?: string, face: 'cerveau' | 'machine' = 'cerveau'): Promise<void> {
   await expect(visite(page)).toHaveAttribute('data-ecran', /etroit|large/);

@@ -66,6 +66,52 @@ export const ht: Pages = {
       { titre: 'Menm kalkil la an Python', lignes: [['Sit la fè kalkil sa a an TypeScript, langaj paj li yo. Yon ', { texte: 'dezyèm pwogram, an Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', rezoud menm ekwasyon yo ak yon lòt metòd. Yon tès otomatik konpare toude sou 14 reglaj: yo bay menm kantite enpilsyon, nan menm moman yo, ak mwens pase yon dizyèm milisgond diferans.']] },
     ],
   },
+  'entrainer-ia': {
+    description: 'Bay yon IA egzanp: erè li bese, pwa li yo chanje, epi ou wè sa li aprann, kit li bon kit li pa bon.',
+    sections: [
+      {
+        lignes: [
+          'IA sa a se yon sèl newòn atifisyèl. Li dwe di si yon mango mi, dapre koulè li ak jan li mou.',
+          'Pèsonn pa ba li règ la. Li pati ak egzanp, li konpare repons li yo ak bon repons yo, epi li korije chif li yo pou li fè mwens erè.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'Sa twa esè yo montre',
+        liste: [
+          'Douz egzanp ki bon: IA a bay bon repons pou 98 nouvo mango sou 100, san li pa t janm wè yo.',
+          'De egzanp: li bay bon repons pou de mango sa yo, men sèlman pou 62 nouvo mango sou 100. Reyisi egzanp li yo pa ase.',
+          'Douz egzanp, kat ladan yo pa bon: li bay bon repons pou 59 nouvo mango sou 100 sèlman. Yon IA depann de egzanp yo ba li.',
+        ],
+      },
+      {
+        titre: 'Sa yon koreksyon fè',
+        liste: [
+          'Reponn: IA a miltipliye koulè a ak jan mango a mou ak pwa yo, epi li ajoute yon chif fiks, biais a. Yon fòmil chanje sòm sa a an yon pousantaj: lè li depase 50 %, IA a reponn “mi”.',
+          'Konpare: pou chak egzanp, li kalkile diferans ki genyen ant repons li ak bon repons la. Erè a rezime tout diferans sa yo nan yon sèl chif.',
+          'Korije: li chanje chak chif yon ti kras, nan sans ki bese erè a. Apre sa li rekòmanse, jiska 200 koreksyon.',
+        ],
+      },
+      {
+        titre: 'Nan yon gwo IA ak nan sèvo a',
+        lignes: [
+          'Yon gwo IA rasanble anpil newòn atifisyèl, ranje an kouch. Menm prensip la korije tout pwa yo: yo kalkile diferans la nan sòti a, epi yo voye l kouch apre kouch jiska antre a. Kalkil sa a rele retwopwopagasyon.',
+          'Nan sèvo a tou, aprann chanje fòs sèten koneksyon. Èske sèvo a fè yon kalkil ki sanble ak sa? Syantis yo toujou ap diskite sou sa.',
+        ],
+      },
+      {
+        titre: 'Sa kalkil sa a reprezante',
+        lignes: [
+          'Mango yo ak règ la envante pou esè sa a. Koulè a ak jan mango a mou soti nan 0 rive nan 1. Yon mango mi lè koulè li, plis de fwa jan li mou, depase 1,5.',
+          'Yon sèl newòn ka separe de gwoup yo ak yon liy dwat sèlman. Fòk gen plizyè pou yo swiv yon limit ki koube.',
+          'Dabitid, yo tire pwa ki nan kòmansman yo pa aza. Isit la, yo toujou menm, pou chak esè ka repete.',
+          'Pousantaj la di nan ki pwen IA a panche sou repons li. Li pa garanti repons la bon.',
+        ],
+      },
+      { titre: 'Menm kalkil la an Python', lignes: [['Sit la fè kalkil sa a an TypeScript, langaj paj li yo. Yon ', { texte: 'dezyèm pwogram, an Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/apprentissage/apprentissage.py' }, ', refè l bò kote pa l. Yon tès otomatik konpare toulede: yo bay menm pwa, menm erè ak menm kantite bon repons.']] },
+    ],
+  },
   eeg: {
     description: 'Gade yon vrè EEG, je fèmen epi je louvri, epi separe onn lant li yo ak onn rapid li yo.',
     sections: [

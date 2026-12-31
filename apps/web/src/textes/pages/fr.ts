@@ -66,6 +66,52 @@ export const fr: Pages = {
       { titre: 'Le même calcul en Python', lignes: [['Le site fait ce calcul en TypeScript, le langage de ses pages. Un ', { texte: 'second programme, en Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', résout les mêmes équations par une autre méthode. Un essai automatique compare les deux sur 14 réglages : ils donnent le même nombre d’impulsions, aux mêmes instants à moins d’un dixième de milliseconde près.']] },
     ],
   },
+  'entrainer-ia': {
+    description: 'Donnez des exemples à une IA : son erreur baisse, ses poids changent, et vous voyez ce qu’elle a appris, juste ou faux.',
+    sections: [
+      {
+        lignes: [
+          'Cette IA est un seul neurone artificiel. Elle doit dire si une mangue est mûre, d’après sa couleur et sa souplesse.',
+          'Personne ne lui donne la règle. Elle part d’exemples, compare ses réponses aux bonnes réponses, puis corrige ses nombres pour se tromper moins.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'Ce que montrent les trois essais',
+        liste: [
+          'Douze exemples justes : l’IA répond juste pour 98 nouvelles mangues sur 100, sans les avoir jamais vues.',
+          'Deux exemples : elle répond juste pour ces deux mangues, mais seulement pour 62 nouvelles mangues sur 100. Réussir ses exemples ne suffit pas.',
+          'Douze exemples, dont quatre faux : elle ne répond juste que pour 59 nouvelles mangues sur 100. Une IA dépend des exemples qu’on lui donne.',
+        ],
+      },
+      {
+        titre: 'Ce que fait une correction',
+        liste: [
+          'Répondre : l’IA multiplie la couleur et la souplesse par leurs poids, puis ajoute un nombre fixe, le biais. Une formule change cette somme en un pourcentage : au-dessus de 50 %, elle répond « mûre ».',
+          'Comparer : pour chaque exemple, elle calcule l’écart entre sa réponse et la bonne réponse. L’erreur résume tous ces écarts en un seul nombre.',
+          'Corriger : elle change un peu chaque nombre, dans le sens qui réduit l’erreur. Elle recommence ensuite, jusqu’à 200 corrections.',
+        ],
+      },
+      {
+        titre: 'Dans une grande IA et dans le cerveau',
+        lignes: [
+          'Une grande IA réunit beaucoup de neurones artificiels, rangés en couches. Le même principe corrige tous leurs poids : l’écart est calculé à la sortie, puis transmis de couche en couche jusqu’à l’entrée. Ce calcul s’appelle la rétropropagation.',
+          'Dans le cerveau aussi, apprendre modifie la force de certaines connexions. Le cerveau fait‑il un calcul semblable ? On en débat encore.',
+        ],
+      },
+      {
+        titre: 'Ce que ce calcul représente',
+        lignes: [
+          'Les mangues et la règle sont inventées pour cet essai. La couleur et la souplesse vont de 0 à 1. Une mangue est mûre quand sa couleur, plus deux fois sa souplesse, dépasse 1,5.',
+          'Un seul neurone ne peut séparer les deux groupes que par une ligne droite. Il en faut plusieurs pour suivre une limite courbe.',
+          'D’habitude, les poids de départ sont tirés au hasard. Ici, ils sont toujours les mêmes, pour que chaque essai se répète.',
+          'Le pourcentage dit à quel point l’IA penche pour sa réponse. Il ne garantit pas que cette réponse est juste.',
+        ],
+      },
+      { titre: 'Le même calcul en Python', lignes: [['Le site fait ce calcul en TypeScript, le langage de ses pages. Un ', { texte: 'second programme, en Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/apprentissage/apprentissage.py' }, ', le refait de son côté. Un essai automatique compare les deux : ils donnent les mêmes poids, les mêmes erreurs et le même nombre de réponses justes.']] },
+    ],
+  },
   eeg: {
     description: 'Regardez un véritable EEG, yeux fermés puis yeux ouverts, et séparez ses ondes lentes et rapides.',
     sections: [

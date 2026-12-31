@@ -1,0 +1,59 @@
+# À chaque envoi : les types, les essais, la construction du site et ses pages de texte dans un vrai navigateur.
+# Les vues en 3D demandent une carte graphique : elles restent contrôlées sur l'ordinateur, avec « pnpm controler ».
+name: Contrôles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read # lire le code, rien d'autre
+
+concurrency:
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.3.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Types
+        run: pnpm types
+      - name: Essais du code
+        run: pnpm test
+      - name: Construction du site
+        run: pnpm build
+      - name: Pages de texte dans Chrome
+        run: pnpm parcours:texte
+        env:
+          SANS_3D: 1
+
+  calculs:
+    name: Calculs en Python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: calculs/requirements.txt
+      - run: pip install -r calculs/requirements.txt
+      - run: python -m pytest calculs

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUES } from '@neuromiwa/content/langues';
 import { FORCES } from '@neuromiwa/scenes/eeg';
+import { compterJustes, CORRECTIONS, entrainer, etapeA, EXEMPLES, JEUX, NOUVELLES } from '@neuromiwa/scenes/mangues';
 import reference from '../../../calculs/neurone/reference.json';
 import { nombre } from './nombre';
 import { nomsDesBoutons } from './Contenu';
@@ -9,7 +10,7 @@ import { TEXTES } from './textes';
 import { NAVIGATION } from './textes/navigation';
 import { PAGES, type Ligne, type Section } from './textes/pages';
 
-const sections = (langue: typeof LANGUES[number]): readonly Section[] => PAGES_INFORMATION.flatMap((p) => (p === 'plan' ? [] : [...PAGES[langue][p].sections, ...(p === 'neurone-reglable' || p === 'eeg' ? PAGES[langue][p].suite : [])]));
+const sections = (langue: typeof LANGUES[number]): readonly Section[] => PAGES_INFORMATION.flatMap((p) => (p === 'plan' ? [] : [...PAGES[langue][p].sections, ...(p === 'neurone-reglable' || p === 'entrainer-ia' || p === 'eeg' ? PAGES[langue][p].suite : [])]));
 const lignes = (s: Section): readonly Ligne[] => [...(s.lignes ?? []), ...(s.liste ?? [])];
 const morceaux = (langue: typeof LANGUES[number]): readonly (string | { readonly texte: string; readonly lien: string })[] => sections(langue).flatMap(lignes).flat();
 const textes = (langue: typeof LANGUES[number]): readonly string[] => [
@@ -63,6 +64,11 @@ describe('textes des pages', () => {
     for (const force of [FORCES.fermes.alpha, FORCES.ouverts.alpha]) expect(texte).toContain(`(${nombre(langue, force, 1)}\u00a0µV)`);
     expect(texte).toContain(` ${Math.round(FORCES.fermes.alpha / FORCES.ouverts.alpha)} `);
     for (const lente of ['delta', 'theta'] as const) expect(FORCES.ouverts[lente]).toBeGreaterThan(FORCES.fermes[lente]);
+  });
+  it.each(LANGUES)('%s : la page de l’entraînement annonce les réponses justes vraiment obtenues', (langue) => {
+    const essais = PAGES[langue]['entrainer-ia'].suite[0]?.liste ?? [];
+    expect(essais).toHaveLength(JEUX.length);
+    JEUX.forEach((jeu, i) => { expect(essais[i]).toContain(` ${compterJustes(etapeA(entrainer(EXEMPLES[jeu]), CORRECTIONS).neurone, NOUVELLES)} `); });
   });
   it.each(LANGUES)('%s : la page du neurone annonce le vrai nombre de réglages comparés au calcul en Python', (langue) => {
     expect(JSON.stringify(PAGES[langue]['neurone-reglable'].suite.at(-1))).toContain(` ${reference.length} `);

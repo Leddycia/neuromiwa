@@ -66,6 +66,52 @@ export const en: Pages = {
       { titre: 'The same calculation in Python', lignes: [['The site does this calculation in TypeScript, the language of its pages. A ', { texte: 'second program, in Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/neurone/neurone.py' }, ', solves the same equations with another method. An automatic test compares the two on 14 settings: they give the same number of impulses, at the same times to within a tenth of a millisecond.']] },
     ],
   },
+  'entrainer-ia': {
+    description: 'Give examples to an AI: its error goes down, its weights change, and you see what it has learned, right or wrong.',
+    sections: [
+      {
+        lignes: [
+          'This AI is a single artificial neuron. It has to say whether a mango is ripe, based on its color and its softness.',
+          'Nobody gives it the rule. It starts from examples, compares its answers with the correct answers, then corrects its numbers to make fewer mistakes.',
+        ],
+      },
+    ],
+    suite: [
+      {
+        titre: 'What the three tests show',
+        liste: [
+          'Twelve correct examples: the AI is right about 98 of 100 new mangoes, without ever having seen them.',
+          'Two examples: it is right about these two mangoes, but about only 62 of 100 new mangoes. Getting its examples right is not enough.',
+          'Twelve examples, four of them wrong: it is right about only 59 of 100 new mangoes. An AI depends on the examples it is given.',
+        ],
+      },
+      {
+        titre: 'What a correction does',
+        liste: [
+          'Answer: the AI multiplies the color and the softness by their weights, then adds a fixed number, the bias. A formula turns this sum into a percentage: above 50%, it answers “ripe”.',
+          'Compare: for each example, it calculates the gap between its answer and the correct answer. The error sums up all these gaps in a single number.',
+          'Correct: it changes each number slightly, in the direction that reduces the error. Then it starts again, up to 200 corrections.',
+        ],
+      },
+      {
+        titre: 'In a large AI and in the brain',
+        lignes: [
+          'A large AI brings together many artificial neurons, arranged in layers. The same principle corrects all their weights: the gap is calculated at the output, then passed from layer to layer back to the input. This calculation is called backpropagation.',
+          'In the brain too, learning changes the strength of some connections. Does the brain do a similar calculation? This is still debated.',
+        ],
+      },
+      {
+        titre: 'What this calculation represents',
+        lignes: [
+          'The mangoes and the rule were made up for this test. Color and softness go from 0 to 1. A mango is ripe when its color, plus twice its softness, is above 1.5.',
+          'A single neuron can separate the two groups only with a straight line. Several are needed to follow a curved boundary.',
+          'Usually, the starting weights are drawn at random. Here, they are always the same, so that each test can be repeated.',
+          'The percentage says how strongly the AI leans toward its answer. It does not guarantee that the answer is right.',
+        ],
+      },
+      { titre: 'The same calculation in Python', lignes: [['The site does this calculation in TypeScript, the language of its pages. A ', { texte: 'second program, in Python', lien: 'https://github.com/Leddycia/neuromiwa/blob/main/calculs/apprentissage/apprentissage.py' }, ', does it again separately. An automated test compares the two: they give the same weights, the same errors and the same number of correct answers.']] },
+    ],
+  },
   eeg: {
     description: 'Look at a real EEG, first with eyes closed, then with eyes open, and separate its slow and fast waves.',
     sections: [

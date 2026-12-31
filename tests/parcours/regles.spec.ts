@@ -1,8 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { attendre3D, ouvrir } from './outils';
+import { attendre3D, demander3D, ouvrir } from './outils';
 
-const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/ht/cortex/couche-3/', '/en/cortex/#miroir', '/fr/neurone/', '/ht/neurone/#miroir', '/en/neurone/gaine/', '/fr/synapse/', '/en/synapse/#miroir', '/fr/canaux/', '/ht/canaux/filtre/', '/en/canaux/#miroir', '/en/temoin/', '/page-absente/', '/fr/aide/', '/fr/projet/', '/ht/projet/', '/en/projet/', '/ht/quiz/', '/fr/neurone-reglable/', '/ht/neurone-reglable/', '/en/neurone-reglable/', '/fr/eeg/', '/ht/eeg/', '/en/eeg/', '/ht/plan/', '/en/mentions-legales/', '/ht/confidentialite/', '/fr/cookies/', '/en/accessibilite/'];
+const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/cortex/', '/ht/cortex/couche-3/', '/en/cortex/#miroir', '/fr/neurone/', '/ht/neurone/#miroir', '/en/neurone/gaine/', '/fr/synapse/', '/en/synapse/#miroir', '/fr/canaux/', '/ht/canaux/filtre/', '/en/canaux/#miroir', '/en/temoin/', '/page-absente/', '/fr/aide/', '/fr/projet/', '/ht/projet/', '/en/projet/', '/ht/quiz/', '/fr/neurone-reglable/', '/ht/neurone-reglable/', '/en/neurone-reglable/', '/fr/entrainer-ia/', '/ht/entrainer-ia/', '/en/entrainer-ia/', '/fr/eeg/', '/ht/eeg/', '/en/eeg/', '/ht/plan/', '/en/mentions-legales/', '/ht/confidentialite/', '/fr/cookies/', '/en/accessibilite/'];
 const sansDebordement = (page: Page): Promise<boolean> => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 for (const chemin of PAGES) {
@@ -72,6 +72,7 @@ test('le cerveau se prépare avec peu de programmes graphiques', async ({ page }
 });
 
 test('poids : le premier écran et la première scène tiennent dans le budget', async ({ page }, infos) => {
+  demander3D(); // dès le début : l'essai attend un fichier 3D avant la scène
   test.setTimeout(90_000);
   const telephone = infos.project.name === 'telephone';
   const octets = { premier: 0, scene: 0, suivante: 0 };
